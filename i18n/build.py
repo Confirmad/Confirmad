@@ -102,7 +102,7 @@ def stamp_static_page(path, build_id, content=None):
 LANGS = ["en", "es", "it", "fr"]
 LANG_NAMES = {"en": "EN", "es": "ES", "it": "IT", "fr": "FR"}
 
-PAGES = ["index", "check", "solicitar", "empresas"]
+PAGES = ["index", "check", "solicitar", "empresas", "busqueda"]
 
 PAGE_URLS = {
     "index": {
@@ -129,6 +129,12 @@ PAGE_URLS = {
         "it": "https://confirmad.es/it/empresas.html",
         "fr": "https://confirmad.es/fr/empresas.html",
     },
+    "busqueda": {
+        "en": "https://confirmad.es/busqueda.html",
+        "es": "https://confirmad.es/es/busqueda.html",
+        "it": "https://confirmad.es/it/busqueda.html",
+        "fr": "https://confirmad.es/fr/busqueda.html",
+    },
 }
 
 OUTPUT_PATHS = {
@@ -148,6 +154,10 @@ OUTPUT_PATHS = {
     ("empresas", "es"): "es/empresas.html",
     ("empresas", "it"): "it/empresas.html",
     ("empresas", "fr"): "fr/empresas.html",
+    ("busqueda", "en"): "busqueda.html",
+    ("busqueda", "es"): "es/busqueda.html",
+    ("busqueda", "it"): "it/busqueda.html",
+    ("busqueda", "fr"): "fr/busqueda.html",
 }
 
 PLACEHOLDER_RE = re.compile(r"\[\[([\w.\-]+)\]\]")
@@ -213,6 +223,7 @@ def render(page, lang, template_text, lang_data, build_id):
         "WA_SHARE_TEXT": quote(get_path(lang_data, "whatsapp.share_message") or ""),
         "EMAIL_SHARE_SUBJECT": quote(get_path(lang_data, "whatsapp.share_email_subject") or ""),
         "WA_BUSINESS_TEXT": quote(get_path(lang_data, "whatsapp.business_message") or ""),
+        "WA_CUSTOM_PACK_TEXT": quote(get_path(lang_data, "whatsapp.custom_pack_message") or ""),
         "JSON_I18N_BUSINESS": json.dumps(
             {
                 "sending": get_path(lang_data, "business.sending"),
@@ -235,6 +246,7 @@ def render(page, lang, template_text, lang_data, build_id):
                 "error_prefix": get_path(lang_data, "request.error_prefix"),
                 "error_fallback": get_path(lang_data, "request.error_fallback"),
                 "reference_label": get_path(lang_data, "request.reference_label"),
+                "pending_whatsapp_text": get_path(lang_data, "request.pending_whatsapp_text"),
             },
             ensure_ascii=False,
         ),

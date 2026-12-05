@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="b9d4fd5">
+<meta name="confirmad-build" content="9085c2d">
 <title>Book a check · ConfirMad</title>
 <meta name="description" content="Book an independent check of a Madrid rental listing. Fill in the listing details, agree to the terms, and pay securely — we start as soon as payment and the details come through.">
 <meta name="robots" content="noindex, follow">
@@ -36,11 +36,11 @@
   "email": "contacto@confirmad.es",
   "areaServed": { "@type": "City", "name": "Madrid" },
   "address": { "@type": "PostalAddress", "addressLocality": "Madrid", "addressCountry": "ES" },
-  "priceRange": "€29.85–€99",
+  "priceRange": "€19.99–€159",
   "makesOffer": [
-    { "@type": "Offer", "price": "29.85", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Express online check", "description": "Land Registry check against the advertiser, reverse photo search, and a price comparison, with a clear verdict." } },
+    { "@type": "Offer", "price": "21", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Express online check", "description": "Land Registry check against the advertiser, reverse photo search, and a price comparison, with a clear verdict. Valid for any flat in Spain." } },
     { "@type": "Offer", "price": "59.99", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "In-person visit", "description": "Everything in the online check, plus an in-person visit with a written report, dated photos and a price check." } },
-    { "@type": "Offer", "price": "99", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Live visit", "description": "Everything in the in-person visit, plus a live video call from inside the flat." } }
+    { "@type": "Offer", "price": "159", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Visit + legal review", "description": "Everything in the in-person visit, plus a rental contract review and legal advice from our partner MEDLA." } }
   ]
 }
 </script>
@@ -116,6 +116,28 @@ p.lede{ font-size: 0.98rem; margin-bottom: 28px; max-width: 52ch; }
   outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rgba(47,93,69,0.18);
 }
 .field textarea{ resize: vertical; min-height: 80px; }
+
+.addon-field{
+  display:none;
+  background: rgba(22,35,59,0.04); border: 1px dashed var(--line); border-radius: 12px;
+  padding: 14px 16px; margin-bottom: 20px;
+}
+.addon-field.show{ display:block; }
+.addon-field label{ display:flex; align-items:flex-start; gap:10px; cursor:pointer; font-weight:400; }
+.addon-field input[type=checkbox]{
+  margin-top:3px; flex:none; width:17px; height:17px; accent-color: var(--stamp); cursor:pointer;
+}
+.addon-field span{ font-size: 0.88rem; color: var(--ink); }
+.addon-field .addon-hint{ font-size: 0.78rem; color: var(--ink-faint); margin: 6px 0 0 27px; }
+
+.medla-box{
+  display:none; align-items:center; gap:12px;
+  background: rgba(184,150,85,0.09); border-radius: 12px;
+  padding: 14px 16px; margin-bottom: 20px;
+}
+.medla-box.show{ display:flex; }
+.medla-box img{ height:30px; width:auto; flex:none; }
+.medla-box p{ margin:0; font-size: 0.8rem; color: var(--ink-soft); line-height:1.4; }
 
 .consent-field{
   background: rgba(47,93,69,0.06); border: 1.5px solid var(--line); border-radius: 12px;
@@ -226,6 +248,19 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
         <textarea id="notes" placeholder="Move-in date, questions..."></textarea>
       </div>
 
+      <div class="addon-field" id="addonNotaField">
+        <label>
+          <input type="checkbox" id="addonNota">
+          <span>+ Land Registry extract (nota simple) · +€9.99</span>
+        </label>
+        <p class="addon-hint">We'll arrange this separately by email or WhatsApp after you book — it isn't added to this payment.</p>
+      </div>
+
+      <div class="medla-box" id="medlaBox">
+        <img src="/medla-logo.png" alt="MEDLA Asesores" loading="lazy" decoding="async" width="90" height="25">
+        <p>Legal advice is provided by MEDLA, an external partner of ConfirMad. ConfirMad receives compensation for this partnership.</p>
+      </div>
+
       <div class="consent-field">
         <label>
           <input type="checkbox" id="consentStart" required>
@@ -271,8 +306,8 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 <script>
-  var PLANS = {"online": {"name": "Express online check", "price": "€29.85", "turnaround": "Result in under 12 hours", "stripe": "https://buy.stripe.com/3cI00d2ty5oB7JfgAaaZi07"}, "visit": {"name": "In-person visit", "price": "€59.99", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "live": {"name": "Live visit", "price": "€99", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "https://buy.stripe.com/4gM3cp6JOeZb9Rn3NoaZi04"}};
-  var REQ = {"submitting_button": "Taking you to payment…", "submit_button": "Continue to payment (order with obligation to pay) →", "error_prefix": "Something went wrong sending your details", "error_fallback": "Please try again, or email us directly at contacto@confirmad.es.", "reference_label": "Your reference"};
+  var PLANS = {"online": {"name": "Express online check", "price": "€21", "turnaround": "Result in under 8 business hours", "stripe": "PENDING"}, "visit": {"name": "In-person visit", "price": "€59.99", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "pack": {"name": "Visit + legal review", "price": "€159", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "PENDING"}, "pilot15": {"name": "Guided search (15 days)", "price": "€19.99", "turnaround": "First call within 24 h of booking", "stripe": "PENDING"}, "pilot30": {"name": "Guided search (1 month)", "price": "€24.99", "turnaround": "First call within 24 h of booking", "stripe": "PENDING"}};
+  var REQ = {"submitting_button": "Taking you to payment…", "submit_button": "Continue to payment (order with obligation to pay) →", "error_prefix": "Something went wrong sending your details", "error_fallback": "Please try again, or email us directly at contacto@confirmad.es.", "reference_label": "Your reference", "pending_whatsapp_text": "Hi, I just submitted a request (ref. {reference}) for {plan}. Could you send me the payment link?"};
   var STRIPE_LOCALE = "en";
 
   function isValidEmail(value){
@@ -314,6 +349,15 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
   document.getElementById('planTag').textContent = plan.name;
   document.getElementById('planAmount').innerHTML = plan.price + ' <span class="vat-note">VAT included</span>';
   document.getElementById('planTurnaround').textContent = plan.turnaround;
+
+  var addonNotaField = document.getElementById('addonNotaField');
+  var addonNotaCheckbox = document.getElementById('addonNota');
+  if (planKey === 'visit'){ addonNotaField.classList.add('show'); }
+  else { addonNotaField.classList.remove('show'); addonNotaCheckbox.checked = false; }
+
+  var medlaBox = document.getElementById('medlaBox');
+  if (planKey === 'pack'){ medlaBox.classList.add('show'); }
+  else { medlaBox.classList.remove('show'); }
 
   // GA4 event tracking — only fires if gtag is loaded (i.e. cookies accepted).
   // begin_checkout itself fires earlier, when the "Book a visit"/etc. button
@@ -394,6 +438,10 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
       'Accepted Terms of Service and Privacy Policy: ' + consentTerms + '\n' +
       'Opted in to marketing emails: ' + consentMarketing;
 
+    if (addonNotaCheckbox && addonNotaCheckbox.checked){
+      message += '\nAdd-on requested: Nota simple del Registro (+9.99 EUR + VAT, invoiced separately)';
+    }
+
     sendBtn.disabled = true;
     sendBtn.textContent = REQ.submitting_button;
 
@@ -422,11 +470,18 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
         consent_timestamp: consentTimestamp,
         listing: listing
       });
-      var stripeUrl = plan.stripe
-        + '?prefilled_email=' + encodeURIComponent(email)
-        + '&client_reference_id=' + encodeURIComponent(reference)
-        + '&locale=' + encodeURIComponent(STRIPE_LOCALE);
-      window.location.href = stripeUrl;
+      if (/^https:\/\/buy\.stripe\.com\//.test(plan.stripe)){
+        var stripeUrl = plan.stripe
+          + '?prefilled_email=' + encodeURIComponent(email)
+          + '&client_reference_id=' + encodeURIComponent(reference)
+          + '&locale=' + encodeURIComponent(STRIPE_LOCALE);
+        window.location.href = stripeUrl;
+      } else {
+        var waText = REQ.pending_whatsapp_text
+          .replace('{reference}', reference)
+          .replace('{plan}', plan.name);
+        window.location.href = 'https://wa.me/34698994764?text=' + encodeURIComponent(waText);
+      }
     })
     .catch(function(err){
       sendBtn.disabled = false;

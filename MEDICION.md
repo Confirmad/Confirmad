@@ -10,7 +10,7 @@ positivos). Todo lo de abajo asume que el visitante ha aceptado.
 
 | Evento | Cuándo se dispara | Dónde | Parámetros |
 |---|---|---|---|
-| `begin_checkout` | Al hacer **clic** en cualquier botón de reservar un plan (hero, tarjetas de precio, cierre de página, página de ejemplo, botón del resultado del chequeo gratuito) — no al cargar la página de checkout | `index.html`, `check.html`, `sample-report.html` | `plan` (`online`/`visit`/`live`), `value` (precio numérico, con IVA), `currency` (`EUR`), `items` |
+| `begin_checkout` | Al hacer **clic** en cualquier botón de reservar un plan (hero, tarjetas de precio, banner del pilot, cierre de página, página de ejemplo, botón del resultado del chequeo gratuito) — no al cargar la página de checkout | `index.html`, `check.html`, `sample-report.html` | `plan` (`online`/`visit`/`pack`/`pilot15`/`pilot30`), `value` (precio numérico, con IVA), `currency` (`EUR`), `items` |
 | `purchase` | Al llegar a `gracias.html` después de pagar, con `?session_id=...` en la URL | `gracias.html` | `transaction_id` (el `session_id` de Stripe), `value` (con IVA), `currency` (`EUR`), `items` con el plan |
 | `free_check` | Al lanzar la comprobación gratuita de un anuncio en `check.html` (al enviar el formulario, o al abrir un enlace compartido que la ejecuta automáticamente) | `check.html` | `risk_level` (`green`/`amber`/`red`), `score` (puntuación interna) |
 | `whatsapp_click` | Al hacer clic en **cualquier** enlace de WhatsApp del sitio (botón flotante, pie de página, cierre de página, compartir, fotos del pedido, contacto en el aviso legal) | todas las páginas | `position` (`float`, `footer`, `closing`, `pricing_share`, `gracias_photos`, `gracias_share`, `contact_body`) |
@@ -49,25 +49,41 @@ vuelta**, que funciona siempre, venga de donde venga el clic final de pago:
 
 ## Lo que tienes que configurar en Stripe (fuera de este repositorio)
 
-Cada uno de tus 3 enlaces de pago necesita su **redirección después del
-pago** apuntando a una URL distinta — una por plan, cada una con el plan ya
-metido y con el marcador `{CHECKOUT_SESSION_ID}` que Stripe rellena él solo
-con el id real de esa compra:
+La oferta ahora es online (21 €) / visita (59,99 €) / pack visita + asesoría
+legal (159 €) / búsqueda guiada o "pilot", que a su vez tiene dos duraciones
+a elegir: 15 días (19,99 €) o 1 mes (24,99 €) — igual que hace Rentbird. Los
+enlaces de pago de Stripe son de precio fijo, así que un cambio de precio o
+un plan nuevo siempre necesita un enlace nuevo — no se puede reutilizar uno
+ya creado:
 
 | Plan | Enlace de pago | URL de redirección a configurar |
 |---|---|---|
-| Online | `.../3cI00d2ty5oB7JfgAaaZi07` | `https://confirmad.es/gracias.html?plan=online&session_id={CHECKOUT_SESSION_ID}` |
-| Visita presencial | `.../6oU9AN6JO3gte7DgAaaZi01` | `https://confirmad.es/gracias.html?plan=visit&session_id={CHECKOUT_SESSION_ID}` |
-| Visita en directo | `.../4gM3cp6JOeZb9Rn3NoaZi04` | `https://confirmad.es/gracias.html?plan=live&session_id={CHECKOUT_SESSION_ID}` |
+| Online (21 €) | **Pendiente** — el enlace anterior era de 29,85 €, hay que crear uno nuevo a 21 € | `https://confirmad.es/gracias.html?plan=online&session_id={CHECKOUT_SESSION_ID}` |
+| Visita presencial (59,99 €, sin cambios) | `.../6oU9AN6JO3gte7DgAaaZi01` | `https://confirmad.es/gracias.html?plan=visit&session_id={CHECKOUT_SESSION_ID}` |
+| Pack visita + asesoría legal (159 €, nuevo) | **Pendiente** — hay que crear el enlace | `https://confirmad.es/gracias.html?plan=pack&session_id={CHECKOUT_SESSION_ID}` |
+| Búsqueda guiada · 15 días (19,99 €, nuevo) | **Pendiente** — hay que crear el enlace | `https://confirmad.es/gracias.html?plan=pilot15&session_id={CHECKOUT_SESSION_ID}` |
+| Búsqueda guiada · 1 mes (24,99 €, nuevo) | **Pendiente** — hay que crear el enlace | `https://confirmad.es/gracias.html?plan=pilot30&session_id={CHECKOUT_SESSION_ID}` |
 
-Pasos en el panel de Stripe, para cada uno de los 3 enlaces:
+El plan "Visita en directo" (99 €) se ha eliminado de la web — no hace falta
+mantener ni redirigir su enlace de pago antiguo.
+
+Hasta que crees los 4 enlaces pendientes, el código en `solicitar.html` y
+`busqueda.html` detecta que no hay un enlace de Stripe real para ese plan y,
+en vez de intentar redirigir a una URL rota, lleva al cliente a WhatsApp con
+un mensaje ya listo pidiéndole el enlace de pago — así el checkout no se
+rompe en pruebas, pero tampoco cobra automáticamente mientras falten esos 4
+enlaces. En `busqueda.html`, el visitante elige la duración (15 días o 1
+mes) con un selector antes de pagar; cada duración es un plan independiente
+con su propio enlace de Stripe.
+
+Pasos en el panel de Stripe, para cada uno de los 4 enlaces:
 
 1. Entra en **Payment Links** → abre el enlace → **Edit**.
 2. Baja hasta **After payment**.
 3. Elige **Don't show confirmation page** → **Redirect customers to your
    website**.
 4. Pega la URL de la tabla de arriba (la que corresponde a ese plan
-   concreto — no uses la misma URL en los 3).
+   concreto — no uses la misma URL en los 4).
 5. Guarda.
 
 No tengo acceso a tu cuenta de Stripe para hacerlo yo; esto es lo único que
@@ -76,6 +92,13 @@ todos los datos correctos. Hasta que lo configures, `gracias.html` sigue
 funcionando (usa como alternativa la referencia que guarda el propio
 navegador si el cliente llega desde la misma pestaña), pero sin el
 `session_id` real de Stripe.
+
+Cuando tengas los 4 enlaces nuevos (online, pack, pilot15, pilot30), pégalos
+en el campo `"stripe"` de `plans.online`, `plans.pack`, `plans.pilot15` y
+`plans.pilot30` dentro de cada uno de los 4 archivos
+`i18n/content/{en,es,it,fr}.json` (ahora mismo dice `"PENDING"` en los
+cuatro), y vuelve a ejecutar `python3 i18n/build.py` para que se reflejen en
+las páginas publicadas.
 
 ## Cómo comprobar que cada evento llega a GA4
 

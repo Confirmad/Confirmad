@@ -1,7 +1,7 @@
 {
   "meta": {
     "index_title": "ConfirMad — Nous vérifions l'appartement à Madrid avant que vous payiez",
-    "index_description": "Avant de payer quoi que ce soit, une personne indépendante vérifie un appartement en location à Madrid : état, lumière, bruit, la rue et si le prix est juste. Rapport avec photos datées. Vérification en ligne en moins de 12 h, visites sous 24 h.",
+    "index_description": "Avant de payer quoi que ce soit, une personne indépendante vérifie un appartement en location à Madrid : état, lumière, bruit, la rue et si le prix est juste. Rapport avec photos datées. Vérification en ligne en moins de 8 heures ouvrées, visites sous 24 h.",
     "index_og_description": "Nous vérifions l'appartement à Madrid pour vous, avant que vous payiez — état, prix et conformité avec ce qui a été promis.",
     "index_twitter_description": "Nous vérifions l'appartement à Madrid pour vous, avant que vous payiez.",
     "check_title": "Détecteur gratuit de signaux d'alerte · ConfirMad",
@@ -9,16 +9,16 @@
     "check_og_description": "Vérification gratuite et instantanée des signaux d'alerte les plus courants dans les locations à Madrid. Pas d'inscription, rien n'est envoyé nulle part — tout fonctionne dans votre navigateur.",
     "check_twitter_description": "Vérification gratuite et instantanée des signaux d'alerte les plus courants dans les locations à Madrid.",
     "jsonld_description": "Vérification sur place et indépendante des locations à Madrid : état, lumière, bruit, prix et conditions confirmés avant de verser une caution.",
-    "jsonld_offer_online": "Vérification au registre foncier par rapport à l'annonceur, recherche inversée des photos et comparaison du prix, avec un verdict clair.",
+    "jsonld_offer_online": "Vérification au registre foncier par rapport à l'annonceur, recherche inversée des photos et comparaison du prix, avec un verdict clair. Valable pour n'importe quel logement en Espagne.",
     "jsonld_offer_visit": "Tout ce qui est inclus dans la vérification en ligne, plus une visite sur place avec rapport écrit, photos datées et analyse du prix.",
-    "jsonld_offer_live": "Tout ce qui est inclus dans la visite sur place, plus un appel vidéo en direct depuis l'intérieur de l'appartement."
+    "jsonld_offer_pack": "Tout ce qui est inclus dans la visite sur place, plus une révision du bail et un conseil juridique de notre partenaire MEDLA."
   },
   "plans": {
     "online": {
       "name": "Vérification en ligne express",
-      "price": "29,85 €",
-      "turnaround": "Résultat en moins de 12 h",
-      "stripe": "https://buy.stripe.com/3cI00d2ty5oB7JfgAaaZi07"
+      "price": "21 €",
+      "turnaround": "Résultat en moins de 8 heures ouvrées",
+      "stripe": "PENDING"
     },
     "visit": {
       "name": "Visite sur place",
@@ -26,27 +26,41 @@
       "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire",
       "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"
     },
-    "live": {
-      "name": "Visite en direct",
-      "price": "99 €",
+    "pack": {
+      "name": "Visite + conseil juridique",
+      "price": "159 €",
       "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire",
-      "stripe": "https://buy.stripe.com/4gM3cp6JOeZb9Rn3NoaZi04"
+      "stripe": "PENDING"
+    },
+    "pilot15": {
+      "name": "Recherche guidée (15 jours)",
+      "price": "19,99 €",
+      "turnaround": "Premier appel sous 24 h après la réservation",
+      "stripe": "PENDING"
+    },
+    "pilot30": {
+      "name": "Recherche guidée (1 mois)",
+      "price": "24,99 €",
+      "turnaround": "Premier appel sous 24 h après la réservation",
+      "stripe": "PENDING"
     }
   },
   "nav": {
     "how": "Comment ça marche",
     "pricing": "Tarifs",
-    "free_check": "Détecteur gratuit",
+    "free_check": "Un doute ?",
     "faq": "Questions",
     "business": "Pour les agences",
-    "request_cta": "Réserver une vérification"
+    "request_cta": "Réserver une vérification",
+    "pilot": "Recherche guidée",
+    "menu_label": "Ouvrir le menu"
   },
   "hero": {
     "audience": "Pour les étudiants et les nouveaux arrivants qui louent à Madrid depuis l'étranger",
     "h1": "Nous vérifions l'appartement à Madrid pour vous avant que vous payiez.",
     "lede": "Une personne indépendante vérifie qu'il est réel et qu'il correspond à ce qui vous a été promis — état, lumière, bruit, la rue et si le prix est juste — puis vous envoie un rapport avec photos datées. Si quelque chose ressemble à une arnaque, nous vous le signalons avant que vous n'envoyiez d'argent.",
     "cta_primary": "Réserver une visite · 59,99 €",
-    "cta_secondary": "Besoin juste d'une vérification rapide ? Vérification en ligne express · 29,85 € · en moins de 12 h",
+    "cta_secondary": "Besoin juste d'une vérification rapide ? Vérification en ligne express · 21 € · en moins de 8 heures ouvrées",
     "trust_line": "Visite sous 24 h après confirmation du propriétaire · Il ne vous laisse pas entrer ? Deuxième tentative gratuite ou remboursement total · Aucun propriétaire ni agence ne nous paie",
     "founder_line": "Santiago Platas, fondateur · Madrid",
     "sample_link": "Voir un exemple de rapport"
@@ -85,7 +99,7 @@
     "step1_title": "Envoyez le lien de l'annonce",
     "step1_body": "Cela prend 2 minutes.",
     "step2_title": "Nous le vérifions",
-    "step2_body": "En ligne en moins de 12 heures, ou une visite sous 24 h après confirmation de l'horaire par le propriétaire.",
+    "step2_body": "En ligne en moins de 8 heures ouvrées, ou une visite sous 24 h après confirmation de l'horaire par le propriétaire.",
     "step3_title": "Vous décidez",
     "step3_body": "Avec le rapport en main.",
     "guarantee": "Si le propriétaire ne nous laisse pas entrer, nous réessayons gratuitement. Si cela échoue aussi, vous êtes remboursé à 100 %."
@@ -98,31 +112,38 @@
     "speed_source_label": "Source :",
     "speed_source_name": "données idealista, T4 2025, via El Español",
     "online_tag": "Vérification en ligne express",
-    "online_amount": "29,85 €",
-    "online_turnaround": "Résultat en moins de 12 h",
-    "online_li1": "Registre foncier et cadastre par rapport à l'annonce",
+    "online_amount": "21 €",
+    "online_turnaround": "Résultat en moins de 8 heures ouvrées",
+    "online_li1": "Vérification au registre foncier et au cadastre par rapport à l'annonce",
     "online_li2": "Recherche inversée des photos et vérification de l'annonceur",
     "online_li3": "Comparaison du prix et un verdict clair",
-    "online_cta": "Demander la vérification en ligne · 29,85 €",
+    "online_cta": "Réserver la vérification en ligne · 21 €",
     "visit_ribbon": "Recommandée",
     "visit_tag": "Visite sur place",
     "visit_amount": "59,99 €",
     "visit_turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire",
-    "visit_li1": "Tout ce qui est inclus dans la vérification en ligne",
-    "visit_li2": "L'appartement, son état et le quartier, sur place",
-    "visit_li3": "Rapport écrit avec photos datées et analyse du prix",
+    "visit_li1": "Une personne visite le logement sur place et vérifie son état réel",
+    "visit_li2": "L'immeuble, la rue et le quartier, vus pour de vrai",
+    "visit_li3": "Rapport écrit avec photos datées et comparaison du prix",
     "visit_cta": "Réserver une visite · 59,99 €",
-    "live_tag": "Visite en direct",
-    "live_amount": "99 €",
-    "live_turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire",
-    "live_li1": "Tout ce qui est inclus dans la visite sur place",
-    "live_li2": "Appel vidéo en direct depuis l'intérieur de l'appartement",
-    "live_li3": "Invitez la personne qui paie le loyer avec vous à l'appel",
-    "live_cta": "Réserver la visite en direct · 99 €",
     "guarantee_access": "Si le propriétaire ne nous laisse pas entrer, nous réessayons gratuitement. Si cela échoue aussi, vous êtes remboursé à 100 %.",
     "payment_methods": "Paiement sécurisé par carte via Stripe.",
     "share_cta": "Envoyez ceci à la personne qui paie",
-    "free_check_link": "Pas encore prêt ? Essayez le détecteur gratuit de signaux d'alerte"
+    "free_check_link": "Pas encore prêt ? Essayez le détecteur gratuit de signaux d'alerte",
+    "online_schedule_note": "Heures ouvrées : du lundi au vendredi, 9h–18h, hors jours fériés à Madrid. Une demande le week-end est traitée le lundi.",
+    "online_coverage": "Valable pour n'importe quel logement en Espagne, pas seulement à Madrid",
+    "visit_addon_label": "Option supplémentaire",
+    "visit_addon_nota": "+ Extrait du registre foncier (nota simple) · +9,99 €",
+    "pack_tag": "Visite + conseil juridique",
+    "pack_amount": "159 €",
+    "pack_turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire",
+    "pack_li1": "Tout ce qui est inclus dans la visite sur place",
+    "pack_li2": "Votre bail examiné par un avocat de MEDLA, notre partenaire juridique",
+    "pack_li3": "Une réponse directe à vos questions avant de signer",
+    "pack_disclosure": "Le conseil juridique est fourni par MEDLA, partenaire externe de ConfirMad. ConfirMad reçoit une compensation pour ce partenariat.",
+    "pack_cta": "Réserver le pack · 159 €",
+    "custom_pack_line": "Vous voulez vérifier plusieurs logements ? Écrivez-nous et nous vous préparons un pack sur mesure — moins cher que de réserver les visites séparément.",
+    "custom_pack_cta": "Demander un pack sur mesure"
   },
   "about": {
     "h2": "Qui est derrière tout ça",
@@ -140,13 +161,17 @@
     "q3": "Vérifiez-vous des appartements en dehors de Madrid ?",
     "a3": "Nous visitons des biens situés dans la ville de Madrid elle-même. Si l'appartement est vraiment en dehors de Madrid, une vérification en ligne reste généralement possible — écrivez-nous.",
     "q4": "Est-ce un conseil juridique ?",
-    "a4": "Non. Nous vérifions que ce qui vous a été promis correspond à la réalité. Nous ne sommes pas avocats, et nous ne vérifions pas la validité juridique des contrats.",
+    "a4": "Non. Nous vérifions que ce qui vous a été promis correspond à la réalité. Nous ne sommes pas avocats, et nous ne vérifions pas la validité juridique des contrats — sauf sur le pack visite + conseil juridique, où notre partenaire MEDLA s'en occupe (voir ci-dessous).",
     "q5": "Les arnaques locatives sont-elles fréquentes ?",
     "a5": "Dans le International Student Housing Report de l'ESN/ESU (2023), environ 7 000 étudiants Erasmus à travers l'Europe ont répondu à cette question : 1 sur 4 a déclaré avoir été victime d'une arnaque au logement en cherchant un appartement ; parmi ceux venus en Espagne, 21 %.",
     "a5_source_label": "Source :",
     "a5_source_name": "ESU/ESN, International Student Housing Report, 2023",
     "q6": "Mes parents peuvent-ils payer ?",
-    "a6": "Oui — utilisez les boutons de partage de la section tarifs pour leur envoyer le lien, ou ils peuvent réserver directement avec vos informations."
+    "a6": "Oui — utilisez les boutons de partage de la section tarifs pour leur envoyer le lien, ou ils peuvent réserver directement avec vos informations.",
+    "q7": "Qu'est-ce que la recherche guidée ?",
+    "a7": "Vous avez un appel initial de 30 minutes avec notre équipe, puis nous vous envoyons chaque jour de nouvelles annonces triées — 19,99 € pour 15 jours, ou 24,99 € pour un mois complet. Ce n'est pas un détecteur d'arnaques à lui seul — si vous voulez être sûr d'une annonce précise, la visite sur place est à -20 %.",
+    "q8": "Qui est MEDLA ?",
+    "a8": "MEDLA Asesores est un cabinet d'avocats indépendant avec lequel nous collaborons pour le pack visite + conseil juridique. ConfirMad n'est pas un cabinet d'avocats et reçoit une compensation pour ce partenariat."
   },
   "closing": {
     "h2": "Vous avez trouvé un appartement qui vous plaît ? Faites-le vérifier avant de payer.",
@@ -167,7 +192,8 @@
     "early_message": "Bonjour, je voudrais réserver une vérification avant d'envoyer la caution",
     "share_message": "J'utilise ConfirMad pour vérifier un logement à Madrid avant de payer quoi que ce soit — je pensais que ça pourrait t'intéresser : https://confirmad.es",
     "share_email_subject": "Une annonce que je vérifie avec ConfirMad",
-    "business_message": "Bonjour, je voudrais me renseigner sur ConfirMad pour notre organisation"
+    "business_message": "Bonjour, je voudrais me renseigner sur ConfirMad pour notre organisation",
+    "custom_pack_message": "Bonjour, je souhaite visiter plusieurs logements — pouvez-vous me préparer un pack sur mesure ?"
   },
   "business": {
     "h2": "Pour les agences de relocation, universités et entreprises",
@@ -219,7 +245,7 @@
     "f_lang": "L'annonce ou les messages contiennent des fautes d'orthographe ou de grammaire étranges",
     "submit": "Vérifier cette annonce",
     "disclaimer": "Ceci est une auto-vérification rapide basée sur des schémas d'arnaque courants — elle ne tient compte que de ce que vous avez indiqué, rien de plus. Ce n'est la preuve de rien, et cela ne remplace pas quelqu'un qui vérifie en personne que l'appartement est réel.",
-    "cta_primary": "Vérifiez-le en ligne pour 29,85 €",
+    "cta_primary": "Vérifiez-le en ligne pour 21 €",
     "cta_secondary": "Pourquoi une vérification sur place ?",
     "copy_text_btn": "Copier le résultat en texte",
     "copy_link_btn": "Copier le lien à partager"
@@ -283,11 +309,11 @@
     "copy_text_checked_at": "Vérifié le",
     "copied_to_clipboard": "Copié dans le presse-papiers",
     "link_copied": "Lien copié",
-    "cta_online": "Vérifiez-le en ligne pour 29,85 €",
+    "cta_online": "Vérifiez-le en ligne pour 21 €",
     "cta_visit": "Réservez une visite pour 59,99 €",
     "cta_faq": "Pourquoi une vérification sur place ?",
     "cta_visit_secondary": "Vous préférez qu'une personne visite l'appartement ? · 59,99 €",
-    "cta_online_secondary": "Ou faites une vérification en ligne rapide · 29,85 €"
+    "cta_online_secondary": "Ou faites une vérification en ligne rapide · 21 €"
   },
   "request": {
     "meta_title": "Réserver une vérification · ConfirMad",
@@ -315,6 +341,57 @@
     "submitting_button": "Direction le paiement…",
     "error_prefix": "Un problème est survenu lors de l'envoi de vos informations",
     "error_fallback": "Veuillez réessayer, ou écrivez-nous directement à contacto@confirmad.es.",
-    "reference_label": "Votre référence"
+    "reference_label": "Votre référence",
+    "addon_hint": "Nous nous en occupons séparément par email ou WhatsApp après votre réservation — ce n'est pas ajouté à ce paiement.",
+    "pending_whatsapp_text": "Bonjour, je viens d'envoyer une demande (réf. {reference}) pour {plan}. Pouvez-vous m'envoyer le lien de paiement ?"
+  },
+  "pilot": {
+    "eyebrow": "Nouveau · places limitées",
+    "h2": "On trouve le logement pour vous",
+    "lede": "Arrêtez de rafraîchir dix onglets par jour. Dites-nous une fois ce que vous cherchez, et nous vous apportons le logement — pendant 15 jours ou un mois complet, à vous de choisir.",
+    "slots_line": "Nous ne prenons qu'une poignée de personnes chaque trimestre — il reste 4 places ce trimestre.",
+    "step1_title": "Un appel de 30 minutes",
+    "step1_body": "Quelqu'un de notre équipe discute avec vous de ce que vous cherchez : quartier, budget, date d'emménagement, type de logement. Pas de script, une vraie conversation.",
+    "step2_title": "De nouvelles annonces, chaque jour",
+    "step2_body": "Nous vérifions des centaines d'annonces sur les principaux canaux chaque jour et vous envoyons celles qui correspondent vraiment — pour que rien ne vous échappe pendant que vous vivez votre vie.",
+    "step3_title": "Vous décidez, nous filtrons",
+    "step3_body": "Nous vous envoyons toujours le lien vers l'annonce originale — nous ne la republions ni ne la copions jamais. Nous utilisons des outils d'intelligence artificielle pour parcourir le marché plus vite, mais chaque annonce est filtrée par une personne avant de vous parvenir.",
+    "disclaimer": "Ce service ne remplace pas une vérification sur place — c'est un filtre humain, pas un détecteur d'arnaques. Si vous voulez être sûr d'une annonce précise, nous offrons une réduction de 20 % sur une visite sur place.",
+    "guarantee": "Pas convaincu dans les 7 premiers jours ? Nous vous remboursons intégralement, sans poser de questions (une garantie par personne). Vous conservez aussi votre droit légal de rétractation de 14 jours.",
+    "cta": "Réserver ma place",
+    "form_title": "Réservez votre place",
+    "name_label": "Votre nom",
+    "contact_label": "Email ou WhatsApp",
+    "contact_placeholder": "jane@email.com ou +34 600 000 000",
+    "budget_label": "Budget mensuel",
+    "budget_placeholder": "700 €",
+    "zone_label": "Quartier(s) qui vous intéresse(nt)",
+    "zone_placeholder": "ex. Chamberí, Argüelles, près de Ciudad Universitaria",
+    "dates_label": "Date d'emménagement",
+    "dates_placeholder": "ex. 1er février, ou « dès que possible »",
+    "type_label": "Type de logement",
+    "type_room": "Chambre en colocation",
+    "type_studio": "Studio",
+    "type_apartment": "Appartement entier",
+    "type_other": "Autre / pas encore sûr",
+    "meta_title": "Réservez votre place · Recherche guidée · ConfirMad",
+    "meta_description": "Réservez votre place dans la recherche guidée de logement de ConfirMad à Madrid. À partir de 19,99 € : appel de 30 minutes, annonces triées chaque jour et une personne qui filtre chaque option.",
+    "form_lede": "Remplissez ce formulaire et vous passerez directement au paiement sécurisé de votre réservation. Nous vous appelons sous 24 heures pour démarrer votre recherche.",
+    "name_placeholder": "Claire Dubois",
+    "price_option_15": "19,99 € / 15 jours",
+    "price_option_30": "24,99 € / 1 mois",
+    "duration_label": "Choisissez votre formule",
+    "duration_15_label": "15 jours",
+    "duration_30_label": "1 mois"
+  },
+  "scam_block": {
+    "h2": "Un doute sur une annonce ?",
+    "lede": "Avant d'envoyer le moindre euro, passez l'annonce dans notre vérification gratuite. Ça prend deux minutes.",
+    "point1": "Compare le prix demandé avec ce qui est normal dans ce quartier",
+    "point2": "Signale un paiement demandé avant une visite, ou via Western Union, crypto ou cartes cadeaux",
+    "point3": "Signale un refus de faire un appel vidéo, ou une pression pour décider vite",
+    "point4": "Signale une annonce partagée en dehors d'une plateforme de location vérifiée",
+    "disclaimer": "C'est une première vérification automatique, elle ne détecte pas toutes les arnaques.",
+    "cta": "Faire la vérification gratuite"
   }
 }

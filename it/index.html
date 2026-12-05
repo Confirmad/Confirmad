@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="b9d4fd5">
+<meta name="confirmad-build" content="9085c2d">
 <title>ConfirMad — Verifichiamo l'appartamento a Madrid prima che tu paghi</title>
-<meta name="description" content="Prima di pagare qualsiasi cosa, una persona indipendente verifica un appartamento in affitto a Madrid: stato, luce, rumore, la strada e se il prezzo è giusto. Report con foto datate. Verifica online in meno di 12 ore, visite entro 24 h.">
+<meta name="description" content="Prima di pagare qualsiasi cosa, una persona indipendente verifica un appartamento in affitto a Madrid: stato, luce, rumore, la strada e se il prezzo è giusto. Report con foto datate. Verifica online in meno di 8 ore lavorative, visite entro 24 h.">
 <link rel="canonical" href="https://confirmad.es/it/">
 <link rel="alternate" hreflang="en" href="https://confirmad.es/">
 <link rel="alternate" hreflang="es" href="https://confirmad.es/es/">
@@ -35,11 +35,11 @@
   "email": "contacto@confirmad.es",
   "areaServed": { "@type": "City", "name": "Madrid" },
   "address": { "@type": "PostalAddress", "addressLocality": "Madrid", "addressCountry": "ES" },
-  "priceRange": "€29.85–€99",
+  "priceRange": "€19.99–€159",
   "makesOffer": [
-    { "@type": "Offer", "price": "29.85", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Verifica online express", "description": "Controllo al Registro de la Propiedad rispetto all'inserzionista, ricerca inversa delle foto e confronto del prezzo, con un verdetto chiaro." } },
+    { "@type": "Offer", "price": "21", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Verifica online express", "description": "Controllo al Registro de la Propiedad rispetto all'inserzionista, ricerca inversa delle foto e confronto del prezzo, con un verdetto chiaro. Valido per qualsiasi appartamento in Spagna." } },
     { "@type": "Offer", "price": "59.99", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Visita di persona", "description": "Tutto quello della verifica online, più una visita di persona con report scritto, foto datate e analisi del prezzo." } },
-    { "@type": "Offer", "price": "99", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Visita in diretta", "description": "Tutto quello della visita di persona, più una videochiamata dal vivo dall'interno dell'appartamento." } }
+    { "@type": "Offer", "price": "159", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Visita + consulenza legale", "description": "Tutto quello della visita di persona, più una revisione del contratto d'affitto e consulenza legale dal nostro partner MEDLA." } }
   ]
 }
 </script>
@@ -103,7 +103,9 @@
   html.has-reveal .get-item,
   html.has-reveal .price-card,
   html.has-reveal .about-photo,
-  html.has-reveal .faq-list details{
+  html.has-reveal .faq-list details,
+  html.has-reveal .pilot-step,
+  html.has-reveal .scam-points li{
     opacity:0; transform: translateY(16px);
     transition: opacity .6s ease, transform .6s ease;
   }
@@ -112,7 +114,9 @@
   html.has-reveal .get-item.is-visible,
   html.has-reveal .price-card.is-visible,
   html.has-reveal .about-photo.is-visible,
-  html.has-reveal .faq-list details.is-visible{
+  html.has-reveal .faq-list details.is-visible,
+  html.has-reveal .pilot-step.is-visible,
+  html.has-reveal .scam-points li.is-visible{
     opacity:1; transform: translateY(0);
   }
   html.has-reveal .step:nth-child(2){ transition-delay:.08s; }
@@ -152,7 +156,37 @@
   .nav-links a:hover{ color: var(--ink); }
   .nav-links a:hover::after{ width:100%; }
   @media (min-width: 860px){ .nav-links{ display:flex; } }
-  .nav-right{ display:flex; align-items:center; gap:14px; margin-left:auto; }
+  .nav-toggle{
+    display:flex; align-items:center; justify-content:center;
+    width:38px; height:38px; border-radius:10px; border:1.5px solid var(--line);
+    background: var(--card); cursor:pointer; flex:none; order:3;
+    transition: border-color .15s ease, background-color .15s ease;
+  }
+  .nav-toggle:hover{ border-color: var(--stamp); background: rgba(47,93,69,0.06); }
+  .nav-toggle svg{ width:18px; height:18px; color: var(--ink); }
+  .nav-toggle .icon-close{ display:none; }
+  .nav-toggle[aria-expanded="true"] .icon-open{ display:none; }
+  .nav-toggle[aria-expanded="true"] .icon-close{ display:block; }
+  @media (min-width: 860px){ .nav-toggle{ display:none; } }
+  @media (max-width: 859px){
+    .nav-links{
+      display:none; position:absolute; top:100%; left:0; right:0;
+      flex-direction:column; align-items:stretch; gap:2px;
+      background: var(--card); border-bottom:1px solid var(--line);
+      box-shadow: 0 16px 28px -18px rgba(22,35,59,0.3);
+      padding: 8px 0;
+    }
+    .nav-links.open{ display:flex; }
+    .nav-links li{ width:100%; }
+    .nav-links a{
+      display:block; padding: 13px 28px; font-size:1rem;
+    }
+    .nav-links a::after{ display:none; }
+    .nav-links a:hover{ background: rgba(47,93,69,0.06); }
+    header.site{ position: sticky; }
+    nav.wrap{ position:relative; flex-wrap:wrap; }
+  }
+  .nav-right{ display:flex; align-items:center; gap:14px; margin-left:auto; order:2; }
   .lang-switch{
     display:flex; align-items:center; gap:7px;
     font-family: var(--font-mono); font-size:0.74rem; font-weight:600; letter-spacing:0.02em;
@@ -443,6 +477,88 @@
   .free-check-link{ font-size: 0.86rem; color: var(--ink-soft); text-decoration:underline; }
   .free-check-link:hover{ color: var(--ink); }
 
+  .price-card .coverage-badge{
+    display:inline-flex; align-items:center; gap:5px;
+    font-size: 0.72rem; font-weight:700; color: var(--stamp);
+    background: rgba(47,93,69,0.09); border-radius: 999px;
+    padding: 4px 11px; margin-bottom: 12px;
+  }
+  .price-card .schedule-note{
+    font-size: 0.78rem; color: var(--ink-faint); margin: -12px 0 16px; line-height:1.45;
+  }
+  .price-card .addon-box{
+    font-size: 0.84rem; color: var(--ink-soft); background: rgba(22,35,59,0.045);
+    border: 1px dashed var(--line); border-radius: 10px; padding: 10px 12px; margin: -6px 0 16px;
+  }
+  .price-card .addon-box .addon-label{
+    display:block; font-family: var(--font-mono); font-size:0.64rem; font-weight:700;
+    letter-spacing:0.05em; text-transform:uppercase; color: var(--ink-faint); margin-bottom:3px;
+  }
+  .medla-partner{
+    display:flex; align-items:center; gap:10px; margin: -6px 0 16px;
+    padding: 10px 12px; background: rgba(184,150,85,0.09); border-radius:10px;
+  }
+  .medla-partner img{ height: 26px; width:auto; flex:none; display:block; }
+  .medla-partner p{ margin:0; font-size:0.72rem; color: var(--ink-soft); line-height:1.35; }
+  .custom-pack-line{ font-size: 0.86rem; color: var(--ink-soft); margin-top: 4px; }
+  .custom-pack-line a{ color: var(--stamp); font-weight:600; text-decoration:underline; }
+
+  /* ---------- PILOT BANNER ---------- */
+  #pilot{
+    background: var(--ink); color: #fff; position:relative; overflow:hidden;
+  }
+  #pilot::before{
+    content:""; position:absolute; width:420px; height:420px; border-radius:50%;
+    background: var(--stamp); opacity:0.3; filter: blur(90px); top:-200px; right:-120px; pointer-events:none;
+  }
+  .pilot-card{ position:relative; z-index:1; max-width: 760px; }
+  .pilot-eyebrow{
+    display:inline-flex; align-items:center; gap:6px;
+    background: rgba(47,93,69,0.3); border:1px solid rgba(80,170,130,0.5); color: #fff;
+    border-radius:999px; padding:5px 14px; font-family: var(--font-mono);
+    font-size:0.72rem; font-weight:700; letter-spacing:0.03em; margin-bottom:18px;
+  }
+  .pilot-card h2{ color:#fff; font-size: clamp(1.5rem, 3vw, 2.1rem); margin-bottom:14px; }
+  .pilot-card p.lede{ color: rgba(255,255,255,0.82); font-size:1.02rem; max-width:58ch; margin-bottom:20px; }
+  .pilot-price-row{ display:flex; flex-wrap:wrap; align-items:baseline; gap:12px; margin-bottom:10px; }
+  .pilot-price-row:last-of-type{ margin-bottom:24px; }
+  .pilot-price{ font-family: var(--font-mono); font-size:1.7rem; font-weight:700; color:#fff; }
+  .pilot-price-divider{ font-size:1.3rem; color: rgba(255,255,255,0.4); }
+  .pilot-price-alt{ font-size:1.15rem; color: rgba(255,255,255,0.78); }
+  .pilot-slots{
+    font-size:0.86rem; font-weight:600; color:#fff;
+    background: rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.22);
+    border-radius:999px; padding: 5px 13px;
+  }
+  .pilot-steps{ display:grid; grid-template-columns:1fr; gap:14px; margin-bottom:24px; }
+  @media (min-width:760px){ .pilot-steps{ grid-template-columns:repeat(3,1fr); } }
+  .pilot-step{ background: rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.14); border-radius:12px; padding:18px 20px; }
+  .pilot-step .num{ font-family: var(--font-mono); font-size:0.78rem; color: rgba(255,255,255,0.65); font-weight:700; margin-bottom:8px; }
+  .pilot-step h3{ color:#fff; font-size:0.95rem; margin-bottom:6px; font-weight:600; }
+  .pilot-step p{ color: rgba(255,255,255,0.75); font-size:0.86rem; margin:0; }
+  .pilot-disclaimer{ color: rgba(255,255,255,0.62); font-size:0.8rem; margin-bottom:18px; max-width:62ch; }
+  .pilot-guarantee{
+    display:flex; gap:10px; align-items:flex-start; background: rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.18); border-radius:12px; padding:14px 16px; margin-bottom:26px; max-width:640px;
+  }
+  .pilot-guarantee svg{ flex:none; width:18px; height:18px; color:#fff; margin-top:2px; }
+  .pilot-guarantee p{ margin:0; color:#fff; font-size:0.86rem; font-weight:500; }
+
+  /* ---------- SCAM CHECK BLOCK ---------- */
+  #scam{ background: #E6ECE8; }
+  .scam-grid{ display:grid; grid-template-columns:1fr; gap: 36px; align-items:start; }
+  @media (min-width: 860px){ .scam-grid{ grid-template-columns: 1fr 0.9fr; gap: 48px; } }
+  .scam-points{ list-style:none; margin:0 0 18px; padding:0; display:flex; flex-direction:column; gap:12px; }
+  .scam-points li{
+    display:flex; align-items:flex-start; gap:10px;
+    background: var(--card); border:1px solid var(--line); border-radius:12px;
+    padding: 13px 16px; font-size:0.92rem; color: var(--ink); box-shadow: 0 10px 22px -20px rgba(22,35,59,0.25);
+  }
+  .scam-points svg{ flex:none; width:18px; height:18px; color: var(--stamp); margin-top:1px; }
+  .scam-disclaimer{ font-size:0.82rem; color: var(--ink-soft); margin-bottom:0; }
+  .scam-side{ text-align:center; }
+  .scam-side .btn{ margin-top: 8px; }
+
   /* ---------- ABOUT / FOUNDER ---------- */
   #about{ background: #E6ECE8; }
   .about-card{
@@ -533,16 +649,21 @@
 <header class="site">
   <nav class="wrap">
     <a href="#top" class="brand"><img src="/confirmad-logo-horizontal.png" alt="ConfirMad" class="brand-logo"></a>
-    <ul class="nav-links">
+    <ul class="nav-links" id="navLinks">
       <li><a href="#how">Come funziona</a></li>
       <li><a href="#pricing">Prezzi</a></li>
-      <li><a href="check.html">Verifica gratuita</a></li>
+      <li><a href="#pilot">Ricerca guidata</a></li>
+      <li><a href="check.html">Qualcosa non torna?</a></li>
       <li><a href="#faq">Domande</a></li>
     </ul>
     <div class="nav-right">
       <div class="lang-switch"><a href="https://confirmad.es/">EN</a> · <a href="https://confirmad.es/es/">ES</a> · <a href="https://confirmad.es/it/" class="lang-current">IT</a> · <a href="https://confirmad.es/fr/">FR</a></div>
       <a href="#pricing" class="btn btn-primary nav-cta">Prenota una verifica</a>
     </div>
+    <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Apri il menu">
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
   </nav>
 </header>
 
@@ -558,7 +679,7 @@
         <div class="hero-ctas">
            <a href="/solicitar.html?plan=visit" class="btn btn-primary nav-cta" data-plan="visit" data-position="hero">Prenota una visita · 59,99 €</a>
           </div>
-        <a href="/solicitar.html?plan=online" class="hero-secondary-link" data-plan="online" data-position="hero_secondary">Ti serve solo una verifica veloce? Verifica online express · 29,85 € · in meno di 12 h</a>
+        <a href="/solicitar.html?plan=online" class="hero-secondary-link" data-plan="online" data-position="hero_secondary">Ti serve solo una verifica veloce? Verifica online express · 21 € · in meno di 8 ore lavorative</a>
         <div class="hero-trust">Visita entro 24 h dalla conferma del padrone di casa · Non vi fa entrare? Secondo tentativo gratis o rimborso totale · Nessun padrone di casa o agenzia ci paga</div>
         <div class="hero-founder">
           <img src="/confirmad-founder-santiago.jpg" alt="" loading="lazy" decoding="async" width="40" height="40">
@@ -662,7 +783,7 @@
         <div class="step">
           <div class="num">02</div>
           <h3>Lo verifichiamo</h3>
-          <p>Online in meno di 12 ore, o una visita entro 24 h dalla conferma dell'orario da parte del padrone di casa.</p>
+          <p>Online in meno di 8 ore lavorative, o una visita entro 24 h dalla conferma dell'orario da parte del padrone di casa.</p>
         </div>
         <div class="step">
           <div class="num">03</div>
@@ -687,38 +808,48 @@
       <p class="speed-note">I buoni appartamenti a Madrid vanno a ruba: l'11% viene affittato in meno di 24 ore. Per questo visitiamo entro 24 h. <span class="speed-source">Fonte: <a href="https://www.elespanol.com/sociedad/20260321/cambio-mercado-ciudades-viviendas-alquilan-horas/1003744175890_0.html" target="_blank" rel="noopener">dati idealista, quarto trimestre 2025, via El Español</a></span></p>
       <div class="price-grid">
         <div class="price-card">
+          <div class="coverage-badge">Valido per qualsiasi appartamento in Spagna, non solo a Madrid</div>
           <div class="tag">Verifica online express</div>
-          <div class="amount">29,85 € <span class="vat-note">IVA inclusa</span></div>
-          <div class="turnaround">Risultato in meno di 12 ore</div>
+          <div class="amount">21 € <span class="vat-note">IVA inclusa</span></div>
+          <div class="turnaround">Risultato in meno di 8 ore lavorative</div>
+          <p class="schedule-note">Orario lavorativo: dal lunedì al venerdì, 9:00–18:00, festivi di Madrid esclusi. Se lo richiedi nel weekend, lo ricevi il lunedì.</p>
           <ul>
-            <li>Registro de la Propiedad e Catasto rispetto all'annuncio</li>
-            <li>Ricerca inversa delle foto e verifica dell'inserzionista</li>
+            <li>Controllo al Registro de la Propiedad e al Catastro rispetto all'annuncio</li>
+            <li>Ricerca inversa delle foto e controllo dell'inserzionista</li>
             <li>Confronto del prezzo e un verdetto chiaro</li>
           </ul>
-          <a href="/solicitar.html?plan=online" class="btn btn-ghost" data-plan="online" data-position="pricing_card">Richiedi la verifica online · 29,85 €</a>
+          <a href="/solicitar.html?plan=online" class="btn btn-ghost" data-plan="online" data-position="pricing_card">Prenota la verifica online · 21 €</a>
         </div>
         <div class="price-card featured">
-          <span class="ribbon">Consigliato</span>
+          <span class="ribbon">Consigliata</span>
           <div class="tag">Visita di persona</div>
           <div class="amount">59,99 € <span class="vat-note">IVA inclusa</span></div>
           <div class="turnaround">Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa</div>
           <ul>
-            <li>Tutto quello della verifica online</li>
-            <li>L'appartamento, il suo stato e la zona, di persona</li>
-            <li>Report scritto con foto datate e analisi del prezzo</li>
+            <li>Qualcuno visita l'appartamento di persona e ne verifica le condizioni reali</li>
+            <li>L'edificio, la strada e la zona, visti dal vivo</li>
+            <li>Report scritto con foto datate e confronto del prezzo</li>
           </ul>
+          <div class="addon-box">
+            <span class="addon-label">Extra facoltativo</span>
+            + Visura catastale (nota simple) · +9,99 €
+          </div>
           <a href="/solicitar.html?plan=visit" class="btn btn-primary" data-plan="visit" data-position="pricing_card">Prenota una visita · 59,99 €</a>
         </div>
         <div class="price-card">
-          <div class="tag">Visita in diretta</div>
-          <div class="amount">99 € <span class="vat-note">IVA inclusa</span></div>
+          <div class="tag">Visita + consulenza legale</div>
+          <div class="amount">159 € <span class="vat-note">IVA inclusa</span></div>
           <div class="turnaround">Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa</div>
           <ul>
             <li>Tutto quello della visita di persona</li>
-            <li>Videochiamata dal vivo dall'interno dell'appartamento</li>
-            <li>Invita chi paga l'affitto con te alla chiamata</li>
+            <li>Il tuo contratto d'affitto esaminato da un avvocato di MEDLA, il nostro partner legale</li>
+            <li>Una risposta diretta ai tuoi dubbi prima di firmare</li>
           </ul>
-          <a href="/solicitar.html?plan=live" class="btn btn-ghost" data-plan="live" data-position="pricing_card">Prenota la visita in diretta · 99 €</a>
+          <div class="medla-partner">
+            <img src="/medla-logo.png" alt="MEDLA Asesores" loading="lazy" decoding="async" width="94" height="26">
+            <p>La consulenza legale è fornita da MEDLA, partner esterno di ConfirMad. ConfirMad riceve un compenso per questa collaborazione.</p>
+          </div>
+          <a href="/solicitar.html?plan=pack" class="btn btn-ghost" data-plan="pack" data-position="pricing_card">Prenota il pacchetto · 159 €</a>
         </div>
       </div>
       <div class="pricing-extras">
@@ -732,6 +863,74 @@
           <a href="mailto:?subject=Un%20annuncio%20che%20sto%20verificando%20con%20ConfirMad&amp;body=Sto%20usando%20ConfirMad%20per%20verificare%20un%20appartamento%20a%20Madrid%20prima%20di%20pagare%20%E2%80%94%20ho%20pensato%20potesse%20interessarti%3A%20https%3A//confirmad.es" class="btn btn-ghost">Mandalo a chi ti paga l'affitto (Email)</a>
         </div>
         <a href="check.html" class="free-check-link">Non sei ancora pronto? Prova la verifica gratuita dei segnali d'allarme →</a>
+        <p class="custom-pack-line">Vuoi controllare più appartamenti? Scrivici e ti prepariamo un pacchetto su misura — più conveniente che prenotare le visite separatamente. <a href="https://wa.me/34698994764?text=Ciao%2C%20vorrei%20visitare%20pi%C3%B9%20appartamenti%20%E2%80%94%20potete%20prepararmi%20un%20pacchetto%20su%20misura%3F" target="_blank" rel="noopener" data-wa-position="custom_pack">Chiedi un pacchetto su misura →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILOT: GUIDED SEARCH -->
+  <section id="pilot">
+    <div class="wrap">
+      <div class="pilot-card">
+        <span class="pilot-eyebrow">Novità · posti limitati</span>
+        <h2>Troviamo l'appartamento per te</h2>
+        <p class="lede">Basta aggiornare dieci schede al giorno. Raccontaci una volta cosa cerchi e ti portiamo l'appartamento — per 15 giorni o un mese intero, a tua scelta.</p>
+        <div class="pilot-price-row">
+          <span class="pilot-price">19,99 € / 15 giorni</span>
+          <span class="pilot-price-divider">·</span>
+          <span class="pilot-price pilot-price-alt">24,99 € / 1 mese</span>
+        </div>
+        <div class="pilot-price-row">
+          <span class="pilot-slots">Accettiamo solo poche persone ogni trimestre — restano 4 posti questo trimestre.</span>
+        </div>
+        <div class="pilot-steps">
+          <div class="pilot-step">
+            <div class="num">01</div>
+            <h3>Una chiamata iniziale di 30 minuti</h3>
+            <p>Qualcuno del nostro team parla con te di cosa cerchi: zona, budget, data d'ingresso, tipo di alloggio. Niente copione, solo una conversazione vera.</p>
+          </div>
+          <div class="pilot-step">
+            <div class="num">02</div>
+            <h3>Nuove proposte, ogni giorno</h3>
+            <p>Controlliamo centinaia di annunci sui principali canali ogni giorno e ti inviamo quelli che fanno davvero al caso tuo — così non ti sfugge nulla mentre vivi la tua vita.</p>
+          </div>
+          <div class="pilot-step">
+            <div class="num">03</div>
+            <h3>Decidi tu, noi filtriamo</h3>
+            <p>Ti inviamo sempre il link all'annuncio originale — non lo ripubblichiamo né lo copiamo mai. Usiamo strumenti di intelligenza artificiale per scandagliare il mercato più in fretta, ma ogni proposta viene filtrata da una persona prima di arrivare a te.</p>
+          </div>
+        </div>
+        <p class="pilot-disclaimer">Questo servizio non sostituisce una verifica sul posto — è un filtro a occhio umano, non un rilevatore di truffe. Se vuoi essere sicuro su un annuncio specifico, ti offriamo uno sconto del 20% su una visita di persona.</p>
+        <div class="pilot-guarantee">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          <p>Non ti convince nei primi 7 giorni? Ti rimborsiamo per intero, senza fare domande (una garanzia a persona). Inoltre mantieni il tuo diritto legale di recesso di 14 giorni.</p>
+        </div>
+        <a href="/busqueda.html?plan=pilot15" class="btn btn-primary" data-plan="pilot15" data-position="pilot_banner">Prenota il mio posto</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCAM CHECK BLOCK -->
+  <section id="scam">
+    <div class="wrap">
+      <div class="scam-grid">
+        <div>
+          <div class="section-head" style="margin-bottom:22px;">
+            <h2>Qualcosa non ti torna?</h2>
+            <p>Prima di inviare anche un solo euro, controlla l'annuncio con la nostra verifica gratuita. Richiede due minuti.</p>
+          </div>
+          <ul class="scam-points">
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Confronta il prezzo richiesto con quello normale per quella zona</span></li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Segnala se chiedono un pagamento prima di una visita, o tramite Western Union, cripto o carte regalo</span></li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Segnala un rifiuto di fare una videochiamata, o la fretta di farti decidere</span></li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Segnala un annuncio condiviso fuori da una piattaforma di affitti verificata</span></li>
+          </ul>
+          <p class="scam-disclaimer">È un primo controllo automatico e non rileva tutte le truffe.</p>
+        </div>
+        <div class="scam-side">
+          <img src="/confirmad-simbolo-sello.png" alt="" width="120" height="120" loading="lazy" decoding="async" style="margin:0 auto 18px;">
+          <a href="check.html" class="btn btn-primary">Fai la verifica gratuita →</a>
+        </div>
       </div>
     </div>
   </section>
@@ -783,7 +982,7 @@
         </details>
         <details>
           <summary aria-expanded="false">È una consulenza legale?<span class="ind"></span></summary>
-          <p>No. Verifichiamo che quanto promesso corrisponda alla realtà. Non siamo avvocati e non revisioniamo i contratti per la loro validità legale.</p>
+          <p>No. Verifichiamo che quanto promesso corrisponda alla realtà. Non siamo avvocati e non revisioniamo i contratti per la loro validità legale — tranne nel pack visita + consulenza legale, dove lo fa il nostro partner MEDLA (vedi sotto).</p>
         </details>
         <details>
           <summary aria-expanded="false">Quanto sono comuni le truffe sugli affitti?<span class="ind"></span></summary>
@@ -830,7 +1029,7 @@
 <script>
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
     document.documentElement.classList.add('has-reveal');
-    var revealTargets = document.querySelectorAll('.section-head, .step, .get-item, .price-card, .about-photo, .faq-list details');
+    var revealTargets = document.querySelectorAll('.section-head, .step, .get-item, .price-card, .about-photo, .faq-list details, .pilot-step, .scam-points li');
     var revealObserver = new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
         if (entry.isIntersecting){
@@ -848,8 +1047,23 @@
     });
   });
 
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  if (navToggle && navLinks){
+    navToggle.addEventListener('click', function(){
+      var isOpen = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+    navLinks.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){
+        navLinks.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
   // GA4 event tracking — only fires if gtag is loaded (i.e. cookies accepted)
-  var PLANS = {"online": {"name": "Verifica online express", "price": "29,85 €", "turnaround": "Risultato in meno di 12 ore", "stripe": "https://buy.stripe.com/3cI00d2ty5oB7JfgAaaZi07"}, "visit": {"name": "Visita di persona", "price": "59,99 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "live": {"name": "Visita in diretta", "price": "99 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "https://buy.stripe.com/4gM3cp6JOeZb9Rn3NoaZi04"}};
+  var PLANS = {"online": {"name": "Verifica online express", "price": "21 €", "turnaround": "Risultato in meno di 8 ore lavorative", "stripe": "PENDING"}, "visit": {"name": "Visita di persona", "price": "59,99 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "pack": {"name": "Visita + consulenza legale", "price": "159 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "PENDING"}, "pilot15": {"name": "Ricerca guidata (15 giorni)", "price": "19,99 €", "turnaround": "Prima chiamata entro 24 h dalla prenotazione", "stripe": "PENDING"}, "pilot30": {"name": "Ricerca guidata (1 mese)", "price": "24,99 €", "turnaround": "Prima chiamata entro 24 h dalla prenotazione", "stripe": "PENDING"}};
   function cmTrack(name, params){
     if (typeof window.gtag === 'function'){
       window.gtag('event', name, params || {});

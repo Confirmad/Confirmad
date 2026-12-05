@@ -1,7 +1,7 @@
 {
   "meta": {
     "index_title": "ConfirMad — Verifichiamo l'appartamento a Madrid prima che tu paghi",
-    "index_description": "Prima di pagare qualsiasi cosa, una persona indipendente verifica un appartamento in affitto a Madrid: stato, luce, rumore, la strada e se il prezzo è giusto. Report con foto datate. Verifica online in meno di 12 ore, visite entro 24 h.",
+    "index_description": "Prima di pagare qualsiasi cosa, una persona indipendente verifica un appartamento in affitto a Madrid: stato, luce, rumore, la strada e se il prezzo è giusto. Report con foto datate. Verifica online in meno di 8 ore lavorative, visite entro 24 h.",
     "index_og_description": "Verifichiamo l'appartamento a Madrid per te, prima che tu paghi — stato, prezzo e se corrisponde a quanto promesso.",
     "index_twitter_description": "Verifichiamo l'appartamento a Madrid per te, prima che tu paghi.",
     "check_title": "Verifica gratuita dei segnali d'allarme · ConfirMad",
@@ -9,16 +9,16 @@
     "check_og_description": "Verifica gratuita e immediata dei segnali d'allarme più comuni negli affitti a Madrid. Nessuna registrazione, niente viene inviato da nessuna parte — funziona interamente nel tuo browser.",
     "check_twitter_description": "Verifica gratuita e immediata dei segnali d'allarme più comuni negli affitti a Madrid.",
     "jsonld_description": "Verifica di persona e indipendente degli affitti a Madrid: stato, luce, rumore, prezzo e condizioni confermati prima di pagare una caparra.",
-    "jsonld_offer_online": "Controllo al Registro de la Propiedad rispetto all'inserzionista, ricerca inversa delle foto e confronto del prezzo, con un verdetto chiaro.",
+    "jsonld_offer_online": "Controllo al Registro de la Propiedad rispetto all'inserzionista, ricerca inversa delle foto e confronto del prezzo, con un verdetto chiaro. Valido per qualsiasi appartamento in Spagna.",
     "jsonld_offer_visit": "Tutto quello della verifica online, più una visita di persona con report scritto, foto datate e analisi del prezzo.",
-    "jsonld_offer_live": "Tutto quello della visita di persona, più una videochiamata dal vivo dall'interno dell'appartamento."
+    "jsonld_offer_pack": "Tutto quello della visita di persona, più una revisione del contratto d'affitto e consulenza legale dal nostro partner MEDLA."
   },
   "plans": {
     "online": {
       "name": "Verifica online express",
-      "price": "29,85 €",
-      "turnaround": "Risultato in meno di 12 ore",
-      "stripe": "https://buy.stripe.com/3cI00d2ty5oB7JfgAaaZi07"
+      "price": "21 €",
+      "turnaround": "Risultato in meno di 8 ore lavorative",
+      "stripe": "PENDING"
     },
     "visit": {
       "name": "Visita di persona",
@@ -26,27 +26,41 @@
       "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa",
       "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"
     },
-    "live": {
-      "name": "Visita in diretta",
-      "price": "99 €",
+    "pack": {
+      "name": "Visita + consulenza legale",
+      "price": "159 €",
       "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa",
-      "stripe": "https://buy.stripe.com/4gM3cp6JOeZb9Rn3NoaZi04"
+      "stripe": "PENDING"
+    },
+    "pilot15": {
+      "name": "Ricerca guidata (15 giorni)",
+      "price": "19,99 €",
+      "turnaround": "Prima chiamata entro 24 h dalla prenotazione",
+      "stripe": "PENDING"
+    },
+    "pilot30": {
+      "name": "Ricerca guidata (1 mese)",
+      "price": "24,99 €",
+      "turnaround": "Prima chiamata entro 24 h dalla prenotazione",
+      "stripe": "PENDING"
     }
   },
   "nav": {
     "how": "Come funziona",
     "pricing": "Prezzi",
-    "free_check": "Verifica gratuita",
+    "free_check": "Qualcosa non torna?",
     "faq": "Domande",
     "business": "Per agenzie",
-    "request_cta": "Prenota una verifica"
+    "request_cta": "Prenota una verifica",
+    "pilot": "Ricerca guidata",
+    "menu_label": "Apri il menu"
   },
   "hero": {
     "audience": "Per studenti e chi arriva da fuori per affittare a Madrid",
     "h1": "Verifichiamo l'appartamento a Madrid per te prima che tu paghi.",
     "lede": "Una persona indipendente verifica che sia reale e che sia quello che ti è stato promesso — stato, luce, rumore, la strada e se il prezzo è giusto — e ti manda un report con foto datate. Se qualcosa sembra una truffa, te lo diciamo prima che tu invii soldi.",
     "cta_primary": "Prenota una visita · 59,99 €",
-    "cta_secondary": "Ti serve solo una verifica veloce? Verifica online express · 29,85 € · in meno di 12 h",
+    "cta_secondary": "Ti serve solo una verifica veloce? Verifica online express · 21 € · in meno di 8 ore lavorative",
     "trust_line": "Visita entro 24 h dalla conferma del padrone di casa · Non vi fa entrare? Secondo tentativo gratis o rimborso totale · Nessun padrone di casa o agenzia ci paga",
     "founder_line": "Santiago Platas, fondatore · Madrid",
     "sample_link": "Guarda un report di esempio"
@@ -85,7 +99,7 @@
     "step1_title": "Mandaci il link dell'annuncio",
     "step1_body": "Ci vogliono 2 minuti.",
     "step2_title": "Lo verifichiamo",
-    "step2_body": "Online in meno di 12 ore, o una visita entro 24 h dalla conferma dell'orario da parte del padrone di casa.",
+    "step2_body": "Online in meno di 8 ore lavorative, o una visita entro 24 h dalla conferma dell'orario da parte del padrone di casa.",
     "step3_title": "Decidi tu",
     "step3_body": "Con il report in mano.",
     "guarantee": "Se il padrone di casa non ci fa entrare, riproviamo gratis. Se fallisce anche quello, ti rimborsiamo al 100%."
@@ -98,31 +112,38 @@
     "speed_source_label": "Fonte:",
     "speed_source_name": "dati idealista, quarto trimestre 2025, via El Español",
     "online_tag": "Verifica online express",
-    "online_amount": "29,85 €",
-    "online_turnaround": "Risultato in meno di 12 ore",
-    "online_li1": "Registro de la Propiedad e Catasto rispetto all'annuncio",
-    "online_li2": "Ricerca inversa delle foto e verifica dell'inserzionista",
+    "online_amount": "21 €",
+    "online_turnaround": "Risultato in meno di 8 ore lavorative",
+    "online_li1": "Controllo al Registro de la Propiedad e al Catastro rispetto all'annuncio",
+    "online_li2": "Ricerca inversa delle foto e controllo dell'inserzionista",
     "online_li3": "Confronto del prezzo e un verdetto chiaro",
-    "online_cta": "Richiedi la verifica online · 29,85 €",
-    "visit_ribbon": "Consigliato",
+    "online_cta": "Prenota la verifica online · 21 €",
+    "visit_ribbon": "Consigliata",
     "visit_tag": "Visita di persona",
     "visit_amount": "59,99 €",
     "visit_turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa",
-    "visit_li1": "Tutto quello della verifica online",
-    "visit_li2": "L'appartamento, il suo stato e la zona, di persona",
-    "visit_li3": "Report scritto con foto datate e analisi del prezzo",
+    "visit_li1": "Qualcuno visita l'appartamento di persona e ne verifica le condizioni reali",
+    "visit_li2": "L'edificio, la strada e la zona, visti dal vivo",
+    "visit_li3": "Report scritto con foto datate e confronto del prezzo",
     "visit_cta": "Prenota una visita · 59,99 €",
-    "live_tag": "Visita in diretta",
-    "live_amount": "99 €",
-    "live_turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa",
-    "live_li1": "Tutto quello della visita di persona",
-    "live_li2": "Videochiamata dal vivo dall'interno dell'appartamento",
-    "live_li3": "Invita chi paga l'affitto con te alla chiamata",
-    "live_cta": "Prenota la visita in diretta · 99 €",
     "guarantee_access": "Se il padrone di casa non ci fa entrare, riproviamo gratis. Se fallisce anche quello, ti rimborsiamo al 100%.",
     "payment_methods": "Pagamento sicuro con carta tramite Stripe.",
     "share_cta": "Mandalo a chi ti paga l'affitto",
-    "free_check_link": "Non sei ancora pronto? Prova la verifica gratuita dei segnali d'allarme"
+    "free_check_link": "Non sei ancora pronto? Prova la verifica gratuita dei segnali d'allarme",
+    "online_schedule_note": "Orario lavorativo: dal lunedì al venerdì, 9:00–18:00, festivi di Madrid esclusi. Se lo richiedi nel weekend, lo ricevi il lunedì.",
+    "online_coverage": "Valido per qualsiasi appartamento in Spagna, non solo a Madrid",
+    "visit_addon_label": "Extra facoltativo",
+    "visit_addon_nota": "+ Visura catastale (nota simple) · +9,99 €",
+    "pack_tag": "Visita + consulenza legale",
+    "pack_amount": "159 €",
+    "pack_turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa",
+    "pack_li1": "Tutto quello della visita di persona",
+    "pack_li2": "Il tuo contratto d'affitto esaminato da un avvocato di MEDLA, il nostro partner legale",
+    "pack_li3": "Una risposta diretta ai tuoi dubbi prima di firmare",
+    "pack_disclosure": "La consulenza legale è fornita da MEDLA, partner esterno di ConfirMad. ConfirMad riceve un compenso per questa collaborazione.",
+    "pack_cta": "Prenota il pacchetto · 159 €",
+    "custom_pack_line": "Vuoi controllare più appartamenti? Scrivici e ti prepariamo un pacchetto su misura — più conveniente che prenotare le visite separatamente.",
+    "custom_pack_cta": "Chiedi un pacchetto su misura"
   },
   "about": {
     "h2": "Chi c'è dietro",
@@ -140,13 +161,17 @@
     "q3": "Verificate appartamenti fuori Madrid?",
     "a3": "Visitiamo immobili all'interno del comune di Madrid. Se l'appartamento è davvero fuori Madrid, di solito la verifica online è comunque possibile — scrivici.",
     "q4": "È una consulenza legale?",
-    "a4": "No. Verifichiamo che quanto promesso corrisponda alla realtà. Non siamo avvocati e non revisioniamo i contratti per la loro validità legale.",
+    "a4": "No. Verifichiamo che quanto promesso corrisponda alla realtà. Non siamo avvocati e non revisioniamo i contratti per la loro validità legale — tranne nel pack visita + consulenza legale, dove lo fa il nostro partner MEDLA (vedi sotto).",
     "q5": "Quanto sono comuni le truffe sugli affitti?",
     "a5": "Nell'International Student Housing Report di ESN/ESU (2023), circa 7.000 studenti Erasmus in tutta Europa hanno risposto a questa domanda: 1 su 4 ha dichiarato di aver subito una truffa sull'alloggio cercando casa; tra chi è venuto in Spagna, il 21%.",
     "a5_source_label": "Fonte:",
     "a5_source_name": "ESU/ESN, International Student Housing Report, 2023",
     "q6": "Possono pagare i miei genitori?",
-    "a6": "Sì — usa i pulsanti per condividere nella sezione prezzi per mandargli il link, oppure possono prenotare direttamente con i tuoi dati."
+    "a6": "Sì — usa i pulsanti per condividere nella sezione prezzi per mandargli il link, oppure possono prenotare direttamente con i tuoi dati.",
+    "q7": "Cos'è la ricerca guidata?",
+    "a7": "Hai una chiamata iniziale di 30 minuti con il nostro team e, poi, ti inviamo ogni giorno annunci nuovi già filtrati — 19,99 € per 15 giorni, oppure 24,99 € per un mese intero. Non è di per sé un rilevatore di truffe — se vuoi essere sicuro su un annuncio specifico, la visita di persona ha uno sconto del 20%.",
+    "q8": "Chi è MEDLA?",
+    "a8": "MEDLA Asesores è uno studio legale indipendente con cui collaboriamo per il pacchetto visita + consulenza legale. ConfirMad non è uno studio legale e riceve un compenso per questa collaborazione."
   },
   "closing": {
     "h2": "Hai trovato un appartamento che ti piace? Fallo controllare prima di pagare.",
@@ -167,7 +192,8 @@
     "early_message": "Ciao, vorrei prenotare una verifica prima di inviare la caparra",
     "share_message": "Sto usando ConfirMad per verificare un appartamento a Madrid prima di pagare — ho pensato potesse interessarti: https://confirmad.es",
     "share_email_subject": "Un annuncio che sto verificando con ConfirMad",
-    "business_message": "Ciao, vorrei informazioni su ConfirMad per la nostra organizzazione"
+    "business_message": "Ciao, vorrei informazioni su ConfirMad per la nostra organizzazione",
+    "custom_pack_message": "Ciao, vorrei visitare più appartamenti — potete prepararmi un pacchetto su misura?"
   },
   "business": {
     "h2": "Per agenzie di relocation, università e aziende",
@@ -219,7 +245,7 @@
     "f_lang": "L'annuncio o i messaggi hanno errori strani di ortografia o grammatica",
     "submit": "Verifica questo annuncio",
     "disclaimer": "Questa è una verifica rapida basata su schemi di truffa comuni — considera solo quello che hai indicato, niente di più. Non è prova di nulla, e non può sostituire qualcuno che verifichi di persona che l'appartamento è reale.",
-    "cta_primary": "Verificalo online a 29,85 €",
+    "cta_primary": "Verificalo online per 21 €",
     "cta_secondary": "Perché una verifica di persona?",
     "copy_text_btn": "Copia il risultato come testo",
     "copy_link_btn": "Copia il link da condividere"
@@ -283,11 +309,11 @@
     "copy_text_checked_at": "Verificato il",
     "copied_to_clipboard": "Copiato negli appunti",
     "link_copied": "Link copiato",
-    "cta_online": "Verificalo online per 29,85 €",
+    "cta_online": "Verificalo online per 21 €",
     "cta_visit": "Prenota una visita per 59,99 €",
     "cta_faq": "Perché una verifica di persona?",
     "cta_visit_secondary": "Preferisci che qualcuno visiti l'appartamento di persona? · 59,99 €",
-    "cta_online_secondary": "Oppure fai una verifica online veloce · 29,85 €"
+    "cta_online_secondary": "Oppure fai una verifica online veloce · 21 €"
   },
   "request": {
     "meta_title": "Prenota una verifica · ConfirMad",
@@ -315,6 +341,57 @@
     "submitting_button": "Ti portiamo al pagamento…",
     "error_prefix": "Qualcosa è andato storto nell'invio dei tuoi dati",
     "error_fallback": "Riprova, oppure scrivici direttamente a contacto@confirmad.es.",
-    "reference_label": "Il tuo riferimento"
+    "reference_label": "Il tuo riferimento",
+    "addon_hint": "Lo organizziamo a parte via email o WhatsApp dopo la prenotazione — non viene aggiunto a questo pagamento.",
+    "pending_whatsapp_text": "Ciao, ho appena inviato una richiesta (rif. {reference}) per {plan}. Potete inviarmi il link di pagamento?"
+  },
+  "pilot": {
+    "eyebrow": "Novità · posti limitati",
+    "h2": "Troviamo l'appartamento per te",
+    "lede": "Basta aggiornare dieci schede al giorno. Raccontaci una volta cosa cerchi e ti portiamo l'appartamento — per 15 giorni o un mese intero, a tua scelta.",
+    "slots_line": "Accettiamo solo poche persone ogni trimestre — restano 4 posti questo trimestre.",
+    "step1_title": "Una chiamata iniziale di 30 minuti",
+    "step1_body": "Qualcuno del nostro team parla con te di cosa cerchi: zona, budget, data d'ingresso, tipo di alloggio. Niente copione, solo una conversazione vera.",
+    "step2_title": "Nuove proposte, ogni giorno",
+    "step2_body": "Controlliamo centinaia di annunci sui principali canali ogni giorno e ti inviamo quelli che fanno davvero al caso tuo — così non ti sfugge nulla mentre vivi la tua vita.",
+    "step3_title": "Decidi tu, noi filtriamo",
+    "step3_body": "Ti inviamo sempre il link all'annuncio originale — non lo ripubblichiamo né lo copiamo mai. Usiamo strumenti di intelligenza artificiale per scandagliare il mercato più in fretta, ma ogni proposta viene filtrata da una persona prima di arrivare a te.",
+    "disclaimer": "Questo servizio non sostituisce una verifica sul posto — è un filtro a occhio umano, non un rilevatore di truffe. Se vuoi essere sicuro su un annuncio specifico, ti offriamo uno sconto del 20% su una visita di persona.",
+    "guarantee": "Non ti convince nei primi 7 giorni? Ti rimborsiamo per intero, senza fare domande (una garanzia a persona). Inoltre mantieni il tuo diritto legale di recesso di 14 giorni.",
+    "cta": "Prenota il mio posto",
+    "form_title": "Prenota il tuo posto",
+    "name_label": "Il tuo nome",
+    "contact_label": "Email o WhatsApp",
+    "contact_placeholder": "jane@email.com o +34 600 000 000",
+    "budget_label": "Budget mensile",
+    "budget_placeholder": "700 €",
+    "zone_label": "Zona o zone di interesse",
+    "zone_placeholder": "es. Chamberí, Argüelles, vicino a Ciudad Universitaria",
+    "dates_label": "Data d'ingresso",
+    "dates_placeholder": "es. 1 febbraio, o «il prima possibile»",
+    "type_label": "Tipo di alloggio",
+    "type_room": "Stanza in appartamento condiviso",
+    "type_studio": "Monolocale",
+    "type_apartment": "Appartamento intero",
+    "type_other": "Altro / non ancora deciso",
+    "meta_title": "Prenota il tuo posto · Ricerca guidata · ConfirMad",
+    "meta_description": "Prenota il tuo posto nella ricerca guidata di ConfirMad a Madrid. A partire da 19,99 €: chiamata di 30 minuti, annunci selezionati ogni giorno e una persona che filtra ogni opzione.",
+    "form_lede": "Completa questo modulo e passerai direttamente al pagamento sicuro della tua prenotazione. Ti chiamiamo entro 24 ore per iniziare la tua ricerca.",
+    "name_placeholder": "Giulia Rossi",
+    "price_option_15": "19,99 € / 15 giorni",
+    "price_option_30": "24,99 € / 1 mese",
+    "duration_label": "Scegli il tuo piano",
+    "duration_15_label": "15 giorni",
+    "duration_30_label": "1 mese"
+  },
+  "scam_block": {
+    "h2": "Qualcosa non ti torna?",
+    "lede": "Prima di inviare anche un solo euro, controlla l'annuncio con la nostra verifica gratuita. Richiede due minuti.",
+    "point1": "Confronta il prezzo richiesto con quello normale per quella zona",
+    "point2": "Segnala se chiedono un pagamento prima di una visita, o tramite Western Union, cripto o carte regalo",
+    "point3": "Segnala un rifiuto di fare una videochiamata, o la fretta di farti decidere",
+    "point4": "Segnala un annuncio condiviso fuori da una piattaforma di affitti verificata",
+    "disclaimer": "È un primo controllo automatico e non rileva tutte le truffe.",
+    "cta": "Fai la verifica gratuita"
   }
 }

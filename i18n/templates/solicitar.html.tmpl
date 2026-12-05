@@ -32,11 +32,11 @@
   "email": "contacto@confirmad.es",
   "areaServed": { "@type": "City", "name": "Madrid" },
   "address": { "@type": "PostalAddress", "addressLocality": "Madrid", "addressCountry": "ES" },
-  "priceRange": "€29.85–€99",
+  "priceRange": "€19.99–€159",
   "makesOffer": [
-    { "@type": "Offer", "price": "29.85", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "[[plans.online.name]]", "description": "[[meta.jsonld_offer_online]]" } },
+    { "@type": "Offer", "price": "21", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "[[plans.online.name]]", "description": "[[meta.jsonld_offer_online]]" } },
     { "@type": "Offer", "price": "59.99", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "[[plans.visit.name]]", "description": "[[meta.jsonld_offer_visit]]" } },
-    { "@type": "Offer", "price": "99", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "[[plans.live.name]]", "description": "[[meta.jsonld_offer_live]]" } }
+    { "@type": "Offer", "price": "159", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "[[plans.pack.name]]", "description": "[[meta.jsonld_offer_pack]]" } }
   ]
 }
 </script>
@@ -112,6 +112,28 @@ p.lede{ font-size: 0.98rem; margin-bottom: 28px; max-width: 52ch; }
   outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rgba(47,93,69,0.18);
 }
 .field textarea{ resize: vertical; min-height: 80px; }
+
+.addon-field{
+  display:none;
+  background: rgba(22,35,59,0.04); border: 1px dashed var(--line); border-radius: 12px;
+  padding: 14px 16px; margin-bottom: 20px;
+}
+.addon-field.show{ display:block; }
+.addon-field label{ display:flex; align-items:flex-start; gap:10px; cursor:pointer; font-weight:400; }
+.addon-field input[type=checkbox]{
+  margin-top:3px; flex:none; width:17px; height:17px; accent-color: var(--stamp); cursor:pointer;
+}
+.addon-field span{ font-size: 0.88rem; color: var(--ink); }
+.addon-field .addon-hint{ font-size: 0.78rem; color: var(--ink-faint); margin: 6px 0 0 27px; }
+
+.medla-box{
+  display:none; align-items:center; gap:12px;
+  background: rgba(184,150,85,0.09); border-radius: 12px;
+  padding: 14px 16px; margin-bottom: 20px;
+}
+.medla-box.show{ display:flex; }
+.medla-box img{ height:30px; width:auto; flex:none; }
+.medla-box p{ margin:0; font-size: 0.8rem; color: var(--ink-soft); line-height:1.4; }
 
 .consent-field{
   background: rgba(47,93,69,0.06); border: 1.5px solid var(--line); border-radius: 12px;
@@ -222,6 +244,19 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
         <textarea id="notes" placeholder="[[request.notes_placeholder]]"></textarea>
       </div>
 
+      <div class="addon-field" id="addonNotaField">
+        <label>
+          <input type="checkbox" id="addonNota">
+          <span>[[pricing.visit_addon_nota]]</span>
+        </label>
+        <p class="addon-hint">[[request.addon_hint]]</p>
+      </div>
+
+      <div class="medla-box" id="medlaBox">
+        <img src="/medla-logo.png" alt="MEDLA Asesores" loading="lazy" decoding="async" width="90" height="25">
+        <p>[[pricing.pack_disclosure]]</p>
+      </div>
+
       <div class="consent-field">
         <label>
           <input type="checkbox" id="consentStart" required>
@@ -311,6 +346,15 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
   document.getElementById('planAmount').innerHTML = plan.price + ' <span class="vat-note">[[pricing.vat_note]]</span>';
   document.getElementById('planTurnaround').textContent = plan.turnaround;
 
+  var addonNotaField = document.getElementById('addonNotaField');
+  var addonNotaCheckbox = document.getElementById('addonNota');
+  if (planKey === 'visit'){ addonNotaField.classList.add('show'); }
+  else { addonNotaField.classList.remove('show'); addonNotaCheckbox.checked = false; }
+
+  var medlaBox = document.getElementById('medlaBox');
+  if (planKey === 'pack'){ medlaBox.classList.add('show'); }
+  else { medlaBox.classList.remove('show'); }
+
   // GA4 event tracking — only fires if gtag is loaded (i.e. cookies accepted).
   // begin_checkout itself fires earlier, when the "Book a visit"/etc. button
   // on the previous page was clicked — not again here on page load.
@@ -390,6 +434,10 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
       'Accepted Terms of Service and Privacy Policy: ' + consentTerms + '\n' +
       'Opted in to marketing emails: ' + consentMarketing;
 
+    if (addonNotaCheckbox && addonNotaCheckbox.checked){
+      message += '\nAdd-on requested: Nota simple del Registro (+9.99 EUR + VAT, invoiced separately)';
+    }
+
     sendBtn.disabled = true;
     sendBtn.textContent = REQ.submitting_button;
 
@@ -418,11 +466,18 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
         consent_timestamp: consentTimestamp,
         listing: listing
       });
-      var stripeUrl = plan.stripe
-        + '?prefilled_email=' + encodeURIComponent(email)
-        + '&client_reference_id=' + encodeURIComponent(reference)
-        + '&locale=' + encodeURIComponent(STRIPE_LOCALE);
-      window.location.href = stripeUrl;
+      if (/^https:\/\/buy\.stripe\.com\//.test(plan.stripe)){
+        var stripeUrl = plan.stripe
+          + '?prefilled_email=' + encodeURIComponent(email)
+          + '&client_reference_id=' + encodeURIComponent(reference)
+          + '&locale=' + encodeURIComponent(STRIPE_LOCALE);
+        window.location.href = stripeUrl;
+      } else {
+        var waText = REQ.pending_whatsapp_text
+          .replace('{reference}', reference)
+          .replace('{plan}', plan.name);
+        window.location.href = 'https://wa.me/34698994764?text=' + encodeURIComponent(waText);
+      }
     })
     .catch(function(err){
       sendBtn.disabled = false;
