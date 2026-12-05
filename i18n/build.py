@@ -203,6 +203,7 @@ def lang_selector(page, current_lang):
 def render(page, lang, template_text, lang_data, build_id):
     special = {
         "HTML_LANG": lang,
+        "LANG_PREFIX": "" if lang == "en" else "/" + lang,
         "BUILD_META": build_id,
         "CANONICAL_URL": PAGE_URLS[page][lang],
         "OG_URL": PAGE_URLS[page][lang],

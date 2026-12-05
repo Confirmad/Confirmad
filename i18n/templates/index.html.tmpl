@@ -226,154 +226,119 @@
     nav.wrap{ gap: 10px; }
   }
 
-  /* ---------- HERO ---------- */
-  .hero{ padding: 44px 0 56px; position:relative; overflow:hidden; }
-  .hero::before, .hero::after{
-    content:""; position:absolute; border-radius:50%; filter: blur(70px);
-    z-index:0; pointer-events:none;
-  }
-  .hero::before{ width:420px; height:420px; background: var(--stamp); opacity:0.22; top:-180px; right:-140px; }
-  .hero::after{ width:340px; height:340px; background: var(--verified); opacity:0.18; bottom:-160px; left:-110px; }
-  .hero-grid{
-    display:grid; grid-template-columns: 1fr; gap: 36px; align-items:center;
-    position:relative; z-index:1;
-  }
-  @media (min-width: 900px){
-    .hero-grid{ grid-template-columns: 1.05fr 0.95fr; gap: 40px; }
+  /* ---------- HERO: listing vs. report comparison ---------- */
+  .hero{ padding: 28px 0 40px; position:relative; }
+  .hero-grid{ display:grid; grid-template-columns:1fr; gap:28px; align-items:center; }
+  @media (min-width: 960px){
+    .hero{ padding: 64px 0 72px; }
+    .hero-grid{ grid-template-columns: 1.1fr 0.9fr; gap:56px; }
   }
   .hero-audience{
     font-family: var(--font-mono); font-size: 0.8rem; color: var(--stamp); font-weight:600;
-    margin-bottom: 14px; letter-spacing: 0.01em;
+    margin-bottom: 12px; letter-spacing: 0.01em;
   }
-  #report-sample{ animation: floatCard 5s ease-in-out infinite; }
-  @keyframes floatCard{
-    0%,100%{ transform: translateY(0); }
-    50%{ transform: translateY(-10px); }
-  }
-  @media (prefers-reduced-motion: reduce){ #report-sample{ animation:none; } }
-  @media (max-width: 899px){ #report-sample{ display:none; } }
   .hero h1{
-    font-size: clamp(1.9rem, 6vw, 3.1rem);
-    font-weight: 800;
-    letter-spacing: -0.035em;
-    line-height: 1.14;
-    max-width: 17ch;
-    margin-bottom: 16px;
+    font-size: clamp(2.3rem, 10.6vw, 2.75rem); font-weight:800;
+    letter-spacing:-0.035em; line-height:1.05; margin:0; text-wrap:balance;
   }
-  .hero p.lede{
-    font-size: 1.02rem; max-width: 48ch; color: var(--ink-soft);
-    margin-bottom: 22px;
+  .hero-tagline{ margin:14px 0 0; font-size:1.18rem; font-weight:600; color: var(--ink); letter-spacing:-0.01em; }
+  .hero-tagline::before{
+    content:""; display:inline-block; width:8px; height:8px; border-radius:50%;
+    background: var(--stamp); margin-right:8px; vertical-align:middle; position:relative; top:-2px;
   }
-  .hero-ctas{ display:flex; flex-wrap:wrap; gap: 14px; margin-bottom: 12px; }
-  .hero-ctas .btn{ white-space: normal; line-height: 1.3; text-align: center; min-width: 0; max-width: 100%; }
-  .hero-secondary-link{
-    display:block; font-size: 0.9rem; color: var(--ink-soft); text-decoration:none; margin-bottom: 18px;
+  .hero-desc{ margin:8px 0 0; font-size:1rem; color: var(--ink-soft); max-width:44ch; }
+  .hero-actions{ margin-top:20px; }
+  .hero-cta{
+    display:flex; width:100%; min-height:52px; padding:12px 22px;
+    font-size:1.02rem; white-space:normal; text-align:center; line-height:1.25;
   }
-  .hero-secondary-link:hover{ color: var(--ink); }
-  .hero-secondary-link u{ color: var(--stamp); text-decoration: underline; }
-  .hero-trust{ font-size: 0.8rem; color: var(--ink-faint); margin-bottom: 18px; line-height:1.5; }
-  .hero-founder{ display:flex; align-items:center; gap:10px; }
-  .hero-founder img{
-    width:40px; height:40px; border-radius:50%; object-fit:cover; flex:none;
-    border:1.5px solid var(--card); box-shadow: 0 0 0 1px var(--line);
+  .hero-secondary-link{ display:inline-block; margin-top:12px; font-size:0.92rem; color: var(--ink); text-underline-offset:3px; }
+  .hero-secondary-link:hover{ color: var(--stamp); }
+  .hero-proof{ display:flex; align-items:center; gap:10px; margin-top:16px; font-size:0.84rem; color: var(--ink-soft); line-height:1.35; }
+  .hero-proof img{
+    width:32px; height:32px; border-radius:50%; object-fit:cover; flex:none;
+    border:2px solid var(--card); box-shadow:0 0 0 1px var(--line);
   }
-  .hero-founder span{ font-size: 0.86rem; color: var(--ink-soft); font-weight:500; }
-  .hero-sample-mobile{ display:block; margin-top: 18px; }
-  @media (min-width: 900px){ .hero-sample-mobile{ display:none; } }
-  .hero-sample-mobile a{
-    display:flex; align-items:center; justify-content:center; gap:8px;
-    border: 1.5px dashed var(--line); border-radius: 14px;
-    padding: 16px; font-size: 0.9rem; font-weight:600; color: var(--stamp);
-    text-decoration:none; background: rgba(47,93,69,0.05);
+  .hero-proof strong{ color: var(--ink); font-weight:700; }
+  @media (min-width: 960px){
+    .hero h1{ font-size: clamp(3.6rem, 5.4vw, 4.6rem); line-height:1.02; }
+    .hero-tagline{ font-size:1.45rem; margin-top:20px; }
+    .hero-desc{ font-size:1.08rem; }
+    .hero-actions{ display:flex; align-items:center; gap:20px; flex-wrap:wrap; margin-top:26px; }
+    .hero-cta{ display:inline-flex; width:auto; padding:14px 30px; font-size:1.05rem; }
+    .hero-secondary-link{ margin-top:0; }
   }
 
-  /* ---------- REPORT CARD ---------- */
-  .report{
-    position: relative;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 22px 22px 24px;
-    box-shadow: 0 24px 48px -28px rgba(22,35,59,0.35);
-    max-width: 400px;
-    margin: 0 auto;
+  .cmp{
+    --pos:50%; position:relative; width:100%; aspect-ratio:4/5; border-radius:16px; overflow:hidden;
+    background:#CFD6D2; box-shadow:0 24px 40px -32px rgba(22,35,59,0.45); touch-action:pan-y;
   }
-  .sample-tag{
-    position:absolute; top:-11px; left:20px;
-    background: var(--card); border: 1px solid var(--line); border-radius:999px;
-    padding: 3px 12px;
-    font-family: var(--font-mono); font-size:0.66rem; font-weight:600; letter-spacing:0.09em;
-    color: var(--ink-faint);
+  @media (min-width: 960px){ .cmp{ aspect-ratio:7/8; } }
+  .cmp-layer{ position:absolute; inset:0; }
+  .cmp-layer img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .cmp-before img{ filter: grayscale(1) contrast(0.92) brightness(1.06); }
+  .cmp-after{ clip-path: inset(0 0 0 var(--pos)); }
+  .cmp-lbl{
+    position:absolute; top:12px; z-index:2; font-family: var(--font-mono); font-size:0.64rem;
+    font-weight:700; letter-spacing:0.06em; padding:5px 9px; border-radius:6px;
   }
-  .report-head{
-    display:flex; justify-content:space-between; align-items:flex-start;
-    border-bottom: 1px dashed var(--line);
-    padding-bottom: 12px; margin-bottom: 14px;
+  .cmp-before .cmp-lbl{ left:12px; background: rgba(255,255,255,0.92); color: var(--ink-soft); }
+  .cmp-after .cmp-lbl{ right:12px; background: var(--stamp); color:#fff; }
+  .cmp-lbl-x{ display:none; }
+  @media (min-width: 960px){ .cmp-lbl-x{ display:inline; } }
+  .cmp-qs{ position:absolute; left:12px; bottom:14px; display:flex; flex-direction:column; gap:6px; }
+  .cmp-qs span{
+    background: rgba(255,255,255,0.92); color: var(--ink-soft); font-size:0.82rem; font-weight:600;
+    border-radius:8px; padding:5px 9px; width:max-content;
   }
-  .report-head .label{
-    font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-faint);
-    margin-bottom: 4px;
+  .cmp-band{
+    position:absolute; left:10px; right:10px; bottom:10px; background: rgba(255,255,255,0.96);
+    border-radius:12px; padding:10px 12px; display:grid; gap:6px;
   }
-  .report-head .addr{
-    font-family: var(--font-mono); font-size: 0.98rem; color: var(--ink);
+  .cmp-band div{ display:flex; align-items:center; justify-content:flex-end; gap:8px; font-size:0.82rem; font-weight:600; color: var(--ink); }
+  .cmp-date{
+    position:absolute; right:12px; top:44px; font-family: var(--font-mono); font-size:0.62rem; font-weight:700;
+    color:#fff; background: rgba(22,35,59,0.78); border-radius:5px; padding:2px 6px;
   }
-  .report-id{ font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-faint); text-align:right; }
-
-  .photo-row{ display:grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
-  .photo{
-    aspect-ratio: 4/3; border-radius: 10px; background: linear-gradient(150deg,#DDE4E0,#C9D3CC);
-    display:flex; align-items:center; justify-content:center; overflow:hidden;
-    border: 1px solid var(--line);
+  .cmp-divider{ position:absolute; top:0; bottom:0; left:var(--pos); width:2px; margin-left:-1px; background:#fff; z-index:3; pointer-events:none; }
+  .cmp-handle{
+    position:absolute; top:50%; left:var(--pos); width:44px; height:44px; margin:-22px 0 0 -22px;
+    border-radius:50%; background:#fff; color: var(--ink); z-index:4; display:flex; align-items:center;
+    justify-content:center; font-weight:800; box-shadow:0 6px 18px rgba(22,35,59,0.3); pointer-events:none;
   }
-  .photo svg{ width: 46%; height: 46%; opacity: 0.55; }
-
-  .checklist{ list-style:none; margin:0 0 4px; padding:0; }
-  .checklist li{
-    display:flex; align-items:flex-start; gap: 9px;
-    font-size: 0.88rem; color: var(--ink); padding: 6px 0;
-    border-bottom: 1px solid #F0F2F0;
+  .cmp input[type=range]{
+    position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; z-index:5;
+    -webkit-appearance:none; appearance:none;
   }
-  .checklist li:last-child{ border-bottom:none; }
-  .checklist .tick{
-    flex: none; width: 16px; height:16px; border-radius:50%;
-    background: var(--verified); color:#fff;
-    display:flex; align-items:center; justify-content:center;
-    font-size: 10px; margin-top:2px;
+  .cmp input[type=range]:focus-visible ~ .cmp-handle{ outline:3px solid var(--stamp); outline-offset:3px; }
+  .cmp-seg{ display:flex; margin-top:10px; border:1.5px solid var(--line); border-radius:999px; padding:3px; background: var(--card); }
+  .cmp-seg button{
+    flex:1; min-height:44px; border:0; background:transparent; border-radius:999px;
+    font:600 0.9rem var(--font-sans); color: var(--ink-soft); cursor:pointer;
   }
-  .checklist .tick.tick-warn{ background: #B8862F; }
-
-  .stamp{
-    position:absolute; top: 66px; right: -12px;
-    width: 140px; height: 140px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.92);
-    border: 2.5px solid var(--stamp);
-    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
-    filter: drop-shadow(0 10px 16px rgba(22,35,59,0.22));
-    animation: stampIn .5s cubic-bezier(.2,1.4,.4,1) .3s both;
+  .cmp-seg button[aria-pressed="true"]{ background: var(--ink); color:#fff; }
+  .cmp-sample{ display:inline-block; margin-top:10px; font-size:0.86rem; font-weight:600; color: var(--stamp); }
+  .h-stamp{
+    position:absolute; right:14px; bottom:118px; z-index:3; display:flex; flex-direction:column; align-items:center; gap:3px;
+    padding:8px 12px 7px; border:3px solid var(--stamp); border-radius:10px; color: var(--stamp);
+    background: rgba(255,255,255,0.86); box-shadow: inset 0 0 0 2px rgba(255,255,255,0.9), inset 0 0 0 4px var(--stamp);
+    transform: rotate(-8deg); pointer-events:none;
   }
-  .stamp::before{
-    content:""; position:absolute; inset:7px; border-radius:50%;
-    border: 1px solid var(--stamp); opacity:0.45;
-  }
-  .stamp-icon{ width:38px; height:38px; position:relative; }
-  .stamp-word{
-    position:relative; font-family: var(--font-sans); font-weight:800; font-size:1rem;
-    letter-spacing:-0.03em; color: var(--ink);
-  }
-  .stamp-word span{ color: var(--stamp); }
-  .stamp-city{
-    position:relative; font-family: var(--font-mono); font-size:0.6rem; font-weight:600;
-    letter-spacing:0.14em; color: var(--ink-faint);
-  }
-  @media (max-width: 460px){ .stamp{ right: 2px; top: 60px; width:116px; height:116px; gap:3px; } .stamp-icon{ width:30px; height:30px; } .stamp-word{ font-size:0.86rem; } .stamp-city{ font-size:0.52rem; } }
-
-  @keyframes stampIn{
-    0%{ opacity:0; transform: scale(1.4); }
-    100%{ opacity:1; transform: scale(1); }
-  }
-  @media (prefers-reduced-motion: reduce){
-    .stamp{ animation: none; }
+  .h-stamp b{ font-family: var(--font-sans); font-weight:800; font-size:0.9rem; letter-spacing:0.12em; line-height:1; }
+  .h-stamp small{ font-family: var(--font-mono); font-size:0.56rem; font-weight:700; letter-spacing:0.06em; line-height:1; }
+  .h-tick{ width:18px; height:18px; flex:none; }
+  .h-tick circle{ fill: rgba(47,93,69,0.13); }
+  .h-tick path{ fill:none; stroke: var(--stamp); stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; stroke-dashoffset:0; }
+  /* Finished state is the default; motion only plays once, when allowed. */
+  @media (prefers-reduced-motion: no-preference){
+    .hero.play .h-tick path{ animation: hDraw .26s ease-out both; animation-delay: var(--t, 0s); }
+    .hero.play .h-stamp{ animation: hStamp .55s cubic-bezier(.2,.9,.3,1.3) 1.25s both; }
+    @keyframes hDraw{ from{ stroke-dashoffset:1; } to{ stroke-dashoffset:0; } }
+    @keyframes hStamp{
+      0%{ opacity:0; transform: rotate(-18deg) scale(2.2); }
+      60%{ opacity:1; transform: rotate(-8deg) scale(.94); }
+      100%{ opacity:1; transform: rotate(-8deg) scale(1); }
+    }
   }
 
   /* ---------- SECTION SCAFFOLDING ---------- */
@@ -668,7 +633,7 @@
     </ul>
     <div class="nav-right">
       [[LANG_SELECTOR]]
-      <a href="#pricing" class="btn btn-primary nav-cta"><span class="cta-long">[[nav.request_cta]]</span><span class="cta-short">[[nav.request_cta_short]]</span></a>
+      <a href="[[LANG_PREFIX]]/solicitar.html?plan=visit" class="btn btn-primary nav-cta" data-plan="visit" data-position="nav"><span class="cta-long">[[nav.request_cta]]</span><span class="cta-short">[[nav.request_cta_short]]</span></a>
     </div>
     <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="[[nav.menu_label]]">
       <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -685,60 +650,62 @@
       <div>
         <div class="hero-audience">[[hero.audience]]</div>
         <h1>[[hero.h1]]</h1>
-        <p class="lede">[[hero.lede]]</p>
-        <div class="hero-ctas">
-           <a href="/solicitar.html?plan=visit" class="btn btn-primary nav-cta" data-plan="visit" data-position="hero">[[hero.cta_primary]]</a>
-          </div>
-        <a href="/solicitar.html?plan=online" class="hero-secondary-link" data-plan="online" data-position="hero_secondary">[[hero.cta_secondary]]</a>
-        <div class="hero-trust">[[hero.trust_line]]</div>
-        <div class="hero-founder">
-          <img src="/confirmad-founder-santiago.jpg" alt="" loading="lazy" decoding="async" width="40" height="40">
-          <span>[[hero.founder_line]]</span>
+        <p class="hero-tagline">[[hero.tagline]]</p>
+        <p class="hero-desc">[[hero.desc]]</p>
+        <div class="hero-actions">
+          <a href="[[LANG_PREFIX]]/solicitar.html?plan=visit" class="btn btn-primary hero-cta" data-plan="visit" data-position="hero">[[hero.cta_primary]]</a>
+          <a href="[[LANG_PREFIX]]/solicitar.html?plan=online" class="hero-secondary-link" data-plan="online" data-position="hero_secondary">[[hero.cta_secondary]]</a>
         </div>
-        <div class="hero-sample-mobile">
-          <a href="/sample-report.html">[[hero.sample_link]] →</a>
+        <div class="hero-proof">
+          <img src="/confirmad-founder-santiago.jpg" alt="" decoding="async" width="32" height="32">
+          <span><strong>[[hero.proof_name]]</strong> [[hero.proof_text]]</span>
         </div>
       </div>
 
-      <div id="report-sample">
-        <div class="report">
-          <div class="sample-tag">[[report_sample.tag]]</div>
-          <div class="report-head">
-            <div>
-              <div class="label">[[report_sample.address_label]]</div>
-              <div class="addr">C/ Fuencarral 45 </div>
-            </div>
-            <div class="report-id">[[report_sample.distance]]</div>
+      <div class="hero-visual">
+        <div class="cmp" id="heroCmp">
+          <div class="cmp-layer cmp-before">
+            <picture>
+              <source srcset="/image-salon.webp" type="image/webp">
+              <img src="/image-salon.jpg" alt="[[hero.cmp_alt_listing]]" width="800" height="534" fetchpriority="high" decoding="async">
+            </picture>
+            <span class="cmp-lbl">[[hero.cmp_listing]]<span class="cmp-lbl-x"> · [[hero.cmp_listing_x]]</span></span>
+            <div class="cmp-qs" aria-hidden="true"><span>[[hero.cmp_q1]]</span><span>[[hero.cmp_q2]]</span><span>[[hero.cmp_q3]]</span></div>
           </div>
-          <div class="photo-row">
-            <div class="photo">
-              <picture>
-                <source srcset="/image-salon.webp" type="image/webp">
-                <img src="/image-salon.jpg" alt="[[report_sample.photo1_alt]]" width="800" height="534" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;">
-              </picture>
-            </div>
-            <div class="photo">
-              <picture>
-                <source srcset="/image-dormitorio.webp" type="image/webp">
-                <img src="/image-dormitorio.jpg" alt="[[report_sample.photo2_alt]]" width="800" height="534" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;">
-              </picture>
+          <div class="cmp-layer cmp-after">
+            <picture>
+              <source srcset="/image-salon.webp" type="image/webp">
+              <img src="/image-salon.jpg" alt="[[hero.cmp_alt_report]]" width="800" height="534" decoding="async">
+            </picture>
+            <span class="cmp-lbl">[[hero.cmp_report]]<span class="cmp-lbl-x"> · [[hero.cmp_report_x]]</span></span>
+            <span class="cmp-date">[[hero.cmp_example]] · 03/12 · 18:40</span>
+            <div class="h-stamp" aria-hidden="true"><b>CONFIRMADO</b><small>03·12·26</small></div>
+            <div class="cmp-band">
+              <div>[[hero.cmp_c1]] <svg class="h-tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path style="--t:.9s" pathLength="1" d="M7 12.5l3.2 3.2L17 9"/></svg></div>
+              <div>[[hero.cmp_c2]] <svg class="h-tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path style="--t:1.05s" pathLength="1" d="M7 12.5l3.2 3.2L17 9"/></svg></div>
+              <div>[[hero.cmp_c3]] <svg class="h-tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path style="--t:1.2s" pathLength="1" d="M7 12.5l3.2 3.2L17 9"/></svg></div>
             </div>
           </div>
-          <ul class="checklist">
-            <li><span class="tick">✓</span> [[report_sample.check1]]</li>
-            <li><span class="tick">✓</span> [[report_sample.check2]]</li>
-            <li><span class="tick tick-warn">!</span> [[report_sample.check3]]</li>
-            <li><span class="tick">✓</span> [[report_sample.check4]]</li>
-          </ul>
-          <div class="stamp" role="img" aria-label="[[report_sample.stamp_aria]]">
-            <img src="/confirmad-simbolo-sello.png" alt="" class="stamp-icon">
-            <div class="stamp-word">Confir<span>Mad</span></div>
-            <div class="stamp-city">[[report_sample.stamp_city]]</div>
-          </div>
+          <div class="cmp-divider"></div>
+          <input type="range" min="0" max="100" value="50" step="1" aria-label="[[hero.cmp_aria]]" data-valuetext="[[hero.cmp_valuetext]]">
+          <div class="cmp-handle" aria-hidden="true">⇆</div>
         </div>
+        <div class="cmp-seg" role="group" aria-label="[[hero.cmp_aria]]">
+          <button type="button" data-pos="100" aria-pressed="false">[[hero.cmp_btn_listing]]</button>
+          <button type="button" data-pos="0" aria-pressed="false">[[hero.cmp_btn_report]]</button>
+        </div>
+        <a class="cmp-sample" href="/sample-report.html">[[hero.sample_link]] →</a>
       </div>
     </div>
   </section>
+  <script>
+    (function(hero){
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      hero.classList.add('play');
+      var cmp = document.getElementById('heroCmp');
+      if (cmp) cmp.style.setProperty('--pos', '80%');
+    })(document.currentScript.previousElementSibling);
+  </script>
 
   <!-- WHAT YOU GET -->
   <section id="get">
@@ -828,7 +795,7 @@
             <li>[[pricing.online_li2]]</li>
             <li>[[pricing.online_li3]]</li>
           </ul>
-          <a href="/solicitar.html?plan=online" class="btn btn-ghost" data-plan="online" data-position="pricing_card">[[pricing.online_cta]]</a>
+          <a href="[[LANG_PREFIX]]/solicitar.html?plan=online" class="btn btn-ghost" data-plan="online" data-position="pricing_card">[[pricing.online_cta]]</a>
         </div>
         <div class="price-card featured">
           <span class="ribbon">[[pricing.visit_ribbon]]</span>
@@ -844,7 +811,7 @@
             <span class="addon-label">[[pricing.visit_addon_label]]</span>
             [[pricing.visit_addon_nota]]
           </div>
-          <a href="/solicitar.html?plan=visit" class="btn btn-primary" data-plan="visit" data-position="pricing_card">[[pricing.visit_cta]]</a>
+          <a href="[[LANG_PREFIX]]/solicitar.html?plan=visit" class="btn btn-primary" data-plan="visit" data-position="pricing_card">[[pricing.visit_cta]]</a>
         </div>
         <div class="price-card">
           <div class="tag">[[plans.pack.name]]</div>
@@ -859,7 +826,7 @@
             <img src="/medla-logo.png" alt="MEDLA Asesores" loading="lazy" decoding="async" width="94" height="26">
             <p>[[pricing.pack_disclosure]]</p>
           </div>
-          <a href="/solicitar.html?plan=pack" class="btn btn-ghost" data-plan="pack" data-position="pricing_card">[[pricing.pack_cta]]</a>
+          <a href="[[LANG_PREFIX]]/solicitar.html?plan=pack" class="btn btn-ghost" data-plan="pack" data-position="pricing_card">[[pricing.pack_cta]]</a>
         </div>
       </div>
       <div class="pricing-extras">
@@ -915,7 +882,7 @@
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
           <p>[[pilot.guarantee]]</p>
         </div>
-        <a href="/busqueda.html?plan=pilot15" class="btn btn-primary" data-plan="pilot15" data-position="pilot_banner">[[pilot.cta]]</a>
+        <a href="[[LANG_PREFIX]]/busqueda.html?plan=pilot15" class="btn btn-primary" data-plan="pilot15" data-position="pilot_banner">[[pilot.cta]]</a>
       </div>
     </div>
   </section>
@@ -1015,7 +982,7 @@
         <p class="closing-sub">[[closing.sub]]</p>
       </div>
       <div class="closing-ctas">
-        <a href="/solicitar.html?plan=visit" class="btn btn-primary" data-plan="visit" data-position="closing">[[closing.cta]]</a>
+        <a href="[[LANG_PREFIX]]/solicitar.html?plan=visit" class="btn btn-primary" data-plan="visit" data-position="closing">[[closing.cta]]</a>
         <a href="https://wa.me/34698994764?text=[[WA_EARLY_TEXT]]" class="btn btn-outline-invert" data-wa-position="closing">[[closing.whatsapp_cta]]</a>
       </div>
     </div>
@@ -1028,7 +995,7 @@
     <div>ConfirMad · Madrid, Spain</div>
     <div><a href="mailto:contacto@confirmad.es">contacto@confirmad.es</a> · <a href="https://wa.me/34698994764" data-wa-position="footer">WhatsApp: +34 698 994 764</a> · <a href="https://www.instagram.com/confirmad.es/" target="_blank" rel="noopener">Instagram</a></div>
     <div>[[footer.tagline]]</div>
-    <div><a href="/aviso-legal.html">[[footer.legal_notice]]</a> · <a href="/privacidad.html">[[footer.privacy]]</a> · <a href="/cookies.html">[[footer.cookies]]</a> · <a href="/terminos.html">[[footer.terms]]</a> · <a href="/empresas.html">[[footer.business]]</a></div>
+    <div><a href="/aviso-legal.html">[[footer.legal_notice]]</a> · <a href="/privacidad.html">[[footer.privacy]]</a> · <a href="/cookies.html">[[footer.cookies]]</a> · <a href="/terminos.html">[[footer.terms]]</a> · <a href="[[LANG_PREFIX]]/empresas.html">[[footer.business]]</a></div>
     [[LANG_SELECTOR]]
   </div>
 </footer>
@@ -1057,6 +1024,39 @@
       el.querySelector('summary').setAttribute('aria-expanded', el.open ? 'true' : 'false');
     });
   });
+
+  (function(){
+    var cmp = document.getElementById('heroCmp');
+    if (!cmp) return;
+    var range = cmp.querySelector('input[type=range]');
+    var segBtns = document.querySelectorAll('.cmp-seg button');
+    var valueText = range.getAttribute('data-valuetext') || '{n}';
+    var touched = false;
+    function setPos(v){
+      v = Math.max(0, Math.min(100, Math.round(v)));
+      range.value = v;
+      cmp.style.setProperty('--pos', v + '%');
+      range.setAttribute('aria-valuetext', valueText.replace('{n}', 100 - v));
+      segBtns[0].setAttribute('aria-pressed', v === 100 ? 'true' : 'false');
+      segBtns[1].setAttribute('aria-pressed', v === 0 ? 'true' : 'false');
+    }
+    range.addEventListener('input', function(){ touched = true; setPos(+range.value); });
+    Array.prototype.forEach.call(segBtns, function(b){
+      b.addEventListener('click', function(){ touched = true; setPos(+b.getAttribute('data-pos')); });
+    });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches){ setPos(50); return; }
+    // One hint sweep so visitors see it can be dragged; stops if they touch it first.
+    setPos(80);
+    var t0 = null;
+    function step(ts){
+      if (touched) return;
+      if (t0 === null) t0 = ts;
+      var k = Math.min(1, (ts - t0) / 1200);
+      setPos(80 - 45 * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(step);
+    }
+    setTimeout(function(){ requestAnimationFrame(step); }, 300);
+  })();
 
   var navToggle = document.getElementById('navToggle');
   var navLinks = document.getElementById('navLinks');

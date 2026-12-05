@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="9b39486">
+<meta name="confirmad-build" content="d2c6720">
 <title>Detector gratuito de señales de alarma · ConfirMad</title>
 <meta name="description" content="Introduce los datos de un anuncio de alquiler en Madrid y obtén al instante una comprobación gratuita de las señales de alarma más comunes: precio poco realista, pago antes de ver el piso, sin videollamada, y más.">
 <link rel="canonical" href="https://confirmad.es/es/check.html">
@@ -298,7 +298,7 @@ footer .lang-switch a.lang-current{ color:#fff; }
     </ul>
     <div class="nav-right">
       <div class="lang-switch"><a href="https://confirmad.es/check.html">EN</a> · <a href="https://confirmad.es/es/check.html" class="lang-current">ES</a> · <a href="https://confirmad.es/it/check.html">IT</a> · <a href="https://confirmad.es/fr/check.html">FR</a></div>
-      <a href="index.html#pricing" class="btn btn-primary nav-cta">Reservar una comprobación</a>
+      <a href="/es/solicitar.html?plan=visit" class="btn btn-primary nav-cta" data-plan="visit" data-position="nav">Reservar una visita</a>
     </div>
   </nav>
 </header>
@@ -410,7 +410,7 @@ footer .lang-switch a.lang-current{ color:#fff; }
         <p class="disclaimer">Esto es una autocomprobación rápida basada en patrones habituales de estafa — solo tiene en cuenta lo que le has contado, nada más. No es prueba de nada, y no puede sustituir a alguien que compruebe en persona que el piso es real.</p>
 
         <div class="result-ctas">
-          <a href="/solicitar.html?plan=online" class="btn btn-primary" id="ctaPrimary" data-plan="online" data-position="check_result">Verifícalo online por 21 €</a>
+          <a href="/es/solicitar.html?plan=online" class="btn btn-primary" id="ctaPrimary" data-plan="online" data-position="check_result">Verifícalo online por 21 €</a>
           <a href="index.html#faq" class="btn btn-outline" id="ctaSecondary">¿Por qué una comprobación presencial?</a>
         </div>
       </div>
@@ -429,7 +429,7 @@ footer .lang-switch a.lang-current{ color:#fff; }
   <div class="wrap">
     <div>ConfirMad · Madrid, Spain</div>
     <div><a href="mailto:contacto@confirmad.es">contacto@confirmad.es</a> · <a href="https://wa.me/34698994764" data-wa-position="footer">WhatsApp: +34 698 994 764</a> · <a href="https://www.instagram.com/confirmad.es/" target="_blank" rel="noopener">Instagram</a></div>
-    <div><a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/cookies.html">Cookies</a> · <a href="/terminos.html">Términos</a> · <a href="/empresas.html">Para agencias, universidades y empresas</a></div>
+    <div><a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/cookies.html">Cookies</a> · <a href="/terminos.html">Términos</a> · <a href="/es/empresas.html">Para agencias, universidades y empresas</a></div>
     <div class="lang-switch"><a href="https://confirmad.es/check.html">EN</a> · <a href="https://confirmad.es/es/check.html" class="lang-current">ES</a> · <a href="https://confirmad.es/it/check.html">IT</a> · <a href="https://confirmad.es/fr/check.html">FR</a></div>
   </div>
 </footer>
@@ -623,21 +623,21 @@ footer .lang-switch a.lang-current{ color:#fff; }
     // amber offers the online check with a secondary nudge toward a visit,
     // and green keeps pointing at the online check with the usual FAQ link.
     if (result.level === 'red') {
-      ctaPrimary.href = '/solicitar.html?plan=visit';
+      ctaPrimary.href = '/es/solicitar.html?plan=visit';
       ctaPrimary.textContent = I18N.cta_visit;
       ctaPrimary.setAttribute('data-plan', 'visit');
-      ctaSecondary.href = '/solicitar.html?plan=online';
+      ctaSecondary.href = '/es/solicitar.html?plan=online';
       ctaSecondary.textContent = I18N.cta_online_secondary;
       ctaSecondary.setAttribute('data-plan', 'online');
     } else if (result.level === 'amber') {
-      ctaPrimary.href = '/solicitar.html?plan=online';
+      ctaPrimary.href = '/es/solicitar.html?plan=online';
       ctaPrimary.textContent = I18N.cta_online;
       ctaPrimary.setAttribute('data-plan', 'online');
-      ctaSecondary.href = '/solicitar.html?plan=visit';
+      ctaSecondary.href = '/es/solicitar.html?plan=visit';
       ctaSecondary.textContent = I18N.cta_visit_secondary;
       ctaSecondary.setAttribute('data-plan', 'visit');
     } else {
-      ctaPrimary.href = '/solicitar.html?plan=online';
+      ctaPrimary.href = '/es/solicitar.html?plan=online';
       ctaPrimary.textContent = I18N.cta_online;
       ctaPrimary.setAttribute('data-plan', 'online');
       ctaSecondary.href = 'index.html#faq';
