@@ -174,9 +174,10 @@
     "a8": "MEDLA Asesores è uno studio legale indipendente con cui collaboriamo per il pacchetto visita + consulenza legale. ConfirMad non è uno studio legale e riceve un compenso per questa collaborazione."
   },
   "closing": {
-    "h2": "Hai trovato un appartamento che ti piace? Fallo controllare prima di pagare.",
+    "h2": "Firma sapendo cosa stai firmando.",
     "cta": "Prenota una visita · 59,99 €",
-    "whatsapp_cta": "Domande? Scrivici su WhatsApp"
+    "whatsapp_cta": "Domande? Scrivici su WhatsApp",
+    "sub": "Hai trovato un appartamento che ti piace? Fallo controllare prima di pagare."
   },
   "footer": {
     "tagline": "Non siamo uno studio legale. Verifichiamo annunci, non contratti.",
@@ -347,7 +348,7 @@
   },
   "pilot": {
     "eyebrow": "Novità · posti limitati",
-    "h2": "Troviamo l'appartamento per te",
+    "h2": "Trovare casa non è mai stato così facile",
     "lede": "Basta aggiornare dieci schede al giorno. Raccontaci una volta cosa cerchi e ti portiamo l'appartamento — per 15 giorni o un mese intero, a tua scelta.",
     "slots_line": "Accettiamo solo poche persone ogni trimestre — restano 4 posti questo trimestre.",
     "step1_title": "Una chiamata iniziale di 30 minuti",

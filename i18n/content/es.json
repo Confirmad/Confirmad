@@ -174,9 +174,10 @@
     "a8": "MEDLA Asesores es un despacho de abogados independiente con el que colaboramos para el pack de visita + asesoría legal. ConfirMad no es un despacho de abogados y recibe una compensación por esta colaboración."
   },
   "closing": {
-    "h2": "¿Has encontrado un piso que te gusta? Que lo comprobemos antes de que pagues.",
+    "h2": "Firma sabiendo lo que firmas.",
     "cta": "Reservar una visita · 59,99 €",
-    "whatsapp_cta": "¿Dudas? Escríbenos por WhatsApp"
+    "whatsapp_cta": "¿Dudas? Escríbenos por WhatsApp",
+    "sub": "¿Has encontrado un piso que te gusta? Que lo comprobemos antes de que pagues."
   },
   "footer": {
     "tagline": "No somos un despacho de abogados. Comprobamos anuncios, no contratos.",
@@ -347,7 +348,7 @@
   },
   "pilot": {
     "eyebrow": "Nuevo · plazas limitadas",
-    "h2": "Encontramos piso por ti",
+    "h2": "Encontrar piso nunca había sido tan fácil",
     "lede": "Deja de refrescar diez pestañas al día. Cuéntanos una vez qué buscas y te traemos el piso a ti — durante 15 días o un mes completo, tú eliges.",
     "slots_line": "Solo aceptamos a unas pocas personas cada trimestre — quedan 4 plazas este trimestre.",
     "step1_title": "Una llamada inicial de 30 minutos",

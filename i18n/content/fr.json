@@ -174,9 +174,10 @@
     "a8": "MEDLA Asesores est un cabinet d'avocats indépendant avec lequel nous collaborons pour le pack visite + conseil juridique. ConfirMad n'est pas un cabinet d'avocats et reçoit une compensation pour ce partenariat."
   },
   "closing": {
-    "h2": "Vous avez trouvé un appartement qui vous plaît ? Faites-le vérifier avant de payer.",
+    "h2": "Signez en sachant ce que vous signez.",
     "cta": "Réserver une visite · 59,99 €",
-    "whatsapp_cta": "Des questions ? Écrivez-nous sur WhatsApp"
+    "whatsapp_cta": "Des questions ? Écrivez-nous sur WhatsApp",
+    "sub": "Vous avez trouvé un appartement qui vous plaît ? Faites-le vérifier avant de payer."
   },
   "footer": {
     "tagline": "Nous ne sommes pas un cabinet d'avocats. Nous vérifions des annonces, pas des contrats.",
@@ -347,7 +348,7 @@
   },
   "pilot": {
     "eyebrow": "Nouveau · places limitées",
-    "h2": "On trouve le logement pour vous",
+    "h2": "Trouver un logement n'a jamais été aussi simple",
     "lede": "Arrêtez de rafraîchir dix onglets par jour. Dites-nous une fois ce que vous cherchez, et nous vous apportons le logement — pendant 15 jours ou un mois complet, à vous de choisir.",
     "slots_line": "Nous ne prenons qu'une poignée de personnes chaque trimestre — il reste 4 places ce trimestre.",
     "step1_title": "Un appel de 30 minutes",

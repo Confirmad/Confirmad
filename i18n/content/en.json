@@ -174,9 +174,10 @@
     "a8": "MEDLA Asesores is an independent law firm we partner with for the visit + legal review pack. ConfirMad isn't a law firm, and we receive compensation for this partnership."
   },
   "closing": {
-    "h2": "Found a flat you like? Get it checked before you pay.",
+    "h2": "Sign knowing exactly what you're signing.",
     "cta": "Book a visit · €59.99",
-    "whatsapp_cta": "Questions? WhatsApp us"
+    "whatsapp_cta": "Questions? WhatsApp us",
+    "sub": "Found a flat you like? Get it checked before you pay."
   },
   "footer": {
     "tagline": "Not a law firm. We verify listings, not contracts.",
@@ -347,7 +348,7 @@
   },
   "pilot": {
     "eyebrow": "New · limited slots",
-    "h2": "We find the flat for you",
+    "h2": "Finding a flat has never been this easy",
     "lede": "Stop refreshing ten tabs a day. Tell us once what you're looking for, and we bring the flat to you — for 15 days or a full month, your choice.",
     "slots_line": "We only take a handful of people on each quarter — 4 slots left this quarter.",
     "step1_title": "A 30-minute intro call",
