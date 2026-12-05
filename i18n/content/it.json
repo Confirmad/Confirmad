@@ -53,7 +53,8 @@
     "business": "Per agenzie",
     "request_cta": "Prenota una verifica",
     "pilot": "Ricerca guidata",
-    "menu_label": "Apri il menu"
+    "menu_label": "Apri il menu",
+    "request_cta_short": "Prenota"
   },
   "hero": {
     "audience": "Per studenti e chi arriva da fuori per affittare a Madrid",
@@ -348,7 +349,7 @@
   },
   "pilot": {
     "eyebrow": "Novità · posti limitati",
-    "h2": "Trovare casa non è mai stato così facile",
+    "h2": "Più opzioni, decisioni migliori.",
     "lede": "Basta aggiornare dieci schede al giorno. Raccontaci una volta cosa cerchi e ti portiamo l'appartamento — per 15 giorni o un mese intero, a tua scelta.",
     "slots_line": "Accettiamo solo poche persone ogni trimestre — restano 4 posti questo trimestre.",
     "step1_title": "Una chiamata iniziale di 30 minuti",

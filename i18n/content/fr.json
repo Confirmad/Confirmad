@@ -53,7 +53,8 @@
     "business": "Pour les agences",
     "request_cta": "Réserver une vérification",
     "pilot": "Recherche guidée",
-    "menu_label": "Ouvrir le menu"
+    "menu_label": "Ouvrir le menu",
+    "request_cta_short": "Réserver"
   },
   "hero": {
     "audience": "Pour les étudiants et les nouveaux arrivants qui louent à Madrid depuis l'étranger",
@@ -348,7 +349,7 @@
   },
   "pilot": {
     "eyebrow": "Nouveau · places limitées",
-    "h2": "Trouver un logement n'a jamais été aussi simple",
+    "h2": "Plus d'options, de meilleures décisions.",
     "lede": "Arrêtez de rafraîchir dix onglets par jour. Dites-nous une fois ce que vous cherchez, et nous vous apportons le logement — pendant 15 jours ou un mois complet, à vous de choisir.",
     "slots_line": "Nous ne prenons qu'une poignée de personnes chaque trimestre — il reste 4 places ce trimestre.",
     "step1_title": "Un appel de 30 minutes",

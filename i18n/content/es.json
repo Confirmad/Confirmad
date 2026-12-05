@@ -53,7 +53,8 @@
     "business": "Para agencias",
     "request_cta": "Reservar una comprobación",
     "pilot": "Búsqueda guiada",
-    "menu_label": "Abrir menú"
+    "menu_label": "Abrir menú",
+    "request_cta_short": "Reservar"
   },
   "hero": {
     "audience": "Para estudiantes y recién llegados que alquilan en Madrid desde fuera",
@@ -348,7 +349,7 @@
   },
   "pilot": {
     "eyebrow": "Nuevo · plazas limitadas",
-    "h2": "Encontrar piso nunca había sido tan fácil",
+    "h2": "Más opciones, mejores decisiones.",
     "lede": "Deja de refrescar diez pestañas al día. Cuéntanos una vez qué buscas y te traemos el piso a ti — durante 15 días o un mes completo, tú eliges.",
     "slots_line": "Solo aceptamos a unas pocas personas cada trimestre — quedan 4 plazas este trimestre.",
     "step1_title": "Una llamada inicial de 30 minutos",

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="9403cca">
+<meta name="confirmad-build" content="9b39486">
 <title>ConfirMad — We check the Madrid flat before you pay</title>
 <meta name="description" content="Before you pay anything, an independent person checks a Madrid rental flat: condition, light, noise, the street and a fair price. Report with dated photos. Online check in under 8 business hours, visits within 24 h.">
 <link rel="canonical" href="https://confirmad.es/">
@@ -155,7 +155,14 @@
   }
   .nav-links a:hover{ color: var(--ink); }
   .nav-links a:hover::after{ width:100%; }
-  @media (min-width: 860px){ .nav-links{ display:flex; } }
+  @media (min-width: 960px){
+    .nav-links{ display:flex; gap: 22px; }
+    .nav-links a{ white-space: nowrap; font-size: 0.9rem; }
+  }
+  @media (min-width: 960px) and (max-width: 1180px){
+    .nav-links{ gap: 16px; }
+    .nav-right .lang-switch{ display:none; }
+  }
   .nav-toggle{
     display:flex; align-items:center; justify-content:center;
     width:38px; height:38px; border-radius:10px; border:1.5px solid var(--line);
@@ -167,8 +174,8 @@
   .nav-toggle .icon-close{ display:none; }
   .nav-toggle[aria-expanded="true"] .icon-open{ display:none; }
   .nav-toggle[aria-expanded="true"] .icon-close{ display:block; }
-  @media (min-width: 860px){ .nav-toggle{ display:none; } }
-  @media (max-width: 859px){
+  @media (min-width: 960px){ .nav-toggle{ display:none; } }
+  @media (max-width: 959px){
     .nav-links{
       display:none; position:absolute; top:100%; left:0; right:0;
       flex-direction:column; align-items:stretch; gap:2px;
@@ -184,7 +191,13 @@
     .nav-links a::after{ display:none; }
     .nav-links a:hover{ background: rgba(47,93,69,0.06); }
     header.site{ position: sticky; }
-    nav.wrap{ position:relative; flex-wrap:wrap; }
+    nav.wrap{ position:relative; flex-wrap:nowrap; gap:10px; }
+  }
+  .nav-cta .cta-short{ display:none; }
+  @media (max-width: 420px){
+    nav.wrap{ padding-left:16px; padding-right:16px; }
+    .nav-cta .cta-long{ display:none; }
+    .nav-cta .cta-short{ display:inline; }
   }
   .nav-right{ display:flex; align-items:center; gap:14px; margin-left:auto; order:2; }
   .lang-switch{
@@ -210,7 +223,7 @@
   .btn-ghost{ background: transparent; color: var(--ink); border-color: var(--ink); }
   .btn-ghost:hover{ background: var(--ink); color: var(--paper); }
   .nav-cta{ padding: 9px 14px; font-size: 0.86rem; }
-  @media (min-width: 860px){ .nav-cta{ padding: 11px 20px; font-size: 0.94rem; } }
+  @media (min-width: 960px){ .nav-cta{ padding: 11px 20px; font-size: 0.94rem; } }
   @media (max-width: 400px){
     .brand-logo{ height: 24px; }
     .nav-cta{ padding: 7px 10px; font-size: 0.76rem; }
@@ -659,7 +672,7 @@
     </ul>
     <div class="nav-right">
       <div class="lang-switch"><a href="https://confirmad.es/" class="lang-current">EN</a> · <a href="https://confirmad.es/es/">ES</a> · <a href="https://confirmad.es/it/">IT</a> · <a href="https://confirmad.es/fr/">FR</a></div>
-      <a href="#pricing" class="btn btn-primary nav-cta">Book a check</a>
+      <a href="#pricing" class="btn btn-primary nav-cta"><span class="cta-long">Book a check</span><span class="cta-short">Book</span></a>
     </div>
     <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
       <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -874,7 +887,7 @@
     <div class="wrap">
       <div class="pilot-card">
         <span class="pilot-eyebrow">New · limited slots</span>
-        <h2>Finding a flat has never been this easy</h2>
+        <h2>More options, better decisions.</h2>
         <p class="lede">Stop refreshing ten tabs a day. Tell us once what you're looking for, and we bring the flat to you — for 15 days or a full month, your choice.</p>
         <div class="pilot-price-row">
           <span class="pilot-price">€19.99 / 15 days</span>

@@ -53,7 +53,8 @@
     "business": "For agencies",
     "request_cta": "Book a check",
     "pilot": "Guided search",
-    "menu_label": "Open menu"
+    "menu_label": "Open menu",
+    "request_cta_short": "Book"
   },
   "hero": {
     "audience": "For students and newcomers renting in Madrid from abroad",
@@ -348,7 +349,7 @@
   },
   "pilot": {
     "eyebrow": "New · limited slots",
-    "h2": "Finding a flat has never been this easy",
+    "h2": "More options, better decisions.",
     "lede": "Stop refreshing ten tabs a day. Tell us once what you're looking for, and we bring the flat to you — for 15 days or a full month, your choice.",
     "slots_line": "We only take a handful of people on each quarter — 4 slots left this quarter.",
     "step1_title": "A 30-minute intro call",
