@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="b1340bf">
+<meta name="confirmad-build" content="6e2b2dc">
 <title>ConfirMad — Verifichiamo l'appartamento a Madrid prima che tu paghi</title>
 <meta name="description" content="Prima di pagare qualsiasi cosa, una persona indipendente verifica un appartamento in affitto a Madrid: stato, luce, rumore, la strada e se il prezzo è giusto. Report con foto datate. Verifica online in meno di 8 ore lavorative, visite entro 24 h.">
 <link rel="canonical" href="https://confirmad.es/it/">
@@ -230,8 +230,26 @@
     nav.wrap{ gap: 10px; }
   }
 
+  /* ---------- SERVICE SWITCHER (shared by both landing pages) ---------- */
+  .svc-switch{ padding: 14px 0 0; }
+  .svc-tabs{
+    display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px; max-width:640px; margin:0 auto;
+    background: var(--card); border:1px solid var(--line); border-radius:16px;
+    box-shadow: 0 10px 24px -20px rgba(22,35,59,0.35);
+  }
+  .svc-tab{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    min-height:48px; padding:8px 10px; border-radius:12px; text-decoration:none; text-align:center;
+    color: var(--ink-soft); transition: background-color .15s ease, color .15s ease;
+  }
+  .svc-tab:hover{ background: rgba(47,93,69,0.07); color: var(--ink); }
+  .svc-tab[aria-current="page"]{ background: var(--ink); color:#fff; }
+  .svc-title{ font-weight:800; font-size:0.98rem; letter-spacing:-0.01em; line-height:1.2; }
+  .svc-sub{ display:none; font-size:0.78rem; line-height:1.3; opacity:0.85; }
+  @media (min-width: 600px){ .svc-sub{ display:block; } .svc-tab{ min-height:58px; } }
+
   /* ---------- HERO: listing vs. report comparison ---------- */
-  .hero{ padding: 28px 0 40px; position:relative; }
+  .hero{ padding: 22px 0 40px; position:relative; }
   .hero-grid{ display:grid; grid-template-columns:1fr; gap:28px; align-items:center; }
   @media (min-width: 960px){
     .hero{ padding: 64px 0 72px; }
@@ -481,54 +499,6 @@
   .custom-pack-line{ font-size: 0.86rem; color: var(--ink-soft); margin-top: 4px; }
   .custom-pack-line a{ color: var(--stamp); font-weight:600; text-decoration:underline; }
 
-  /* ---------- PILOT BANNER ---------- */
-  #pilot{
-    background: var(--ink); color: #fff; position:relative; overflow:hidden;
-  }
-  #pilot::before{
-    content:""; position:absolute; width:420px; height:420px; border-radius:50%;
-    background: var(--stamp); opacity:0.3; filter: blur(90px); top:-200px; right:-120px; pointer-events:none;
-  }
-  .pilot-card{ position:relative; z-index:1; max-width: 760px; }
-  .pilot-eyebrow{
-    display:inline-flex; align-items:center; gap:6px;
-    background: rgba(47,93,69,0.3); border:1px solid rgba(80,170,130,0.5); color: #fff;
-    border-radius:999px; padding:5px 14px; font-family: var(--font-mono);
-    font-size:0.72rem; font-weight:700; letter-spacing:0.03em; margin-bottom:18px;
-  }
-  .pilot-card h2{ color:#fff; font-size: clamp(1.5rem, 3vw, 2.1rem); margin-bottom:14px; }
-  .pilot-card p.lede{ color: rgba(255,255,255,0.82); font-size:1.02rem; max-width:58ch; margin-bottom:20px; }
-  .pilot-price-row{ display:flex; flex-wrap:wrap; align-items:baseline; gap:12px; margin-bottom:10px; }
-  .pilot-price-row:last-of-type{ margin-bottom:24px; }
-  .pilot-price{ font-family: var(--font-mono); font-size:1.7rem; font-weight:700; color:#fff; }
-  .pilot-price-divider{ font-size:1.3rem; color: rgba(255,255,255,0.4); }
-  .pilot-price-alt{ font-size:1.15rem; color: rgba(255,255,255,0.78); }
-  .pilot-renewal{ margin:0 0 14px; font-size:0.9rem; color: rgba(255,255,255,0.82); }
-  @media (max-width: 959px){
-    .pilot-price-row{ flex-direction:column; align-items:flex-start; gap:2px; }
-    .pilot-price{ font-size:clamp(1rem, 5.3vw, 1.4rem); }
-    .pilot-price-alt{ font-size:1.05rem; }
-    .pilot-price-divider{ display:none; }
-  }
-  .pilot-slots{
-    font-size:0.86rem; font-weight:600; color:#fff;
-    background: rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.22);
-    border-radius:999px; padding: 5px 13px;
-  }
-  .pilot-steps{ display:grid; grid-template-columns:1fr; gap:14px; margin-bottom:24px; }
-  @media (min-width:760px){ .pilot-steps{ grid-template-columns:repeat(3,1fr); } }
-  .pilot-step{ background: rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.14); border-radius:12px; padding:18px 20px; }
-  .pilot-step .num{ font-family: var(--font-mono); font-size:0.78rem; color: rgba(255,255,255,0.65); font-weight:700; margin-bottom:8px; }
-  .pilot-step h3{ color:#fff; font-size:0.95rem; margin-bottom:6px; font-weight:600; }
-  .pilot-step p{ color: rgba(255,255,255,0.75); font-size:0.86rem; margin:0; }
-  .pilot-disclaimer{ color: rgba(255,255,255,0.62); font-size:0.8rem; margin-bottom:18px; max-width:62ch; }
-  .pilot-guarantee{
-    display:flex; gap:10px; align-items:flex-start; background: rgba(255,255,255,0.08);
-    border:1px solid rgba(255,255,255,0.18); border-radius:12px; padding:14px 16px; margin-bottom:26px; max-width:640px;
-  }
-  .pilot-guarantee svg{ flex:none; width:18px; height:18px; color:#fff; margin-top:2px; }
-  .pilot-guarantee p{ margin:0; color:#fff; font-size:0.86rem; font-weight:500; }
-
   /* ---------- SCAM CHECK BLOCK ---------- */
   #scam{ background: #E6ECE8; }
   .scam-grid{ display:grid; grid-template-columns:1fr; gap: 36px; align-items:start; }
@@ -659,7 +629,6 @@
     <ul class="nav-links" id="navLinks">
       <li><a href="#how">Come funziona</a></li>
       <li><a href="#pricing">Prezzi</a></li>
-      <li><a href="#pilot">Ricerca guidata</a></li>
       <li><a href="check.html">Qualcosa non torna?</a></li>
       <li><a href="#faq">Domande</a></li>
     </ul>
@@ -675,6 +644,15 @@
 </header>
 
 <main id="top">
+
+  <nav class="svc-switch" aria-label="Scegli un servizio">
+    <div class="wrap">
+      <div class="svc-tabs">
+        <a href="/it/" class="svc-tab" aria-current="page"><span class="svc-title">Affitta sicuro</span><span class="svc-sub">Verifichiamo la casa prima che paghi</span></a>
+        <a href="/it/encuentra-piso.html" class="svc-tab"><span class="svc-title">Trova casa</span><span class="svc-sub">Ti mandiamo opzioni ogni giorno</span></a>
+      </div>
+    </div>
+  </nav>
 
   <!-- HERO -->
   <section class="hero" style="border-top:none;">
@@ -877,49 +855,6 @@
     </div>
   </section>
 
-  <!-- PILOT: GUIDED SEARCH -->
-  <section id="pilot">
-    <div class="wrap">
-      <div class="pilot-card">
-        <span class="pilot-eyebrow">Novità · posti limitati</span>
-        <h2>Più opzioni, decisioni migliori.</h2>
-        <p class="lede">Basta aggiornare dieci schede al giorno. Raccontaci una volta cosa cerchi e ti portiamo l'appartamento finché non lo trovi.</p>
-        <div class="pilot-price-row">
-          <span class="pilot-price">19,99 € ogni 15 giorni</span>
-          <span class="pilot-price-divider">·</span>
-          <span class="pilot-price pilot-price-alt">24,99 € al mese</span>
-        </div>
-        <p class="pilot-renewal">Si rinnova da sola · nessun vincolo, disdici quando vuoi.</p>
-        <div class="pilot-price-row">
-          <span class="pilot-slots">Accettiamo solo poche persone ogni trimestre — restano 4 posti questo trimestre.</span>
-        </div>
-        <div class="pilot-steps">
-          <div class="pilot-step">
-            <div class="num">01</div>
-            <h3>Una chiamata iniziale di 30 minuti</h3>
-            <p>Qualcuno del nostro team parla con te di cosa cerchi: zona, budget, data d'ingresso, tipo di alloggio. Niente copione, solo una conversazione vera.</p>
-          </div>
-          <div class="pilot-step">
-            <div class="num">02</div>
-            <h3>Nuove proposte, ogni giorno</h3>
-            <p>Controlliamo centinaia di annunci sui principali canali ogni giorno e ti inviamo quelli che fanno davvero al caso tuo — così non ti sfugge nulla mentre vivi la tua vita.</p>
-          </div>
-          <div class="pilot-step">
-            <div class="num">03</div>
-            <h3>Decidi tu, noi filtriamo</h3>
-            <p>Ti inviamo sempre il link all'annuncio originale — non lo ripubblichiamo né lo copiamo mai. Usiamo strumenti di intelligenza artificiale per scandagliare il mercato più in fretta, ma ogni proposta viene filtrata da una persona prima di arrivare a te.</p>
-          </div>
-        </div>
-        <p class="pilot-disclaimer">Questo servizio non sostituisce una verifica sul posto — è un filtro a occhio umano, non un rilevatore di truffe. Se vuoi essere sicuro su un annuncio specifico, ti offriamo uno sconto del 20% su una visita di persona.</p>
-        <div class="pilot-guarantee">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-          <p>Non ti convince nei primi 7 giorni? Ti rimborsiamo per intero il primo pagamento, senza fare domande (una garanzia a persona). Inoltre mantieni il tuo diritto legale di recesso di 14 giorni.</p>
-        </div>
-        <a href="/it/busqueda.html?plan=pilot15" class="btn btn-primary" data-plan="pilot15" data-position="pilot_banner">Prenota il mio posto</a>
-      </div>
-    </div>
-  </section>
-
   <!-- SCAM CHECK BLOCK -->
   <section id="scam">
     <div class="wrap">
@@ -1022,6 +957,10 @@
         <details>
           <summary aria-expanded="false">Possono pagare i miei genitori?<span class="ind"></span></summary>
           <p>Sì — usa i pulsanti per condividere nella sezione prezzi per mandargli il link, oppure possono prenotare direttamente con i tuoi dati.</p>
+        </details>
+        <details>
+          <summary aria-expanded="false">Chi è MEDLA?<span class="ind"></span></summary>
+          <p>MEDLA Asesores è uno studio legale indipendente con cui collaboriamo per il pacchetto visita + consulenza legale. ConfirMad non è uno studio legale e riceve un compenso per questa collaborazione.</p>
         </details>
       </div>
     </div>

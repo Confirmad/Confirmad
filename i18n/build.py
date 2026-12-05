@@ -102,7 +102,7 @@ def stamp_static_page(path, build_id, content=None):
 LANGS = ["en", "es", "it", "fr"]
 LANG_NAMES = {"en": "EN", "es": "ES", "it": "IT", "fr": "FR"}
 
-PAGES = ["index", "check", "solicitar", "empresas", "busqueda"]
+PAGES = ["index", "check", "solicitar", "empresas", "busqueda", "encuentra-piso"]
 
 PAGE_URLS = {
     "index": {
@@ -135,6 +135,12 @@ PAGE_URLS = {
         "it": "https://confirmad.es/it/busqueda.html",
         "fr": "https://confirmad.es/fr/busqueda.html",
     },
+    "encuentra-piso": {
+        "en": "https://confirmad.es/encuentra-piso.html",
+        "es": "https://confirmad.es/es/encuentra-piso.html",
+        "it": "https://confirmad.es/it/encuentra-piso.html",
+        "fr": "https://confirmad.es/fr/encuentra-piso.html",
+    },
 }
 
 OUTPUT_PATHS = {
@@ -158,6 +164,10 @@ OUTPUT_PATHS = {
     ("busqueda", "es"): "es/busqueda.html",
     ("busqueda", "it"): "it/busqueda.html",
     ("busqueda", "fr"): "fr/busqueda.html",
+    ("encuentra-piso", "en"): "encuentra-piso.html",
+    ("encuentra-piso", "es"): "es/encuentra-piso.html",
+    ("encuentra-piso", "it"): "it/encuentra-piso.html",
+    ("encuentra-piso", "fr"): "fr/encuentra-piso.html",
 }
 
 PLACEHOLDER_RE = re.compile(r"\[\[([\w.\-]+)\]\]")

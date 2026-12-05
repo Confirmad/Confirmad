@@ -226,8 +226,26 @@
     nav.wrap{ gap: 10px; }
   }
 
+  /* ---------- SERVICE SWITCHER (shared by both landing pages) ---------- */
+  .svc-switch{ padding: 14px 0 0; }
+  .svc-tabs{
+    display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px; max-width:640px; margin:0 auto;
+    background: var(--card); border:1px solid var(--line); border-radius:16px;
+    box-shadow: 0 10px 24px -20px rgba(22,35,59,0.35);
+  }
+  .svc-tab{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    min-height:48px; padding:8px 10px; border-radius:12px; text-decoration:none; text-align:center;
+    color: var(--ink-soft); transition: background-color .15s ease, color .15s ease;
+  }
+  .svc-tab:hover{ background: rgba(47,93,69,0.07); color: var(--ink); }
+  .svc-tab[aria-current="page"]{ background: var(--ink); color:#fff; }
+  .svc-title{ font-weight:800; font-size:0.98rem; letter-spacing:-0.01em; line-height:1.2; }
+  .svc-sub{ display:none; font-size:0.78rem; line-height:1.3; opacity:0.85; }
+  @media (min-width: 600px){ .svc-sub{ display:block; } .svc-tab{ min-height:58px; } }
+
   /* ---------- HERO: listing vs. report comparison ---------- */
-  .hero{ padding: 28px 0 40px; position:relative; }
+  .hero{ padding: 22px 0 40px; position:relative; }
   .hero-grid{ display:grid; grid-template-columns:1fr; gap:28px; align-items:center; }
   @media (min-width: 960px){
     .hero{ padding: 64px 0 72px; }
@@ -477,54 +495,6 @@
   .custom-pack-line{ font-size: 0.86rem; color: var(--ink-soft); margin-top: 4px; }
   .custom-pack-line a{ color: var(--stamp); font-weight:600; text-decoration:underline; }
 
-  /* ---------- PILOT BANNER ---------- */
-  #pilot{
-    background: var(--ink); color: #fff; position:relative; overflow:hidden;
-  }
-  #pilot::before{
-    content:""; position:absolute; width:420px; height:420px; border-radius:50%;
-    background: var(--stamp); opacity:0.3; filter: blur(90px); top:-200px; right:-120px; pointer-events:none;
-  }
-  .pilot-card{ position:relative; z-index:1; max-width: 760px; }
-  .pilot-eyebrow{
-    display:inline-flex; align-items:center; gap:6px;
-    background: rgba(47,93,69,0.3); border:1px solid rgba(80,170,130,0.5); color: #fff;
-    border-radius:999px; padding:5px 14px; font-family: var(--font-mono);
-    font-size:0.72rem; font-weight:700; letter-spacing:0.03em; margin-bottom:18px;
-  }
-  .pilot-card h2{ color:#fff; font-size: clamp(1.5rem, 3vw, 2.1rem); margin-bottom:14px; }
-  .pilot-card p.lede{ color: rgba(255,255,255,0.82); font-size:1.02rem; max-width:58ch; margin-bottom:20px; }
-  .pilot-price-row{ display:flex; flex-wrap:wrap; align-items:baseline; gap:12px; margin-bottom:10px; }
-  .pilot-price-row:last-of-type{ margin-bottom:24px; }
-  .pilot-price{ font-family: var(--font-mono); font-size:1.7rem; font-weight:700; color:#fff; }
-  .pilot-price-divider{ font-size:1.3rem; color: rgba(255,255,255,0.4); }
-  .pilot-price-alt{ font-size:1.15rem; color: rgba(255,255,255,0.78); }
-  .pilot-renewal{ margin:0 0 14px; font-size:0.9rem; color: rgba(255,255,255,0.82); }
-  @media (max-width: 959px){
-    .pilot-price-row{ flex-direction:column; align-items:flex-start; gap:2px; }
-    .pilot-price{ font-size:clamp(1rem, 5.3vw, 1.4rem); }
-    .pilot-price-alt{ font-size:1.05rem; }
-    .pilot-price-divider{ display:none; }
-  }
-  .pilot-slots{
-    font-size:0.86rem; font-weight:600; color:#fff;
-    background: rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.22);
-    border-radius:999px; padding: 5px 13px;
-  }
-  .pilot-steps{ display:grid; grid-template-columns:1fr; gap:14px; margin-bottom:24px; }
-  @media (min-width:760px){ .pilot-steps{ grid-template-columns:repeat(3,1fr); } }
-  .pilot-step{ background: rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.14); border-radius:12px; padding:18px 20px; }
-  .pilot-step .num{ font-family: var(--font-mono); font-size:0.78rem; color: rgba(255,255,255,0.65); font-weight:700; margin-bottom:8px; }
-  .pilot-step h3{ color:#fff; font-size:0.95rem; margin-bottom:6px; font-weight:600; }
-  .pilot-step p{ color: rgba(255,255,255,0.75); font-size:0.86rem; margin:0; }
-  .pilot-disclaimer{ color: rgba(255,255,255,0.62); font-size:0.8rem; margin-bottom:18px; max-width:62ch; }
-  .pilot-guarantee{
-    display:flex; gap:10px; align-items:flex-start; background: rgba(255,255,255,0.08);
-    border:1px solid rgba(255,255,255,0.18); border-radius:12px; padding:14px 16px; margin-bottom:26px; max-width:640px;
-  }
-  .pilot-guarantee svg{ flex:none; width:18px; height:18px; color:#fff; margin-top:2px; }
-  .pilot-guarantee p{ margin:0; color:#fff; font-size:0.86rem; font-weight:500; }
-
   /* ---------- SCAM CHECK BLOCK ---------- */
   #scam{ background: #E6ECE8; }
   .scam-grid{ display:grid; grid-template-columns:1fr; gap: 36px; align-items:start; }
@@ -655,7 +625,6 @@
     <ul class="nav-links" id="navLinks">
       <li><a href="#how">[[nav.how]]</a></li>
       <li><a href="#pricing">[[nav.pricing]]</a></li>
-      <li><a href="#pilot">[[nav.pilot]]</a></li>
       <li><a href="check.html">[[nav.free_check]]</a></li>
       <li><a href="#faq">[[nav.faq]]</a></li>
     </ul>
@@ -671,6 +640,15 @@
 </header>
 
 <main id="top">
+
+  <nav class="svc-switch" aria-label="[[switcher.aria]]">
+    <div class="wrap">
+      <div class="svc-tabs">
+        <a href="[[LANG_PREFIX]]/" class="svc-tab" aria-current="page"><span class="svc-title">[[switcher.safe_title]]</span><span class="svc-sub">[[switcher.safe_sub]]</span></a>
+        <a href="[[LANG_PREFIX]]/encuentra-piso.html" class="svc-tab"><span class="svc-title">[[switcher.find_title]]</span><span class="svc-sub">[[switcher.find_sub]]</span></a>
+      </div>
+    </div>
+  </nav>
 
   <!-- HERO -->
   <section class="hero" style="border-top:none;">
@@ -873,49 +851,6 @@
     </div>
   </section>
 
-  <!-- PILOT: GUIDED SEARCH -->
-  <section id="pilot">
-    <div class="wrap">
-      <div class="pilot-card">
-        <span class="pilot-eyebrow">[[pilot.eyebrow]]</span>
-        <h2>[[pilot.h2]]</h2>
-        <p class="lede">[[pilot.lede]]</p>
-        <div class="pilot-price-row">
-          <span class="pilot-price">[[pilot.price_option_15]]</span>
-          <span class="pilot-price-divider">·</span>
-          <span class="pilot-price pilot-price-alt">[[pilot.price_option_30]]</span>
-        </div>
-        <p class="pilot-renewal">[[pilot.renewal_note]]</p>
-        <div class="pilot-price-row">
-          <span class="pilot-slots">[[pilot.slots_line]]</span>
-        </div>
-        <div class="pilot-steps">
-          <div class="pilot-step">
-            <div class="num">01</div>
-            <h3>[[pilot.step1_title]]</h3>
-            <p>[[pilot.step1_body]]</p>
-          </div>
-          <div class="pilot-step">
-            <div class="num">02</div>
-            <h3>[[pilot.step2_title]]</h3>
-            <p>[[pilot.step2_body]]</p>
-          </div>
-          <div class="pilot-step">
-            <div class="num">03</div>
-            <h3>[[pilot.step3_title]]</h3>
-            <p>[[pilot.step3_body]]</p>
-          </div>
-        </div>
-        <p class="pilot-disclaimer">[[pilot.disclaimer]]</p>
-        <div class="pilot-guarantee">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-          <p>[[pilot.guarantee]]</p>
-        </div>
-        <a href="[[LANG_PREFIX]]/busqueda.html?plan=pilot15" class="btn btn-primary" data-plan="pilot15" data-position="pilot_banner">[[pilot.cta]]</a>
-      </div>
-    </div>
-  </section>
-
   <!-- SCAM CHECK BLOCK -->
   <section id="scam">
     <div class="wrap">
@@ -1018,6 +953,10 @@
         <details>
           <summary aria-expanded="false">[[faq.q6]]<span class="ind"></span></summary>
           <p>[[faq.a6]]</p>
+        </details>
+        <details>
+          <summary aria-expanded="false">[[faq.q8]]<span class="ind"></span></summary>
+          <p>[[faq.a8]]</p>
         </details>
       </div>
     </div>
