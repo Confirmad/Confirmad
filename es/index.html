@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="be9156b">
+<meta name="confirmad-build" content="b1340bf">
 <title>ConfirMad — Comprobamos el piso en Madrid antes de que pagues</title>
 <meta name="description" content="Antes de que pagues nada, una persona independiente comprueba un piso en alquiler en Madrid: estado, luz, ruido, la calle y si el precio es justo. Informe con fotos fechadas. Verificación online en menos de 8 horas hábiles, visitas en 24 h.">
 <link rel="canonical" href="https://confirmad.es/es/">
@@ -35,11 +35,11 @@
   "email": "contacto@confirmad.es",
   "areaServed": { "@type": "City", "name": "Madrid" },
   "address": { "@type": "PostalAddress", "addressLocality": "Madrid", "addressCountry": "ES" },
-  "priceRange": "€19.99–€159",
+  "priceRange": "€19.99–€169",
   "makesOffer": [
     { "@type": "Offer", "price": "21", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Verificación online exprés", "description": "Comprobación en el Registro de la Propiedad frente al anunciante, búsqueda inversa de fotos y comparación de precio, con un veredicto claro. Válido para cualquier piso en España." } },
     { "@type": "Offer", "price": "59.99", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Visita presencial", "description": "Todo lo de la verificación online, más una visita presencial con informe escrito, fotos fechadas y análisis de precio." } },
-    { "@type": "Offer", "price": "159", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Visita + asesoría legal", "description": "Todo lo de la visita presencial, más una revisión del contrato de alquiler y asesoramiento legal de nuestro socio MEDLA." } }
+    { "@type": "Offer", "price": "169", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Visita + asesoría legal", "description": "Todo lo de la visita presencial, más una revisión del contrato de alquiler y asesoramiento legal de nuestro socio MEDLA." } }
   ]
 }
 </script>
@@ -544,6 +544,27 @@
   .scam-side{ text-align:center; }
   .scam-side .btn{ margin-top: 8px; }
 
+  /* ---------- LEGAL HELP BANNER ---------- */
+  .legal-section{ padding: 40px 0; }
+  .legal-card{
+    background: var(--stamp); color:#fff; border-radius: 20px; padding: 26px 22px;
+    display:grid; gap: 22px; box-shadow: 0 24px 44px -30px rgba(22,35,59,0.55);
+  }
+  @media (min-width: 960px){ .legal-card{ grid-template-columns: 1.3fr 1fr; align-items:center; gap: 40px; padding: 40px 44px; } }
+  .legal-eyebrow{
+    display:inline-block; font-family: var(--font-mono); font-size:0.72rem; font-weight:700; letter-spacing:0.06em;
+    text-transform:uppercase; background: rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.3);
+    border-radius:999px; padding:4px 12px; margin-bottom:14px;
+  }
+  .legal-card h2{ color:#fff; font-size: clamp(1.4rem, 3vw, 2rem); line-height:1.2; margin:0 0 10px; }
+  .legal-card p{ color: rgba(255,255,255,0.88); margin:0; }
+  .legal-cta{ background:#fff; color: var(--stamp); width:100%; white-space:normal; text-align:center; min-height:50px; }
+  .legal-cta:hover{ background: var(--paper); color: var(--stamp-dark); }
+  .legal-partner{ display:flex; align-items:center; gap:12px; margin-top:14px; }
+  .legal-logo{ flex:none; background:#fff; border-radius:12px; padding:6px 8px; display:flex; }
+  .legal-logo img{ height:34px; width:auto; }
+  .legal-partner p{ font-size:0.78rem; color: rgba(255,255,255,0.85); line-height:1.4; }
+
   /* ---------- ABOUT / FOUNDER ---------- */
   #about{ background: #E6ECE8; }
   .about-card{
@@ -826,7 +847,7 @@
         </div>
         <div class="price-card">
           <div class="tag">Visita + asesoría legal</div>
-          <div class="amount">159 € <span class="vat-note">IVA incluido</span></div>
+          <div class="amount">169 € <span class="vat-note">IVA incluido</span></div>
           <div class="turnaround">Visita en las 24 h siguientes a que el anunciante confirme la hora</div>
           <ul>
             <li>Todo lo de la visita presencial</li>
@@ -837,7 +858,7 @@
             <img src="/medla-logo.png" alt="MEDLA Asesores" loading="lazy" decoding="async" width="94" height="26">
             <p>El asesoramiento jurídico lo presta MEDLA, socio externo de ConfirMad. ConfirMad recibe una compensación por esta colaboración.</p>
           </div>
-          <a href="/es/solicitar.html?plan=pack" class="btn btn-ghost" data-plan="pack" data-position="pricing_card">Reservar el pack · 159 €</a>
+          <a href="/es/solicitar.html?plan=pack" class="btn btn-ghost" data-plan="pack" data-position="pricing_card">Reservar el pack · 169 €</a>
         </div>
       </div>
       <div class="pricing-extras">
@@ -919,6 +940,26 @@
         <div class="scam-side">
           <img src="/confirmad-simbolo-sello.png" alt="" width="120" height="120" loading="lazy" decoding="async" style="margin:0 auto 18px;">
           <a href="check.html" class="btn btn-primary">Hacer la comprobación gratuita →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEGAL HELP BANNER -->
+  <section id="legal" class="legal-section">
+    <div class="wrap">
+      <div class="legal-card">
+        <div>
+          <span class="legal-eyebrow">Ayuda legal</span>
+          <h2>¿Necesitas ayuda legal? También te ayudamos.</h2>
+          <p>Si el contrato está en español o algo no te queda claro, un abogado de MEDLA, nuestro socio legal, lo revisa y responde a tus dudas antes de que firmes. Va incluido en el pack visita + asesoría legal.</p>
+        </div>
+        <div>
+          <a href="/es/solicitar.html?plan=pack" class="btn legal-cta" data-plan="pack" data-position="legal_banner">Ver el pack visita + asesoría legal · 169 €</a>
+          <div class="legal-partner">
+            <span class="legal-logo"><img src="/medla-logo.png" alt="MEDLA Asesores" width="38" height="34" loading="lazy" decoding="async"></span>
+            <p>El asesoramiento jurídico lo presta MEDLA, socio externo de ConfirMad. ConfirMad recibe una compensación por esta colaboración.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -1086,7 +1127,7 @@
   }
 
   // GA4 event tracking — only fires if gtag is loaded (i.e. cookies accepted)
-  var PLANS = {"online": {"name": "Verificación online exprés", "price": "21 €", "turnaround": "Resultado en menos de 8 horas hábiles", "stripe": "PENDING"}, "visit": {"name": "Visita presencial", "price": "59,99 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "pack": {"name": "Visita + asesoría legal", "price": "159 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": "PENDING"}, "pilot15": {"name": "Búsqueda guiada · cada 15 días", "price": "19,99 €", "turnaround": "Primera llamada en menos de 24 h desde la reserva", "stripe": "PENDING", "renewal": "Se renueva cada 15 días por 19,99 € hasta que canceles."}, "pilot30": {"name": "Búsqueda guiada · mensual", "price": "24,99 €", "turnaround": "Primera llamada en menos de 24 h desde la reserva", "stripe": "PENDING", "renewal": "Se renueva cada mes por 24,99 € hasta que canceles."}};
+  var PLANS = {"online": {"name": "Verificación online exprés", "price": "21 €", "turnaround": "Resultado en menos de 8 horas hábiles", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visita presencial", "price": "59,99 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "pack": {"name": "Visita + asesoría legal", "price": "169 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "pilot15": {"name": "Búsqueda guiada · cada 15 días", "price": "19,99 €", "turnaround": "Primera llamada en menos de 24 h desde la reserva", "stripe": "https://buy.stripe.com/4gM00dgko8AN5B70BcaZi0b", "renewal": "Se renueva cada 15 días por 19,99 € hasta que canceles."}, "pilot30": {"name": "Búsqueda guiada · mensual", "price": "24,99 €", "turnaround": "Primera llamada en menos de 24 h desde la reserva", "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a", "renewal": "Se renueva cada mes por 24,99 € hasta que canceles."}};
   function cmTrack(name, params){
     if (typeof window.gtag === 'function'){
       window.gtag('event', name, params || {});

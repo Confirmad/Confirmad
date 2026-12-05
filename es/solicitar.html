@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="be9156b">
+<meta name="confirmad-build" content="b1340bf">
 <title>Reservar una comprobación · ConfirMad</title>
 <meta name="description" content="Reserva una comprobación independiente de un piso en alquiler en Madrid. Rellena los datos del anuncio, acepta las condiciones y paga de forma segura — empezamos en cuanto llegan el pago y los datos.">
 <meta name="robots" content="noindex, follow">
@@ -36,11 +36,11 @@
   "email": "contacto@confirmad.es",
   "areaServed": { "@type": "City", "name": "Madrid" },
   "address": { "@type": "PostalAddress", "addressLocality": "Madrid", "addressCountry": "ES" },
-  "priceRange": "€19.99–€159",
+  "priceRange": "€19.99–€169",
   "makesOffer": [
     { "@type": "Offer", "price": "21", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Verificación online exprés", "description": "Comprobación en el Registro de la Propiedad frente al anunciante, búsqueda inversa de fotos y comparación de precio, con un veredicto claro. Válido para cualquier piso en España." } },
     { "@type": "Offer", "price": "59.99", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Visita presencial", "description": "Todo lo de la verificación online, más una visita presencial con informe escrito, fotos fechadas y análisis de precio." } },
-    { "@type": "Offer", "price": "159", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Visita + asesoría legal", "description": "Todo lo de la visita presencial, más una revisión del contrato de alquiler y asesoramiento legal de nuestro socio MEDLA." } }
+    { "@type": "Offer", "price": "169", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Visita + asesoría legal", "description": "Todo lo de la visita presencial, más una revisión del contrato de alquiler y asesoramiento legal de nuestro socio MEDLA." } }
   ]
 }
 </script>
@@ -306,7 +306,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 <script>
-  var PLANS = {"online": {"name": "Verificación online exprés", "price": "21 €", "turnaround": "Resultado en menos de 8 horas hábiles", "stripe": "PENDING"}, "visit": {"name": "Visita presencial", "price": "59,99 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "pack": {"name": "Visita + asesoría legal", "price": "159 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": "PENDING"}, "pilot15": {"name": "Búsqueda guiada · cada 15 días", "price": "19,99 €", "turnaround": "Primera llamada en menos de 24 h desde la reserva", "stripe": "PENDING", "renewal": "Se renueva cada 15 días por 19,99 € hasta que canceles."}, "pilot30": {"name": "Búsqueda guiada · mensual", "price": "24,99 €", "turnaround": "Primera llamada en menos de 24 h desde la reserva", "stripe": "PENDING", "renewal": "Se renueva cada mes por 24,99 € hasta que canceles."}};
+  var PLANS = {"online": {"name": "Verificación online exprés", "price": "21 €", "turnaround": "Resultado en menos de 8 horas hábiles", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visita presencial", "price": "59,99 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "pack": {"name": "Visita + asesoría legal", "price": "169 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "pilot15": {"name": "Búsqueda guiada · cada 15 días", "price": "19,99 €", "turnaround": "Primera llamada en menos de 24 h desde la reserva", "stripe": "https://buy.stripe.com/4gM00dgko8AN5B70BcaZi0b", "renewal": "Se renueva cada 15 días por 19,99 € hasta que canceles."}, "pilot30": {"name": "Búsqueda guiada · mensual", "price": "24,99 €", "turnaround": "Primera llamada en menos de 24 h desde la reserva", "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a", "renewal": "Se renueva cada mes por 24,99 € hasta que canceles."}};
   var REQ = {"submitting_button": "Te llevamos al pago…", "submit_button": "Continuar al pago (pedido con obligación de pago) →", "error_prefix": "Algo ha fallado al enviar tus datos", "error_fallback": "Inténtalo de nuevo, o escríbenos directamente a contacto@confirmad.es.", "reference_label": "Tu referencia", "pending_whatsapp_text": "Hola, acabo de enviar una solicitud (ref. {reference}) para {plan}. ¿Podéis enviarme el enlace de pago?"};
   var STRIPE_LOCALE = "es";
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="be9156b">
+<meta name="confirmad-build" content="b1340bf">
 <title>ConfirMad — We check the Madrid flat before you pay</title>
 <meta name="description" content="Before you pay anything, an independent person checks a Madrid rental flat: condition, light, noise, the street and a fair price. Report with dated photos. Online check in under 8 business hours, visits within 24 h.">
 <link rel="canonical" href="https://confirmad.es/">
@@ -35,11 +35,11 @@
   "email": "contacto@confirmad.es",
   "areaServed": { "@type": "City", "name": "Madrid" },
   "address": { "@type": "PostalAddress", "addressLocality": "Madrid", "addressCountry": "ES" },
-  "priceRange": "€19.99–€159",
+  "priceRange": "€19.99–€169",
   "makesOffer": [
     { "@type": "Offer", "price": "21", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Express online check", "description": "Land Registry check against the advertiser, reverse photo search, and a price comparison, with a clear verdict. Valid for any flat in Spain." } },
     { "@type": "Offer", "price": "59.99", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "In-person visit", "description": "Everything in the online check, plus an in-person visit with a written report, dated photos and a price check." } },
-    { "@type": "Offer", "price": "159", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Visit + legal review", "description": "Everything in the in-person visit, plus a rental contract review and legal advice from our partner MEDLA." } }
+    { "@type": "Offer", "price": "169", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Visit + legal review", "description": "Everything in the in-person visit, plus a rental contract review and legal advice from our partner MEDLA." } }
   ]
 }
 </script>
@@ -544,6 +544,27 @@
   .scam-side{ text-align:center; }
   .scam-side .btn{ margin-top: 8px; }
 
+  /* ---------- LEGAL HELP BANNER ---------- */
+  .legal-section{ padding: 40px 0; }
+  .legal-card{
+    background: var(--stamp); color:#fff; border-radius: 20px; padding: 26px 22px;
+    display:grid; gap: 22px; box-shadow: 0 24px 44px -30px rgba(22,35,59,0.55);
+  }
+  @media (min-width: 960px){ .legal-card{ grid-template-columns: 1.3fr 1fr; align-items:center; gap: 40px; padding: 40px 44px; } }
+  .legal-eyebrow{
+    display:inline-block; font-family: var(--font-mono); font-size:0.72rem; font-weight:700; letter-spacing:0.06em;
+    text-transform:uppercase; background: rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.3);
+    border-radius:999px; padding:4px 12px; margin-bottom:14px;
+  }
+  .legal-card h2{ color:#fff; font-size: clamp(1.4rem, 3vw, 2rem); line-height:1.2; margin:0 0 10px; }
+  .legal-card p{ color: rgba(255,255,255,0.88); margin:0; }
+  .legal-cta{ background:#fff; color: var(--stamp); width:100%; white-space:normal; text-align:center; min-height:50px; }
+  .legal-cta:hover{ background: var(--paper); color: var(--stamp-dark); }
+  .legal-partner{ display:flex; align-items:center; gap:12px; margin-top:14px; }
+  .legal-logo{ flex:none; background:#fff; border-radius:12px; padding:6px 8px; display:flex; }
+  .legal-logo img{ height:34px; width:auto; }
+  .legal-partner p{ font-size:0.78rem; color: rgba(255,255,255,0.85); line-height:1.4; }
+
   /* ---------- ABOUT / FOUNDER ---------- */
   #about{ background: #E6ECE8; }
   .about-card{
@@ -826,7 +847,7 @@
         </div>
         <div class="price-card">
           <div class="tag">Visit + legal review</div>
-          <div class="amount">€159 <span class="vat-note">VAT included</span></div>
+          <div class="amount">€169 <span class="vat-note">VAT included</span></div>
           <div class="turnaround">Visit within 24 h of the landlord confirming a time</div>
           <ul>
             <li>Everything in the in-person visit</li>
@@ -837,7 +858,7 @@
             <img src="/medla-logo.png" alt="MEDLA Asesores" loading="lazy" decoding="async" width="94" height="26">
             <p>Legal advice is provided by MEDLA, an external partner of ConfirMad. ConfirMad receives compensation for this partnership.</p>
           </div>
-          <a href="/solicitar.html?plan=pack" class="btn btn-ghost" data-plan="pack" data-position="pricing_card">Book the pack · €159</a>
+          <a href="/solicitar.html?plan=pack" class="btn btn-ghost" data-plan="pack" data-position="pricing_card">Book the pack · €169</a>
         </div>
       </div>
       <div class="pricing-extras">
@@ -919,6 +940,26 @@
         <div class="scam-side">
           <img src="/confirmad-simbolo-sello.png" alt="" width="120" height="120" loading="lazy" decoding="async" style="margin:0 auto 18px;">
           <a href="check.html" class="btn btn-primary">Run the free check →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEGAL HELP BANNER -->
+  <section id="legal" class="legal-section">
+    <div class="wrap">
+      <div class="legal-card">
+        <div>
+          <span class="legal-eyebrow">Legal help</span>
+          <h2>Need legal help? We've got that covered too.</h2>
+          <p>If the contract is in Spanish or something isn't clear, a lawyer from MEDLA, our legal partner, reviews it and answers your questions before you sign. It's included in the visit + legal review pack.</p>
+        </div>
+        <div>
+          <a href="/solicitar.html?plan=pack" class="btn legal-cta" data-plan="pack" data-position="legal_banner">See the visit + legal review pack · €169</a>
+          <div class="legal-partner">
+            <span class="legal-logo"><img src="/medla-logo.png" alt="MEDLA Asesores" width="38" height="34" loading="lazy" decoding="async"></span>
+            <p>Legal advice is provided by MEDLA, an external partner of ConfirMad. ConfirMad receives compensation for this partnership.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -1086,7 +1127,7 @@
   }
 
   // GA4 event tracking — only fires if gtag is loaded (i.e. cookies accepted)
-  var PLANS = {"online": {"name": "Express online check", "price": "€21", "turnaround": "Result in under 8 business hours", "stripe": "PENDING"}, "visit": {"name": "In-person visit", "price": "€59.99", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "pack": {"name": "Visit + legal review", "price": "€159", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "PENDING"}, "pilot15": {"name": "Guided search · every 15 days", "price": "€19.99", "turnaround": "First call within 24 h of booking", "stripe": "PENDING", "renewal": "Renews every 15 days at €19.99 until you cancel."}, "pilot30": {"name": "Guided search · monthly", "price": "€24.99", "turnaround": "First call within 24 h of booking", "stripe": "PENDING", "renewal": "Renews every month at €24.99 until you cancel."}};
+  var PLANS = {"online": {"name": "Express online check", "price": "€21", "turnaround": "Result in under 8 business hours", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "In-person visit", "price": "€59.99", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "pack": {"name": "Visit + legal review", "price": "€169", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "pilot15": {"name": "Guided search · every 15 days", "price": "€19.99", "turnaround": "First call within 24 h of booking", "stripe": "https://buy.stripe.com/4gM00dgko8AN5B70BcaZi0b", "renewal": "Renews every 15 days at €19.99 until you cancel."}, "pilot30": {"name": "Guided search · monthly", "price": "€24.99", "turnaround": "First call within 24 h of booking", "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a", "renewal": "Renews every month at €24.99 until you cancel."}};
   function cmTrack(name, params){
     if (typeof window.gtag === 'function'){
       window.gtag('event', name, params || {});

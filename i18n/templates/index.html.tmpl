@@ -31,11 +31,11 @@
   "email": "contacto@confirmad.es",
   "areaServed": { "@type": "City", "name": "Madrid" },
   "address": { "@type": "PostalAddress", "addressLocality": "Madrid", "addressCountry": "ES" },
-  "priceRange": "€19.99–€159",
+  "priceRange": "€19.99–€169",
   "makesOffer": [
     { "@type": "Offer", "price": "21", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "[[plans.online.name]]", "description": "[[meta.jsonld_offer_online]]" } },
     { "@type": "Offer", "price": "59.99", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "[[plans.visit.name]]", "description": "[[meta.jsonld_offer_visit]]" } },
-    { "@type": "Offer", "price": "159", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "[[plans.pack.name]]", "description": "[[meta.jsonld_offer_pack]]" } }
+    { "@type": "Offer", "price": "169", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "[[plans.pack.name]]", "description": "[[meta.jsonld_offer_pack]]" } }
   ]
 }
 </script>
@@ -540,6 +540,27 @@
   .scam-side{ text-align:center; }
   .scam-side .btn{ margin-top: 8px; }
 
+  /* ---------- LEGAL HELP BANNER ---------- */
+  .legal-section{ padding: 40px 0; }
+  .legal-card{
+    background: var(--stamp); color:#fff; border-radius: 20px; padding: 26px 22px;
+    display:grid; gap: 22px; box-shadow: 0 24px 44px -30px rgba(22,35,59,0.55);
+  }
+  @media (min-width: 960px){ .legal-card{ grid-template-columns: 1.3fr 1fr; align-items:center; gap: 40px; padding: 40px 44px; } }
+  .legal-eyebrow{
+    display:inline-block; font-family: var(--font-mono); font-size:0.72rem; font-weight:700; letter-spacing:0.06em;
+    text-transform:uppercase; background: rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.3);
+    border-radius:999px; padding:4px 12px; margin-bottom:14px;
+  }
+  .legal-card h2{ color:#fff; font-size: clamp(1.4rem, 3vw, 2rem); line-height:1.2; margin:0 0 10px; }
+  .legal-card p{ color: rgba(255,255,255,0.88); margin:0; }
+  .legal-cta{ background:#fff; color: var(--stamp); width:100%; white-space:normal; text-align:center; min-height:50px; }
+  .legal-cta:hover{ background: var(--paper); color: var(--stamp-dark); }
+  .legal-partner{ display:flex; align-items:center; gap:12px; margin-top:14px; }
+  .legal-logo{ flex:none; background:#fff; border-radius:12px; padding:6px 8px; display:flex; }
+  .legal-logo img{ height:34px; width:auto; }
+  .legal-partner p{ font-size:0.78rem; color: rgba(255,255,255,0.85); line-height:1.4; }
+
   /* ---------- ABOUT / FOUNDER ---------- */
   #about{ background: #E6ECE8; }
   .about-card{
@@ -915,6 +936,26 @@
         <div class="scam-side">
           <img src="/confirmad-simbolo-sello.png" alt="" width="120" height="120" loading="lazy" decoding="async" style="margin:0 auto 18px;">
           <a href="check.html" class="btn btn-primary">[[scam_block.cta]] →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEGAL HELP BANNER -->
+  <section id="legal" class="legal-section">
+    <div class="wrap">
+      <div class="legal-card">
+        <div>
+          <span class="legal-eyebrow">[[legal_banner.eyebrow]]</span>
+          <h2>[[legal_banner.h2]]</h2>
+          <p>[[legal_banner.body]]</p>
+        </div>
+        <div>
+          <a href="[[LANG_PREFIX]]/solicitar.html?plan=pack" class="btn legal-cta" data-plan="pack" data-position="legal_banner">[[legal_banner.cta]]</a>
+          <div class="legal-partner">
+            <span class="legal-logo"><img src="/medla-logo.png" alt="MEDLA Asesores" width="38" height="34" loading="lazy" decoding="async"></span>
+            <p>[[pricing.pack_disclosure]]</p>
+          </div>
         </div>
       </div>
     </div>

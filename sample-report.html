@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="confirmad-build" content="be9156b">
+<meta name="confirmad-build" content="b1340bf">
 <title>Sample report · ConfirMad</title>
 <meta name="description" content="See exactly what a ConfirMad verification report looks like before you book a check on a Madrid rental listing.">
 <link rel="canonical" href="https://confirmad.es/sample-report.html">
@@ -30,11 +30,11 @@
   "email": "contacto@confirmad.es",
   "areaServed": { "@type": "City", "name": "Madrid" },
   "address": { "@type": "PostalAddress", "addressLocality": "Madrid", "addressCountry": "ES" },
-  "priceRange": "€21–€159",
+  "priceRange": "€21–€169",
   "makesOffer": [
     { "@type": "Offer", "price": "21", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Express online check", "description": "Land Registry check against the advertiser, reverse photo search, and a price comparison, with a clear verdict." } },
     { "@type": "Offer", "price": "59.99", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "In-person visit", "description": "An in-person visit to the listing with a written report, dated photos and a price check." } },
-    { "@type": "Offer", "price": "159", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Visit + legal review", "description": "Everything in the in-person visit, plus a rental contract review by our legal partner MEDLA." } }
+    { "@type": "Offer", "price": "169", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Visit + legal review", "description": "Everything in the in-person visit, plus a rental contract review by our legal partner MEDLA." } }
   ]
 }
 </script>
@@ -705,7 +705,7 @@ footer.site a:hover{ text-decoration:underline; }
   document.querySelectorAll('[data-plan]').forEach(function(el){
     el.addEventListener('click', function(){
       var planKey = el.getAttribute('data-plan');
-      var planValues = { online: 21, visit: 59.99, pack: 159, pilot15: 19.99, pilot30: 24.99 };
+      var planValues = { online: 21, visit: 59.99, pack: 169, pilot15: 19.99, pilot30: 24.99 };
       var value = planValues[planKey] != null ? planValues[planKey] : 21;
       cmTrack('begin_checkout', {
         plan: planKey, position: el.getAttribute('data-position') || '',

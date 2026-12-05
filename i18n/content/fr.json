@@ -18,7 +18,7 @@
       "name": "Vérification en ligne express",
       "price": "21 €",
       "turnaround": "Résultat en moins de 8 heures ouvrées",
-      "stripe": "PENDING"
+      "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"
     },
     "visit": {
       "name": "Visite sur place",
@@ -28,22 +28,22 @@
     },
     "pack": {
       "name": "Visite + conseil juridique",
-      "price": "159 €",
+      "price": "169 €",
       "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire",
-      "stripe": "PENDING"
+      "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"
     },
     "pilot15": {
       "name": "Recherche guidée · tous les 15 jours",
       "price": "19,99 €",
       "turnaround": "Premier appel sous 24 h après la réservation",
-      "stripe": "PENDING",
+      "stripe": "https://buy.stripe.com/4gM00dgko8AN5B70BcaZi0b",
       "renewal": "Se renouvelle tous les 15 jours à 19,99 € jusqu'à résiliation."
     },
     "pilot30": {
       "name": "Recherche guidée · mensuelle",
       "price": "24,99 €",
       "turnaround": "Premier appel sous 24 h après la réservation",
-      "stripe": "PENDING",
+      "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a",
       "renewal": "Se renouvelle chaque mois à 24,99 € jusqu'à résiliation."
     }
   },
@@ -143,13 +143,13 @@
     "visit_addon_label": "Option supplémentaire",
     "visit_addon_nota": "+ Extrait du registre foncier (nota simple) · +9,99 €",
     "pack_tag": "Visite + conseil juridique",
-    "pack_amount": "159 €",
+    "pack_amount": "169 €",
     "pack_turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire",
     "pack_li1": "Tout ce qui est inclus dans la visite sur place",
     "pack_li2": "Votre bail examiné par un avocat de MEDLA, notre partenaire juridique",
     "pack_li3": "Une réponse directe à vos questions avant de signer",
     "pack_disclosure": "Le conseil juridique est fourni par MEDLA, partenaire externe de ConfirMad. ConfirMad reçoit une compensation pour ce partenariat.",
-    "pack_cta": "Réserver le pack · 159 €",
+    "pack_cta": "Réserver le pack · 169 €",
     "custom_pack_line": "Vous voulez vérifier plusieurs logements ? Écrivez-nous et nous vous préparons un pack sur mesure — moins cher que de réserver les visites séparément.",
     "custom_pack_cta": "Demander un pack sur mesure"
   },
@@ -404,5 +404,11 @@
     "point4": "Signale une annonce partagée en dehors d'une plateforme de location vérifiée",
     "disclaimer": "C'est une première vérification automatique, elle ne détecte pas toutes les arnaques.",
     "cta": "Faire la vérification gratuite"
+  },
+  "legal_banner": {
+    "eyebrow": "Aide juridique",
+    "h2": "Besoin d'aide juridique ? On s'en occupe aussi.",
+    "body": "Si le bail est en espagnol ou si quelque chose n'est pas clair, un avocat de MEDLA, notre partenaire juridique, l'examine et répond à vos questions avant que vous signiez. C'est inclus dans le pack visite + conseil juridique.",
+    "cta": "Voir le pack visite + conseil juridique · 169 €"
   }
 }

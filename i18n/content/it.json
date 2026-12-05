@@ -18,7 +18,7 @@
       "name": "Verifica online express",
       "price": "21 €",
       "turnaround": "Risultato in meno di 8 ore lavorative",
-      "stripe": "PENDING"
+      "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"
     },
     "visit": {
       "name": "Visita di persona",
@@ -28,22 +28,22 @@
     },
     "pack": {
       "name": "Visita + consulenza legale",
-      "price": "159 €",
+      "price": "169 €",
       "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa",
-      "stripe": "PENDING"
+      "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"
     },
     "pilot15": {
       "name": "Ricerca guidata · ogni 15 giorni",
       "price": "19,99 €",
       "turnaround": "Prima chiamata entro 24 h dalla prenotazione",
-      "stripe": "PENDING",
+      "stripe": "https://buy.stripe.com/4gM00dgko8AN5B70BcaZi0b",
       "renewal": "Si rinnova ogni 15 giorni a 19,99 € finché non disdici."
     },
     "pilot30": {
       "name": "Ricerca guidata · mensile",
       "price": "24,99 €",
       "turnaround": "Prima chiamata entro 24 h dalla prenotazione",
-      "stripe": "PENDING",
+      "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a",
       "renewal": "Si rinnova ogni mese a 24,99 € finché non disdici."
     }
   },
@@ -143,13 +143,13 @@
     "visit_addon_label": "Extra facoltativo",
     "visit_addon_nota": "+ Visura catastale (nota simple) · +9,99 €",
     "pack_tag": "Visita + consulenza legale",
-    "pack_amount": "159 €",
+    "pack_amount": "169 €",
     "pack_turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa",
     "pack_li1": "Tutto quello della visita di persona",
     "pack_li2": "Il tuo contratto d'affitto esaminato da un avvocato di MEDLA, il nostro partner legale",
     "pack_li3": "Una risposta diretta ai tuoi dubbi prima di firmare",
     "pack_disclosure": "La consulenza legale è fornita da MEDLA, partner esterno di ConfirMad. ConfirMad riceve un compenso per questa collaborazione.",
-    "pack_cta": "Prenota il pacchetto · 159 €",
+    "pack_cta": "Prenota il pacchetto · 169 €",
     "custom_pack_line": "Vuoi controllare più appartamenti? Scrivici e ti prepariamo un pacchetto su misura — più conveniente che prenotare le visite separatamente.",
     "custom_pack_cta": "Chiedi un pacchetto su misura"
   },
@@ -404,5 +404,11 @@
     "point4": "Segnala un annuncio condiviso fuori da una piattaforma di affitti verificata",
     "disclaimer": "È un primo controllo automatico e non rileva tutte le truffe.",
     "cta": "Fai la verifica gratuita"
+  },
+  "legal_banner": {
+    "eyebrow": "Assistenza legale",
+    "h2": "Ti serve aiuto legale? Ci pensiamo anche a questo.",
+    "body": "Se il contratto è in spagnolo o qualcosa non ti è chiaro, un avvocato di MEDLA, il nostro partner legale, lo esamina e risponde ai tuoi dubbi prima che tu firmi. È incluso nel pacchetto visita + consulenza legale.",
+    "cta": "Vedi il pacchetto visita + consulenza legale · 169 €"
   }
 }

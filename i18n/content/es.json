@@ -18,7 +18,7 @@
       "name": "Verificación online exprés",
       "price": "21 €",
       "turnaround": "Resultado en menos de 8 horas hábiles",
-      "stripe": "PENDING"
+      "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"
     },
     "visit": {
       "name": "Visita presencial",
@@ -28,22 +28,22 @@
     },
     "pack": {
       "name": "Visita + asesoría legal",
-      "price": "159 €",
+      "price": "169 €",
       "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora",
-      "stripe": "PENDING"
+      "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"
     },
     "pilot15": {
       "name": "Búsqueda guiada · cada 15 días",
       "price": "19,99 €",
       "turnaround": "Primera llamada en menos de 24 h desde la reserva",
-      "stripe": "PENDING",
+      "stripe": "https://buy.stripe.com/4gM00dgko8AN5B70BcaZi0b",
       "renewal": "Se renueva cada 15 días por 19,99 € hasta que canceles."
     },
     "pilot30": {
       "name": "Búsqueda guiada · mensual",
       "price": "24,99 €",
       "turnaround": "Primera llamada en menos de 24 h desde la reserva",
-      "stripe": "PENDING",
+      "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a",
       "renewal": "Se renueva cada mes por 24,99 € hasta que canceles."
     }
   },
@@ -143,13 +143,13 @@
     "visit_addon_label": "Extra opcional",
     "visit_addon_nota": "+ Nota simple del Registro · +9,99 €",
     "pack_tag": "Visita + asesoría legal",
-    "pack_amount": "159 €",
+    "pack_amount": "169 €",
     "pack_turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora",
     "pack_li1": "Todo lo de la visita presencial",
     "pack_li2": "Revisión de tu contrato de alquiler por un abogado de MEDLA, nuestro socio legal",
     "pack_li3": "Respuesta directa a tus dudas antes de firmar",
     "pack_disclosure": "El asesoramiento jurídico lo presta MEDLA, socio externo de ConfirMad. ConfirMad recibe una compensación por esta colaboración.",
-    "pack_cta": "Reservar el pack · 159 €",
+    "pack_cta": "Reservar el pack · 169 €",
     "custom_pack_line": "¿Quieres comprobar varios pisos? Escríbenos y te preparamos un pack a medida — más barato que reservar las visitas por separado.",
     "custom_pack_cta": "Pregunta por un pack a medida"
   },
@@ -404,5 +404,11 @@
     "point4": "Avisa si el anuncio está fuera de un portal de alquiler verificado",
     "disclaimer": "Es una primera revisión automática y no detecta todas las estafas.",
     "cta": "Hacer la comprobación gratuita"
+  },
+  "legal_banner": {
+    "eyebrow": "Ayuda legal",
+    "h2": "¿Necesitas ayuda legal? También te ayudamos.",
+    "body": "Si el contrato está en español o algo no te queda claro, un abogado de MEDLA, nuestro socio legal, lo revisa y responde a tus dudas antes de que firmes. Va incluido en el pack visita + asesoría legal.",
+    "cta": "Ver el pack visita + asesoría legal · 169 €"
   }
 }

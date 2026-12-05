@@ -18,7 +18,7 @@
       "name": "Express online check",
       "price": "€21",
       "turnaround": "Result in under 8 business hours",
-      "stripe": "PENDING"
+      "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"
     },
     "visit": {
       "name": "In-person visit",
@@ -28,22 +28,22 @@
     },
     "pack": {
       "name": "Visit + legal review",
-      "price": "€159",
+      "price": "€169",
       "turnaround": "Visit within 24 h of the landlord confirming a time",
-      "stripe": "PENDING"
+      "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"
     },
     "pilot15": {
       "name": "Guided search · every 15 days",
       "price": "€19.99",
       "turnaround": "First call within 24 h of booking",
-      "stripe": "PENDING",
+      "stripe": "https://buy.stripe.com/4gM00dgko8AN5B70BcaZi0b",
       "renewal": "Renews every 15 days at €19.99 until you cancel."
     },
     "pilot30": {
       "name": "Guided search · monthly",
       "price": "€24.99",
       "turnaround": "First call within 24 h of booking",
-      "stripe": "PENDING",
+      "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a",
       "renewal": "Renews every month at €24.99 until you cancel."
     }
   },
@@ -143,13 +143,13 @@
     "visit_addon_label": "Optional add-on",
     "visit_addon_nota": "+ Land Registry extract (nota simple) · +€9.99",
     "pack_tag": "Visit + legal review",
-    "pack_amount": "€159",
+    "pack_amount": "€169",
     "pack_turnaround": "Visit within 24 h of the landlord confirming a time",
     "pack_li1": "Everything in the in-person visit",
     "pack_li2": "Your rental contract reviewed by a lawyer at MEDLA, our legal partner",
     "pack_li3": "A direct answer to your questions before you sign",
     "pack_disclosure": "Legal advice is provided by MEDLA, an external partner of ConfirMad. ConfirMad receives compensation for this partnership.",
-    "pack_cta": "Book the pack · €159",
+    "pack_cta": "Book the pack · €169",
     "custom_pack_line": "Want to check several flats? Write to us and we'll put together a custom pack — cheaper than booking the visits one by one.",
     "custom_pack_cta": "Ask about a custom pack"
   },
@@ -404,5 +404,11 @@
     "point4": "Flags a listing shared outside a verified rental platform",
     "disclaimer": "This is a first automatic screening and it doesn't catch every scam.",
     "cta": "Run the free check"
+  },
+  "legal_banner": {
+    "eyebrow": "Legal help",
+    "h2": "Need legal help? We've got that covered too.",
+    "body": "If the contract is in Spanish or something isn't clear, a lawyer from MEDLA, our legal partner, reviews it and answers your questions before you sign. It's included in the visit + legal review pack.",
+    "cta": "See the visit + legal review pack · €169"
   }
 }
