@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="d2c6720">
+<meta name="confirmad-build" content="be9156b">
 <title>Détecteur gratuit de signaux d'alerte · ConfirMad</title>
 <meta name="description" content="Indiquez les détails d'une annonce de location à Madrid et obtenez instantanément une vérification gratuite des signaux d'alerte les plus courants : prix irréaliste, paiement avant la visite, pas d'appel vidéo, et plus.">
 <link rel="canonical" href="https://confirmad.es/fr/check.html">
@@ -752,7 +752,7 @@ footer .lang-switch a.lang-current{ color:#fff; }
   })();
 
   // GA4 event tracking — only fires if gtag is loaded (i.e. cookies accepted)
-  var PLANS = {"online": {"name": "Vérification en ligne express", "price": "21 €", "turnaround": "Résultat en moins de 8 heures ouvrées", "stripe": "PENDING"}, "visit": {"name": "Visite sur place", "price": "59,99 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "pack": {"name": "Visite + conseil juridique", "price": "159 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "PENDING"}, "pilot15": {"name": "Recherche guidée (15 jours)", "price": "19,99 €", "turnaround": "Premier appel sous 24 h après la réservation", "stripe": "PENDING"}, "pilot30": {"name": "Recherche guidée (1 mois)", "price": "24,99 €", "turnaround": "Premier appel sous 24 h après la réservation", "stripe": "PENDING"}};
+  var PLANS = {"online": {"name": "Vérification en ligne express", "price": "21 €", "turnaround": "Résultat en moins de 8 heures ouvrées", "stripe": "PENDING"}, "visit": {"name": "Visite sur place", "price": "59,99 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "pack": {"name": "Visite + conseil juridique", "price": "159 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "PENDING"}, "pilot15": {"name": "Recherche guidée · tous les 15 jours", "price": "19,99 €", "turnaround": "Premier appel sous 24 h après la réservation", "stripe": "PENDING", "renewal": "Se renouvelle tous les 15 jours à 19,99 € jusqu'à résiliation."}, "pilot30": {"name": "Recherche guidée · mensuelle", "price": "24,99 €", "turnaround": "Premier appel sous 24 h après la réservation", "stripe": "PENDING", "renewal": "Se renouvelle chaque mois à 24,99 € jusqu'à résiliation."}};
   function cmTrack(name, params){
     if (typeof window.gtag === 'function'){
       window.gtag('event', name, params || {});

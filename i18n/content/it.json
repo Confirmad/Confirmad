@@ -33,16 +33,18 @@
       "stripe": "PENDING"
     },
     "pilot15": {
-      "name": "Ricerca guidata (15 giorni)",
+      "name": "Ricerca guidata · ogni 15 giorni",
       "price": "19,99 €",
       "turnaround": "Prima chiamata entro 24 h dalla prenotazione",
-      "stripe": "PENDING"
+      "stripe": "PENDING",
+      "renewal": "Si rinnova ogni 15 giorni a 19,99 € finché non disdici."
     },
     "pilot30": {
-      "name": "Ricerca guidata (1 mese)",
+      "name": "Ricerca guidata · mensile",
       "price": "24,99 €",
       "turnaround": "Prima chiamata entro 24 h dalla prenotazione",
-      "stripe": "PENDING"
+      "stripe": "PENDING",
+      "renewal": "Si rinnova ogni mese a 24,99 € finché non disdici."
     }
   },
   "nav": {
@@ -175,7 +177,7 @@
     "q6": "Possono pagare i miei genitori?",
     "a6": "Sì — usa i pulsanti per condividere nella sezione prezzi per mandargli il link, oppure possono prenotare direttamente con i tuoi dati.",
     "q7": "Cos'è la ricerca guidata?",
-    "a7": "Hai una chiamata iniziale di 30 minuti con il nostro team e, poi, ti inviamo ogni giorno annunci nuovi già filtrati — 19,99 € per 15 giorni, oppure 24,99 € per un mese intero. Non è di per sé un rilevatore di truffe — se vuoi essere sicuro su un annuncio specifico, la visita di persona ha uno sconto del 20%.",
+    "a7": "Hai una chiamata iniziale di 30 minuti con il nostro team e, poi, ti inviamo ogni giorno annunci nuovi già filtrati finché non trovi casa. È un abbonamento che si rinnova da solo — 19,99 € ogni 15 giorni o 24,99 € al mese — e puoi disdirlo quando vuoi, senza vincoli. Non è di per sé un rilevatore di truffe — se vuoi essere sicuro su un annuncio specifico, la visita di persona ha uno sconto del 20%.",
     "q8": "Chi è MEDLA?",
     "a8": "MEDLA Asesores è uno studio legale indipendente con cui collaboriamo per il pacchetto visita + consulenza legale. ConfirMad non è uno studio legale e riceve un compenso per questa collaborazione."
   },
@@ -355,7 +357,7 @@
   "pilot": {
     "eyebrow": "Novità · posti limitati",
     "h2": "Più opzioni, decisioni migliori.",
-    "lede": "Basta aggiornare dieci schede al giorno. Raccontaci una volta cosa cerchi e ti portiamo l'appartamento — per 15 giorni o un mese intero, a tua scelta.",
+    "lede": "Basta aggiornare dieci schede al giorno. Raccontaci una volta cosa cerchi e ti portiamo l'appartamento finché non lo trovi.",
     "slots_line": "Accettiamo solo poche persone ogni trimestre — restano 4 posti questo trimestre.",
     "step1_title": "Una chiamata iniziale di 30 minuti",
     "step1_body": "Qualcuno del nostro team parla con te di cosa cerchi: zona, budget, data d'ingresso, tipo di alloggio. Niente copione, solo una conversazione vera.",
@@ -364,7 +366,7 @@
     "step3_title": "Decidi tu, noi filtriamo",
     "step3_body": "Ti inviamo sempre il link all'annuncio originale — non lo ripubblichiamo né lo copiamo mai. Usiamo strumenti di intelligenza artificiale per scandagliare il mercato più in fretta, ma ogni proposta viene filtrata da una persona prima di arrivare a te.",
     "disclaimer": "Questo servizio non sostituisce una verifica sul posto — è un filtro a occhio umano, non un rilevatore di truffe. Se vuoi essere sicuro su un annuncio specifico, ti offriamo uno sconto del 20% su una visita di persona.",
-    "guarantee": "Non ti convince nei primi 7 giorni? Ti rimborsiamo per intero, senza fare domande (una garanzia a persona). Inoltre mantieni il tuo diritto legale di recesso di 14 giorni.",
+    "guarantee": "Non ti convince nei primi 7 giorni? Ti rimborsiamo per intero il primo pagamento, senza fare domande (una garanzia a persona). Inoltre mantieni il tuo diritto legale di recesso di 14 giorni.",
     "cta": "Prenota il mio posto",
     "form_title": "Prenota il tuo posto",
     "name_label": "Il tuo nome",
@@ -382,14 +384,16 @@
     "type_apartment": "Appartamento intero",
     "type_other": "Altro / non ancora deciso",
     "meta_title": "Prenota il tuo posto · Ricerca guidata · ConfirMad",
-    "meta_description": "Prenota il tuo posto nella ricerca guidata di ConfirMad a Madrid. A partire da 19,99 €: chiamata di 30 minuti, annunci selezionati ogni giorno e una persona che filtra ogni opzione.",
-    "form_lede": "Completa questo modulo e passerai direttamente al pagamento sicuro della tua prenotazione. Ti chiamiamo entro 24 ore per iniziare la tua ricerca.",
+    "meta_description": "Prenota il tuo posto nella ricerca guidata di ConfirMad a Madrid. Da 19,99 € ogni 15 giorni, senza vincoli: chiamata di 30 minuti, annunci selezionati ogni giorno e una persona che filtra ogni opzione.",
+    "form_lede": "Completa questo modulo e passerai direttamente al pagamento sicuro del tuo abbonamento. Ti chiamiamo entro 24 ore per iniziare la tua ricerca.",
     "name_placeholder": "Giulia Rossi",
-    "price_option_15": "19,99 € / 15 giorni",
-    "price_option_30": "24,99 € / 1 mese",
+    "price_option_15": "19,99 € ogni 15 giorni",
+    "price_option_30": "24,99 € al mese",
     "duration_label": "Scegli il tuo piano",
-    "duration_15_label": "15 giorni",
-    "duration_30_label": "1 mese"
+    "duration_15_label": "Ogni 15 giorni",
+    "duration_30_label": "Ogni mese",
+    "renewal_note": "Si rinnova da sola · nessun vincolo, disdici quando vuoi.",
+    "cancel_info": "Nessun vincolo: disdici quando vuoi scrivendo a contacto@confirmad.es o su WhatsApp, e non ti addebitiamo il periodo successivo."
   },
   "scam_block": {
     "h2": "Qualcosa non ti torna?",

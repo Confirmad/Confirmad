@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="d2c6720">
+<meta name="confirmad-build" content="be9156b">
 <title>ConfirMad — Comprobamos el piso en Madrid antes de que pagues</title>
 <meta name="description" content="Antes de que pagues nada, una persona independiente comprueba un piso en alquiler en Madrid: estado, luz, ruido, la calle y si el precio es justo. Informe con fotos fechadas. Verificación online en menos de 8 horas hábiles, visitas en 24 h.">
 <link rel="canonical" href="https://confirmad.es/es/">
@@ -503,6 +503,13 @@
   .pilot-price{ font-family: var(--font-mono); font-size:1.7rem; font-weight:700; color:#fff; }
   .pilot-price-divider{ font-size:1.3rem; color: rgba(255,255,255,0.4); }
   .pilot-price-alt{ font-size:1.15rem; color: rgba(255,255,255,0.78); }
+  .pilot-renewal{ margin:0 0 14px; font-size:0.9rem; color: rgba(255,255,255,0.82); }
+  @media (max-width: 959px){
+    .pilot-price-row{ flex-direction:column; align-items:flex-start; gap:2px; }
+    .pilot-price{ font-size:clamp(1rem, 5.3vw, 1.4rem); }
+    .pilot-price-alt{ font-size:1.05rem; }
+    .pilot-price-divider{ display:none; }
+  }
   .pilot-slots{
     font-size:0.86rem; font-weight:600; color:#fff;
     background: rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.22);
@@ -855,12 +862,13 @@
       <div class="pilot-card">
         <span class="pilot-eyebrow">Nuevo · plazas limitadas</span>
         <h2>Más opciones, mejores decisiones.</h2>
-        <p class="lede">Deja de refrescar diez pestañas al día. Cuéntanos una vez qué buscas y te traemos el piso a ti — durante 15 días o un mes completo, tú eliges.</p>
+        <p class="lede">Deja de refrescar diez pestañas al día. Cuéntanos una vez qué buscas y te traemos el piso a ti hasta que lo encuentres.</p>
         <div class="pilot-price-row">
-          <span class="pilot-price">19,99 € / 15 días</span>
+          <span class="pilot-price">19,99 € cada 15 días</span>
           <span class="pilot-price-divider">·</span>
-          <span class="pilot-price pilot-price-alt">24,99 € / 1 mes</span>
+          <span class="pilot-price pilot-price-alt">24,99 € al mes</span>
         </div>
+        <p class="pilot-renewal">Se renueva sola · sin permanencia, cancelas cuando quieras.</p>
         <div class="pilot-price-row">
           <span class="pilot-slots">Solo aceptamos a unas pocas personas cada trimestre — quedan 4 plazas este trimestre.</span>
         </div>
@@ -884,7 +892,7 @@
         <p class="pilot-disclaimer">Este servicio no sustituye una comprobación presencial — es un filtro a ojo humano, no un detector de estafas. Si quieres asegurarte de un anuncio en concreto, te ofrecemos un 20 % de descuento en una visita presencial.</p>
         <div class="pilot-guarantee">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-          <p>¿No te convence en los primeros 7 días? Te devolvemos el pago completo, sin preguntas (una garantía por persona). Además, conservas tu derecho legal de desistimiento de 14 días.</p>
+          <p>¿No te convence en los primeros 7 días? Te devolvemos el primer pago completo, sin preguntas (una garantía por persona). Además, conservas tu derecho legal de desistimiento de 14 días.</p>
         </div>
         <a href="/es/busqueda.html?plan=pilot15" class="btn btn-primary" data-plan="pilot15" data-position="pilot_banner">Reservar mi plaza</a>
       </div>
@@ -1078,7 +1086,7 @@
   }
 
   // GA4 event tracking — only fires if gtag is loaded (i.e. cookies accepted)
-  var PLANS = {"online": {"name": "Verificación online exprés", "price": "21 €", "turnaround": "Resultado en menos de 8 horas hábiles", "stripe": "PENDING"}, "visit": {"name": "Visita presencial", "price": "59,99 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "pack": {"name": "Visita + asesoría legal", "price": "159 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": "PENDING"}, "pilot15": {"name": "Búsqueda guiada (15 días)", "price": "19,99 €", "turnaround": "Primera llamada en menos de 24 h desde la reserva", "stripe": "PENDING"}, "pilot30": {"name": "Búsqueda guiada (1 mes)", "price": "24,99 €", "turnaround": "Primera llamada en menos de 24 h desde la reserva", "stripe": "PENDING"}};
+  var PLANS = {"online": {"name": "Verificación online exprés", "price": "21 €", "turnaround": "Resultado en menos de 8 horas hábiles", "stripe": "PENDING"}, "visit": {"name": "Visita presencial", "price": "59,99 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "pack": {"name": "Visita + asesoría legal", "price": "159 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": "PENDING"}, "pilot15": {"name": "Búsqueda guiada · cada 15 días", "price": "19,99 €", "turnaround": "Primera llamada en menos de 24 h desde la reserva", "stripe": "PENDING", "renewal": "Se renueva cada 15 días por 19,99 € hasta que canceles."}, "pilot30": {"name": "Búsqueda guiada · mensual", "price": "24,99 €", "turnaround": "Primera llamada en menos de 24 h desde la reserva", "stripe": "PENDING", "renewal": "Se renueva cada mes por 24,99 € hasta que canceles."}};
   function cmTrack(name, params){
     if (typeof window.gtag === 'function'){
       window.gtag('event', name, params || {});

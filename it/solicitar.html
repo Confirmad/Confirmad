@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="d2c6720">
+<meta name="confirmad-build" content="be9156b">
 <title>Prenota una verifica · ConfirMad</title>
 <meta name="description" content="Prenota una verifica indipendente di un annuncio di affitto a Madrid. Compila i dati dell'annuncio, accetta le condizioni e paga in sicurezza — iniziamo appena arrivano il pagamento e i dati.">
 <meta name="robots" content="noindex, follow">
@@ -306,7 +306,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 <script>
-  var PLANS = {"online": {"name": "Verifica online express", "price": "21 €", "turnaround": "Risultato in meno di 8 ore lavorative", "stripe": "PENDING"}, "visit": {"name": "Visita di persona", "price": "59,99 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "pack": {"name": "Visita + consulenza legale", "price": "159 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "PENDING"}, "pilot15": {"name": "Ricerca guidata (15 giorni)", "price": "19,99 €", "turnaround": "Prima chiamata entro 24 h dalla prenotazione", "stripe": "PENDING"}, "pilot30": {"name": "Ricerca guidata (1 mese)", "price": "24,99 €", "turnaround": "Prima chiamata entro 24 h dalla prenotazione", "stripe": "PENDING"}};
+  var PLANS = {"online": {"name": "Verifica online express", "price": "21 €", "turnaround": "Risultato in meno di 8 ore lavorative", "stripe": "PENDING"}, "visit": {"name": "Visita di persona", "price": "59,99 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "pack": {"name": "Visita + consulenza legale", "price": "159 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "PENDING"}, "pilot15": {"name": "Ricerca guidata · ogni 15 giorni", "price": "19,99 €", "turnaround": "Prima chiamata entro 24 h dalla prenotazione", "stripe": "PENDING", "renewal": "Si rinnova ogni 15 giorni a 19,99 € finché non disdici."}, "pilot30": {"name": "Ricerca guidata · mensile", "price": "24,99 €", "turnaround": "Prima chiamata entro 24 h dalla prenotazione", "stripe": "PENDING", "renewal": "Si rinnova ogni mese a 24,99 € finché non disdici."}};
   var REQ = {"submitting_button": "Ti portiamo al pagamento…", "submit_button": "Continua al pagamento (ordine con obbligo di pagare) →", "error_prefix": "Qualcosa è andato storto nell'invio dei tuoi dati", "error_fallback": "Riprova, oppure scrivici direttamente a contacto@confirmad.es.", "reference_label": "Il tuo riferimento", "pending_whatsapp_text": "Ciao, ho appena inviato una richiesta (rif. {reference}) per {plan}. Potete inviarmi il link di pagamento?"};
   var STRIPE_LOCALE = "it";
 

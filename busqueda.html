@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="d2c6720">
+<meta name="confirmad-build" content="be9156b">
 <title>Reserve your spot · Guided search · ConfirMad</title>
-<meta name="description" content="Reserve your spot in ConfirMad's guided flat search in Madrid. From €19.99 — a 30-minute intro call, daily curated listings, and a real person filtering every match.">
+<meta name="description" content="Reserve your spot in ConfirMad's guided flat search in Madrid. From €19.99 every 15 days, no commitment — a 30-minute intro call, daily curated listings, and a real person filtering every match.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://confirmad.es/busqueda.html">
 <link rel="alternate" hreflang="en" href="https://confirmad.es/busqueda.html">
@@ -16,12 +16,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ConfirMad">
 <meta property="og:title" content="Reserve your spot · Guided search · ConfirMad">
-<meta property="og:description" content="Reserve your spot in ConfirMad's guided flat search in Madrid. From €19.99 — a 30-minute intro call, daily curated listings, and a real person filtering every match.">
+<meta property="og:description" content="Reserve your spot in ConfirMad's guided flat search in Madrid. From €19.99 every 15 days, no commitment — a 30-minute intro call, daily curated listings, and a real person filtering every match.">
 <meta property="og:url" content="https://confirmad.es/busqueda.html">
 <meta property="og:image" content="https://confirmad.es/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Reserve your spot · Guided search · ConfirMad">
-<meta name="twitter:description" content="Reserve your spot in ConfirMad's guided flat search in Madrid. From €19.99 — a 30-minute intro call, daily curated listings, and a real person filtering every match.">
+<meta name="twitter:description" content="Reserve your spot in ConfirMad's guided flat search in Madrid. From €19.99 every 15 days, no commitment — a 30-minute intro call, daily curated listings, and a real person filtering every match.">
 <meta name="twitter:image" content="https://confirmad.es/og-image.png">
 <link rel="icon" href="/confirmad-favicon-16.png">
 <script type="application/ld+json">
@@ -130,6 +130,11 @@ p.lede{ font-size: 0.98rem; margin-bottom: 28px; max-width: 52ch; }
 }
 .field select{ appearance: none; cursor:pointer; }
 
+.renewal-note{
+  background: var(--card); border: 1.5px solid var(--ink); border-radius: 12px;
+  padding: 14px 16px; margin-bottom: 12px; font-size: 0.88rem; color: var(--ink-soft); line-height:1.45;
+}
+.renewal-note strong{ display:block; color: var(--ink); font-size: 0.95rem; margin-bottom: 4px; }
 .guarantee-note{
   background: rgba(47,93,69,0.06); border: 1px solid var(--line); border-radius: 12px;
   padding: 14px 16px; margin-bottom: 20px; font-size: 0.85rem; color: var(--ink-soft);
@@ -204,25 +209,25 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
 
     <div class="duration-toggle" role="radiogroup" aria-label="Choose your plan">
       <button type="button" class="duration-option" id="durationPilot15" data-plan="pilot15" aria-pressed="true">
-        <span class="duration-option-label">15 days</span>
+        <span class="duration-option-label">Every 15 days</span>
         <span class="duration-option-price">€19.99</span>
       </button>
       <button type="button" class="duration-option" id="durationPilot30" data-plan="pilot30" aria-pressed="false">
-        <span class="duration-option-label">1 month</span>
+        <span class="duration-option-label">Every month</span>
         <span class="duration-option-price">€24.99</span>
       </button>
     </div>
 
     <div class="plan-card">
       <div>
-        <div class="tag" id="planTag">Guided search (15 days)</div>
+        <div class="tag" id="planTag">Guided search · every 15 days</div>
         <div class="amount" id="planAmount">€19.99 <span class="vat-note">VAT included</span></div>
       </div>
       <div class="turnaround" id="planTurnaround">First call within 24 h of booking</div>
     </div>
 
     <h1 class="title">Reserve your slot</h1>
-    <p class="lede">Fill this in and you'll go straight to secure payment for your reservation. We'll call you within 24 hours to kick off your search.</p>
+    <p class="lede">Fill this in and you'll go straight to secure payment for your subscription. We'll call you within 24 hours to kick off your search.</p>
 
     <form id="detailsForm">
       <input type="hidden" id="utm_source" name="utm_source">
@@ -260,7 +265,11 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
         </select>
       </div>
 
-      <div class="guarantee-note">Not happy in the first 7 days? We refund your payment in full, no questions asked (one guarantee per person). You also keep your legal 14-day right of withdrawal.</div>
+      <div class="renewal-note" id="renewalNote">
+        <strong id="renewalText">Renews every 15 days at €19.99 until you cancel.</strong>
+        No commitment: cancel any time by emailing contacto@confirmad.es or messaging us on WhatsApp, and you won't be charged for the next period.
+      </div>
+      <div class="guarantee-note">Not happy in the first 7 days? We refund your first payment in full, no questions asked (one guarantee per person). You also keep your legal 14-day right of withdrawal.</div>
 
       <div class="consent-field">
         <label>
@@ -307,7 +316,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 <script>
-  var PLANS = {"online": {"name": "Express online check", "price": "€21", "turnaround": "Result in under 8 business hours", "stripe": "PENDING"}, "visit": {"name": "In-person visit", "price": "€59.99", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "pack": {"name": "Visit + legal review", "price": "€159", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "PENDING"}, "pilot15": {"name": "Guided search (15 days)", "price": "€19.99", "turnaround": "First call within 24 h of booking", "stripe": "PENDING"}, "pilot30": {"name": "Guided search (1 month)", "price": "€24.99", "turnaround": "First call within 24 h of booking", "stripe": "PENDING"}};
+  var PLANS = {"online": {"name": "Express online check", "price": "€21", "turnaround": "Result in under 8 business hours", "stripe": "PENDING"}, "visit": {"name": "In-person visit", "price": "€59.99", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "pack": {"name": "Visit + legal review", "price": "€159", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "PENDING"}, "pilot15": {"name": "Guided search · every 15 days", "price": "€19.99", "turnaround": "First call within 24 h of booking", "stripe": "PENDING", "renewal": "Renews every 15 days at €19.99 until you cancel."}, "pilot30": {"name": "Guided search · monthly", "price": "€24.99", "turnaround": "First call within 24 h of booking", "stripe": "PENDING", "renewal": "Renews every month at €24.99 until you cancel."}};
   var REQ = {"submitting_button": "Taking you to payment…", "submit_button": "Continue to payment (order with obligation to pay) →", "error_prefix": "Something went wrong sending your details", "error_fallback": "Please try again, or email us directly at contacto@confirmad.es.", "reference_label": "Your reference", "pending_whatsapp_text": "Hi, I just submitted a request (ref. {reference}) for {plan}. Could you send me the payment link?"};
   var STRIPE_LOCALE = "en";
   var planKey, plan;
@@ -360,6 +369,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
     document.getElementById('planTag').textContent = plan.name;
     document.getElementById('planAmount').innerHTML = plan.price + ' <span class="vat-note">VAT included</span>';
     document.getElementById('planTurnaround').textContent = plan.turnaround;
+    document.getElementById('renewalText').textContent = plan.renewal;
   }
   Object.keys(durationButtons).forEach(function(k){
     durationButtons[k].addEventListener('click', function(){ selectPlan(k); });
@@ -438,6 +448,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
     var message =
       'Reference: ' + reference + '\n' +
       'Plan: ' + plan.name + ' (' + plan.price + ', VAT included)\n' +
+      'Billing: auto-renewing subscription. ' + plan.renewal + '\n' +
       'Contact (email or WhatsApp): ' + contact + '\n' +
       'Monthly budget: ' + budget + '\n' +
       'Area(s): ' + zone + '\n' +
@@ -472,6 +483,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
         plan_name: plan.name,
         plan_amount: plan.price,
         plan_turnaround: plan.turnaround,
+        plan_renewal: plan.renewal,
         consent_start: consentStart ? 'Yes' : 'No',
         consent_withdrawal: consentWithdrawal ? 'Yes' : 'No',
         consent_timestamp: consentTimestamp

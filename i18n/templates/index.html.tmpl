@@ -499,6 +499,13 @@
   .pilot-price{ font-family: var(--font-mono); font-size:1.7rem; font-weight:700; color:#fff; }
   .pilot-price-divider{ font-size:1.3rem; color: rgba(255,255,255,0.4); }
   .pilot-price-alt{ font-size:1.15rem; color: rgba(255,255,255,0.78); }
+  .pilot-renewal{ margin:0 0 14px; font-size:0.9rem; color: rgba(255,255,255,0.82); }
+  @media (max-width: 959px){
+    .pilot-price-row{ flex-direction:column; align-items:flex-start; gap:2px; }
+    .pilot-price{ font-size:clamp(1rem, 5.3vw, 1.4rem); }
+    .pilot-price-alt{ font-size:1.05rem; }
+    .pilot-price-divider{ display:none; }
+  }
   .pilot-slots{
     font-size:0.86rem; font-weight:600; color:#fff;
     background: rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.22);
@@ -857,6 +864,7 @@
           <span class="pilot-price-divider">·</span>
           <span class="pilot-price pilot-price-alt">[[pilot.price_option_30]]</span>
         </div>
+        <p class="pilot-renewal">[[pilot.renewal_note]]</p>
         <div class="pilot-price-row">
           <span class="pilot-slots">[[pilot.slots_line]]</span>
         </div>

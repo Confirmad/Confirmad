@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="d2c6720">
+<meta name="confirmad-build" content="be9156b">
 <title>Réservez votre place · Recherche guidée · ConfirMad</title>
-<meta name="description" content="Réservez votre place dans la recherche guidée de logement de ConfirMad à Madrid. À partir de 19,99 € : appel de 30 minutes, annonces triées chaque jour et une personne qui filtre chaque option.">
+<meta name="description" content="Réservez votre place dans la recherche guidée de logement de ConfirMad à Madrid. À partir de 19,99 € tous les 15 jours, sans engagement : appel de 30 minutes, annonces triées chaque jour et une personne qui filtre chaque option.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://confirmad.es/fr/busqueda.html">
 <link rel="alternate" hreflang="en" href="https://confirmad.es/busqueda.html">
@@ -16,12 +16,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ConfirMad">
 <meta property="og:title" content="Réservez votre place · Recherche guidée · ConfirMad">
-<meta property="og:description" content="Réservez votre place dans la recherche guidée de logement de ConfirMad à Madrid. À partir de 19,99 € : appel de 30 minutes, annonces triées chaque jour et une personne qui filtre chaque option.">
+<meta property="og:description" content="Réservez votre place dans la recherche guidée de logement de ConfirMad à Madrid. À partir de 19,99 € tous les 15 jours, sans engagement : appel de 30 minutes, annonces triées chaque jour et une personne qui filtre chaque option.">
 <meta property="og:url" content="https://confirmad.es/fr/busqueda.html">
 <meta property="og:image" content="https://confirmad.es/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Réservez votre place · Recherche guidée · ConfirMad">
-<meta name="twitter:description" content="Réservez votre place dans la recherche guidée de logement de ConfirMad à Madrid. À partir de 19,99 € : appel de 30 minutes, annonces triées chaque jour et une personne qui filtre chaque option.">
+<meta name="twitter:description" content="Réservez votre place dans la recherche guidée de logement de ConfirMad à Madrid. À partir de 19,99 € tous les 15 jours, sans engagement : appel de 30 minutes, annonces triées chaque jour et une personne qui filtre chaque option.">
 <meta name="twitter:image" content="https://confirmad.es/og-image.png">
 <link rel="icon" href="/confirmad-favicon-16.png">
 <script type="application/ld+json">
@@ -130,6 +130,11 @@ p.lede{ font-size: 0.98rem; margin-bottom: 28px; max-width: 52ch; }
 }
 .field select{ appearance: none; cursor:pointer; }
 
+.renewal-note{
+  background: var(--card); border: 1.5px solid var(--ink); border-radius: 12px;
+  padding: 14px 16px; margin-bottom: 12px; font-size: 0.88rem; color: var(--ink-soft); line-height:1.45;
+}
+.renewal-note strong{ display:block; color: var(--ink); font-size: 0.95rem; margin-bottom: 4px; }
 .guarantee-note{
   background: rgba(47,93,69,0.06); border: 1px solid var(--line); border-radius: 12px;
   padding: 14px 16px; margin-bottom: 20px; font-size: 0.85rem; color: var(--ink-soft);
@@ -204,25 +209,25 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
 
     <div class="duration-toggle" role="radiogroup" aria-label="Choisissez votre formule">
       <button type="button" class="duration-option" id="durationPilot15" data-plan="pilot15" aria-pressed="true">
-        <span class="duration-option-label">15 jours</span>
+        <span class="duration-option-label">Tous les 15 jours</span>
         <span class="duration-option-price">19,99 €</span>
       </button>
       <button type="button" class="duration-option" id="durationPilot30" data-plan="pilot30" aria-pressed="false">
-        <span class="duration-option-label">1 mois</span>
+        <span class="duration-option-label">Chaque mois</span>
         <span class="duration-option-price">24,99 €</span>
       </button>
     </div>
 
     <div class="plan-card">
       <div>
-        <div class="tag" id="planTag">Recherche guidée (15 jours)</div>
+        <div class="tag" id="planTag">Recherche guidée · tous les 15 jours</div>
         <div class="amount" id="planAmount">19,99 € <span class="vat-note">TVA incluse</span></div>
       </div>
       <div class="turnaround" id="planTurnaround">Premier appel sous 24 h après la réservation</div>
     </div>
 
     <h1 class="title">Réservez votre place</h1>
-    <p class="lede">Remplissez ce formulaire et vous passerez directement au paiement sécurisé de votre réservation. Nous vous appelons sous 24 heures pour démarrer votre recherche.</p>
+    <p class="lede">Remplissez ce formulaire et vous passerez directement au paiement sécurisé de votre abonnement. Nous vous appelons sous 24 heures pour démarrer votre recherche.</p>
 
     <form id="detailsForm">
       <input type="hidden" id="utm_source" name="utm_source">
@@ -260,7 +265,11 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
         </select>
       </div>
 
-      <div class="guarantee-note">Pas convaincu dans les 7 premiers jours ? Nous vous remboursons intégralement, sans poser de questions (une garantie par personne). Vous conservez aussi votre droit légal de rétractation de 14 jours.</div>
+      <div class="renewal-note" id="renewalNote">
+        <strong id="renewalText">Se renouvelle tous les 15 jours à 19,99 € jusqu'à résiliation.</strong>
+        Sans engagement : résiliez quand vous voulez en écrivant à contacto@confirmad.es ou sur WhatsApp, et la période suivante ne vous sera pas facturée.
+      </div>
+      <div class="guarantee-note">Pas convaincu dans les 7 premiers jours ? Nous vous remboursons intégralement le premier paiement, sans poser de questions (une garantie par personne). Vous conservez aussi votre droit légal de rétractation de 14 jours.</div>
 
       <div class="consent-field">
         <label>
@@ -307,7 +316,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 <script>
-  var PLANS = {"online": {"name": "Vérification en ligne express", "price": "21 €", "turnaround": "Résultat en moins de 8 heures ouvrées", "stripe": "PENDING"}, "visit": {"name": "Visite sur place", "price": "59,99 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "pack": {"name": "Visite + conseil juridique", "price": "159 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "PENDING"}, "pilot15": {"name": "Recherche guidée (15 jours)", "price": "19,99 €", "turnaround": "Premier appel sous 24 h après la réservation", "stripe": "PENDING"}, "pilot30": {"name": "Recherche guidée (1 mois)", "price": "24,99 €", "turnaround": "Premier appel sous 24 h après la réservation", "stripe": "PENDING"}};
+  var PLANS = {"online": {"name": "Vérification en ligne express", "price": "21 €", "turnaround": "Résultat en moins de 8 heures ouvrées", "stripe": "PENDING"}, "visit": {"name": "Visite sur place", "price": "59,99 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "pack": {"name": "Visite + conseil juridique", "price": "159 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "PENDING"}, "pilot15": {"name": "Recherche guidée · tous les 15 jours", "price": "19,99 €", "turnaround": "Premier appel sous 24 h après la réservation", "stripe": "PENDING", "renewal": "Se renouvelle tous les 15 jours à 19,99 € jusqu'à résiliation."}, "pilot30": {"name": "Recherche guidée · mensuelle", "price": "24,99 €", "turnaround": "Premier appel sous 24 h après la réservation", "stripe": "PENDING", "renewal": "Se renouvelle chaque mois à 24,99 € jusqu'à résiliation."}};
   var REQ = {"submitting_button": "Direction le paiement…", "submit_button": "Continuer vers le paiement (commande avec obligation de paiement) →", "error_prefix": "Un problème est survenu lors de l'envoi de vos informations", "error_fallback": "Veuillez réessayer, ou écrivez-nous directement à contacto@confirmad.es.", "reference_label": "Votre référence", "pending_whatsapp_text": "Bonjour, je viens d'envoyer une demande (réf. {reference}) pour {plan}. Pouvez-vous m'envoyer le lien de paiement ?"};
   var STRIPE_LOCALE = "fr";
   var planKey, plan;
@@ -360,6 +369,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
     document.getElementById('planTag').textContent = plan.name;
     document.getElementById('planAmount').innerHTML = plan.price + ' <span class="vat-note">TVA incluse</span>';
     document.getElementById('planTurnaround').textContent = plan.turnaround;
+    document.getElementById('renewalText').textContent = plan.renewal;
   }
   Object.keys(durationButtons).forEach(function(k){
     durationButtons[k].addEventListener('click', function(){ selectPlan(k); });
@@ -438,6 +448,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
     var message =
       'Reference: ' + reference + '\n' +
       'Plan: ' + plan.name + ' (' + plan.price + ', VAT included)\n' +
+      'Billing: auto-renewing subscription. ' + plan.renewal + '\n' +
       'Contact (email or WhatsApp): ' + contact + '\n' +
       'Monthly budget: ' + budget + '\n' +
       'Area(s): ' + zone + '\n' +
@@ -472,6 +483,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
         plan_name: plan.name,
         plan_amount: plan.price,
         plan_turnaround: plan.turnaround,
+        plan_renewal: plan.renewal,
         consent_start: consentStart ? 'Yes' : 'No',
         consent_withdrawal: consentWithdrawal ? 'Yes' : 'No',
         consent_timestamp: consentTimestamp

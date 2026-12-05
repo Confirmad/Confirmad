@@ -126,6 +126,11 @@ p.lede{ font-size: 0.98rem; margin-bottom: 28px; max-width: 52ch; }
 }
 .field select{ appearance: none; cursor:pointer; }
 
+.renewal-note{
+  background: var(--card); border: 1.5px solid var(--ink); border-radius: 12px;
+  padding: 14px 16px; margin-bottom: 12px; font-size: 0.88rem; color: var(--ink-soft); line-height:1.45;
+}
+.renewal-note strong{ display:block; color: var(--ink); font-size: 0.95rem; margin-bottom: 4px; }
 .guarantee-note{
   background: rgba(47,93,69,0.06); border: 1px solid var(--line); border-radius: 12px;
   padding: 14px 16px; margin-bottom: 20px; font-size: 0.85rem; color: var(--ink-soft);
@@ -256,6 +261,10 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
         </select>
       </div>
 
+      <div class="renewal-note" id="renewalNote">
+        <strong id="renewalText">[[plans.pilot15.renewal]]</strong>
+        [[pilot.cancel_info]]
+      </div>
       <div class="guarantee-note">[[pilot.guarantee]]</div>
 
       <div class="consent-field">
@@ -356,6 +365,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
     document.getElementById('planTag').textContent = plan.name;
     document.getElementById('planAmount').innerHTML = plan.price + ' <span class="vat-note">[[pricing.vat_note]]</span>';
     document.getElementById('planTurnaround').textContent = plan.turnaround;
+    document.getElementById('renewalText').textContent = plan.renewal;
   }
   Object.keys(durationButtons).forEach(function(k){
     durationButtons[k].addEventListener('click', function(){ selectPlan(k); });
@@ -434,6 +444,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
     var message =
       'Reference: ' + reference + '\n' +
       'Plan: ' + plan.name + ' (' + plan.price + ', VAT included)\n' +
+      'Billing: auto-renewing subscription. ' + plan.renewal + '\n' +
       'Contact (email or WhatsApp): ' + contact + '\n' +
       'Monthly budget: ' + budget + '\n' +
       'Area(s): ' + zone + '\n' +
@@ -468,6 +479,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
         plan_name: plan.name,
         plan_amount: plan.price,
         plan_turnaround: plan.turnaround,
+        plan_renewal: plan.renewal,
         consent_start: consentStart ? 'Yes' : 'No',
         consent_withdrawal: consentWithdrawal ? 'Yes' : 'No',
         consent_timestamp: consentTimestamp

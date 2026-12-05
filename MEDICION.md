@@ -61,8 +61,20 @@ ya creado:
 | Online (21 €) | **Pendiente** — el enlace anterior era de 29,85 €, hay que crear uno nuevo a 21 € | `https://confirmad.es/gracias.html?plan=online&session_id={CHECKOUT_SESSION_ID}` |
 | Visita presencial (59,99 €, sin cambios) | `.../6oU9AN6JO3gte7DgAaaZi01` | `https://confirmad.es/gracias.html?plan=visit&session_id={CHECKOUT_SESSION_ID}` |
 | Pack visita + asesoría legal (159 €, nuevo) | **Pendiente** — hay que crear el enlace | `https://confirmad.es/gracias.html?plan=pack&session_id={CHECKOUT_SESSION_ID}` |
-| Búsqueda guiada · 15 días (19,99 €, nuevo) | **Pendiente** — hay que crear el enlace | `https://confirmad.es/gracias.html?plan=pilot15&session_id={CHECKOUT_SESSION_ID}` |
-| Búsqueda guiada · 1 mes (24,99 €, nuevo) | **Pendiente** — hay que crear el enlace | `https://confirmad.es/gracias.html?plan=pilot30&session_id={CHECKOUT_SESSION_ID}` |
+| Búsqueda guiada · cada 15 días (19,99 €, suscripción) | **Pendiente** — precio recurrente: cada 15 días | `https://confirmad.es/gracias.html?plan=pilot15&session_id={CHECKOUT_SESSION_ID}` |
+| Búsqueda guiada · mensual (24,99 €, suscripción) | **Pendiente** — precio recurrente: cada mes | `https://confirmad.es/gracias.html?plan=pilot30&session_id={CHECKOUT_SESSION_ID}` |
+
+**La búsqueda guiada es una suscripción que se renueva sola.** Al crear sus
+dos enlaces en Stripe, el precio tiene que ser **recurrente**, no de pago
+único: para el de 19,99 € elige facturación cada 15 días (intervalo "día",
+cada 15), y para el de 24,99 €, mensual. La web ya avisa en el banner, en el
+checkout, en las preguntas frecuentes y en los términos de que se renueva
+sola, del precio de cada periodo y de cómo cancelar (por email o WhatsApp).
+Cuando alguien te pida cancelar, cancélale la suscripción en Stripe para que
+no vuelva a cobrarse. Recomendado: activar en Stripe los correos automáticos
+a clientes (recibos y avisos de pago) y, si quieres que cada cliente pueda
+cancelar solo, el portal de cliente de Stripe; pásame su enlace y lo pongo
+en la web.
 
 El plan "Visita en directo" (99 €) se ha eliminado de la web — no hace falta
 mantener ni redirigir su enlace de pago antiguo.

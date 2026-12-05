@@ -33,16 +33,18 @@
       "stripe": "PENDING"
     },
     "pilot15": {
-      "name": "Búsqueda guiada (15 días)",
+      "name": "Búsqueda guiada · cada 15 días",
       "price": "19,99 €",
       "turnaround": "Primera llamada en menos de 24 h desde la reserva",
-      "stripe": "PENDING"
+      "stripe": "PENDING",
+      "renewal": "Se renueva cada 15 días por 19,99 € hasta que canceles."
     },
     "pilot30": {
-      "name": "Búsqueda guiada (1 mes)",
+      "name": "Búsqueda guiada · mensual",
       "price": "24,99 €",
       "turnaround": "Primera llamada en menos de 24 h desde la reserva",
-      "stripe": "PENDING"
+      "stripe": "PENDING",
+      "renewal": "Se renueva cada mes por 24,99 € hasta que canceles."
     }
   },
   "nav": {
@@ -175,7 +177,7 @@
     "q6": "¿Pueden pagarlo mis padres?",
     "a6": "Sí — usa los botones para compartir de la sección de precios y mándales el enlace, o pueden reservar directamente con tus datos.",
     "q7": "¿Qué es la búsqueda guiada?",
-    "a7": "Tienes una llamada inicial de 30 minutos con nuestro equipo y, después, te enviamos anuncios nuevos filtrados cada día — 19,99 € durante 15 días, o 24,99 € durante un mes completo. No es un detector de estafas por sí solo — si quieres asegurarte de un anuncio en concreto, la visita presencial tiene un 20 % de descuento.",
+    "a7": "Tienes una llamada inicial de 30 minutos con nuestro equipo y, después, te enviamos anuncios nuevos filtrados cada día hasta que encuentres piso. Es una suscripción que se renueva sola —19,99 € cada 15 días o 24,99 € al mes— y la cancelas cuando quieras, sin permanencia. No es un detector de estafas por sí solo — si quieres asegurarte de un anuncio en concreto, la visita presencial tiene un 20 % de descuento.",
     "q8": "¿Quién es MEDLA?",
     "a8": "MEDLA Asesores es un despacho de abogados independiente con el que colaboramos para el pack de visita + asesoría legal. ConfirMad no es un despacho de abogados y recibe una compensación por esta colaboración."
   },
@@ -355,7 +357,7 @@
   "pilot": {
     "eyebrow": "Nuevo · plazas limitadas",
     "h2": "Más opciones, mejores decisiones.",
-    "lede": "Deja de refrescar diez pestañas al día. Cuéntanos una vez qué buscas y te traemos el piso a ti — durante 15 días o un mes completo, tú eliges.",
+    "lede": "Deja de refrescar diez pestañas al día. Cuéntanos una vez qué buscas y te traemos el piso a ti hasta que lo encuentres.",
     "slots_line": "Solo aceptamos a unas pocas personas cada trimestre — quedan 4 plazas este trimestre.",
     "step1_title": "Una llamada inicial de 30 minutos",
     "step1_body": "Alguien de nuestro equipo habla contigo sobre qué buscas: zona, presupuesto, fecha de entrada, tipo de alojamiento. Sin guion, una conversación real.",
@@ -364,7 +366,7 @@
     "step3_title": "Tú decides, nosotros filtramos",
     "step3_body": "Siempre te enviamos el enlace al anuncio original — nunca lo copiamos ni lo republicamos. Usamos herramientas de inteligencia artificial para rastrear el mercado más rápido, pero una persona filtra cada opción antes de que te llegue.",
     "disclaimer": "Este servicio no sustituye una comprobación presencial — es un filtro a ojo humano, no un detector de estafas. Si quieres asegurarte de un anuncio en concreto, te ofrecemos un 20 % de descuento en una visita presencial.",
-    "guarantee": "¿No te convence en los primeros 7 días? Te devolvemos el pago completo, sin preguntas (una garantía por persona). Además, conservas tu derecho legal de desistimiento de 14 días.",
+    "guarantee": "¿No te convence en los primeros 7 días? Te devolvemos el primer pago completo, sin preguntas (una garantía por persona). Además, conservas tu derecho legal de desistimiento de 14 días.",
     "cta": "Reservar mi plaza",
     "form_title": "Reserva tu plaza",
     "name_label": "Tu nombre",
@@ -382,14 +384,16 @@
     "type_apartment": "Piso entero",
     "type_other": "Otro / aún no lo sé",
     "meta_title": "Reserva tu plaza · Búsqueda guiada · ConfirMad",
-    "meta_description": "Reserva tu plaza en la búsqueda guiada de piso de ConfirMad en Madrid. Desde 19,99 €: llamada de 30 minutos, anuncios seleccionados cada día y una persona filtrando cada opción.",
-    "form_lede": "Completa esto y pasarás directamente al pago seguro de tu reserva. Te llamamos en menos de 24 horas para empezar tu búsqueda.",
+    "meta_description": "Reserva tu plaza en la búsqueda guiada de piso de ConfirMad en Madrid. Desde 19,99 € cada 15 días, sin permanencia: llamada de 30 minutos, anuncios seleccionados cada día y una persona filtrando cada opción.",
+    "form_lede": "Completa esto y pasarás directamente al pago seguro de tu suscripción. Te llamamos en menos de 24 horas para empezar tu búsqueda.",
     "name_placeholder": "Laura Gómez",
-    "price_option_15": "19,99 € / 15 días",
-    "price_option_30": "24,99 € / 1 mes",
+    "price_option_15": "19,99 € cada 15 días",
+    "price_option_30": "24,99 € al mes",
     "duration_label": "Elige tu plan",
-    "duration_15_label": "15 días",
-    "duration_30_label": "1 mes"
+    "duration_15_label": "Cada 15 días",
+    "duration_30_label": "Cada mes",
+    "renewal_note": "Se renueva sola · sin permanencia, cancelas cuando quieras.",
+    "cancel_info": "Sin permanencia: cancela cuando quieras escribiendo a contacto@confirmad.es o por WhatsApp, y no se te cobra el siguiente periodo."
   },
   "scam_block": {
     "h2": "¿Algo no te cuadra?",

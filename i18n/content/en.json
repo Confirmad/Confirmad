@@ -33,16 +33,18 @@
       "stripe": "PENDING"
     },
     "pilot15": {
-      "name": "Guided search (15 days)",
+      "name": "Guided search · every 15 days",
       "price": "€19.99",
       "turnaround": "First call within 24 h of booking",
-      "stripe": "PENDING"
+      "stripe": "PENDING",
+      "renewal": "Renews every 15 days at €19.99 until you cancel."
     },
     "pilot30": {
-      "name": "Guided search (1 month)",
+      "name": "Guided search · monthly",
       "price": "€24.99",
       "turnaround": "First call within 24 h of booking",
-      "stripe": "PENDING"
+      "stripe": "PENDING",
+      "renewal": "Renews every month at €24.99 until you cancel."
     }
   },
   "nav": {
@@ -175,7 +177,7 @@
     "q6": "Can my parents pay for it?",
     "a6": "Yes — use the share buttons in the pricing section to send them the link, or they can book directly using your details.",
     "q7": "What's the guided search pilot?",
-    "a7": "You get a 30-minute intro call with our team, then hand-picked new listings sent to you daily — €19.99 for 15 days, or €24.99 for a full month. It's not a scam check on its own — visits are 20% off if you want one on a specific listing before you commit.",
+    "a7": "You get a 30-minute intro call with our team, then hand-picked new listings sent to you daily until you find a flat. It's a subscription that renews automatically — €19.99 every 15 days or €24.99 a month — and you can cancel any time, with no commitment. It's not a scam check on its own — visits are 20% off if you want one on a specific listing before you commit.",
     "q8": "Who is MEDLA?",
     "a8": "MEDLA Asesores is an independent law firm we partner with for the visit + legal review pack. ConfirMad isn't a law firm, and we receive compensation for this partnership."
   },
@@ -355,7 +357,7 @@
   "pilot": {
     "eyebrow": "New · limited slots",
     "h2": "More options, better decisions.",
-    "lede": "Stop refreshing ten tabs a day. Tell us once what you're looking for, and we bring the flat to you — for 15 days or a full month, your choice.",
+    "lede": "Stop refreshing ten tabs a day. Tell us once what you're looking for, and we bring the flat to you until you find it.",
     "slots_line": "We only take a handful of people on each quarter — 4 slots left this quarter.",
     "step1_title": "A 30-minute intro call",
     "step1_body": "Someone from our team talks to you about what you're after — area, budget, move-in date, type of place. No script, just a real conversation.",
@@ -364,7 +366,7 @@
     "step3_title": "You decide, we just filter",
     "step3_body": "We always send the link to the original listing — we never republish or copy it. We use software to help us scan the market faster, but a person filters every match before it reaches you.",
     "disclaimer": "This service doesn't replace an on-the-ground check — it's a human-eye filter, not a scam detector. If you want to be sure about a specific listing, we offer a 20% discount on an in-person visit.",
-    "guarantee": "Not happy in the first 7 days? We refund your payment in full, no questions asked (one guarantee per person). You also keep your legal 14-day right of withdrawal.",
+    "guarantee": "Not happy in the first 7 days? We refund your first payment in full, no questions asked (one guarantee per person). You also keep your legal 14-day right of withdrawal.",
     "cta": "Reserve my slot",
     "form_title": "Reserve your slot",
     "name_label": "Your name",
@@ -382,14 +384,16 @@
     "type_apartment": "Whole apartment",
     "type_other": "Other / not sure yet",
     "meta_title": "Reserve your spot · Guided search · ConfirMad",
-    "meta_description": "Reserve your spot in ConfirMad's guided flat search in Madrid. From €19.99 — a 30-minute intro call, daily curated listings, and a real person filtering every match.",
-    "form_lede": "Fill this in and you'll go straight to secure payment for your reservation. We'll call you within 24 hours to kick off your search.",
+    "meta_description": "Reserve your spot in ConfirMad's guided flat search in Madrid. From €19.99 every 15 days, no commitment — a 30-minute intro call, daily curated listings, and a real person filtering every match.",
+    "form_lede": "Fill this in and you'll go straight to secure payment for your subscription. We'll call you within 24 hours to kick off your search.",
     "name_placeholder": "Jane Smith",
-    "price_option_15": "€19.99 / 15 days",
-    "price_option_30": "€24.99 / 1 month",
+    "price_option_15": "€19.99 every 15 days",
+    "price_option_30": "€24.99 a month",
     "duration_label": "Choose your plan",
-    "duration_15_label": "15 days",
-    "duration_30_label": "1 month"
+    "duration_15_label": "Every 15 days",
+    "duration_30_label": "Every month",
+    "renewal_note": "Renews automatically · no commitment, cancel any time.",
+    "cancel_info": "No commitment: cancel any time by emailing contacto@confirmad.es or messaging us on WhatsApp, and you won't be charged for the next period."
   },
   "scam_block": {
     "h2": "Something feel off?",

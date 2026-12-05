@@ -33,16 +33,18 @@
       "stripe": "PENDING"
     },
     "pilot15": {
-      "name": "Recherche guidée (15 jours)",
+      "name": "Recherche guidée · tous les 15 jours",
       "price": "19,99 €",
       "turnaround": "Premier appel sous 24 h après la réservation",
-      "stripe": "PENDING"
+      "stripe": "PENDING",
+      "renewal": "Se renouvelle tous les 15 jours à 19,99 € jusqu'à résiliation."
     },
     "pilot30": {
-      "name": "Recherche guidée (1 mois)",
+      "name": "Recherche guidée · mensuelle",
       "price": "24,99 €",
       "turnaround": "Premier appel sous 24 h après la réservation",
-      "stripe": "PENDING"
+      "stripe": "PENDING",
+      "renewal": "Se renouvelle chaque mois à 24,99 € jusqu'à résiliation."
     }
   },
   "nav": {
@@ -175,7 +177,7 @@
     "q6": "Mes parents peuvent-ils payer ?",
     "a6": "Oui — utilisez les boutons de partage de la section tarifs pour leur envoyer le lien, ou ils peuvent réserver directement avec vos informations.",
     "q7": "Qu'est-ce que la recherche guidée ?",
-    "a7": "Vous avez un appel initial de 30 minutes avec notre équipe, puis nous vous envoyons chaque jour de nouvelles annonces triées — 19,99 € pour 15 jours, ou 24,99 € pour un mois complet. Ce n'est pas un détecteur d'arnaques à lui seul — si vous voulez être sûr d'une annonce précise, la visite sur place est à -20 %.",
+    "a7": "Vous avez un appel initial de 30 minutes avec notre équipe, puis nous vous envoyons chaque jour de nouvelles annonces triées jusqu'à ce que vous trouviez un logement. C'est un abonnement à renouvellement automatique — 19,99 € tous les 15 jours ou 24,99 € par mois — résiliable à tout moment, sans engagement. Ce n'est pas un détecteur d'arnaques à lui seul — si vous voulez être sûr d'une annonce précise, la visite sur place est à -20 %.",
     "q8": "Qui est MEDLA ?",
     "a8": "MEDLA Asesores est un cabinet d'avocats indépendant avec lequel nous collaborons pour le pack visite + conseil juridique. ConfirMad n'est pas un cabinet d'avocats et reçoit une compensation pour ce partenariat."
   },
@@ -355,7 +357,7 @@
   "pilot": {
     "eyebrow": "Nouveau · places limitées",
     "h2": "Plus d'options, de meilleures décisions.",
-    "lede": "Arrêtez de rafraîchir dix onglets par jour. Dites-nous une fois ce que vous cherchez, et nous vous apportons le logement — pendant 15 jours ou un mois complet, à vous de choisir.",
+    "lede": "Arrêtez de rafraîchir dix onglets par jour. Dites-nous une fois ce que vous cherchez, et nous vous apportons le logement jusqu'à ce que vous le trouviez.",
     "slots_line": "Nous ne prenons qu'une poignée de personnes chaque trimestre — il reste 4 places ce trimestre.",
     "step1_title": "Un appel de 30 minutes",
     "step1_body": "Quelqu'un de notre équipe discute avec vous de ce que vous cherchez : quartier, budget, date d'emménagement, type de logement. Pas de script, une vraie conversation.",
@@ -364,7 +366,7 @@
     "step3_title": "Vous décidez, nous filtrons",
     "step3_body": "Nous vous envoyons toujours le lien vers l'annonce originale — nous ne la republions ni ne la copions jamais. Nous utilisons des outils d'intelligence artificielle pour parcourir le marché plus vite, mais chaque annonce est filtrée par une personne avant de vous parvenir.",
     "disclaimer": "Ce service ne remplace pas une vérification sur place — c'est un filtre humain, pas un détecteur d'arnaques. Si vous voulez être sûr d'une annonce précise, nous offrons une réduction de 20 % sur une visite sur place.",
-    "guarantee": "Pas convaincu dans les 7 premiers jours ? Nous vous remboursons intégralement, sans poser de questions (une garantie par personne). Vous conservez aussi votre droit légal de rétractation de 14 jours.",
+    "guarantee": "Pas convaincu dans les 7 premiers jours ? Nous vous remboursons intégralement le premier paiement, sans poser de questions (une garantie par personne). Vous conservez aussi votre droit légal de rétractation de 14 jours.",
     "cta": "Réserver ma place",
     "form_title": "Réservez votre place",
     "name_label": "Votre nom",
@@ -382,14 +384,16 @@
     "type_apartment": "Appartement entier",
     "type_other": "Autre / pas encore sûr",
     "meta_title": "Réservez votre place · Recherche guidée · ConfirMad",
-    "meta_description": "Réservez votre place dans la recherche guidée de logement de ConfirMad à Madrid. À partir de 19,99 € : appel de 30 minutes, annonces triées chaque jour et une personne qui filtre chaque option.",
-    "form_lede": "Remplissez ce formulaire et vous passerez directement au paiement sécurisé de votre réservation. Nous vous appelons sous 24 heures pour démarrer votre recherche.",
+    "meta_description": "Réservez votre place dans la recherche guidée de logement de ConfirMad à Madrid. À partir de 19,99 € tous les 15 jours, sans engagement : appel de 30 minutes, annonces triées chaque jour et une personne qui filtre chaque option.",
+    "form_lede": "Remplissez ce formulaire et vous passerez directement au paiement sécurisé de votre abonnement. Nous vous appelons sous 24 heures pour démarrer votre recherche.",
     "name_placeholder": "Claire Dubois",
-    "price_option_15": "19,99 € / 15 jours",
-    "price_option_30": "24,99 € / 1 mois",
+    "price_option_15": "19,99 € tous les 15 jours",
+    "price_option_30": "24,99 € par mois",
     "duration_label": "Choisissez votre formule",
-    "duration_15_label": "15 jours",
-    "duration_30_label": "1 mois"
+    "duration_15_label": "Tous les 15 jours",
+    "duration_30_label": "Chaque mois",
+    "renewal_note": "Renouvellement automatique · sans engagement, résiliable à tout moment.",
+    "cancel_info": "Sans engagement : résiliez quand vous voulez en écrivant à contacto@confirmad.es ou sur WhatsApp, et la période suivante ne vous sera pas facturée."
   },
   "scam_block": {
     "h2": "Un doute sur une annonce ?",

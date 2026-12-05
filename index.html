@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="d2c6720">
+<meta name="confirmad-build" content="be9156b">
 <title>ConfirMad — We check the Madrid flat before you pay</title>
 <meta name="description" content="Before you pay anything, an independent person checks a Madrid rental flat: condition, light, noise, the street and a fair price. Report with dated photos. Online check in under 8 business hours, visits within 24 h.">
 <link rel="canonical" href="https://confirmad.es/">
@@ -503,6 +503,13 @@
   .pilot-price{ font-family: var(--font-mono); font-size:1.7rem; font-weight:700; color:#fff; }
   .pilot-price-divider{ font-size:1.3rem; color: rgba(255,255,255,0.4); }
   .pilot-price-alt{ font-size:1.15rem; color: rgba(255,255,255,0.78); }
+  .pilot-renewal{ margin:0 0 14px; font-size:0.9rem; color: rgba(255,255,255,0.82); }
+  @media (max-width: 959px){
+    .pilot-price-row{ flex-direction:column; align-items:flex-start; gap:2px; }
+    .pilot-price{ font-size:clamp(1rem, 5.3vw, 1.4rem); }
+    .pilot-price-alt{ font-size:1.05rem; }
+    .pilot-price-divider{ display:none; }
+  }
   .pilot-slots{
     font-size:0.86rem; font-weight:600; color:#fff;
     background: rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.22);
@@ -855,12 +862,13 @@
       <div class="pilot-card">
         <span class="pilot-eyebrow">New · limited slots</span>
         <h2>More options, better decisions.</h2>
-        <p class="lede">Stop refreshing ten tabs a day. Tell us once what you're looking for, and we bring the flat to you — for 15 days or a full month, your choice.</p>
+        <p class="lede">Stop refreshing ten tabs a day. Tell us once what you're looking for, and we bring the flat to you until you find it.</p>
         <div class="pilot-price-row">
-          <span class="pilot-price">€19.99 / 15 days</span>
+          <span class="pilot-price">€19.99 every 15 days</span>
           <span class="pilot-price-divider">·</span>
-          <span class="pilot-price pilot-price-alt">€24.99 / 1 month</span>
+          <span class="pilot-price pilot-price-alt">€24.99 a month</span>
         </div>
+        <p class="pilot-renewal">Renews automatically · no commitment, cancel any time.</p>
         <div class="pilot-price-row">
           <span class="pilot-slots">We only take a handful of people on each quarter — 4 slots left this quarter.</span>
         </div>
@@ -884,7 +892,7 @@
         <p class="pilot-disclaimer">This service doesn't replace an on-the-ground check — it's a human-eye filter, not a scam detector. If you want to be sure about a specific listing, we offer a 20% discount on an in-person visit.</p>
         <div class="pilot-guarantee">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-          <p>Not happy in the first 7 days? We refund your payment in full, no questions asked (one guarantee per person). You also keep your legal 14-day right of withdrawal.</p>
+          <p>Not happy in the first 7 days? We refund your first payment in full, no questions asked (one guarantee per person). You also keep your legal 14-day right of withdrawal.</p>
         </div>
         <a href="/busqueda.html?plan=pilot15" class="btn btn-primary" data-plan="pilot15" data-position="pilot_banner">Reserve my slot</a>
       </div>
@@ -1078,7 +1086,7 @@
   }
 
   // GA4 event tracking — only fires if gtag is loaded (i.e. cookies accepted)
-  var PLANS = {"online": {"name": "Express online check", "price": "€21", "turnaround": "Result in under 8 business hours", "stripe": "PENDING"}, "visit": {"name": "In-person visit", "price": "€59.99", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "pack": {"name": "Visit + legal review", "price": "€159", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "PENDING"}, "pilot15": {"name": "Guided search (15 days)", "price": "€19.99", "turnaround": "First call within 24 h of booking", "stripe": "PENDING"}, "pilot30": {"name": "Guided search (1 month)", "price": "€24.99", "turnaround": "First call within 24 h of booking", "stripe": "PENDING"}};
+  var PLANS = {"online": {"name": "Express online check", "price": "€21", "turnaround": "Result in under 8 business hours", "stripe": "PENDING"}, "visit": {"name": "In-person visit", "price": "€59.99", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "pack": {"name": "Visit + legal review", "price": "€159", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "PENDING"}, "pilot15": {"name": "Guided search · every 15 days", "price": "€19.99", "turnaround": "First call within 24 h of booking", "stripe": "PENDING", "renewal": "Renews every 15 days at €19.99 until you cancel."}, "pilot30": {"name": "Guided search · monthly", "price": "€24.99", "turnaround": "First call within 24 h of booking", "stripe": "PENDING", "renewal": "Renews every month at €24.99 until you cancel."}};
   function cmTrack(name, params){
     if (typeof window.gtag === 'function'){
       window.gtag('event', name, params || {});
