@@ -414,9 +414,7 @@
   "switcher": {
     "aria": "Choisissez un service",
     "safe_title": "Louez en sécurité",
-    "safe_sub": "On vérifie le logement avant que vous payiez",
-    "find_title": "Trouvez un logement",
-    "find_sub": "On vous envoie des options chaque jour"
+    "find_title": "Trouvez un logement"
   },
   "pilot_page": {
     "meta_title": "Trouvez un logement à Madrid · Recherche guidée · ConfirMad",

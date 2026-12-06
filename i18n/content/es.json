@@ -414,9 +414,7 @@
   "switcher": {
     "aria": "Elige un servicio",
     "safe_title": "Alquila seguro",
-    "safe_sub": "Comprobamos el piso antes de que pagues",
-    "find_title": "Encuentra piso",
-    "find_sub": "Te mandamos opciones cada día"
+    "find_title": "Encuentra piso"
   },
   "pilot_page": {
     "meta_title": "Encuentra piso en Madrid · Búsqueda guiada · ConfirMad",

@@ -414,9 +414,7 @@
   "switcher": {
     "aria": "Scegli un servizio",
     "safe_title": "Affitta sicuro",
-    "safe_sub": "Verifichiamo la casa prima che paghi",
-    "find_title": "Trova casa",
-    "find_sub": "Ti mandiamo opzioni ogni giorno"
+    "find_title": "Trova casa"
   },
   "pilot_page": {
     "meta_title": "Trova casa a Madrid · Ricerca guidata · ConfirMad",

@@ -414,9 +414,7 @@
   "switcher": {
     "aria": "Choose a service",
     "safe_title": "Rent safely",
-    "safe_sub": "We check the flat before you pay",
-    "find_title": "Find a flat",
-    "find_sub": "We send you options every day"
+    "find_title": "Find a flat"
   },
   "pilot_page": {
     "meta_title": "Find a flat in Madrid · Guided search · ConfirMad",
