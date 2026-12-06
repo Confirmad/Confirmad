@@ -23,6 +23,12 @@ a número desde el mismo origen de datos que usan los precios visibles.
 informe de ejemplo — es un extra que ya estaba, no uno de los 4 pedidos, pero
 no está de más saber que existe si lo ves en DebugView.)*
 
+*(Guías: los botones de pago dentro de las guías (`/es/guias/…`, `/guides/…`,
+etc.) disparan el mismo `begin_checkout` con `position=guide` o
+`guide_closing`. Los recuadros que llevan al detector gratuito o a la búsqueda
+guiada disparan `guide_cta_click` con `target` (`check`/`pilot`) y `page` (la
+ruta de la guía). Así puedes ver en GA4 qué guía trae reservas.)*
+
 ## El evento `purchase`, en detalle
 
 Antes, `purchase` dependía de que el navegador aún tuviera guardado en

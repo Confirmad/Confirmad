@@ -1,0 +1,44 @@
+{
+  "order": 1,
+  "published": "2026-12-06",
+  "updated": "2026-12-06",
+  "related": [],
+  "langs": {
+    "es": {
+      "slug": "como-saber-si-un-piso-es-estafa",
+      "title": "Cómo saber si un piso de alquiler es una estafa (y comprobarlo antes de pagar)",
+      "meta_title": "Cómo saber si un piso de alquiler es una estafa | ConfirMad",
+      "meta_description": "Las 10 señales de un anuncio de alquiler falso, cómo comprobar fotos, propietario y precio, y qué hacer si te piden la fianza sin ver el piso.",
+      "kicker": "Guía · Estafas de alquiler",
+      "card": "Las señales de un anuncio falso, cómo comprobarlo tú mismo en 15 minutos y qué hacer si te piden dinero antes de verlo.",
+      "summary": "<p>Un piso de alquiler es probablemente una estafa si te piden dinero antes de verlo (fianza, reserva o «un Bizum para la visita»), si el precio está muy por debajo de la zona o si el anunciante no puede enseñártelo porque «está fuera de España».</p><p>Antes de pagar nada, busca las fotos en Google Lens, pide una videollamada en directo desde dentro del piso, comprueba con una nota simple que quien te alquila es el propietario y paga solo al firmar el contrato y recibir las llaves.</p>"
+    },
+    "en": {
+      "slug": "how-to-tell-if-a-rental-is-a-scam",
+      "title": "How to tell if a rental listing is a scam (and check it before you pay)",
+      "meta_title": "How to tell if a rental listing in Spain is a scam | ConfirMad",
+      "meta_description": "The 10 signs of a fake rental listing in Spain, how to check the photos, owner and price, and what to do if they want a deposit before a viewing.",
+      "kicker": "Guide · Rental scams",
+      "card": "The signs of a fake listing, how to check one yourself in 15 minutes, and what to do if someone wants money before you've seen the flat.",
+      "summary": "<p>A rental listing is probably a scam if they want money before you've seen the flat (a deposit, a reservation fee or a payment “to book the viewing”), if the price is far below the area, or if the advertiser can't show it to you because they're “abroad”.</p><p>Before you pay anything, reverse-search the photos with Google Lens, ask for a live video call from inside the flat, check with a <em>nota simple</em> (land registry extract) that the person renting it out is the owner, and only pay when you sign the contract and get the keys.</p>"
+    },
+    "it": {
+      "slug": "come-capire-se-un-affitto-e-una-truffa",
+      "title": "Come capire se un annuncio d'affitto è una truffa (e verificarlo prima di pagare)",
+      "meta_title": "Truffa affitto a Madrid: come riconoscerla prima di pagare | ConfirMad",
+      "meta_description": "I 10 segnali di un annuncio d'affitto falso in Spagna, come verificare foto, proprietario e prezzo e cosa fare se chiedono la caparra senza visita.",
+      "kicker": "Guida · Truffe sugli affitti",
+      "card": "I segnali di un annuncio falso, come verificarlo da solo in 15 minuti e cosa fare se ti chiedono soldi prima di vedere la casa.",
+      "summary": "<p>Un annuncio d'affitto è probabilmente una truffa se ti chiedono soldi prima di vedere la casa (caparra, prenotazione o un pagamento «per la visita»), se il prezzo è molto più basso della zona o se l'inserzionista non può mostrartela perché «è all'estero».</p><p>Prima di pagare qualsiasi cosa, cerca le foto con Google Lens, chiedi una videochiamata in diretta dall'interno della casa, verifica con una <em>nota simple</em> (la visura del Registro immobiliare spagnolo) che chi affitta sia il proprietario e paga solo quando firmi il contratto e ricevi le chiavi.</p>"
+    },
+    "fr": {
+      "slug": "comment-savoir-si-une-location-est-une-arnaque",
+      "title": "Comment savoir si une annonce de location est une arnaque (et vérifier avant de payer)",
+      "meta_title": "Arnaque location à Madrid : comment la repérer avant de payer | ConfirMad",
+      "meta_description": "Les 10 signes d'une fausse annonce de location en Espagne, comment vérifier photos, propriétaire et prix, et que faire si on demande la caution sans visite.",
+      "kicker": "Guide · Arnaques à la location",
+      "card": "Les signes d'une fausse annonce, comment la vérifier vous-même en 15 minutes et que faire si on vous demande de l'argent avant la visite.",
+      "summary": "<p>Une annonce de location est probablement une arnaque si on vous demande de l'argent avant la visite (caution, réservation ou un paiement « pour la visite »), si le prix est très inférieur au quartier ou si l'annonceur ne peut pas vous faire visiter parce qu'il « est à l'étranger ».</p><p>Avant de payer quoi que ce soit, recherchez les photos avec Google Lens, demandez un appel vidéo en direct depuis l'intérieur du logement, vérifiez avec une <em>nota simple</em> (l'extrait du registre foncier espagnol) que la personne qui loue est bien le propriétaire, et ne payez qu'à la signature du bail et à la remise des clés.</p>"
+    }
+  }
+}

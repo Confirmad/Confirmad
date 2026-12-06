@@ -1,17 +1,19 @@
 {
   "meta": {
-    "index_title": "ConfirMad — We check the Madrid flat before you pay",
-    "index_description": "Before you pay anything, an independent person checks a Madrid rental flat: condition, light, noise, the street and a fair price. Report with dated photos. Online check in under 8 business hours, visits within 24 h.",
+    "index_title": "Madrid apartment viewing service: check before you pay | ConfirMad",
+    "index_description": "Renting in Madrid without seeing the flat? We view it for you and check it's real before you pay the deposit. Visit within 24 h, report with dated photos.",
     "index_og_description": "We check the Madrid flat for you, before you pay — condition, price and whether it matches what you were promised.",
     "index_twitter_description": "We check the Madrid flat for you, before you pay.",
-    "check_title": "Free listing red-flag check · ConfirMad",
-    "check_description": "Paste in the details of a Madrid rental listing and get an instant, free check for common scam warning signs — unrealistic price, payment before viewing, no video call, and more.",
+    "check_title": "Is this rental listing a scam? Check it for free | ConfirMad",
+    "check_description": "Answer a few questions about the listing and see straight away if it shows the classic scam signs: unrealistic price, deposit before viewing, landlord abroad.",
     "check_og_description": "Free, instant check for common Madrid rental scam warning signs. No sign-up, nothing sent anywhere — runs entirely in your browser.",
     "check_twitter_description": "Free, instant check for common Madrid rental scam warning signs.",
-    "jsonld_description": "Independent, in-person rental listing checks in Madrid: condition, light, noise, price and terms confirmed before you pay a deposit.",
+    "jsonld_description": "Independent rental checks before you pay: in-person viewings in Madrid and online verification for any flat in Spain.",
     "jsonld_offer_online": "Land Registry check against the advertiser, reverse photo search, and a price comparison, with a clear verdict. Valid for any flat in Spain.",
     "jsonld_offer_visit": "Everything in the online check, plus an in-person visit with a written report, dated photos and a price check.",
-    "jsonld_offer_pack": "Everything in the in-person visit, plus a rental contract review and legal advice from our partner MEDLA."
+    "jsonld_offer_pack": "Everything in the in-person visit, plus a rental contract review and legal advice from our partner MEDLA.",
+    "business_title": "Apartment checks in Madrid for universities and companies | ConfirMad",
+    "business_description": "Online checks and in-person flat viewings in Madrid for the students, staff or clients you bring from abroad. Priced by volume."
   },
   "plans": {
     "online": {
@@ -56,7 +58,8 @@
     "request_cta": "Book a visit",
     "pilot": "Guided search",
     "menu_label": "Open menu",
-    "request_cta_short": "Book"
+    "request_cta_short": "Book",
+    "guides": "Guides"
   },
   "hero": {
     "audience": "For anyone renting in Madrid from abroad",
@@ -65,7 +68,7 @@
     "cta_secondary": "Just the listing? Online check · €21",
     "sample_link": "See a sample report",
     "tagline": "Renting has never been this safe.",
-    "desc": "We visit the flat in Madrid for you and send you a report with dated photos.",
+    "desc": "Renting from abroad? We visit the flat for you and send you a report with dated photos.",
     "proof_name": "Independent agents in Madrid.",
     "proof_text": "No landlord or agency pays us.",
     "cmp_listing": "LISTING",
@@ -84,7 +87,8 @@
     "cmp_btn_listing": "Listing",
     "cmp_btn_report": "Report",
     "cmp_alt_listing": "The listing: the living-room photo as the advertiser published it",
-    "cmp_alt_report": "The report: the same living room, seen in person"
+    "cmp_alt_report": "The report: the same living room, seen in person",
+    "kicker": "Apartment viewings and checks in Madrid"
   },
   "get": {
     "h2": "What you get",
@@ -167,7 +171,7 @@
     "q2": "I've already paid a deposit — can you still help?",
     "a2": "We can still visit and tell you whether the flat matches what you paid for, but we can't recover money that's already been sent. It's always better to book a check before paying anything.",
     "q3": "Do you check flats outside Madrid?",
-    "a3": "We visit properties within the city of Madrid itself. If the flat is genuinely outside Madrid, online verification is usually still possible — just write to us.",
+    "a3": "In-person visits are within the city of Madrid. The online check (€21) works for any flat in Spain: the Land Registry, the photos and the price are all checked remotely.",
     "q4": "Is this legal advice?",
     "a4": "No. We check that what you were promised matches reality. We're not lawyers, and we don't review contracts for legal validity — except on the visit + legal review pack, where our partner MEDLA does exactly that (see below).",
     "q5": "How common are rental scams?",
@@ -179,7 +183,10 @@
     "q7": "What's the guided search?",
     "a7": "You get a 30-minute intro call with our team, then hand-picked new listings sent to you daily until you find a flat. It's a subscription that renews automatically — €19.99 every 15 days or €24.99 a month — and you can cancel any time, with no commitment. It's not a scam check on its own — visits are 20% off if you want one on a specific listing before you commit.",
     "q8": "Who is MEDLA?",
-    "a8": "MEDLA Asesores is an independent law firm we partner with for the visit + legal review pack. ConfirMad isn't a law firm, and we receive compensation for this partnership."
+    "a8": "MEDLA Asesores is an independent law firm we partner with for the visit + legal review pack. ConfirMad isn't a law firm, and we receive compensation for this partnership.",
+    "q9": "Can you view the flat for me if I'm not in Madrid?",
+    "a9": "Yes, that's exactly what we're for. We go within 24 hours of the advertiser confirming a time, check the flat exists and matches the listing, and send you a report with dated photos so you can decide before you pay.",
+    "a7_link": "See the guided search →"
   },
   "closing": {
     "h2": "Sign knowing exactly what you're signing.",
@@ -193,7 +200,10 @@
     "privacy": "Privacy",
     "cookies": "Cookies",
     "terms": "Terms",
-    "business": "For agencies, universities and companies"
+    "business": "For agencies, universities and companies",
+    "guides": "Guides",
+    "free_check": "Free scam check",
+    "business_pilot": "For universities and companies"
   },
   "whatsapp": {
     "aria_label": "Chat with us on WhatsApp",
@@ -227,7 +237,7 @@
   },
   "check_tool": {
     "eyebrow": "Free tool",
-    "h1": "Is that listing a red flag?",
+    "h1": "Is that rental listing a scam?",
     "lede": "Answer a few quick questions about a listing you're looking at and get an instant read on common Madrid rental-scam warning signs — unrealistic price for the area, payment requested before a viewing, no video call, and more.",
     "privacy_note": "This runs entirely in your browser. Nothing you type here is sent to us or stored anywhere.",
     "legend_listing": "The listing",
@@ -257,7 +267,18 @@
     "cta_primary": "Verify it online for €21",
     "cta_secondary": "Why an in-person check?",
     "copy_text_btn": "Copy result as text",
-    "copy_link_btn": "Copy shareable link"
+    "copy_link_btn": "Copy shareable link",
+    "signs_h2": "The most common scam signs in a rental listing",
+    "signs_intro": "These are the signs the checker looks for. If you see two or more in the same listing, don't pay anything until it's been checked.",
+    "sign1": "They want money before you've seen the flat: a deposit, a reservation fee or a payment “to book the viewing”.",
+    "sign2": "The price is well below similar flats in the same area.",
+    "sign3": "The advertiser says they're abroad and can't show it to you.",
+    "sign4": "They want to move the conversation off the platform, to WhatsApp or email.",
+    "sign5": "They ask you to pay by Western Union, crypto, gift cards or into a foreign account.",
+    "sign6": "They avoid a live video call from inside the flat.",
+    "sign7": "They rush you: “other people are interested, decide today”.",
+    "sign8": "The photos turn up in other listings, with another address or price.",
+    "signs_guide": "Read the full guide: how to tell if a rental is a scam →"
   },
   "check_js": {
     "district_labels": {
@@ -357,7 +378,7 @@
   "pilot": {
     "eyebrow": "New · limited slots",
     "h2": "More options, better decisions.",
-    "lede": "Stop refreshing ten tabs a day. Tell us once what you're looking for, and we bring the flat to you until you find it.",
+    "lede": "Stop refreshing ten tabs a day. Tell us once what you're looking for (a flat, a studio or a room, mid-term stays included) and we bring it to you until you find it.",
     "slots_line": "We only take a handful of people on each quarter — 4 slots left this quarter.",
     "step1_title": "A 30-minute intro call",
     "step1_body": "Someone from our team talks to you about what you're after — area, budget, move-in date, type of place. No script, just a real conversation.",
@@ -403,7 +424,8 @@
     "point3": "Flags a refusal to do a video call, or pressure to decide fast",
     "point4": "Flags a listing shared outside a verified rental platform",
     "disclaimer": "This is a first automatic screening and it doesn't catch every scam.",
-    "cta": "Run the free check"
+    "cta": "Run the free check",
+    "guide_link": "Or read the guide: how to tell if a rental is a scam →"
   },
   "legal_banner": {
     "eyebrow": "Legal help",
@@ -417,8 +439,8 @@
     "find_title": "Find a flat"
   },
   "pilot_page": {
-    "meta_title": "Find a flat in Madrid · Guided search · ConfirMad",
-    "meta_description": "We look for a flat in Madrid for you: a 30-minute intro call and hand-picked listings every day, always with the link to the original. From €19.99 for 15 days, no commitment.",
+    "meta_title": "Apartment search service in Madrid: flats and rooms | ConfirMad",
+    "meta_description": "A flat-finding service for Madrid: flats, studios and rooms, student and mid-term rentals included, hand-picked every day. From €19.99 for 15 days.",
     "nav_cta": "Reserve my spot",
     "proof_name": "One of our agents in Madrid",
     "proof_text": "checks every listing before it reaches you.",
@@ -454,6 +476,65 @@
     "faq_a4": "Not on its own: we filter options, but we don't visit every flat. When you have one in mind, you can book an in-person visit with a 20% discount before paying anything.",
     "faq_q5": "What if I'm not happy?",
     "faq_a5": "If you're not happy within the first 7 days, we refund your first payment in full, no questions asked (one guarantee per person). You also keep your legal 14-day right of withdrawal.",
-    "closing_h2": "Let the flat come to you."
+    "closing_h2": "Let the flat come to you.",
+    "kicker": "We find you a flat or room in Madrid",
+    "what_h2": "Flats, studios and rooms",
+    "what_sub": "Your flat finder in Madrid, whether you're staying a year or a semester.",
+    "what1_title": "A whole flat or studio",
+    "what1_body": "Long-term, to live on your own, as a couple or with friends.",
+    "what2_title": "A room in a shared flat",
+    "what2_body": "With the flatmates and the conditions clear from the start.",
+    "what3_title": "Student and mid-term stays",
+    "what3_body": "An Erasmus semester or a master's: we search around your arrival and departure dates.",
+    "faq_q6": "Is there a service that finds me a flat in Madrid and sends me options every day?",
+    "faq_a6": "Yes, that's the guided search. After a 30-minute call, every day we send you the new listings that fit your budget, area and dates, checked by a person and always with the link to the original listing. You get them on WhatsApp or by email, whichever you prefer.",
+    "faq_q7": "Do you also look for rooms and student mid-term rentals?",
+    "faq_a7": "Yes. Whole flats, studios and rooms in shared flats, long-term or mid-term (an Erasmus semester or a master's, for example). Tell us when you arrive and how long you're staying, and we filter around that.",
+    "faq_q8": "How much does an apartment search service in Madrid cost?",
+    "faq_a8": "€19.99 for 15 days or €24.99 a month, VAT included. It renews automatically until you cancel, with no minimum term. There's no extra payment when you find a flat: you pay for the search, not the result.",
+    "faq_q9": "Is it legal to charge me for finding a flat in Spain?",
+    "faq_a9": "Yes, when it's a service you hire yourself, for yourself. Since Spain's 2023 Housing Law, the costs of managing the rental and drawing up the contract are paid by the landlord (article 20.1 of the Urban Leases Act): whoever is renting the flat out can't pass them on to you. We don't work for any landlord or charge them anything, and we don't manage their rental or write your contract: we search and filter listings for you, at a fixed price. If someone renting a flat out on a landlord's behalf asks you to pay for handling it, you can complain to the consumer authorities.",
+    "faq_q10": "What happens if I don't find a flat within the month?",
+    "faq_a10": "It's your call: carry on for another period or cancel whenever you like. We can't promise a flat by a set date, because that depends on the market, your budget and your dates; what we do make sure of is that you don't miss any new listing that fits. If you're not convinced in the first 7 days, we refund your first payment.",
+    "faq_q11": "Can you view the flats I like for me?",
+    "faq_a11": "Yes. When you have one in mind, book an in-person visit with 20% off: we go within 24 hours of the advertiser confirming a time and send you a report with dated photos before you pay anything."
+  },
+  "guides_ui": {
+    "kicker": "Guide",
+    "crumb_home": "Home",
+    "crumb_guides": "Guides",
+    "author_name": "The ConfirMad team",
+    "by": "By",
+    "updated": "Updated",
+    "min_read": "min read",
+    "summary_label": "In short",
+    "toc_label": "In this guide",
+    "related_label": "Keep reading",
+    "read_more": "Read the guide →",
+    "independent_note": "Written by the ConfirMad team. We're independent: no landlord or listing site pays us.",
+    "disclaimer": "This is general information, not legal advice. If you've already paid or have a specific case, talk to your bank, the police or a lawyer.",
+    "closing_h2": "Got a flat in front of you and not sure about it?",
+    "closing_sub": "We check it before you pay: online in under 8 business hours, or in person in Madrid.",
+    "closing_cta_online": "Online check · €21",
+    "closing_cta_visit": "Book a viewing · €59.99",
+    "hub_title": "Guides to renting in Madrid without nasty surprises",
+    "hub_meta_title": "Guides to renting in Madrid without getting scammed | ConfirMad",
+    "hub_meta_description": "Free, practical guides to renting in Madrid without getting scammed: how to check a listing, what to ask before you pay and what to do if something's off.",
+    "hub_intro": "What we learn checking flats in Madrid, explained so you can do it yourself. Free, no sign-up.",
+    "cta_check_title": "Looking at a listing right now?",
+    "cta_check_text": "Run it through the free checker: two minutes, no sign-up, and nothing is sent to us.",
+    "cta_check_btn": "Try the checker",
+    "cta_online_title": "Online check · €21",
+    "cta_online_text": "We check the Land Registry, the photos and the price, with a clear verdict in under 8 business hours. Works for any flat in Spain.",
+    "cta_online_btn": "Order the check",
+    "cta_visit_title": "In-person viewing in Madrid · €59.99",
+    "cta_visit_text": "We go to the flat for you within 24 hours of the advertiser confirming a time and send you a report with dated photos.",
+    "cta_visit_btn": "Book a viewing",
+    "cta_pack_title": "Viewing + legal review · €169",
+    "cta_pack_text": "The viewing, plus a MEDLA lawyer reviews your contract before you sign.",
+    "cta_pack_btn": "See the pack",
+    "cta_pilot_title": "Struggling to find a flat?",
+    "cta_pilot_text": "Every day we send you new flats and rooms that fit, checked by a person. From €19.99 for 15 days.",
+    "cta_pilot_btn": "See the guided search"
   }
 }

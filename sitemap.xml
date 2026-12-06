@@ -2,9 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://confirmad.es/</loc>
-    <lastmod>2026-11-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://confirmad.es/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://confirmad.es/es/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://confirmad.es/it/"/>
@@ -13,9 +11,7 @@
   </url>
   <url>
     <loc>https://confirmad.es/es/</loc>
-    <lastmod>2026-11-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://confirmad.es/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://confirmad.es/es/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://confirmad.es/it/"/>
@@ -24,9 +20,7 @@
   </url>
   <url>
     <loc>https://confirmad.es/it/</loc>
-    <lastmod>2026-11-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://confirmad.es/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://confirmad.es/es/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://confirmad.es/it/"/>
@@ -35,9 +29,7 @@
   </url>
   <url>
     <loc>https://confirmad.es/fr/</loc>
-    <lastmod>2026-11-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://confirmad.es/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://confirmad.es/es/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://confirmad.es/it/"/>
@@ -46,9 +38,7 @@
   </url>
   <url>
     <loc>https://confirmad.es/encuentra-piso.html</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://confirmad.es/encuentra-piso.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://confirmad.es/es/encuentra-piso.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://confirmad.es/it/encuentra-piso.html"/>
@@ -57,9 +47,7 @@
   </url>
   <url>
     <loc>https://confirmad.es/es/encuentra-piso.html</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://confirmad.es/encuentra-piso.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://confirmad.es/es/encuentra-piso.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://confirmad.es/it/encuentra-piso.html"/>
@@ -68,9 +56,7 @@
   </url>
   <url>
     <loc>https://confirmad.es/it/encuentra-piso.html</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://confirmad.es/encuentra-piso.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://confirmad.es/es/encuentra-piso.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://confirmad.es/it/encuentra-piso.html"/>
@@ -79,9 +65,7 @@
   </url>
   <url>
     <loc>https://confirmad.es/fr/encuentra-piso.html</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://confirmad.es/encuentra-piso.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://confirmad.es/es/encuentra-piso.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://confirmad.es/it/encuentra-piso.html"/>
@@ -89,10 +73,80 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://confirmad.es/encuentra-piso.html"/>
   </url>
   <url>
+    <loc>https://confirmad.es/guides/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://confirmad.es/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://confirmad.es/es/guias/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://confirmad.es/it/guide/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://confirmad.es/fr/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://confirmad.es/guides/"/>
+  </url>
+  <url>
+    <loc>https://confirmad.es/es/guias/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://confirmad.es/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://confirmad.es/es/guias/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://confirmad.es/it/guide/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://confirmad.es/fr/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://confirmad.es/guides/"/>
+  </url>
+  <url>
+    <loc>https://confirmad.es/it/guide/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://confirmad.es/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://confirmad.es/es/guias/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://confirmad.es/it/guide/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://confirmad.es/fr/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://confirmad.es/guides/"/>
+  </url>
+  <url>
+    <loc>https://confirmad.es/fr/guides/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://confirmad.es/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://confirmad.es/es/guias/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://confirmad.es/it/guide/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://confirmad.es/fr/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://confirmad.es/guides/"/>
+  </url>
+  <url>
+    <loc>https://confirmad.es/guides/how-to-tell-if-a-rental-is-a-scam.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://confirmad.es/guides/how-to-tell-if-a-rental-is-a-scam.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://confirmad.es/es/guias/como-saber-si-un-piso-es-estafa.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://confirmad.es/it/guide/come-capire-se-un-affitto-e-una-truffa.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://confirmad.es/fr/guides/comment-savoir-si-une-location-est-une-arnaque.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://confirmad.es/guides/how-to-tell-if-a-rental-is-a-scam.html"/>
+  </url>
+  <url>
+    <loc>https://confirmad.es/es/guias/como-saber-si-un-piso-es-estafa.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://confirmad.es/guides/how-to-tell-if-a-rental-is-a-scam.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://confirmad.es/es/guias/como-saber-si-un-piso-es-estafa.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://confirmad.es/it/guide/come-capire-se-un-affitto-e-una-truffa.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://confirmad.es/fr/guides/comment-savoir-si-une-location-est-une-arnaque.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://confirmad.es/guides/how-to-tell-if-a-rental-is-a-scam.html"/>
+  </url>
+  <url>
+    <loc>https://confirmad.es/it/guide/come-capire-se-un-affitto-e-una-truffa.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://confirmad.es/guides/how-to-tell-if-a-rental-is-a-scam.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://confirmad.es/es/guias/como-saber-si-un-piso-es-estafa.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://confirmad.es/it/guide/come-capire-se-un-affitto-e-una-truffa.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://confirmad.es/fr/guides/comment-savoir-si-une-location-est-une-arnaque.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://confirmad.es/guides/how-to-tell-if-a-rental-is-a-scam.html"/>
+  </url>
+  <url>
+    <loc>https://confirmad.es/fr/guides/comment-savoir-si-une-location-est-une-arnaque.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://confirmad.es/guides/how-to-tell-if-a-rental-is-a-scam.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://confirmad.es/es/guias/como-saber-si-un-piso-es-estafa.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://confirmad.es/it/guide/come-capire-se-un-affitto-e-una-truffa.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://confirmad.es/fr/guides/comment-savoir-si-une-location-est-une-arnaque.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://confirmad.es/guides/how-to-tell-if-a-rental-is-a-scam.html"/>
+  </url>
+  <url>
     <loc>https://confirmad.es/check.html</loc>
-    <lastmod>2026-11-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://confirmad.es/check.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://confirmad.es/es/check.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://confirmad.es/it/check.html"/>
@@ -101,9 +155,7 @@
   </url>
   <url>
     <loc>https://confirmad.es/es/check.html</loc>
-    <lastmod>2026-11-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://confirmad.es/check.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://confirmad.es/es/check.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://confirmad.es/it/check.html"/>
@@ -112,9 +164,7 @@
   </url>
   <url>
     <loc>https://confirmad.es/it/check.html</loc>
-    <lastmod>2026-11-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://confirmad.es/check.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://confirmad.es/es/check.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://confirmad.es/it/check.html"/>
@@ -123,9 +173,7 @@
   </url>
   <url>
     <loc>https://confirmad.es/fr/check.html</loc>
-    <lastmod>2026-11-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://confirmad.es/check.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://confirmad.es/es/check.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://confirmad.es/it/check.html"/>
@@ -134,9 +182,7 @@
   </url>
   <url>
     <loc>https://confirmad.es/empresas.html</loc>
-    <lastmod>2026-11-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://confirmad.es/empresas.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://confirmad.es/es/empresas.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://confirmad.es/it/empresas.html"/>
@@ -145,9 +191,7 @@
   </url>
   <url>
     <loc>https://confirmad.es/es/empresas.html</loc>
-    <lastmod>2026-11-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://confirmad.es/empresas.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://confirmad.es/es/empresas.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://confirmad.es/it/empresas.html"/>
@@ -156,9 +200,7 @@
   </url>
   <url>
     <loc>https://confirmad.es/it/empresas.html</loc>
-    <lastmod>2026-11-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://confirmad.es/empresas.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://confirmad.es/es/empresas.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://confirmad.es/it/empresas.html"/>
@@ -167,9 +209,7 @@
   </url>
   <url>
     <loc>https://confirmad.es/fr/empresas.html</loc>
-    <lastmod>2026-11-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://confirmad.es/empresas.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://confirmad.es/es/empresas.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://confirmad.es/it/empresas.html"/>
@@ -178,8 +218,6 @@
   </url>
   <url>
     <loc>https://confirmad.es/sample-report.html</loc>
-    <lastmod>2026-11-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <lastmod>2026-12-06</lastmod>
   </url>
 </urlset>

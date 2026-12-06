@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="def9fd4">
+<meta name="confirmad-build" content="dd3c92a">
 <title>Cookie policy · ConfirMad</title>
 <meta name="description" content="ConfirMad only sets a Google Analytics cookie if you accept the consent banner. Here's exactly what it collects, what else touches third parties, and how to change your choice.">
 <meta name="robots" content="noindex, follow">
@@ -18,7 +18,10 @@
 <meta name="twitter:title" content="Cookie policy · ConfirMad">
 <meta name="twitter:description" content="ConfirMad only sets a Google Analytics cookie if you accept the consent banner.">
 <meta name="twitter:image" content="https://confirmad.es/og-image.png">
-<link rel="icon" href="confirmad-favicon-16.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,9 +42,11 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="preload" href="/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Figtree';font-style:normal;font-display:swap;font-weight:300 900;src:url(/fonts/figtree-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-display:swap;font-weight:100 800;src:url(/fonts/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
 <style>
 
 :root{
@@ -170,10 +175,10 @@ footer a:hover{ text-decoration:underline; }
     <p>We don't use this to identify you personally, and we never combine it with the name, email, or listing details you might give us through the contact or request forms. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a> and <a href="https://policies.google.com/technologies/cookies" target="_blank" rel="noopener">how Google uses cookies</a> for more detail.</p>
 
     <h2>What else touches third parties</h2>
-    <p>A couple of other things on this site involve outside services, and those may set their own cookies under their own policies — not something we control:</p>
+    <p>One other thing on this site involves an outside service, which may set its own cookies under its own policy — not something we control:</p>
     <ul>
       <li><strong>Stripe.</strong> When you click "Pay now," you're taken to a checkout page hosted on stripe.com, which sets its own cookies to process your payment securely. See <a href="https://stripe.com/cookies-policy/legal" target="_blank" rel="noopener">Stripe's cookie policy</a>.</li>
-      <li><strong>Google Fonts.</strong> The typefaces on this site are loaded from Google's font service, which involves a request to Google's servers (and shares your IP address with them) but doesn't set a cookie the way analytics tools do. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>.</li>
+      <li><strong>Fonts.</strong> The typefaces on this site are served from our own domain, so loading them doesn't contact Google or any other third party.</li>
     </ul>
 
     <h2>Local storage</h2>

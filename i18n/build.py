@@ -14,6 +14,9 @@ JSON, before committing:
 
 This script has no dependencies beyond the Python standard library.
 """
+import datetime
+import hashlib
+import html as htmllib
 import json
 import re
 import subprocess
@@ -40,6 +43,7 @@ STATIC_PAGES = [
     "cookies.html",
     "modelo-desistimiento.html",
     "gracias.html",
+    "404.html",
 ]
 
 BUILD_META_RE = re.compile(
@@ -172,6 +176,148 @@ OUTPUT_PATHS = {
 
 PLACEHOLDER_RE = re.compile(r"\[\[([\w.\-]+)\]\]")
 
+SITE = "https://confirmad.es"
+GUIDES_SRC = ROOT / "i18n" / "guides"
+LASTMOD_PATH = ROOT / "i18n" / "lastmod.json"
+SITEMAP_PATH = ROOT / "sitemap.xml"
+
+# Where each language's guides live. English stays at the root like the
+# rest of the site; each guide also gets a slug in its own language.
+GUIDES_DIRS = {"en": "guides", "es": "es/guias", "it": "it/guide", "fr": "fr/guides"}
+
+# Translated pages that search engines should index (the rest are noindex
+# checkout/thank-you pages). Used to build sitemap.xml.
+INDEXABLE_PAGES = ["index", "encuentra-piso", "check", "empresas"]
+# Hand-maintained pages that are indexable but exist in English only.
+INDEXABLE_STATIC = {"sample-report.html": SITE + "/sample-report.html"}
+
+HEAD_ICONS = (
+    '<link rel="icon" href="/favicon.ico" sizes="48x48">\n'
+    '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
+    '<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">\n'
+    '<link rel="apple-touch-icon" href="/apple-touch-icon.png">'
+)
+
+# Fonts are self-hosted (variable WOFF2, Latin subset) instead of loaded
+# from Google Fonts: one fewer third-party connection before first paint,
+# and visitors' IP addresses are not sent to Google.
+_LATIN_RANGE = ("U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,"
+                "U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,"
+                "U+2212,U+2215,U+FEFF,U+FFFD")
+HEAD_FONTS = (
+    '<link rel="preload" href="/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
+    "<style>\n"
+    "@font-face{font-family:'Figtree';font-style:normal;font-display:swap;font-weight:300 900;"
+    "src:url(/fonts/figtree-latin-wght-normal.woff2) format('woff2');unicode-range:" + _LATIN_RANGE + "}\n"
+    "@font-face{font-family:'JetBrains Mono';font-style:normal;font-display:swap;font-weight:100 800;"
+    "src:url(/fonts/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:" + _LATIN_RANGE + "}\n"
+    "</style>"
+)
+
+BUSINESS_ID = SITE + "/#business"
+
+
+def org_jsonld(lang_data):
+    """The one LocalBusiness entity every page describes, with a stable @id."""
+    meta = lang_data.get("meta", {})
+    plans = lang_data.get("plans", {})
+    data = {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "@id": BUSINESS_ID,
+        "name": "ConfirMad",
+        "url": SITE + "/",
+        "logo": SITE + "/confirmad-logo-horizontal.png",
+        "image": SITE + "/og-image.png",
+        "description": meta.get("jsonld_description", ""),
+        "email": "contacto@confirmad.es",
+        "telephone": "+34698994764",
+        "address": {"@type": "PostalAddress", "addressLocality": "Madrid", "addressCountry": "ES"},
+        "areaServed": [
+            {"@type": "City", "name": "Madrid"},
+            {"@type": "Country", "name": "España"},
+        ],
+        "knowsLanguage": ["es", "en", "it", "fr"],
+        "priceRange": "€19.99–€169",
+        "sameAs": ["https://www.instagram.com/confirmad.es/"],
+        "makesOffer": [
+            {"@type": "Offer", "price": "21", "priceCurrency": "EUR",
+             "itemOffered": {"@type": "Service", "name": plans.get("online", {}).get("name", ""),
+                             "description": meta.get("jsonld_offer_online", ""), "areaServed": {"@type": "Country", "name": "España"}}},
+            {"@type": "Offer", "price": "59.99", "priceCurrency": "EUR",
+             "itemOffered": {"@type": "Service", "name": plans.get("visit", {}).get("name", ""),
+                             "description": meta.get("jsonld_offer_visit", ""), "areaServed": {"@type": "City", "name": "Madrid"}}},
+            {"@type": "Offer", "price": "169", "priceCurrency": "EUR",
+             "itemOffered": {"@type": "Service", "name": plans.get("pack", {}).get("name", ""),
+                             "description": meta.get("jsonld_offer_pack", ""), "areaServed": {"@type": "City", "name": "Madrid"}}},
+        ],
+    }
+    return ('<script type="application/ld+json">\n'
+            + json.dumps(data, ensure_ascii=False, indent=1) + "\n</script>")
+
+
+TAG_RE = re.compile(r"<[^>]+>")
+
+
+def plain_text(fragment):
+    text = TAG_RE.sub(" ", fragment)
+    text = htmllib.unescape(text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+FAQ_ITEM_RE = re.compile(
+    r"<details[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>", re.S
+)
+
+
+def faq_jsonld_from_html(page_html):
+    """FAQPage markup built from the visible FAQ, so the two never drift."""
+    blocks = re.findall(r'<div class="faq-list">(.*?)</div>\s*</div>\s*</section>', page_html, re.S)
+    if not blocks:
+        blocks = re.findall(r'<section class="guide-faq"[^>]*>(.*?)</section>', page_html, re.S)
+    items = []
+    for block in blocks:
+        for q, a in FAQ_ITEM_RE.findall(block):
+            q_text = plain_text(re.sub(r'<span class="ind"></span>', "", q))
+            a_text = plain_text(a)
+            if q_text and a_text:
+                items.append({"@type": "Question", "name": q_text,
+                              "acceptedAnswer": {"@type": "Answer", "text": a_text}})
+    if not items:
+        return ""
+    data = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": items}
+    return ('<script type="application/ld+json">\n'
+            + json.dumps(data, ensure_ascii=False, indent=1) + "\n</script>")
+
+
+MONTHS = {
+    "es": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+           "septiembre", "octubre", "noviembre", "diciembre"],
+    "en": ["January", "February", "March", "April", "May", "June", "July", "August",
+           "September", "October", "November", "December"],
+    "it": ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto",
+           "settembre", "ottobre", "novembre", "dicembre"],
+    "fr": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
+           "septembre", "octobre", "novembre", "décembre"],
+}
+
+
+def human_date(iso, lang):
+    d = datetime.date.fromisoformat(iso)
+    month = MONTHS[lang][d.month - 1]
+    if lang == "en":
+        return "{0} {1}, {2}".format(month, d.day, d.year)
+    if lang == "es":
+        return "{0} de {1} de {2}".format(d.day, month, d.year)
+    return "{0} {1} {2}".format(d.day, month, d.year)
+
+
+def slugify(text):
+    import unicodedata
+    text = unicodedata.normalize("NFKD", plain_text(text)).encode("ascii", "ignore").decode()
+    text = re.sub(r"[^a-zA-Z0-9]+", "-", text).strip("-").lower()
+    return text[:60].strip("-") or "section"
+
 
 def get_path(data, dotted_path):
     node = data
@@ -182,43 +328,54 @@ def get_path(data, dotted_path):
     return node
 
 
-def hreflang_block(page):
+def hreflang_block_for(urls):
     lines = []
     for lang in LANGS:
-        lines.append(
-            '<link rel="alternate" hreflang="{0}" href="{1}">'.format(
-                lang, PAGE_URLS[page][lang]
+        if lang in urls:
+            lines.append(
+                '<link rel="alternate" hreflang="{0}" href="{1}">'.format(lang, urls[lang])
             )
-        )
+    default = urls.get("en") or next(iter(urls.values()))
     lines.append(
-        '<link rel="alternate" hreflang="x-default" href="{0}">'.format(
-            PAGE_URLS[page]["en"]
-        )
+        '<link rel="alternate" hreflang="x-default" href="{0}">'.format(default)
     )
     return "\n".join(lines)
 
 
-def lang_selector(page, current_lang):
+def lang_selector_for(urls, current_lang, fallbacks=None):
     parts = []
     for lang in LANGS:
+        href = urls.get(lang) or (fallbacks or {}).get(lang)
+        if not href:
+            continue
         cls = ' class="lang-current"' if lang == current_lang else ""
-        parts.append(
-            '<a href="{0}"{1}>{2}</a>'.format(
-                PAGE_URLS[page][lang], cls, LANG_NAMES[lang]
-            )
-        )
+        parts.append('<a href="{0}"{1}>{2}</a>'.format(href, cls, LANG_NAMES[lang]))
     return '<div class="lang-switch">' + " · ".join(parts) + "</div>"
 
 
-def render(page, lang, template_text, lang_data, build_id):
+def hreflang_block(page):
+    return hreflang_block_for(PAGE_URLS[page])
+
+
+def lang_selector(page, current_lang):
+    return lang_selector_for(PAGE_URLS[page], current_lang)
+
+
+def render(page, lang, template_text, lang_data, build_id, urls=None, extra=None):
+    urls = urls or PAGE_URLS[page]
     special = {
         "HTML_LANG": lang,
         "LANG_PREFIX": "" if lang == "en" else "/" + lang,
         "BUILD_META": build_id,
-        "CANONICAL_URL": PAGE_URLS[page][lang],
-        "OG_URL": PAGE_URLS[page][lang],
-        "HREFLANG_LINKS": hreflang_block(page),
-        "LANG_SELECTOR": lang_selector(page, lang),
+        "CANONICAL_URL": urls[lang],
+        "OG_URL": urls[lang],
+        "HREFLANG_LINKS": hreflang_block_for(urls),
+        "LANG_SELECTOR": lang_selector_for(urls, lang),
+        "HEAD_ICONS": HEAD_ICONS,
+        "HEAD_FONTS": HEAD_FONTS,
+        "ORG_JSONLD": org_jsonld(lang_data),
+        "GUIDES_URL": "/" + GUIDES_DIRS[lang] + "/",
+        "HOME_URL": "/" if lang == "en" else "/" + lang + "/",
         "JSON_I18N_FORM": json.dumps(
             {
                 "sending": get_path(lang_data, "request.sending"),
@@ -263,6 +420,10 @@ def render(page, lang, template_text, lang_data, build_id):
         ),
         "STRIPE_LOCALE": lang,
     }
+    for gid, gpath in GUIDE_PATHS.get(lang, {}).items():
+        special["guideurl." + gid] = gpath
+    if extra:
+        special.update(extra)
 
     missing = []
 
@@ -277,6 +438,8 @@ def render(page, lang, template_text, lang_data, build_id):
         return value
 
     out = PLACEHOLDER_RE.sub(replace, template_text)
+    if "<!--FAQ_JSONLD-->" in out:
+        out = out.replace("<!--FAQ_JSONLD-->", faq_jsonld_from_html(out), 1)
     if missing:
         raise SystemExit(
             "Missing content keys for page={0} lang={1}: {2}".format(
@@ -284,6 +447,286 @@ def render(page, lang, template_text, lang_data, build_id):
             )
         )
     return out
+
+
+# ---------------------------------------------------------------------------
+# Guides: i18n/guides/<id>/meta.json + i18n/guides/<id>/<lang>.html
+# ---------------------------------------------------------------------------
+HUB_URLS = {lang: "{0}/{1}/".format(SITE, GUIDES_DIRS[lang]) for lang in LANGS}
+# lang -> guide id -> site-relative URL, so any template can link a guide
+# with [[guideurl.<id>]] (falls back to the guides hub if that language
+# has no translation yet).
+GUIDE_PATHS = {}
+CTA_RE = re.compile(r"\{\{cta:(\w+)\}\}")
+GUIDE_LINK_RE = re.compile(r"\{\{guide:([\w\-]+)\}\}")
+H2_NO_ID_RE = re.compile(r"<h2(?![^>]*\bid=)([^>]*)>(.*?)</h2>", re.S)
+H2_ID_RE = re.compile(r'<h2([^>]*)\bid="([^"]+)"([^>]*)>(.*?)</h2>', re.S)
+
+
+def path_of(url):
+    return url[len(SITE):] if url.startswith(SITE) else url
+
+
+def load_guides():
+    guides = []
+    if not GUIDES_SRC.exists():
+        return guides
+    for d in sorted(GUIDES_SRC.iterdir()):
+        meta_path = d / "meta.json"
+        if not d.is_dir() or not meta_path.exists():
+            continue
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        meta["id"] = d.name
+        meta["bodies"] = {}
+        for lang in LANGS:
+            body = d / "{0}.html".format(lang)
+            if body.exists() and lang in meta.get("langs", {}):
+                meta["bodies"][lang] = body.read_text(encoding="utf-8")
+        if meta["bodies"]:
+            guides.append(meta)
+    guides.sort(key=lambda g: g.get("order", 99))
+    return guides
+
+
+def guide_urls(guide):
+    return {
+        lang: "{0}/{1}/{2}.html".format(SITE, GUIDES_DIRS[lang], guide["langs"][lang]["slug"])
+        for lang in LANGS if lang in guide["bodies"]
+    }
+
+
+def sub_placeholders(text, lang, lang_data, where):
+    missing = []
+    prefix = "" if lang == "en" else "/" + lang
+
+    def rep(m):
+        key = m.group(1)
+        if key == "LANG_PREFIX":
+            return prefix
+        value = get_path(lang_data, key)
+        if value is None:
+            missing.append(key)
+            return m.group(0)
+        return value
+    out = PLACEHOLDER_RE.sub(rep, text)
+    if missing:
+        raise SystemExit("Missing content keys in {0} ({1}): {2}".format(where, lang, ", ".join(sorted(set(missing)))))
+    return out
+
+
+def cta_box(kind, lang, lang_data):
+    ui = lang_data["guides_ui"]
+    prefix = "" if lang == "en" else "/" + lang
+    hrefs = {
+        "check": prefix + "/check.html",
+        "online": prefix + "/solicitar.html?plan=online",
+        "visit": prefix + "/solicitar.html?plan=visit",
+        "pack": prefix + "/solicitar.html?plan=pack",
+        "pilot": prefix + "/encuentra-piso.html",
+    }
+    if kind not in hrefs:
+        raise SystemExit("Unknown CTA kind: " + kind)
+    attrs = ' data-position="guide"'
+    if kind in ("online", "visit", "pack"):
+        attrs = ' data-plan="{0}" data-position="guide"'.format(kind)
+    else:
+        attrs = ' data-guide-cta="{0}"'.format(kind)
+    return (
+        '<aside class="guide-cta guide-cta-{k}">'
+        '<div class="guide-cta-text"><p class="guide-cta-title">{t}</p><p>{x}</p></div>'
+        '<a class="btn btn-primary" href="{h}"{a}>{b}</a></aside>'
+    ).format(k=kind, t=ui["cta_" + kind + "_title"], x=ui["cta_" + kind + "_text"],
+             h=hrefs[kind], a=attrs, b=ui["cta_" + kind + "_btn"])
+
+
+def process_guide_body(guide, lang, lang_data, all_guides):
+    body = guide["bodies"][lang]
+    body = sub_placeholders(body, lang, lang_data, "guide " + guide["id"])
+    by_id = {g["id"]: g for g in all_guides}
+
+    def link(m):
+        target = by_id.get(m.group(1))
+        if target is None:
+            raise SystemExit("Unknown guide link {0} in {1}".format(m.group(1), guide["id"]))
+        urls = guide_urls(target)
+        return path_of(urls.get(lang) or HUB_URLS[lang])
+    body = GUIDE_LINK_RE.sub(link, body)
+    body = CTA_RE.sub(lambda m: cta_box(m.group(1), lang, lang_data), body)
+
+    used = set()
+
+    def add_id(m):
+        sid = slugify(m.group(2))
+        base, n = sid, 2
+        while sid in used:
+            sid = "{0}-{1}".format(base, n)
+            n += 1
+        used.add(sid)
+        return '<h2{0} id="{1}">{2}</h2>'.format(m.group(1), sid, m.group(2))
+    body = H2_NO_ID_RE.sub(add_id, body)
+
+    toc = []
+    for pre, sid, post, inner in H2_ID_RE.findall(body):
+        if "no-toc" in pre + post:
+            continue
+        toc.append('<li><a href="#{0}">{1}</a></li>'.format(sid, plain_text(inner)))
+    return body, "\n".join(toc)
+
+
+def guide_card(guide, lang, ui):
+    info = guide["langs"][lang]
+    url = path_of(guide_urls(guide)[lang])
+    return (
+        '<a class="guide-card" href="{u}"><span class="guide-card-kicker">{k}</span>'
+        '<span class="guide-card-title">{t}</span><span class="guide-card-text">{c}</span>'
+        '<span class="guide-card-more">{m}</span></a>'
+    ).format(u=url, k=info.get("kicker", ui["kicker"]), t=info["title"], c=info["card"], m=ui["read_more"])
+
+
+def render_guides(guides, content, build_id, written):
+    tmpl = (TEMPLATES_DIR / "guide.html.tmpl").read_text(encoding="utf-8")
+    hub_tmpl = (TEMPLATES_DIR / "guides-hub.html.tmpl").read_text(encoding="utf-8")
+    for guide in guides:
+        urls = guide_urls(guide)
+        for lang in urls:
+            lang_data = content[lang]
+            ui = lang_data["guides_ui"]
+            info = guide["langs"][lang]
+            body, toc = process_guide_body(guide, lang, lang_data, guides)
+            words = len(plain_text(body).split()) + len(plain_text(info["summary"]).split())
+            minutes = max(1, int(round(words / 220.0)))
+            related_ids = guide.get("related") or [g["id"] for g in guides if g["id"] != guide["id"]]
+            related = [g for gid in related_ids for g in guides if g["id"] == gid and lang in g["bodies"]]
+            related_html = "\n".join(guide_card(g, lang, ui) for g in related[:3])
+            if related_html:
+                related_html = (
+                    '<section class="related">\n    <div class="wrap">\n      <h2>{0}</h2>\n'
+                    '      <div class="guide-grid three">\n{1}\n      </div>\n    </div>\n  </section>'
+                ).format(ui["related_label"], related_html)
+            home = SITE + ("/" if lang == "en" else "/" + lang + "/")
+            article = {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "Article",
+                        "@id": urls[lang] + "#article",
+                        "headline": info["title"],
+                        "description": info["meta_description"],
+                        "inLanguage": lang,
+                        "datePublished": guide["published"],
+                        "dateModified": guide["updated"],
+                        "mainEntityOfPage": urls[lang],
+                        "image": SITE + "/og-image.png",
+                        "author": {"@type": "Organization", "name": ui["author_name"], "url": home},
+                        "publisher": {"@id": BUSINESS_ID},
+                    },
+                    {
+                        "@type": "BreadcrumbList",
+                        "itemListElement": [
+                            {"@type": "ListItem", "position": 1, "name": ui["crumb_home"], "item": home},
+                            {"@type": "ListItem", "position": 2, "name": ui["crumb_guides"], "item": HUB_URLS[lang]},
+                            {"@type": "ListItem", "position": 3, "name": info["title"]},
+                        ],
+                    },
+                ],
+            }
+            extra = {
+                "LANG_SELECTOR": lang_selector_for(urls, lang, HUB_URLS),
+                "GUIDE_TITLE": info["title"],
+                "GUIDE_META_TITLE": info["meta_title"],
+                "GUIDE_META_DESCRIPTION": info["meta_description"],
+                "GUIDE_KICKER": info.get("kicker", ui["kicker"]),
+                "GUIDE_SUMMARY": info["summary"],
+                "GUIDE_TOC": toc,
+                "GUIDE_BODY": body,
+                "GUIDE_UPDATED_ISO": guide["updated"],
+                "GUIDE_UPDATED_HUMAN": human_date(guide["updated"], lang),
+                "GUIDE_READ_MIN": str(minutes),
+                "GUIDE_RELATED": related_html,
+                "GUIDE_JSONLD": '<script type="application/ld+json">\n'
+                                + json.dumps(article, ensure_ascii=False, indent=1) + "\n</script>",
+            }
+            out_text = render("guide", lang, tmpl, lang_data, build_id, urls=urls, extra=extra)
+            out_path = ROOT / GUIDES_DIRS[lang] / (info["slug"] + ".html")
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            out_path.write_text(out_text, encoding="utf-8")
+            written.append((urls[lang], urls, out_text))
+            print("Wrote {0}".format(out_path.relative_to(ROOT)))
+
+    for lang in LANGS:
+        if lang not in content:
+            continue
+        lang_data = content[lang]
+        ui = lang_data["guides_ui"]
+        cards = "\n".join(guide_card(g, lang, ui) for g in guides if lang in g["bodies"])
+        home = SITE + ("/" if lang == "en" else "/" + lang + "/")
+        hub_ld = {
+            "@context": "https://schema.org",
+            "@graph": [
+                {"@type": "CollectionPage", "@id": HUB_URLS[lang] + "#page", "name": ui["hub_title"],
+                 "description": ui["hub_meta_description"], "inLanguage": lang, "url": HUB_URLS[lang],
+                 "publisher": {"@id": BUSINESS_ID}},
+                {"@type": "BreadcrumbList", "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": ui["crumb_home"], "item": home},
+                    {"@type": "ListItem", "position": 2, "name": ui["crumb_guides"]}]},
+            ],
+        }
+        extra = {
+            "HUB_CARDS": cards,
+            "HUB_TOOL_CTA": cta_box("check", lang, lang_data),
+            "HUB_JSONLD": '<script type="application/ld+json">\n'
+                          + json.dumps(hub_ld, ensure_ascii=False, indent=1) + "\n</script>",
+        }
+        out_text = render("guides-hub", lang, hub_tmpl, lang_data, build_id, urls=HUB_URLS, extra=extra)
+        out_path = ROOT / GUIDES_DIRS[lang] / "index.html"
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(out_text, encoding="utf-8")
+        written.append((HUB_URLS[lang], HUB_URLS, out_text))
+        print("Wrote {0}".format(out_path.relative_to(ROOT)))
+
+
+# ---------------------------------------------------------------------------
+# Sitemap with real lastmod dates: a URL's date only moves when its HTML
+# actually changes (ignoring the per-build stamp).
+# ---------------------------------------------------------------------------
+def content_hash(text):
+    text = BUILD_META_RE.sub("", text)
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()
+
+
+def write_sitemap(entries):
+    today = datetime.date.today().isoformat()
+    try:
+        manifest = json.loads(LASTMOD_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        manifest = {}
+    new_manifest = {}
+    for url, _alts, text in entries:
+        h = content_hash(text)
+        rec = manifest.get(url)
+        if rec and rec.get("hash") == h:
+            new_manifest[url] = rec
+        else:
+            new_manifest[url] = {"hash": h, "date": today}
+    LASTMOD_PATH.write_text(json.dumps(new_manifest, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+             'xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for url, alts, _text in entries:
+        lines.append("  <url>")
+        lines.append("    <loc>{0}</loc>".format(url))
+        lines.append("    <lastmod>{0}</lastmod>".format(new_manifest[url]["date"]))
+        if alts and len(alts) > 1:
+            for lang in LANGS:
+                if lang in alts:
+                    lines.append('    <xhtml:link rel="alternate" hreflang="{0}" href="{1}"/>'.format(lang, alts[lang]))
+            default = alts.get("en") or next(iter(alts.values()))
+            lines.append('    <xhtml:link rel="alternate" hreflang="x-default" href="{0}"/>'.format(default))
+        lines.append("  </url>")
+    lines.append("</urlset>")
+    SITEMAP_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("Wrote sitemap.xml ({0} URLs)".format(len(entries)))
 
 
 def main():
@@ -298,6 +741,14 @@ def main():
             continue
         content[lang] = json.loads(path.read_text(encoding="utf-8"))
 
+    guides = load_guides()
+    for lang in LANGS:
+        GUIDE_PATHS[lang] = {}
+        for g in guides:
+            urls = guide_urls(g)
+            GUIDE_PATHS[lang][g["id"]] = path_of(urls.get(lang) or HUB_URLS[lang])
+
+    written = []
     for page in PAGES:
         tmpl_path = TEMPLATES_DIR / "{0}.html.tmpl".format(page)
         template_text = tmpl_path.read_text(encoding="utf-8")
@@ -309,9 +760,29 @@ def main():
             out_path.parent.mkdir(parents=True, exist_ok=True)
             out_path.write_text(out_text, encoding="utf-8")
             print("Wrote {0}".format(out_path.relative_to(ROOT)))
+            if page in INDEXABLE_PAGES:
+                written.append((PAGE_URLS[page][lang], PAGE_URLS[page], out_text))
+
+    guide_entries = []
+    render_guides(guides, content, build_id, guide_entries)
 
     for rel in STATIC_PAGES:
         stamp_static_page(ROOT / rel, build_id, content=content)
+
+    # Sitemap order: homes, the find-a-flat page, guides hub + guides, tools.
+    by_url = {e[0]: e for e in written}
+    ordered = []
+    for page in ["index", "encuentra-piso"]:
+        for lang in LANGS:
+            ordered.append(by_url[PAGE_URLS[page][lang]])
+    ordered.extend(guide_entries[-len(LANGS):])
+    ordered.extend(guide_entries[:-len(LANGS)])
+    for page in ["check", "empresas"]:
+        for lang in LANGS:
+            ordered.append(by_url[PAGE_URLS[page][lang]])
+    for rel, url in INDEXABLE_STATIC.items():
+        ordered.append((url, None, (ROOT / rel).read_text(encoding="utf-8")))
+    write_sitemap(ordered)
 
 
 if __name__ == "__main__":

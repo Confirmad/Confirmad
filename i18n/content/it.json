@@ -1,17 +1,19 @@
 {
   "meta": {
-    "index_title": "ConfirMad — Verifichiamo l'appartamento a Madrid prima che tu paghi",
-    "index_description": "Prima di pagare qualsiasi cosa, una persona indipendente verifica un appartamento in affitto a Madrid: stato, luce, rumore, la strada e se il prezzo è giusto. Report con foto datate. Verifica online in meno di 8 ore lavorative, visite entro 24 h.",
+    "index_title": "Visita dell'appartamento a Madrid prima di pagare | ConfirMad",
+    "index_description": "Affitti a Madrid senza poter vedere la casa? Andiamo noi e verifichiamo che sia reale prima che paghi la caparra. Visita entro 24 h, report con foto.",
     "index_og_description": "Verifichiamo l'appartamento a Madrid per te, prima che tu paghi — stato, prezzo e se corrisponde a quanto promesso.",
     "index_twitter_description": "Verifichiamo l'appartamento a Madrid per te, prima che tu paghi.",
-    "check_title": "Verifica gratuita dei segnali d'allarme · ConfirMad",
-    "check_description": "Inserisci i dettagli di un annuncio di affitto a Madrid e ottieni subito una verifica gratuita dei segnali d'allarme più comuni: prezzo poco realistico, pagamento prima della visita, niente videochiamata, e altro.",
+    "check_title": "Questo annuncio d'affitto è una truffa? Verificalo gratis | ConfirMad",
+    "check_description": "Rispondi a poche domande sull'annuncio e scopri subito se ha i segnali tipici di truffa: prezzo irreale, caparra senza visita, proprietario all'estero.",
     "check_og_description": "Verifica gratuita e immediata dei segnali d'allarme più comuni negli affitti a Madrid. Nessuna registrazione, niente viene inviato da nessuna parte — funziona interamente nel tuo browser.",
     "check_twitter_description": "Verifica gratuita e immediata dei segnali d'allarme più comuni negli affitti a Madrid.",
-    "jsonld_description": "Verifica di persona e indipendente degli affitti a Madrid: stato, luce, rumore, prezzo e condizioni confermati prima di pagare una caparra.",
+    "jsonld_description": "Verifica indipendente degli affitti prima di pagare: visite di persona a Madrid e verifica online per qualsiasi appartamento in Spagna.",
     "jsonld_offer_online": "Controllo al Registro de la Propiedad rispetto all'inserzionista, ricerca inversa delle foto e confronto del prezzo, con un verdetto chiaro. Valido per qualsiasi appartamento in Spagna.",
     "jsonld_offer_visit": "Tutto quello della verifica online, più una visita di persona con report scritto, foto datate e analisi del prezzo.",
-    "jsonld_offer_pack": "Tutto quello della visita di persona, più una revisione del contratto d'affitto e consulenza legale dal nostro partner MEDLA."
+    "jsonld_offer_pack": "Tutto quello della visita di persona, più una revisione del contratto d'affitto e consulenza legale dal nostro partner MEDLA.",
+    "business_title": "Verifica di appartamenti a Madrid per università e aziende | ConfirMad",
+    "business_description": "Verifiche online e visite di persona di appartamenti a Madrid per gli studenti, i dipendenti o i clienti che arrivano da fuori. Prezzo in base al volume."
   },
   "plans": {
     "online": {
@@ -56,7 +58,8 @@
     "request_cta": "Prenota una visita",
     "pilot": "Ricerca guidata",
     "menu_label": "Apri il menu",
-    "request_cta_short": "Prenota"
+    "request_cta_short": "Prenota",
+    "guides": "Guide"
   },
   "hero": {
     "audience": "Per chi affitta a Madrid dall'estero",
@@ -65,7 +68,7 @@
     "cta_secondary": "Solo l'annuncio? Verifica online · 21 €",
     "sample_link": "Guarda un report di esempio",
     "tagline": "Affittare non è mai stato così sicuro.",
-    "desc": "Andiamo noi a vedere l'appartamento a Madrid e ti mandiamo un report con foto datate.",
+    "desc": "Affitti dall'estero? Andiamo noi a vedere l'appartamento e ti mandiamo un report con foto datate.",
     "proof_name": "Agenti indipendenti a Madrid.",
     "proof_text": "Nessun proprietario né agenzia ci paga.",
     "cmp_listing": "ANNUNCIO",
@@ -84,7 +87,8 @@
     "cmp_btn_listing": "Annuncio",
     "cmp_btn_report": "Report",
     "cmp_alt_listing": "L'annuncio: la foto del soggiorno come l'ha pubblicata l'inserzionista",
-    "cmp_alt_report": "Il report: lo stesso soggiorno visto di persona"
+    "cmp_alt_report": "Il report: lo stesso soggiorno visto di persona",
+    "kicker": "Verifica di appartamenti in affitto a Madrid"
   },
   "get": {
     "h2": "Cosa include",
@@ -167,7 +171,7 @@
     "q2": "Ho già pagato una caparra — potete aiutarmi comunque?",
     "a2": "Possiamo comunque andare a verificare se l'appartamento corrisponde a quello che hai pagato, ma non possiamo recuperare soldi già inviati. È sempre meglio prenotare una verifica prima di pagare qualsiasi cosa.",
     "q3": "Verificate appartamenti fuori Madrid?",
-    "a3": "Visitiamo immobili all'interno del comune di Madrid. Se l'appartamento è davvero fuori Madrid, di solito la verifica online è comunque possibile — scrivici.",
+    "a3": "Le visite di persona sono nel comune di Madrid. La verifica online (21 €) vale per qualsiasi appartamento in Spagna: Registro immobiliare, foto e prezzo si controllano a distanza.",
     "q4": "È una consulenza legale?",
     "a4": "No. Verifichiamo che quanto promesso corrisponda alla realtà. Non siamo avvocati e non revisioniamo i contratti per la loro validità legale — tranne nel pack visita + consulenza legale, dove lo fa il nostro partner MEDLA (vedi sotto).",
     "q5": "Quanto sono comuni le truffe sugli affitti?",
@@ -179,7 +183,10 @@
     "q7": "Cos'è la ricerca guidata?",
     "a7": "Hai una chiamata iniziale di 30 minuti con il nostro team e, poi, ti inviamo ogni giorno annunci nuovi già filtrati finché non trovi casa. È un abbonamento che si rinnova da solo — 19,99 € ogni 15 giorni o 24,99 € al mese — e puoi disdirlo quando vuoi, senza vincoli. Non è di per sé un rilevatore di truffe — se vuoi essere sicuro su un annuncio specifico, la visita di persona ha uno sconto del 20%.",
     "q8": "Chi è MEDLA?",
-    "a8": "MEDLA Asesores è uno studio legale indipendente con cui collaboriamo per il pacchetto visita + consulenza legale. ConfirMad non è uno studio legale e riceve un compenso per questa collaborazione."
+    "a8": "MEDLA Asesores è uno studio legale indipendente con cui collaboriamo per il pacchetto visita + consulenza legale. ConfirMad non è uno studio legale e riceve un compenso per questa collaborazione.",
+    "q9": "Potete visitare l'appartamento al posto mio se non sono a Madrid?",
+    "a9": "Sì, è proprio quello che facciamo. Andiamo entro 24 ore da quando l'inserzionista conferma l'orario, verifichiamo che l'appartamento esista e corrisponda all'annuncio e ti mandiamo un report con foto datate per decidere prima di pagare.",
+    "a7_link": "Scopri la ricerca guidata →"
   },
   "closing": {
     "h2": "Firma sapendo cosa stai firmando.",
@@ -193,7 +200,10 @@
     "privacy": "Privacy",
     "cookies": "Cookie",
     "terms": "Termini",
-    "business": "Per agenzie, università e aziende"
+    "business": "Per agenzie, università e aziende",
+    "guides": "Guide",
+    "free_check": "Verifica gratuita",
+    "business_pilot": "Per università e aziende"
   },
   "whatsapp": {
     "aria_label": "Scrivici su WhatsApp",
@@ -227,7 +237,7 @@
   },
   "check_tool": {
     "eyebrow": "Strumento gratuito",
-    "h1": "Quell'annuncio è un segnale d'allarme?",
+    "h1": "Quell'annuncio d'affitto è una truffa?",
     "lede": "Rispondi a qualche domanda veloce su un annuncio che stai guardando e ottieni subito una valutazione dei segnali d'allarme più comuni negli affitti-truffa a Madrid: prezzo poco realistico per la zona, pagamento richiesto prima di una visita, niente videochiamata, e altro.",
     "privacy_note": "Questo funziona interamente nel tuo browser. Niente di quello che scrivi qui viene inviato a noi o conservato da qualche parte.",
     "legend_listing": "L'annuncio",
@@ -257,7 +267,18 @@
     "cta_primary": "Verificalo online per 21 €",
     "cta_secondary": "Perché una verifica di persona?",
     "copy_text_btn": "Copia il risultato come testo",
-    "copy_link_btn": "Copia il link da condividere"
+    "copy_link_btn": "Copia il link da condividere",
+    "signs_h2": "I segnali di truffa più comuni in un annuncio d'affitto",
+    "signs_intro": "Il test cerca questi segnali. Se ne vedi due o più nello stesso annuncio, non pagare nulla finché non è stato verificato.",
+    "sign1": "Ti chiedono soldi prima di vedere la casa: caparra, prenotazione o un pagamento «per la visita».",
+    "sign2": "Il prezzo è molto più basso di case simili nella stessa zona.",
+    "sign3": "L'inserzionista dice di essere all'estero e di non poterti mostrare la casa.",
+    "sign4": "Vuole spostare la conversazione fuori dal portale, su WhatsApp o via email.",
+    "sign5": "Chiede di pagare con Western Union, cripto, carte regalo o su un conto estero.",
+    "sign6": "Evita una videochiamata in diretta dall'interno della casa.",
+    "sign7": "Ti mette fretta: «ci sono altre persone interessate, decidi oggi».",
+    "sign8": "Le foto compaiono in altri annunci, con un altro indirizzo o prezzo.",
+    "signs_guide": "Leggi la guida completa: come capire se un affitto è una truffa →"
   },
   "check_js": {
     "district_labels": {
@@ -357,7 +378,7 @@
   "pilot": {
     "eyebrow": "Novità · posti limitati",
     "h2": "Più opzioni, decisioni migliori.",
-    "lede": "Basta aggiornare dieci schede al giorno. Raccontaci una volta cosa cerchi e ti portiamo l'appartamento finché non lo trovi.",
+    "lede": "Basta aggiornare dieci schede al giorno. Raccontaci una volta cosa cerchi (appartamento, monolocale o stanza, anche per un semestre) e te lo portiamo finché non lo trovi.",
     "slots_line": "Accettiamo solo poche persone ogni trimestre — restano 4 posti questo trimestre.",
     "step1_title": "Una chiamata iniziale di 30 minuti",
     "step1_body": "Qualcuno del nostro team parla con te di cosa cerchi: zona, budget, data d'ingresso, tipo di alloggio. Niente copione, solo una conversazione vera.",
@@ -403,7 +424,8 @@
     "point3": "Segnala un rifiuto di fare una videochiamata, o la fretta di farti decidere",
     "point4": "Segnala un annuncio condiviso fuori da una piattaforma di affitti verificata",
     "disclaimer": "È un primo controllo automatico e non rileva tutte le truffe.",
-    "cta": "Fai la verifica gratuita"
+    "cta": "Fai la verifica gratuita",
+    "guide_link": "Oppure leggi la guida: come capire se un affitto è una truffa →"
   },
   "legal_banner": {
     "eyebrow": "Assistenza legale",
@@ -417,8 +439,8 @@
     "find_title": "Trova casa"
   },
   "pilot_page": {
-    "meta_title": "Trova casa a Madrid · Ricerca guidata · ConfirMad",
-    "meta_description": "Cerchiamo casa a Madrid per te: una chiamata di 30 minuti e annunci selezionati a mano ogni giorno, sempre con il link all'originale. Da 19,99 € per 15 giorni, senza vincoli.",
+    "meta_title": "Ti cerchiamo casa o una stanza a Madrid | ConfirMad",
+    "meta_description": "Servizio di ricerca casa a Madrid: appartamenti, monolocali e stanze, anche per studenti ed Erasmus, scelti a mano ogni giorno. Da 19,99 € per 15 giorni.",
     "nav_cta": "Prenota il mio posto",
     "proof_name": "Uno dei nostri agenti a Madrid",
     "proof_text": "controlla ogni annuncio prima di mandartelo.",
@@ -454,6 +476,65 @@
     "faq_a4": "Non da solo: filtriamo le opzioni, ma non visitiamo ogni appartamento. Quando ne hai uno in vista, puoi prenotare una visita di persona con il 20% di sconto prima di pagare qualsiasi cosa.",
     "faq_q5": "E se non mi convince?",
     "faq_a5": "Se nei primi 7 giorni non ti convince, ti rimborsiamo per intero il primo pagamento, senza fare domande (una garanzia a persona). Inoltre mantieni il tuo diritto legale di recesso di 14 giorni.",
-    "closing_h2": "Lascia che sia la casa a venire da te."
+    "closing_h2": "Lascia che sia la casa a venire da te.",
+    "kicker": "Ti cerchiamo casa o una stanza a Madrid",
+    "what_h2": "Appartamenti, monolocali e stanze",
+    "what_sub": "Che tu resti un anno o un semestre.",
+    "what1_title": "Appartamento o monolocale intero",
+    "what1_body": "A lungo termine, per vivere da solo, in coppia o con amici.",
+    "what2_title": "Stanza in appartamento condiviso",
+    "what2_body": "Con i coinquilini e le condizioni chiare fin dall’inizio.",
+    "what3_title": "Affitti temporanei per studenti",
+    "what3_body": "Un semestre Erasmus o un master: cerchiamo in base alle tue date di arrivo e di partenza.",
+    "faq_q6": "Esiste un servizio che mi cerchi casa a Madrid e mi mandi annunci ogni giorno?",
+    "faq_a6": "Sì, è la ricerca guidata. Dopo una chiamata di 30 minuti, ogni giorno ti mandiamo i nuovi annunci adatti al tuo budget, alla zona e alle date, controllati da una persona e sempre con il link all’annuncio originale. Li ricevi su WhatsApp o via email, come preferisci.",
+    "faq_q7": "Cercate anche stanze e affitti temporanei per studenti?",
+    "faq_a7": "Sì. Appartamenti interi, monolocali e stanze in appartamento condiviso, a lungo termine o temporanei (per esempio un semestre Erasmus o un master). Dicci quando arrivi e quanto resti, e filtriamo in base a questo.",
+    "faq_q8": "Quanto costa un servizio di ricerca casa a Madrid?",
+    "faq_a8": "19,99 € per 15 giorni o 24,99 € al mese, IVA inclusa. Si rinnova da solo finché non disdici, senza vincoli. Non c’è nessun pagamento extra quando trovi casa: paghi la ricerca, non il risultato.",
+    "faq_q9": "È legale farsi pagare per cercare casa in Spagna?",
+    "faq_a9": "Sì, se è un servizio che contratti tu, per te. Dalla legge spagnola sulla casa del 2023, le spese di gestione della locazione e di stipula del contratto sono a carico del proprietario (articolo 20.1 della Ley de Arrendamientos Urbanos): chi ti affitta la casa non può fartele pagare. Noi non lavoriamo per nessun proprietario né gli chiediamo nulla, non gestiamo il suo affitto e non scriviamo il tuo contratto: cerchiamo e filtriamo annunci per te, a prezzo fisso. Se chi affitta una casa per conto del proprietario ti chiede soldi per la gestione, puoi presentare un reclamo agli uffici per i consumatori.",
+    "faq_q10": "Cosa succede se non trovo casa entro il mese?",
+    "faq_a10": "Decidi tu: puoi continuare per un altro periodo o disdire quando vuoi. Non possiamo prometterti una casa entro una data precisa, perché dipende dal mercato, dal budget e dalle date; quello che facciamo è non farti perdere nessuna nuova opzione adatta. Se nei primi 7 giorni non ti convince, ti rimborsiamo il primo pagamento.",
+    "faq_q11": "Potete visitare per me le case che mi piacciono?",
+    "faq_a11": "Sì. Quando ne hai una in vista, prenoti una visita di persona con il 20% di sconto: andiamo entro 24 ore da quando l’inserzionista conferma l’orario e ti mandiamo il report con foto datate prima che tu paghi qualsiasi cosa."
+  },
+  "guides_ui": {
+    "kicker": "Guida",
+    "crumb_home": "Home",
+    "crumb_guides": "Guide",
+    "author_name": "Il team di ConfirMad",
+    "by": "Di",
+    "updated": "Aggiornata il",
+    "min_read": "min di lettura",
+    "summary_label": "In breve",
+    "toc_label": "In questa guida",
+    "related_label": "Continua a leggere",
+    "read_more": "Leggi la guida →",
+    "independent_note": "Guida scritta dal team di ConfirMad. Siamo indipendenti: nessun proprietario né portale ci paga.",
+    "disclaimer": "Sono informazioni generali, non consulenza legale. Se hai già pagato o hai un caso concreto, rivolgiti alla tua banca, alla polizia o a un avvocato.",
+    "closing_h2": "Hai una casa in vista e non ti fidi?",
+    "closing_sub": "La verifichiamo prima che tu paghi: online in meno di 8 ore lavorative, o di persona a Madrid.",
+    "closing_cta_online": "Verifica online · 21 €",
+    "closing_cta_visit": "Prenota una visita · 59,99 €",
+    "hub_title": "Guide per affittare a Madrid senza sorprese",
+    "hub_meta_title": "Guide per affittare casa a Madrid senza truffe | ConfirMad",
+    "hub_meta_description": "Guide pratiche e gratuite per affittare a Madrid senza cadere in una truffa: come verificare un annuncio, cosa chiedere prima di pagare e cosa fare se qualcosa non torna.",
+    "hub_intro": "Quello che impariamo verificando case a Madrid, spiegato perché tu possa farlo da solo. Gratis e senza registrazione.",
+    "cta_check_title": "Hai un annuncio davanti?",
+    "cta_check_text": "Passalo nel test gratuito: due minuti, senza registrazione e senza inviarci nulla.",
+    "cta_check_btn": "Prova il test",
+    "cta_online_title": "Verifica online · 21 €",
+    "cta_online_text": "Controlliamo il Registro immobiliare, le foto e il prezzo, con un verdetto chiaro in meno di 8 ore lavorative. Vale per qualsiasi appartamento in Spagna.",
+    "cta_online_btn": "Richiedi la verifica",
+    "cta_visit_title": "Visita di persona a Madrid · 59,99 €",
+    "cta_visit_text": "Andiamo noi a vedere la casa entro 24 ore da quando l’inserzionista conferma l’orario e ti mandiamo un report con foto datate.",
+    "cta_visit_btn": "Prenota una visita",
+    "cta_pack_title": "Visita + consulenza legale · 169 €",
+    "cta_pack_text": "La visita e, in più, un avvocato di MEDLA rivede il tuo contratto prima che tu firmi.",
+    "cta_pack_btn": "Vedi il pacchetto",
+    "cta_pilot_title": "Fai fatica a trovare casa?",
+    "cta_pilot_text": "Ogni giorno ti mandiamo nuove case e stanze adatte a te, controllate da una persona. Da 19,99 € per 15 giorni.",
+    "cta_pilot_btn": "Scopri la ricerca guidata"
   }
 }

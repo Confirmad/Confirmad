@@ -18,7 +18,8 @@
 <meta name="twitter:title" content="[[pilot_page.meta_title]]">
 <meta name="twitter:description" content="[[pilot_page.meta_description]]">
 <meta name="twitter:image" content="https://confirmad.es/og-image.png">
-<link rel="icon" href="/confirmad-favicon-16.png">
+[[HEAD_ICONS]]
+[[ORG_JSONLD]]
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -26,16 +27,15 @@
   "name": "[[switcher.find_title]] · ConfirMad",
   "description": "[[pilot_page.meta_description]]",
   "areaServed": { "@type": "City", "name": "Madrid" },
-  "provider": { "@type": "LocalBusiness", "name": "ConfirMad", "url": "https://confirmad.es/", "email": "contacto@confirmad.es" },
+  "provider": { "@id": "https://confirmad.es/#business" },
   "offers": [
     { "@type": "Offer", "price": "19.99", "priceCurrency": "EUR", "name": "[[plans.pilot15.name]]" },
     { "@type": "Offer", "price": "24.99", "priceCurrency": "EUR", "name": "[[plans.pilot30.name]]" }
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<!--FAQ_JSONLD-->
+[[HEAD_FONTS]]
 <style>
 :root{
     --paper: #EEF1EF;
@@ -669,6 +669,7 @@
     line-height:1.05; margin:0 0 14px; text-wrap:balance;
   }
   @media (min-width: 960px){ .pilot-card h1{ font-size: clamp(3.4rem, 5vw, 4.4rem); line-height:1.02; } }
+  .pilot-card h1 .pilot-eyebrow{ display:flex; width:fit-content; max-width:100%; line-height:1.4; }
   .find-cta{ display:flex; width:100%; min-height:52px; font-size:1.02rem; margin: 6px 0 14px; white-space:normal; text-align:center; }
   @media (min-width: 960px){ .find-cta{ display:inline-flex; width:auto; padding:14px 30px; } }
   .find-proof{ display:flex; align-items:center; gap:10px; margin-top:16px; font-size:0.84rem; color: rgba(255,255,255,0.82); line-height:1.35; }
@@ -706,11 +707,12 @@
 
 <header class="site">
   <nav class="wrap">
-    <a href="[[LANG_PREFIX]]/" class="brand"><img src="/confirmad-logo-horizontal.png" alt="ConfirMad" class="brand-logo"></a>
+    <a href="[[HOME_URL]]" class="brand"><img src="/confirmad-logo-horizontal.png" alt="ConfirMad" class="brand-logo"></a>
     <ul class="nav-links" id="navLinks">
       <li><a href="#how">[[nav.how]]</a></li>
       <li><a href="#pricing">[[nav.pricing]]</a></li>
       <li><a href="#faq">[[nav.faq]]</a></li>
+      <li><a href="[[GUIDES_URL]]">[[nav.guides]]</a></li>
     </ul>
     <div class="nav-right">
       [[LANG_SELECTOR]]
@@ -738,8 +740,7 @@
   <section id="pilot" class="find-hero">
     <div class="wrap find-grid">
       <div class="pilot-card">
-        <span class="pilot-eyebrow">[[pilot.eyebrow]]</span>
-        <h1>[[pilot.h2]]</h1>
+        <h1><span class="pilot-eyebrow">[[pilot_page.kicker]]</span>[[pilot.h2]]</h1>
         <p class="lede">[[pilot.lede]]</p>
         <div class="pilot-price-row">
           <span class="pilot-price">[[pilot.price_option_15]]</span>
@@ -788,6 +789,30 @@
           </div>
         </div>
         <p class="feed-foot">[[pilot_page.feed_foot]]</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE LOOK FOR -->
+  <section id="what">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>[[pilot_page.what_h2]]</h2>
+        <p>[[pilot_page.what_sub]]</p>
+      </div>
+      <div class="steps what-grid">
+        <div class="step">
+          <h3>[[pilot_page.what1_title]]</h3>
+          <p>[[pilot_page.what1_body]]</p>
+        </div>
+        <div class="step">
+          <h3>[[pilot_page.what2_title]]</h3>
+          <p>[[pilot_page.what2_body]]</p>
+        </div>
+        <div class="step">
+          <h3>[[pilot_page.what3_title]]</h3>
+          <p>[[pilot_page.what3_body]]</p>
+        </div>
       </div>
     </div>
   </section>
@@ -883,6 +908,30 @@
           <p>[[faq.a7]]</p>
         </details>
         <details>
+          <summary aria-expanded="false">[[pilot_page.faq_q6]]<span class="ind"></span></summary>
+          <p>[[pilot_page.faq_a6]]</p>
+        </details>
+        <details>
+          <summary aria-expanded="false">[[pilot_page.faq_q7]]<span class="ind"></span></summary>
+          <p>[[pilot_page.faq_a7]]</p>
+        </details>
+        <details>
+          <summary aria-expanded="false">[[pilot_page.faq_q8]]<span class="ind"></span></summary>
+          <p>[[pilot_page.faq_a8]]</p>
+        </details>
+        <details>
+          <summary aria-expanded="false">[[pilot_page.faq_q9]]<span class="ind"></span></summary>
+          <p>[[pilot_page.faq_a9]]</p>
+        </details>
+        <details>
+          <summary aria-expanded="false">[[pilot_page.faq_q10]]<span class="ind"></span></summary>
+          <p>[[pilot_page.faq_a10]]</p>
+        </details>
+        <details>
+          <summary aria-expanded="false">[[pilot_page.faq_q11]]<span class="ind"></span></summary>
+          <p>[[pilot_page.faq_a11]]</p>
+        </details>
+        <details>
           <summary aria-expanded="false">[[pilot_page.faq_q2]]<span class="ind"></span></summary>
           <p>[[pilot_page.faq_a2]]</p>
         </details>
@@ -923,7 +972,8 @@
     <div>ConfirMad · Madrid, Spain</div>
     <div><a href="mailto:contacto@confirmad.es">contacto@confirmad.es</a> · <a href="https://wa.me/34698994764" data-wa-position="footer">WhatsApp: +34 698 994 764</a> · <a href="https://www.instagram.com/confirmad.es/" target="_blank" rel="noopener">Instagram</a></div>
     <div>[[footer.tagline]]</div>
-    <div><a href="/aviso-legal.html">[[footer.legal_notice]]</a> · <a href="/privacidad.html">[[footer.privacy]]</a> · <a href="/cookies.html">[[footer.cookies]]</a> · <a href="/terminos.html">[[footer.terms]]</a> · <a href="[[LANG_PREFIX]]/empresas.html">[[footer.business]]</a></div>
+    <div><a href="[[GUIDES_URL]]">[[footer.guides]]</a> · <a href="[[LANG_PREFIX]]/check.html">[[footer.free_check]]</a> · <a href="[[LANG_PREFIX]]/encuentra-piso.html">[[switcher.find_title]]</a></div>
+    <div><a href="/aviso-legal.html">[[footer.legal_notice]]</a> · <a href="/privacidad.html">[[footer.privacy]]</a> · <a href="/cookies.html">[[footer.cookies]]</a> · <a href="/terminos.html">[[footer.terms]]</a> · <a href="[[LANG_PREFIX]]/empresas.html">[[footer.business_pilot]]</a></div>
     [[LANG_SELECTOR]]
   </div>
 </footer>

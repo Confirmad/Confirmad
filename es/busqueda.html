@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="def9fd4">
+<meta name="confirmad-build" content="dd3c92a">
 <title>Reserva tu plaza · Búsqueda guiada · ConfirMad</title>
 <meta name="description" content="Reserva tu plaza en la búsqueda guiada de piso de ConfirMad en Madrid. Desde 19,99 € por 15 días, sin permanencia: llamada de 30 minutos, anuncios seleccionados cada día y una persona filtrando cada opción.">
 <meta name="robots" content="noindex, follow">
@@ -23,30 +23,98 @@
 <meta name="twitter:title" content="Reserva tu plaza · Búsqueda guiada · ConfirMad">
 <meta name="twitter:description" content="Reserva tu plaza en la búsqueda guiada de piso de ConfirMad en Madrid. Desde 19,99 € por 15 días, sin permanencia: llamada de 30 minutos, anuncios seleccionados cada día y una persona filtrando cada opción.">
 <meta name="twitter:image" content="https://confirmad.es/og-image.png">
-<link rel="icon" href="/confirmad-favicon-16.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "ConfirMad",
-  "url": "https://confirmad.es/",
-  "logo": "https://confirmad.es/confirmad-logo-horizontal.png",
-  "image": "https://confirmad.es/confirmad-logo-horizontal.png",
-  "description": "Comprobación presencial e independiente de alquileres en Madrid: estado, luz, ruido, precio y condiciones confirmados antes de pagar una fianza.",
-  "email": "contacto@confirmad.es",
-  "areaServed": { "@type": "City", "name": "Madrid" },
-  "address": { "@type": "PostalAddress", "addressLocality": "Madrid", "addressCountry": "ES" },
-  "priceRange": "€19.99–€169",
-  "makesOffer": [
-    { "@type": "Offer", "price": "21", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Verificación online exprés", "description": "Comprobación en el Registro de la Propiedad frente al anunciante, búsqueda inversa de fotos y comparación de precio, con un veredicto claro. Válido para cualquier piso en España." } },
-    { "@type": "Offer", "price": "59.99", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Visita presencial", "description": "Todo lo de la verificación online, más una visita presencial con informe escrito, fotos fechadas y análisis de precio." } },
-    { "@type": "Offer", "price": "169", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Visita + asesoría legal", "description": "Todo lo de la visita presencial, más una revisión del contrato de alquiler y asesoramiento legal de nuestro socio MEDLA." } }
-  ]
+ "@context": "https://schema.org",
+ "@type": "LocalBusiness",
+ "@id": "https://confirmad.es/#business",
+ "name": "ConfirMad",
+ "url": "https://confirmad.es/",
+ "logo": "https://confirmad.es/confirmad-logo-horizontal.png",
+ "image": "https://confirmad.es/og-image.png",
+ "description": "Verificación independiente de pisos de alquiler antes de pagar: visitas presenciales en Madrid y verificación online para cualquier piso en España.",
+ "email": "contacto@confirmad.es",
+ "telephone": "+34698994764",
+ "address": {
+  "@type": "PostalAddress",
+  "addressLocality": "Madrid",
+  "addressCountry": "ES"
+ },
+ "areaServed": [
+  {
+   "@type": "City",
+   "name": "Madrid"
+  },
+  {
+   "@type": "Country",
+   "name": "España"
+  }
+ ],
+ "knowsLanguage": [
+  "es",
+  "en",
+  "it",
+  "fr"
+ ],
+ "priceRange": "€19.99–€169",
+ "sameAs": [
+  "https://www.instagram.com/confirmad.es/"
+ ],
+ "makesOffer": [
+  {
+   "@type": "Offer",
+   "price": "21",
+   "priceCurrency": "EUR",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "Verificación online exprés",
+    "description": "Comprobación en el Registro de la Propiedad frente al anunciante, búsqueda inversa de fotos y comparación de precio, con un veredicto claro. Válido para cualquier piso en España.",
+    "areaServed": {
+     "@type": "Country",
+     "name": "España"
+    }
+   }
+  },
+  {
+   "@type": "Offer",
+   "price": "59.99",
+   "priceCurrency": "EUR",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "Visita presencial",
+    "description": "Todo lo de la verificación online, más una visita presencial con informe escrito, fotos fechadas y análisis de precio.",
+    "areaServed": {
+     "@type": "City",
+     "name": "Madrid"
+    }
+   }
+  },
+  {
+   "@type": "Offer",
+   "price": "169",
+   "priceCurrency": "EUR",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "Visita + asesoría legal",
+    "description": "Todo lo de la visita presencial, más una revisión del contrato de alquiler y asesoramiento legal de nuestro socio MEDLA.",
+    "areaServed": {
+     "@type": "City",
+     "name": "Madrid"
+    }
+   }
+  }
+ ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="preload" href="/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Figtree';font-style:normal;font-display:swap;font-weight:300 900;src:url(/fonts/figtree-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-display:swap;font-weight:100 800;src:url(/fonts/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
 <style>
 
 :root{
@@ -199,7 +267,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
 
 <header class="site">
   <div class="wrap" style="display:flex; align-items:center; justify-content:space-between;">
-    <a href="/es/index.html#top" class="brand"><img src="/confirmad-logo-horizontal.png" alt="ConfirMad" class="brand-logo"></a>
+    <a href="/es/" class="brand"><img src="/confirmad-logo-horizontal.png" alt="ConfirMad" class="brand-logo"></a>
     <a href="/es/encuentra-piso.html#pricing" class="back">← Volver a los precios</a>
   </div>
 </header>
@@ -306,7 +374,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
 
 <footer>
   ConfirMad · Madrid, Spain · No somos un despacho de abogados. Comprobamos anuncios, no contratos.<br>
-  <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/cookies.html">Cookies</a> · <a href="/terminos.html">Términos</a> · <a href="/es/empresas.html">Para agencias, universidades y empresas</a> · <a href="https://www.instagram.com/confirmad.es/" target="_blank" rel="noopener">Instagram</a>
+  <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/cookies.html">Cookies</a> · <a href="/terminos.html">Términos</a> · <a href="/es/empresas.html">Para universidades y empresas</a> · <a href="https://www.instagram.com/confirmad.es/" target="_blank" rel="noopener">Instagram</a>
   <div class="lang-switch"><a href="https://confirmad.es/busqueda.html">EN</a> · <a href="https://confirmad.es/es/busqueda.html" class="lang-current">ES</a> · <a href="https://confirmad.es/it/busqueda.html">IT</a> · <a href="https://confirmad.es/fr/busqueda.html">FR</a></div>
 </footer>
 

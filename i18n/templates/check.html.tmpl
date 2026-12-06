@@ -18,30 +18,10 @@
 <meta name="twitter:title" content="[[meta.check_title]]">
 <meta name="twitter:description" content="[[meta.check_twitter_description]]">
 <meta name="twitter:image" content="https://confirmad.es/og-image.png">
-<link rel="icon" href="/confirmad-favicon-16.png">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "ConfirMad",
-  "url": "https://confirmad.es/",
-  "logo": "https://confirmad.es/confirmad-logo-horizontal.png",
-  "image": "https://confirmad.es/confirmad-logo-horizontal.png",
-  "description": "[[meta.jsonld_description]]",
-  "email": "contacto@confirmad.es",
-  "areaServed": { "@type": "City", "name": "Madrid" },
-  "address": { "@type": "PostalAddress", "addressLocality": "Madrid", "addressCountry": "ES" },
-  "priceRange": "€19.99–€169",
-  "makesOffer": [
-    { "@type": "Offer", "price": "21", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "[[plans.online.name]]", "description": "[[meta.jsonld_offer_online]]" } },
-    { "@type": "Offer", "price": "59.99", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "[[plans.visit.name]]", "description": "[[meta.jsonld_offer_visit]]" } },
-    { "@type": "Offer", "price": "169", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "[[plans.pack.name]]", "description": "[[meta.jsonld_offer_pack]]" } }
-  ]
-}
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+[[HEAD_ICONS]]
+[[ORG_JSONLD]]
+<!--FAQ_JSONLD-->
+[[HEAD_FONTS]]
 <style>
 
 :root{
@@ -83,10 +63,11 @@ nav.wrap{ max-width:1120px; display:flex; align-items:center; justify-content: s
 .brand{ display:flex; align-items:center; text-decoration:none; flex:none; }
 .brand-logo{ height:30px; width:auto; max-width:none; display:block; }
 .nav-links{ display:none; align-items:center; gap:28px; list-style:none; margin:0; padding:0; }
-.nav-links a{ text-decoration:none; color: var(--ink-soft); font-size:0.94rem; }
+.nav-links a{ text-decoration:none; color: var(--ink-soft); font-size:0.9rem; white-space:nowrap; }
 .nav-links a:hover{ color: var(--ink); }
 .nav-links a.current{ color: var(--stamp); }
-@media (min-width:860px){ .nav-links{ display:flex; } }
+@media (min-width:960px){ .nav-links{ display:flex; gap:22px; } }
+@media (min-width:960px) and (max-width:1180px){ .nav-links{ gap:16px; } .nav-right .lang-switch{ display:none; } }
 .nav-right{ display:flex; align-items:center; gap:14px; margin-left:auto; }
 .lang-switch{
   display:flex; align-items:center; gap:7px;
@@ -111,7 +92,7 @@ nav.wrap{ max-width:1120px; display:flex; align-items:center; justify-content: s
 .btn-outline:hover{ border-color: var(--ink-faint); background: rgba(22,35,59,0.03); }
 .btn-block{ width:100%; }
 .nav-cta{ padding: 9px 14px; font-size:0.86rem; }
-@media (min-width:860px){ .nav-cta{ padding:11px 20px; font-size:0.94rem; } }
+@media (min-width:960px){ .nav-cta{ padding:11px 20px; font-size:0.94rem; } }
 @media (max-width: 400px){
   .brand-logo{ height: 24px; }
   .nav-cta{ padding: 7px 10px; font-size: 0.76rem; }
@@ -199,6 +180,14 @@ legend{
 .check-row input:checked ~ span{ color: var(--ink); }
 .check-row:has(input:checked){ border-color: var(--stamp); background: rgba(47,93,69,0.05); }
 
+/* ---------- scam signs (static content under the tool) ---------- */
+.signs-section{ margin: 40px 0 60px; max-width: 68ch; }
+.signs-section h2{ font-size: clamp(1.3rem, 2.6vw, 1.6rem); margin-bottom:10px; line-height:1.3; }
+.signs-list{ counter-reset: sgn; list-style:none; padding:0; margin: 18px 0 20px; display:grid; gap:10px; }
+.signs-list li{ counter-increment: sgn; position:relative; background: var(--card); border:1px solid var(--line); border-radius:12px; padding: 12px 14px 12px 50px; font-size:0.95rem; color: var(--ink); line-height:1.45; }
+.signs-list li::before{ content: counter(sgn); position:absolute; left:14px; top:11px; width:24px; height:24px; border-radius:50%; background: var(--ink); color:#fff; font-family: var(--font-mono); font-size:0.78rem; font-weight:700; display:flex; align-items:center; justify-content:center; }
+.signs-guide{ color: var(--stamp); font-weight:700; text-underline-offset:3px; }
+
 /* ---------- result ---------- */
 #result{ display:none; }
 #result.show{ display:block; }
@@ -221,7 +210,7 @@ legend{
 .risk-amber .risk-badge{ background: rgba(152,102,9,0.1); color: var(--amber); }
 .risk-red .risk-badge{ background: rgba(166,58,52,0.1); color: var(--red); }
 
-.result-headline{ font-size:1.25rem; margin-bottom:6px; }
+.result-headline{ font-size:1.25rem; margin-bottom:6px; font-weight:700; color: var(--ink); letter-spacing:-0.02em; line-height:1.3; }
 .result-sub{ font-size:0.92rem; margin-bottom:18px; }
 
 .flag-list{ list-style:none; margin:0 0 18px; padding:0; display:flex; flex-direction:column; gap:10px; }
@@ -285,12 +274,13 @@ footer .lang-switch a.lang-current{ color:#fff; }
 
 <header class="site">
   <nav class="wrap">
-    <a href="index.html#top" class="brand"><img src="/confirmad-logo-horizontal.png" alt="ConfirMad" class="brand-logo"></a>
+    <a href="[[HOME_URL]]" class="brand"><img src="/confirmad-logo-horizontal.png" alt="ConfirMad" class="brand-logo"></a>
     <ul class="nav-links">
-      <li><a href="index.html#how">[[nav.how]]</a></li>
-      <li><a href="index.html#pricing">[[nav.pricing]]</a></li>
+      <li><a href="[[HOME_URL]]#how">[[nav.how]]</a></li>
+      <li><a href="[[HOME_URL]]#pricing">[[nav.pricing]]</a></li>
       <li><a href="check.html" class="current">[[nav.free_check]]</a></li>
-      <li><a href="index.html#faq">[[nav.faq]]</a></li>
+      <li><a href="[[HOME_URL]]#faq">[[nav.faq]]</a></li>
+      <li><a href="[[GUIDES_URL]]">[[nav.guides]]</a></li>
     </ul>
     <div class="nav-right">
       [[LANG_SELECTOR]]
@@ -398,7 +388,7 @@ footer .lang-switch a.lang-current{ color:#fff; }
     <section id="result">
       <div class="result-card" id="resultCard">
         <span class="risk-badge" id="riskBadge"></span>
-        <h2 class="result-headline" id="resultHeadline"></h2>
+        <p class="result-headline" id="resultHeadline" role="heading" aria-level="2"></p>
         <p class="result-sub" id="resultSub"></p>
 
         <ul class="flag-list" id="flagList"></ul>
@@ -407,7 +397,7 @@ footer .lang-switch a.lang-current{ color:#fff; }
 
         <div class="result-ctas">
           <a href="[[LANG_PREFIX]]/solicitar.html?plan=online" class="btn btn-primary" id="ctaPrimary" data-plan="online" data-position="check_result">[[check_tool.cta_primary]]</a>
-          <a href="index.html#faq" class="btn btn-outline" id="ctaSecondary">[[check_tool.cta_secondary]]</a>
+          <a href="[[HOME_URL]]#faq" class="btn btn-outline" id="ctaSecondary">[[check_tool.cta_secondary]]</a>
         </div>
       </div>
 
@@ -418,6 +408,22 @@ footer .lang-switch a.lang-current{ color:#fff; }
       </div>
     </section>
 
+    <section class="signs-section" aria-labelledby="signsTitle">
+      <h2 id="signsTitle">[[check_tool.signs_h2]]</h2>
+      <p>[[check_tool.signs_intro]]</p>
+      <ol class="signs-list">
+        <li>[[check_tool.sign1]]</li>
+        <li>[[check_tool.sign2]]</li>
+        <li>[[check_tool.sign3]]</li>
+        <li>[[check_tool.sign4]]</li>
+        <li>[[check_tool.sign5]]</li>
+        <li>[[check_tool.sign6]]</li>
+        <li>[[check_tool.sign7]]</li>
+        <li>[[check_tool.sign8]]</li>
+      </ol>
+      <p><a href="[[guideurl.estafa-alquiler]]" class="signs-guide">[[check_tool.signs_guide]]</a></p>
+    </section>
+
   </div>
 </main>
 
@@ -425,6 +431,7 @@ footer .lang-switch a.lang-current{ color:#fff; }
   <div class="wrap">
     <div>ConfirMad · Madrid, Spain</div>
     <div><a href="mailto:contacto@confirmad.es">contacto@confirmad.es</a> · <a href="https://wa.me/34698994764" data-wa-position="footer">WhatsApp: +34 698 994 764</a> · <a href="https://www.instagram.com/confirmad.es/" target="_blank" rel="noopener">Instagram</a></div>
+    <div><a href="[[GUIDES_URL]]">[[footer.guides]]</a> · <a href="[[LANG_PREFIX]]/check.html">[[footer.free_check]]</a> · <a href="[[LANG_PREFIX]]/encuentra-piso.html">[[switcher.find_title]]</a></div>
     <div><a href="/aviso-legal.html">[[footer.legal_notice]]</a> · <a href="/privacidad.html">[[footer.privacy]]</a> · <a href="/cookies.html">[[footer.cookies]]</a> · <a href="/terminos.html">[[footer.terms]]</a> · <a href="[[LANG_PREFIX]]/empresas.html">[[footer.business]]</a></div>
     [[LANG_SELECTOR]]
   </div>
@@ -636,7 +643,7 @@ footer .lang-switch a.lang-current{ color:#fff; }
       ctaPrimary.href = '[[LANG_PREFIX]]/solicitar.html?plan=online';
       ctaPrimary.textContent = I18N.cta_online;
       ctaPrimary.setAttribute('data-plan', 'online');
-      ctaSecondary.href = 'index.html#faq';
+      ctaSecondary.href = '[[HOME_URL]]#faq';
       ctaSecondary.textContent = I18N.cta_faq;
       ctaSecondary.removeAttribute('data-plan');
     }
