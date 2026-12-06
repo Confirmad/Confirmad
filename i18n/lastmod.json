@@ -1,11 +1,11 @@
 {
  "https://confirmad.es/": {
   "date": "2026-12-06",
-  "hash": "f5f20b441cebd09c6a68b58c825280c1ca4cffda"
+  "hash": "e144089fe91dda507398edab31e0cec03c628e1f"
  },
  "https://confirmad.es/check.html": {
   "date": "2026-12-06",
-  "hash": "4caeff1db89ebbf4fcdb749db428845af2aeba07"
+  "hash": "06658a0cbefa12909d331b2cbbcddb9b0da54977"
  },
  "https://confirmad.es/empresas.html": {
   "date": "2026-12-06",
@@ -13,15 +13,15 @@
  },
  "https://confirmad.es/encuentra-piso.html": {
   "date": "2026-12-06",
-  "hash": "36d8bb19940a97198f70e7b9374fbcd235fd143a"
+  "hash": "fb99d961db4b606643d98f477191081a7c96420f"
  },
  "https://confirmad.es/es/": {
   "date": "2026-12-06",
-  "hash": "bde5c862637badbc872a9d6a72801a927734dd5b"
+  "hash": "611083641228f207aebcc3c521dfd75db7e07b8b"
  },
  "https://confirmad.es/es/check.html": {
   "date": "2026-12-06",
-  "hash": "05c7bfc9e602ba21f807450dea33e8b196a4304b"
+  "hash": "9334af42870bb3709e52cc98dccdfb7a1857184f"
  },
  "https://confirmad.es/es/empresas.html": {
   "date": "2026-12-06",
@@ -29,23 +29,31 @@
  },
  "https://confirmad.es/es/encuentra-piso.html": {
   "date": "2026-12-06",
-  "hash": "2c3b2c9a807b662bd949da2239d670137aabbda3"
+  "hash": "24272baa9dfd9d07d7188e82fe0a9140841a2210"
  },
  "https://confirmad.es/es/guias/": {
   "date": "2026-12-06",
-  "hash": "61b512aa5bb6897e4e3a1c2817df661a8265c0c7"
+  "hash": "740c5da1be158605238c3013028562dcc1e47791"
+ },
+ "https://confirmad.es/es/guias/como-buscar-piso-en-madrid-desde-el-extranjero.html": {
+  "date": "2026-12-06",
+  "hash": "59829fa14481ba4e76e1a450fb420b5bdbb4787f"
  },
  "https://confirmad.es/es/guias/como-saber-si-un-piso-es-estafa.html": {
   "date": "2026-12-06",
-  "hash": "81bddc6738acbdecb859eeeda1b79403e5fd787b"
+  "hash": "24ede083fa753f8ef3288faae1bbb0ad140b364d"
+ },
+ "https://confirmad.es/es/verificar-piso-online.html": {
+  "date": "2026-12-06",
+  "hash": "2d5b5048705209f60505e7694fe251b9df917396"
  },
  "https://confirmad.es/fr/": {
   "date": "2026-12-06",
-  "hash": "b2d2197cadfd59752d7916cc0b243c5c04a66406"
+  "hash": "8f64e6be56714c5fb5223e1d6c9c1276c0fc8451"
  },
  "https://confirmad.es/fr/check.html": {
   "date": "2026-12-06",
-  "hash": "28c4188e3483ad2da90436b1c8ad8bd684a3c5d4"
+  "hash": "ed71d3890b3e0aa4d7377475898d2dbf9c6aebf6"
  },
  "https://confirmad.es/fr/empresas.html": {
   "date": "2026-12-06",
@@ -53,31 +61,43 @@
  },
  "https://confirmad.es/fr/encuentra-piso.html": {
   "date": "2026-12-06",
-  "hash": "ab1ecea86ae8cd28581b6cbb33f54cb07f3622f6"
+  "hash": "69f598bb9451256d753aa2fbe717e7999fe693e0"
  },
  "https://confirmad.es/fr/guides/": {
   "date": "2026-12-06",
-  "hash": "09307fffe25112c6cda86be4c99cd4d7f17bfae9"
+  "hash": "bf288c79407346f78c076124647cdada19d580fa"
  },
  "https://confirmad.es/fr/guides/comment-savoir-si-une-location-est-une-arnaque.html": {
   "date": "2026-12-06",
-  "hash": "77e5a74047a2b8575b7365f7df3934cda5bc17c1"
+  "hash": "d34eddb16779a4403df62ed0fd74ff62767206e4"
+ },
+ "https://confirmad.es/fr/guides/comment-trouver-un-logement-a-madrid-depuis-l-etranger.html": {
+  "date": "2026-12-06",
+  "hash": "60f783237a56ca416ba6240e0a32429964082a2b"
+ },
+ "https://confirmad.es/fr/verifier-logement-en-ligne.html": {
+  "date": "2026-12-06",
+  "hash": "fe6ec6b0e5d65622c60c0b3aaa1e5ff180af7f81"
  },
  "https://confirmad.es/guides/": {
   "date": "2026-12-06",
-  "hash": "2eff74d546787a39fa23d1196fd86c6ee914127e"
+  "hash": "69bd35576f60b4fe0c1fe8d640e95a8d3d087776"
+ },
+ "https://confirmad.es/guides/how-to-find-a-flat-in-madrid-from-abroad.html": {
+  "date": "2026-12-06",
+  "hash": "f65677189807db79dc51a52f08b49d2dffcb3ffc"
  },
  "https://confirmad.es/guides/how-to-tell-if-a-rental-is-a-scam.html": {
   "date": "2026-12-06",
-  "hash": "3adbb0cc16268dcfb3cdb9018fe1f11fb6d42b57"
+  "hash": "a8f6a516447716faed877a37b3386f8ef2a00069"
  },
  "https://confirmad.es/it/": {
   "date": "2026-12-06",
-  "hash": "632492dea3898a19a808714bb80a6bc44bafa727"
+  "hash": "f9e7bc60914804c20f7d0e9b39afdf6a8fb13940"
  },
  "https://confirmad.es/it/check.html": {
   "date": "2026-12-06",
-  "hash": "1710e2d71bfe500f1808d0d4229803f255883c1b"
+  "hash": "ae83c0cb41fdf381c62ba4fc780a3f308dd7ab6d"
  },
  "https://confirmad.es/it/empresas.html": {
   "date": "2026-12-06",
@@ -85,18 +105,30 @@
  },
  "https://confirmad.es/it/encuentra-piso.html": {
   "date": "2026-12-06",
-  "hash": "5d364dfd08908d89d4f6dd373f45f69354ff48d9"
+  "hash": "ea4c80362571aef0394cfe8ffad2a6d1e96d3973"
  },
  "https://confirmad.es/it/guide/": {
   "date": "2026-12-06",
-  "hash": "bcb685ecc8b3363f0e807eddb1a3216d8411b861"
+  "hash": "2c9fe45f035ce9671c62a179eab5d9805f96572e"
  },
  "https://confirmad.es/it/guide/come-capire-se-un-affitto-e-una-truffa.html": {
   "date": "2026-12-06",
-  "hash": "bd2d761ff68ed117746d8be80dc6c246124f06aa"
+  "hash": "cb5da04c07cef3237aa0c32a95d58922cbce9494"
+ },
+ "https://confirmad.es/it/guide/come-cercare-casa-a-madrid-dall-estero.html": {
+  "date": "2026-12-06",
+  "hash": "9ab2ab3e4bb8f0ac3bbdb485c25cf0647731a620"
+ },
+ "https://confirmad.es/it/verificare-appartamento-online.html": {
+  "date": "2026-12-06",
+  "hash": "aff8c61a5cc424a4c4fd49dca10ae435e93ff7e3"
  },
  "https://confirmad.es/sample-report.html": {
   "date": "2026-12-06",
   "hash": "5fa442c821514638896879d6eb9d14c007282201"
+ },
+ "https://confirmad.es/verify-a-rental-online.html": {
+  "date": "2026-12-06",
+  "hash": "a7dad97f1bb35fa8125c55c2534e2614e91f2f3f"
  }
 }

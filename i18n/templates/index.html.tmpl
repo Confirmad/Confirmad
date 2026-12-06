@@ -458,6 +458,7 @@
   .free-check-link:hover{ color: var(--ink); }
 
   .price-card .coverage-badge{
+    text-decoration:none;
     display:inline-flex; align-items:center; gap:5px;
     font-size: 0.72rem; font-weight:700; color: var(--stamp);
     background: rgba(47,93,69,0.09); border-radius: 999px;
@@ -802,7 +803,7 @@
       <p class="speed-note">[[pricing.speed_note]] <span class="speed-source">[[pricing.speed_source_label]] <a href="https://www.elespanol.com/sociedad/20260321/cambio-mercado-ciudades-viviendas-alquilan-horas/1003744175890_0.html" target="_blank" rel="noopener">[[pricing.speed_source_name]]</a></span></p>
       <div class="price-grid">
         <div class="price-card">
-          <div class="coverage-badge">[[pricing.online_coverage]]</div>
+          <a class="coverage-badge" href="[[pageurl.verificar]]">[[pricing.online_coverage]] →</a>
           <div class="tag">[[plans.online.name]]</div>
           <div class="amount">[[plans.online.price]] <span class="vat-note">[[pricing.vat_note]]</span></div>
           <div class="turnaround">[[plans.online.turnaround]]</div>
@@ -955,7 +956,7 @@
         </details>
         <details>
           <summary aria-expanded="false">[[faq.q3]]<span class="ind"></span></summary>
-          <p>[[faq.a3]]</p>
+          <p>[[faq.a3]] <a class="faq-inline-link" href="[[pageurl.verificar]]">[[faq.a3_link]]</a></p>
         </details>
         <details>
           <summary aria-expanded="false">[[faq.q4]]<span class="ind"></span></summary>
@@ -1003,7 +1004,7 @@
     <div>ConfirMad · Madrid, Spain</div>
     <div><a href="mailto:contacto@confirmad.es">contacto@confirmad.es</a> · <a href="https://wa.me/34698994764" data-wa-position="footer">WhatsApp: +34 698 994 764</a> · <a href="https://www.instagram.com/confirmad.es/" target="_blank" rel="noopener">Instagram</a></div>
     <div>[[footer.tagline]]</div>
-    <div><a href="[[GUIDES_URL]]">[[footer.guides]]</a> · <a href="[[LANG_PREFIX]]/check.html">[[footer.free_check]]</a> · <a href="[[LANG_PREFIX]]/encuentra-piso.html">[[switcher.find_title]]</a></div>
+    <div><a href="[[GUIDES_URL]]">[[footer.guides]]</a> · <a href="[[LANG_PREFIX]]/check.html">[[footer.free_check]]</a> · <a href="[[pageurl.verificar]]">[[footer.verify]]</a> · <a href="[[LANG_PREFIX]]/encuentra-piso.html">[[switcher.find_title]]</a></div>
     <div><a href="/aviso-legal.html">[[footer.legal_notice]]</a> · <a href="/privacidad.html">[[footer.privacy]]</a> · <a href="/cookies.html">[[footer.cookies]]</a> · <a href="/terminos.html">[[footer.terms]]</a> · <a href="[[LANG_PREFIX]]/empresas.html">[[footer.business]]</a></div>
     [[LANG_SELECTOR]]
   </div>

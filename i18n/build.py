@@ -106,7 +106,7 @@ def stamp_static_page(path, build_id, content=None):
 LANGS = ["en", "es", "it", "fr"]
 LANG_NAMES = {"en": "EN", "es": "ES", "it": "IT", "fr": "FR"}
 
-PAGES = ["index", "check", "solicitar", "empresas", "busqueda", "encuentra-piso"]
+PAGES = ["index", "check", "solicitar", "empresas", "busqueda", "encuentra-piso", "verificar"]
 
 PAGE_URLS = {
     "index": {
@@ -145,6 +145,13 @@ PAGE_URLS = {
         "it": "https://confirmad.es/it/encuentra-piso.html",
         "fr": "https://confirmad.es/fr/encuentra-piso.html",
     },
+    # Online check for any flat in Spain: slug in each page's own language.
+    "verificar": {
+        "en": "https://confirmad.es/verify-a-rental-online.html",
+        "es": "https://confirmad.es/es/verificar-piso-online.html",
+        "it": "https://confirmad.es/it/verificare-appartamento-online.html",
+        "fr": "https://confirmad.es/fr/verifier-logement-en-ligne.html",
+    },
 }
 
 OUTPUT_PATHS = {
@@ -172,6 +179,10 @@ OUTPUT_PATHS = {
     ("encuentra-piso", "es"): "es/encuentra-piso.html",
     ("encuentra-piso", "it"): "it/encuentra-piso.html",
     ("encuentra-piso", "fr"): "fr/encuentra-piso.html",
+    ("verificar", "en"): "verify-a-rental-online.html",
+    ("verificar", "es"): "es/verificar-piso-online.html",
+    ("verificar", "it"): "it/verificare-appartamento-online.html",
+    ("verificar", "fr"): "fr/verifier-logement-en-ligne.html",
 }
 
 PLACEHOLDER_RE = re.compile(r"\[\[([\w.\-]+)\]\]")
@@ -187,7 +198,7 @@ GUIDES_DIRS = {"en": "guides", "es": "es/guias", "it": "it/guide", "fr": "fr/gui
 
 # Translated pages that search engines should index (the rest are noindex
 # checkout/thank-you pages). Used to build sitemap.xml.
-INDEXABLE_PAGES = ["index", "encuentra-piso", "check", "empresas"]
+INDEXABLE_PAGES = ["index", "encuentra-piso", "verificar", "check", "empresas"]
 # Hand-maintained pages that are indexable but exist in English only.
 INDEXABLE_STATIC = {"sample-report.html": SITE + "/sample-report.html"}
 
@@ -422,6 +433,8 @@ def render(page, lang, template_text, lang_data, build_id, urls=None, extra=None
     }
     for gid, gpath in GUIDE_PATHS.get(lang, {}).items():
         special["guideurl." + gid] = gpath
+    for pname, purls in PAGE_URLS.items():
+        special["pageurl." + pname] = path_of(purls[lang])
     if extra:
         special.update(extra)
 
@@ -503,6 +516,10 @@ def sub_placeholders(text, lang, lang_data, where):
         key = m.group(1)
         if key == "LANG_PREFIX":
             return prefix
+        if key.startswith("pageurl.") and key[8:] in PAGE_URLS:
+            return path_of(PAGE_URLS[key[8:]][lang])
+        if key.startswith("guideurl.") and key[9:] in GUIDE_PATHS.get(lang, {}):
+            return GUIDE_PATHS[lang][key[9:]]
         value = get_path(lang_data, key)
         if value is None:
             missing.append(key)
@@ -772,7 +789,7 @@ def main():
     # Sitemap order: homes, the find-a-flat page, guides hub + guides, tools.
     by_url = {e[0]: e for e in written}
     ordered = []
-    for page in ["index", "encuentra-piso"]:
+    for page in ["index", "encuentra-piso", "verificar"]:
         for lang in LANGS:
             ordered.append(by_url[PAGE_URLS[page][lang]])
     ordered.extend(guide_entries[-len(LANGS):])
