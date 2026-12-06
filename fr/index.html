@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="9c050d1">
+<meta name="confirmad-build" content="92374c9">
 <title>ConfirMad — Nous vérifions l'appartement à Madrid avant que vous payiez</title>
 <meta name="description" content="Avant de payer quoi que ce soit, une personne indépendante vérifie un appartement en location à Madrid : état, lumière, bruit, la rue et si le prix est juste. Rapport avec photos datées. Vérification en ligne en moins de 8 heures ouvrées, visites sous 24 h.">
 <link rel="canonical" href="https://confirmad.es/fr/">
@@ -277,10 +277,11 @@
   .hero-secondary-link{ display:inline-block; margin-top:12px; font-size:0.92rem; color: var(--ink); text-underline-offset:3px; }
   .hero-secondary-link:hover{ color: var(--stamp); }
   .hero-proof{ display:flex; align-items:center; gap:10px; margin-top:16px; font-size:0.84rem; color: var(--ink-soft); line-height:1.35; }
-  .hero-proof img{
-    width:32px; height:32px; border-radius:50%; object-fit:cover; flex:none;
-    border:2px solid var(--card); box-shadow:0 0 0 1px var(--line);
+  .hero-proof-icon{
+    width:32px; height:32px; border-radius:50%; flex:none; display:flex; align-items:center; justify-content:center;
+    background: rgba(47,93,69,0.1); color: var(--stamp);
   }
+  .hero-proof-icon svg{ width:16px; height:16px; }
   .hero-proof strong{ color: var(--ink); font-weight:700; }
   @media (min-width: 960px){
     .hero h1{ font-size: clamp(3.6rem, 5.4vw, 4.6rem); line-height:1.02; }
@@ -676,8 +677,8 @@
           <a href="/fr/solicitar.html?plan=online" class="hero-secondary-link" data-plan="online" data-position="hero_secondary">Juste l'annonce ? Vérification en ligne · 21 €</a>
         </div>
         <div class="hero-proof">
-          <img src="/confirmad-founder-santiago.jpg" alt="" decoding="async" width="32" height="32">
-          <span><strong>Santiago, depuis Madrid.</strong> Aucun propriétaire ni agence ne nous paie.</span>
+          <span class="hero-proof-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M16 11l2 2 4-4"/></svg></span>
+          <span><strong>Des agents indépendants à Madrid.</strong> Aucun propriétaire ni agence ne nous paie.</span>
         </div>
       </div>
 
