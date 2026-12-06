@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="a748808">
+<meta name="confirmad-build" content="e416761">
 <title>Reservar una comprobación · ConfirMad</title>
 <meta name="description" content="Reserva una comprobación independiente de un piso en alquiler en Madrid. Rellena los datos del anuncio, acepta las condiciones y paga de forma segura — empezamos en cuanto llegan el pago y los datos.">
 <meta name="robots" content="noindex, follow">
@@ -319,7 +319,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
       <div class="addon-field" id="addonNotaField">
         <label>
           <input type="checkbox" id="addonNota">
-          <span>+ Nota simple del Registro · +9,99 €</span>
+          <span>+ Nota simple del Registro · +14,99 € (IVA incluido)</span>
         </label>
         <p class="addon-hint">Lo gestionamos aparte por email o WhatsApp después de que reserves — no se añade a este pago.</p>
       </div>
@@ -507,7 +507,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
       'Opted in to marketing emails: ' + consentMarketing;
 
     if (addonNotaCheckbox && addonNotaCheckbox.checked){
-      message += '\nAdd-on requested: Nota simple del Registro (+9.99 EUR + VAT, invoiced separately)';
+      message += '\nAdd-on requested: Nota simple del Registro (+14.99 EUR, VAT included, invoiced separately)';
     }
 
     sendBtn.disabled = true;

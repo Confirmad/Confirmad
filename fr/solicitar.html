@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="a748808">
+<meta name="confirmad-build" content="e416761">
 <title>Réserver une vérification · ConfirMad</title>
 <meta name="description" content="Réservez une vérification indépendante d'une annonce de location à Madrid. Remplissez les détails de l'annonce, acceptez les conditions et payez en toute sécurité — nous commençons dès réception du paiement et des détails.">
 <meta name="robots" content="noindex, follow">
@@ -319,7 +319,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
       <div class="addon-field" id="addonNotaField">
         <label>
           <input type="checkbox" id="addonNota">
-          <span>+ Extrait du registre foncier (nota simple) · +9,99 €</span>
+          <span>+ Extrait du registre foncier (nota simple) · +14,99 € (TVA incluse)</span>
         </label>
         <p class="addon-hint">Nous nous en occupons séparément par email ou WhatsApp après votre réservation — ce n'est pas ajouté à ce paiement.</p>
       </div>
@@ -507,7 +507,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
       'Opted in to marketing emails: ' + consentMarketing;
 
     if (addonNotaCheckbox && addonNotaCheckbox.checked){
-      message += '\nAdd-on requested: Nota simple del Registro (+9.99 EUR + VAT, invoiced separately)';
+      message += '\nAdd-on requested: Nota simple del Registro (+14.99 EUR, VAT included, invoiced separately)';
     }
 
     sendBtn.disabled = true;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="a748808">
+<meta name="confirmad-build" content="e416761">
 <title>Prenota una verifica · ConfirMad</title>
 <meta name="description" content="Prenota una verifica indipendente di un annuncio di affitto a Madrid. Compila i dati dell'annuncio, accetta le condizioni e paga in sicurezza — iniziamo appena arrivano il pagamento e i dati.">
 <meta name="robots" content="noindex, follow">
@@ -319,7 +319,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
       <div class="addon-field" id="addonNotaField">
         <label>
           <input type="checkbox" id="addonNota">
-          <span>+ Visura catastale (nota simple) · +9,99 €</span>
+          <span>+ Visura del Registro immobiliare (nota simple) · +14,99 € (IVA inclusa)</span>
         </label>
         <p class="addon-hint">Lo organizziamo a parte via email o WhatsApp dopo la prenotazione — non viene aggiunto a questo pagamento.</p>
       </div>
@@ -507,7 +507,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
       'Opted in to marketing emails: ' + consentMarketing;
 
     if (addonNotaCheckbox && addonNotaCheckbox.checked){
-      message += '\nAdd-on requested: Nota simple del Registro (+9.99 EUR + VAT, invoiced separately)';
+      message += '\nAdd-on requested: Nota simple del Registro (+14.99 EUR, VAT included, invoiced separately)';
     }
 
     sendBtn.disabled = true;
