@@ -376,7 +376,8 @@
     "error_fallback": "Please try again, or email us directly at contacto@confirmad.es.",
     "reference_label": "Your reference",
     "addon_hint": "We'll arrange this separately by email or WhatsApp after you book — it isn't added to this payment.",
-    "pending_whatsapp_text": "Hi, I just submitted a request (ref. {reference}) for {plan}. Could you send me the payment link?"
+    "pending_whatsapp_text": "Hi, I just submitted a request (ref. {reference}) for {plan}. Could you send me the payment link?",
+    "consent_medla": "I authorise ConfirMad to share my contact details and rental contract with MEDLA Asesores, and for MEDLA to contact me to provide the legal advice included in the pack."
   },
   "pilot": {
     "eyebrow": "New · limited slots",

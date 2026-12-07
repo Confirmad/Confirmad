@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="0fe285c">
+<meta name="confirmad-build" content="6f5c698">
 <title>Reservar una comprobación · ConfirMad</title>
 <meta name="description" content="Reserva una comprobación independiente de un piso en alquiler en Madrid. Rellena los datos del anuncio, acepta las condiciones y paga de forma segura — empezamos en cuanto llegan el pago y los datos.">
 <meta name="robots" content="noindex, follow">
@@ -207,6 +207,8 @@ p.lede{ font-size: 0.98rem; margin-bottom: 28px; max-width: 52ch; }
 .medla-box img{ height:30px; width:auto; flex:none; }
 .medla-box p{ margin:0; font-size: 0.8rem; color: var(--ink-soft); line-height:1.4; }
 
+.consent-medla{ display:none; }
+.consent-medla.show{ display:block; }
 .consent-field{
   background: rgba(47,93,69,0.06); border: 1.5px solid var(--line); border-radius: 12px;
   padding: 14px 16px; margin-bottom: 20px;
@@ -347,6 +349,12 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
           <span>Acepto los <a href="/terminos.html" target="_blank">Términos del servicio</a> y la <a href="/privacidad.html" target="_blank">Política de privacidad</a>.</span>
         </label>
       </div>
+      <div class="consent-field consent-medla" id="consentMedlaField">
+        <label>
+          <input type="checkbox" id="consentMedla">
+          <span>Autorizo a ConfirMad a facilitar a MEDLA Asesores mis datos de contacto y mi contrato de alquiler, y a que MEDLA me contacte para prestarme el asesoramiento jurídico incluido en el pack.</span>
+        </label>
+      </div>
       <div class="consent-field">
         <label>
           <input type="checkbox" id="consentMarketing">
@@ -424,8 +432,20 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
   else { addonNotaField.classList.remove('show'); addonNotaCheckbox.checked = false; }
 
   var medlaBox = document.getElementById('medlaBox');
-  if (planKey === 'pack'){ medlaBox.classList.add('show'); }
-  else { medlaBox.classList.remove('show'); }
+  var consentMedlaField = document.getElementById('consentMedlaField');
+  var consentMedlaCheckbox = document.getElementById('consentMedla');
+  // Pack only: the customer must authorise sharing their details and
+  // contract with MEDLA, and being contacted by MEDLA, before paying.
+  if (planKey === 'pack'){
+    medlaBox.classList.add('show');
+    consentMedlaField.classList.add('show');
+    consentMedlaCheckbox.required = true;
+  } else {
+    medlaBox.classList.remove('show');
+    consentMedlaField.classList.remove('show');
+    consentMedlaCheckbox.required = false;
+    consentMedlaCheckbox.checked = false;
+  }
 
   // GA4 event tracking — only fires if gtag is loaded (i.e. cookies accepted).
   // begin_checkout itself fires earlier, when the "Book a visit"/etc. button
@@ -475,6 +495,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
     var consentWithdrawal = document.getElementById('consentWithdrawal').checked;
     var consentTerms = document.getElementById('consentTerms').checked;
     var consentMarketing = document.getElementById('consentMarketing').checked;
+    var consentMedla = planKey === 'pack' ? consentMedlaCheckbox.checked : null;
     var consentTimestamp = new Date().toISOString();
     var reference = generateReference();
 
@@ -506,6 +527,10 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
       'Accepted Terms of Service and Privacy Policy: ' + consentTerms + '\n' +
       'Opted in to marketing emails: ' + consentMarketing;
 
+    if (planKey === 'pack'){
+      message += '\nAuthorised sharing contact details and rental contract with MEDLA, and being contacted by MEDLA: ' + consentMedla;
+    }
+
     if (addonNotaCheckbox && addonNotaCheckbox.checked){
       message += '\nAdd-on requested: Nota simple del Registro (+14.99 EUR, VAT included, invoiced separately)';
     }
@@ -536,6 +561,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
         consent_start: consentStart ? 'Yes' : 'No',
         consent_withdrawal: consentWithdrawal ? 'Yes' : 'No',
         consent_timestamp: consentTimestamp,
+        consent_medla: planKey === 'pack' ? (consentMedla ? 'Yes' : 'No') : '',
         listing: listing
       });
       if (/^https:\/\/buy\.stripe\.com\//.test(plan.stripe)){

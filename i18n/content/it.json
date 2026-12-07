@@ -376,7 +376,8 @@
     "error_fallback": "Riprova, oppure scrivici direttamente a contacto@confirmad.es.",
     "reference_label": "Il tuo riferimento",
     "addon_hint": "Lo organizziamo a parte via email o WhatsApp dopo la prenotazione — non viene aggiunto a questo pagamento.",
-    "pending_whatsapp_text": "Ciao, ho appena inviato una richiesta (rif. {reference}) per {plan}. Potete inviarmi il link di pagamento?"
+    "pending_whatsapp_text": "Ciao, ho appena inviato una richiesta (rif. {reference}) per {plan}. Potete inviarmi il link di pagamento?",
+    "consent_medla": "Autorizzo ConfirMad a comunicare a MEDLA Asesores i miei dati di contatto e il mio contratto d’affitto, e MEDLA a contattarmi per fornirmi la consulenza legale inclusa nel pacchetto."
   },
   "pilot": {
     "eyebrow": "Novità · posti limitati",
