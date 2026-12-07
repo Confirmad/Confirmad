@@ -399,6 +399,8 @@ def render(page, lang, template_text, lang_data, build_id, urls=None, extra=None
         ),
         "WA_FLOAT_TEXT": quote(get_path(lang_data, "whatsapp.float_message") or ""),
         "WA_EARLY_TEXT": quote(get_path(lang_data, "whatsapp.early_message") or ""),
+        "WA_LEGAL_TEXT": quote(get_path(lang_data, "whatsapp.legal_message") or ""),
+        "EMAIL_LEGAL_SUBJECT": quote(get_path(lang_data, "legal_banner.email_subject") or ""),
         "WA_SHARE_TEXT": quote(get_path(lang_data, "whatsapp.share_message") or ""),
         "EMAIL_SHARE_SUBJECT": quote(get_path(lang_data, "whatsapp.share_email_subject") or ""),
         "WA_BUSINESS_TEXT": quote(get_path(lang_data, "whatsapp.business_message") or ""),

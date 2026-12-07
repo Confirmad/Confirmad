@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="e416761">
+<meta name="confirmad-build" content="0fe285c">
 <title>Visita dell'appartamento a Madrid prima di pagare | ConfirMad</title>
 <meta name="description" content="Affitti a Madrid senza poter vedere la casa? Andiamo noi e verifichiamo che sia reale prima che paghi la caparra. Visita entro 24 h, report con foto.">
 <link rel="canonical" href="https://confirmad.es/it/">
@@ -689,6 +689,11 @@
   .legal-card p{ color: rgba(255,255,255,0.88); margin:0; }
   .legal-cta{ background:#fff; color: var(--stamp); width:100%; white-space:normal; text-align:center; min-height:50px; }
   .legal-cta:hover{ background: var(--paper); color: var(--stamp-dark); }
+  .legal-ctas{ display:flex; flex-direction:column; gap:10px; }
+  .legal-cta{ gap:9px; }
+  .legal-cta svg{ width:19px; height:19px; flex:none; }
+  .legal-cta-alt{ background:transparent; color:#fff; border-color: rgba(255,255,255,0.6); }
+  .legal-cta-alt:hover{ background: rgba(255,255,255,0.12); color:#fff; }
   .legal-partner{ display:flex; align-items:center; gap:12px; margin-top:14px; }
   .legal-logo{ flex:none; background:#fff; border-radius:12px; padding:6px 8px; display:flex; }
   .legal-logo img{ height:34px; width:auto; }
@@ -1067,11 +1072,14 @@
       <div class="legal-card">
         <div>
           <span class="legal-eyebrow">Assistenza legale</span>
-          <h2>Ti serve aiuto legale? Ci pensiamo anche a questo.</h2>
-          <p>Se il contratto è in spagnolo o qualcosa non ti è chiaro, un avvocato di MEDLA, il nostro partner legale, lo esamina e risponde ai tuoi dubbi prima che tu firmi. È incluso nel pacchetto visita + consulenza legale.</p>
+          <h2>Ti serve una consulenza legale, fiscale o sull'immigrazione?</h2>
+          <p>Scrivici su WhatsApp o via email, raccontaci il tuo caso e ti mettiamo in contatto con MEDLA, il nostro partner legale.</p>
         </div>
         <div>
-          <a href="/it/solicitar.html?plan=pack" class="btn legal-cta" data-plan="pack" data-position="legal_banner">Vedi il pacchetto visita + consulenza legale · 169 €</a>
+          <div class="legal-ctas">
+            <a href="https://wa.me/34698994764?text=Ciao%2C%20mi%20serve%20una%20consulenza%20sull%27immigrazione%2C%20fiscale%20o%20legale.%20Vi%20racconto%20il%20mio%20caso%3A" class="btn legal-cta" target="_blank" rel="noopener" data-wa-position="legal_banner"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.004 3C9.377 3 4 8.377 4 15.004c0 2.313.638 4.474 1.746 6.323L4 29l7.868-1.706A11.94 11.94 0 0 0 16.004 27C22.63 27 28 21.63 28 15.004 28 8.377 22.63 3 16.004 3zm0 21.6c-1.98 0-3.87-.52-5.52-1.5l-.396-.235-4.67 1.013 1.024-4.55-.258-.416A9.55 9.55 0 0 1 6.4 15.004C6.4 9.69 10.69 5.4 16.004 5.4S25.6 9.69 25.6 15.004 21.318 24.6 16.004 24.6z"/></svg><span>Scrivici su WhatsApp</span></a>
+            <a href="mailto:contacto@confirmad.es?subject=Richiesta%20di%20consulenza%20%28immigrazione%2C%20fiscale%20o%20legale%29" class="btn legal-cta legal-cta-alt" data-email-position="legal_banner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Scrivici via email</span></a>
+          </div>
           <div class="legal-partner">
             <span class="legal-logo"><img src="/medla-logo.png" alt="MEDLA Asesores" width="38" height="34" loading="lazy" decoding="async"></span>
             <p>La consulenza legale è fornita da MEDLA, partner esterno di ConfirMad. ConfirMad riceve un compenso per questa collaborazione.</p>
@@ -1276,6 +1284,11 @@
         currency: 'EUR', value: value,
         items: [{ item_id: planKey, item_name: (PLANS[planKey] && PLANS[planKey].name) || planKey, price: value, quantity: 1 }]
       });
+    });
+  });
+  document.querySelectorAll('a[data-email-position]').forEach(function(el){
+    el.addEventListener('click', function(){
+      cmTrack('email_click', { position: el.getAttribute('data-email-position') });
     });
   });
   document.querySelectorAll('a[href*="wa.me"]').forEach(function(el){

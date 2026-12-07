@@ -29,6 +29,11 @@ etc.) disparan el mismo `begin_checkout` con `position=guide` o
 guiada disparan `guide_cta_click` con `target` (`check`/`pilot`) y `page` (la
 ruta de la guía). Así puedes ver en GA4 qué guía trae reservas.)*
 
+*(Ayuda legal: en la tarjeta "¿Necesitas asesoría de extranjería, fiscal o
+jurídica?" de la portada, el botón de WhatsApp dispara `whatsapp_click` con
+`position=legal_banner` y el de email dispara `email_click` con
+`position=legal_banner`.)*
+
 ## El evento `purchase`, en detalle
 
 Antes, `purchase` dependía de que el navegador aún tuviera guardado en

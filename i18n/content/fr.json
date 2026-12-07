@@ -214,7 +214,8 @@
     "share_message": "J'utilise ConfirMad pour vérifier un logement à Madrid avant de payer quoi que ce soit — je pensais que ça pourrait t'intéresser : https://confirmad.es",
     "share_email_subject": "Une annonce que je vérifie avec ConfirMad",
     "business_message": "Bonjour, je voudrais me renseigner sur ConfirMad pour notre organisation",
-    "custom_pack_message": "Bonjour, je souhaite visiter plusieurs logements — pouvez-vous me préparer un pack sur mesure ?"
+    "custom_pack_message": "Bonjour, je souhaite visiter plusieurs logements — pouvez-vous me préparer un pack sur mesure ?",
+    "legal_message": "Bonjour, j'ai besoin d'un conseil en droit des étrangers, fiscal ou juridique. Voici ma situation :"
   },
   "business": {
     "h2": "Pour les agences de relocation, universités et entreprises",
@@ -431,9 +432,11 @@
   },
   "legal_banner": {
     "eyebrow": "Aide juridique",
-    "h2": "Besoin d'aide juridique ? On s'en occupe aussi.",
-    "body": "Si le bail est en espagnol ou si quelque chose n'est pas clair, un avocat de MEDLA, notre partenaire juridique, l'examine et répond à vos questions avant que vous signiez. C'est inclus dans le pack visite + conseil juridique.",
-    "cta": "Voir le pack visite + conseil juridique · 169 €"
+    "h2": "Besoin d'un conseil juridique, fiscal ou en droit des étrangers ?",
+    "body": "Écrivez-nous sur WhatsApp ou par e-mail, expliquez-nous votre situation et nous vous mettons en relation avec MEDLA, notre partenaire juridique.",
+    "cta_whatsapp": "Écrivez-nous sur WhatsApp",
+    "cta_email": "Écrivez-nous par e-mail",
+    "email_subject": "Demande de conseil (droit des étrangers, fiscal ou juridique)"
   },
   "switcher": {
     "aria": "Choisissez un service",

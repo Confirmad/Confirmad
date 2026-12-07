@@ -214,7 +214,8 @@
     "share_message": "Estoy usando ConfirMad para verificar un piso en Madrid antes de pagar nada — pensé que te interesaría verlo: https://confirmad.es",
     "share_email_subject": "Un anuncio que estoy comprobando con ConfirMad",
     "business_message": "Hola, quería preguntar sobre ConfirMad para nuestra organización",
-    "custom_pack_message": "Hola, quiero visitar varios pisos — ¿me podéis preparar un pack a medida?"
+    "custom_pack_message": "Hola, quiero visitar varios pisos — ¿me podéis preparar un pack a medida?",
+    "legal_message": "Hola, necesito asesoría de extranjería, fiscal o jurídica. Os cuento mi caso:"
   },
   "business": {
     "h2": "Para agencias de relocation, universidades y empresas",
@@ -431,9 +432,11 @@
   },
   "legal_banner": {
     "eyebrow": "Ayuda legal",
-    "h2": "¿Necesitas ayuda legal? También te ayudamos.",
-    "body": "Si el contrato está en español o algo no te queda claro, un abogado de MEDLA, nuestro socio legal, lo revisa y responde a tus dudas antes de que firmes. Va incluido en el pack visita + asesoría legal.",
-    "cta": "Ver el pack visita + asesoría legal · 169 €"
+    "h2": "¿Necesitas asesoría de extranjería, fiscal o jurídica?",
+    "body": "Escríbenos por WhatsApp o por email, cuéntanos tu caso y te ponemos en contacto con MEDLA, nuestro socio legal.",
+    "cta_whatsapp": "Escríbenos por WhatsApp",
+    "cta_email": "Escríbenos por email",
+    "email_subject": "Consulta de asesoría (extranjería, fiscal o jurídica)"
   },
   "switcher": {
     "aria": "Elige un servicio",
