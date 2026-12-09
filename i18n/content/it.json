@@ -444,7 +444,7 @@
     "type_other": "Altro / non ancora deciso",
     "meta_title": "Prenota il tuo posto · Ricerca guidata · ConfirMad",
     "meta_description": "Prenota il tuo posto nella ricerca guidata di ConfirMad a Madrid. Da 19,99 € ogni 15 giorni, senza vincoli: chiamata di 30 minuti, annunci selezionati ogni giorno e una persona che filtra ogni opzione.",
-    "form_lede": "Compila questo modulo e controlliamo che il tuo budget basti per la zona. Entro 24 ore ti scriviamo: se basta, ti mandiamo il link di pagamento; se non basta, te lo diciamo e non paghi nulla.",
+    "form_lede": "Completa questo modulo e passerai direttamente al pagamento sicuro del tuo abbonamento. Ti chiamiamo entro 24 ore per iniziare la tua ricerca.",
     "name_placeholder": "Giulia Rossi",
     "price_option_15": "19,99 € ogni 15 giorni",
     "price_option_30": "24,99 € al mese",
@@ -453,15 +453,9 @@
     "duration_30_label": "1 mese",
     "renewal_note": "Si rinnova da sola. Disdici quando vuoi con un messaggio su WhatsApp o via email.",
     "cancel_info": "Disdire è un messaggio: scrivici a contacto@confirmad.es o su WhatsApp e non ti addebitiamo il periodo successivo.",
-    "budget_check": "Prima di farti pagare controlliamo che il tuo budget basti per la zona. Se non basta, te lo diciamo e non paghi.",
+    "budget_check": "Prima di iniziare controlliamo che il tuo budget basti per la zona. Se non basta, te lo diciamo e ti rimborsiamo per intero.",
     "sub_visit": "Finché la ricerca è attiva, ogni visita ti costa 30 € invece di 59,99 €: nella chiamata iniziale ti diamo un codice sconto da usare quando prenoti la visita.",
-    "sub_visit_cta": "Prenota una visita con il tuo codice",
-    "submit_button": "Invia la richiesta (non paghi ancora) →",
-    "submitting_button": "Invio in corso…",
-    "sent_title": "Richiesta ricevuta",
-    "sent_body": "Ora controlliamo che il tuo budget basti per la zona. Entro 24 ore ti scriviamo: se basta, ti mandiamo il link di pagamento per iniziare; se non basta, te lo diciamo e non paghi nulla.",
-    "sent_whatsapp": "Preferisci parlarne subito? Scrivici su WhatsApp →",
-    "sent_whatsapp_text": "Ciao, ho appena inviato una richiesta di ricerca guidata (rif. {reference})."
+    "sub_visit_cta": "Prenota una visita con il tuo codice"
   },
   "scam_block": {
     "h2": "Qualcosa non ti torna?",

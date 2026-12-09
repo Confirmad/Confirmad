@@ -197,18 +197,3 @@ python3 i18n/build.py
 
 Sin enlace (`python3 i18n/set_promo.py CODIGO`), el código funciona pero el
 cliente acaba en WhatsApp pidiendo el enlace de pago.
-
-## Búsqueda guiada: primero se revisa el presupuesto, luego se paga
-
-El formulario de la búsqueda guiada (`busqueda.html`) ya no lleva a Stripe.
-Al enviarlo:
-
-- Te llega el email de Web3Forms con el asunto "… — revisar presupuesto — …".
-  La primera línea dice que aún no ha pagado, y la segunda trae el **enlace de
-  pago listo para enviar** (con su referencia, idioma y email ya puestos).
-- El cliente ve "Solicitud recibida" con su referencia y un botón de WhatsApp.
-- Se envía el evento `generate_lead` (con `plan`). No se manda el email
-  automático de EmailJS.
-- Si el presupuesto da, le mandas ese enlace. Al pagar, Stripe le lleva a
-  `gracias.html` y ahí se registra `purchase`, como antes.
-

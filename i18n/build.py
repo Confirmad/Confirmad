@@ -480,7 +480,6 @@ def render(page, lang, template_text, lang_data, build_id, urls=None, extra=None
         ),
         "STRIPE_LOCALE": lang,
         "PROMO_JSON": json.dumps({k: v for k, v in json.loads(PROMO_PATH.read_text(encoding="utf-8")).items() if k in ("salt", "blob")} if PROMO_PATH.exists() else {}),
-        "JSON_PILOT_TXT": json.dumps({k: get_path(lang_data, "pilot." + k) for k in ("submit_button", "submitting_button", "sent_whatsapp_text")}, ensure_ascii=False),
         "JSON_EARLY_HINT": json.dumps(get_path(lang_data, "request.early_hint") or "", ensure_ascii=False),
     }
     for gid, gpath in GUIDE_PATHS.get(lang, {}).items():

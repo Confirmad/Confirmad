@@ -444,7 +444,7 @@
     "type_other": "Autre / pas encore sûr",
     "meta_title": "Réservez votre place · Recherche guidée · ConfirMad",
     "meta_description": "Réservez votre place dans la recherche guidée de logement de ConfirMad à Madrid. À partir de 19,99 € tous les 15 jours, sans engagement : appel de 30 minutes, annonces triées chaque jour et une personne qui filtre chaque option.",
-    "form_lede": "Remplissez ce formulaire et nous vérifions que votre budget suffit pour le quartier. Sous 24 heures, nous vous écrivons : s'il suffit, nous vous envoyons le lien de paiement ; sinon, nous vous le disons et vous ne payez rien.",
+    "form_lede": "Remplissez ce formulaire et vous passerez directement au paiement sécurisé de votre abonnement. Nous vous appelons sous 24 heures pour démarrer votre recherche.",
     "name_placeholder": "Claire Dubois",
     "price_option_15": "19,99 € tous les 15 jours",
     "price_option_30": "24,99 € par mois",
@@ -453,15 +453,9 @@
     "duration_30_label": "1 mois",
     "renewal_note": "Renouvellement automatique. Résiliable à tout moment par un message sur WhatsApp ou par e-mail.",
     "cancel_info": "Résilier, c'est un message : écrivez à contacto@confirmad.es ou sur WhatsApp, et la période suivante ne vous sera pas facturée.",
-    "budget_check": "Avant de vous faire payer, nous vérifions que votre budget suffit pour le quartier. Sinon, nous vous le disons et vous ne payez pas.",
+    "budget_check": "Avant de commencer, nous vérifions que votre budget convient au quartier. Sinon, nous vous le disons et vous remboursons intégralement.",
     "sub_visit": "Tant que votre recherche est active, chaque visite vous coûte 30 € au lieu de 59,99 € : lors de l'appel initial, nous vous donnons un code de réduction à utiliser lors de la réservation de la visite.",
-    "sub_visit_cta": "Réserver une visite avec votre code",
-    "submit_button": "Envoyer la demande (sans payer pour l’instant) →",
-    "submitting_button": "Envoi en cours…",
-    "sent_title": "Demande reçue",
-    "sent_body": "Nous vérifions maintenant que votre budget suffit pour le quartier. Sous 24 heures, nous vous écrivons : s'il suffit, nous vous envoyons le lien de paiement pour commencer ; sinon, nous vous le disons et vous ne payez rien.",
-    "sent_whatsapp": "Vous préférez en parler tout de suite ? Écrivez-nous sur WhatsApp →",
-    "sent_whatsapp_text": "Bonjour, je viens d'envoyer une demande de recherche guidée (réf. {reference})."
+    "sub_visit_cta": "Réserver une visite avec votre code"
   },
   "scam_block": {
     "h2": "Un doute sur une annonce ?",

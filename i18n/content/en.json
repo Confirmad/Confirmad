@@ -444,7 +444,7 @@
     "type_other": "Other / not sure yet",
     "meta_title": "Reserve your spot · Guided search · ConfirMad",
     "meta_description": "Reserve your spot in ConfirMad's guided flat search in Madrid. From €19.99 every 15 days, no commitment — a 30-minute intro call, daily curated listings, and a real person filtering every match.",
-    "form_lede": "Fill this in and we'll check your budget works for the area. Within 24 hours we'll get back to you: if it works, we send you the payment link; if it doesn't, we tell you and you pay nothing.",
+    "form_lede": "Fill this in and you'll go straight to secure payment for your subscription. We'll call you within 24 hours to kick off your search.",
     "name_placeholder": "Jane Smith",
     "price_option_15": "€19.99 every 15 days",
     "price_option_30": "€24.99 a month",
@@ -453,15 +453,9 @@
     "duration_30_label": "1 month",
     "renewal_note": "Renews automatically. Cancel any time with a message on WhatsApp or by email.",
     "cancel_info": "Cancelling takes one message: email contacto@confirmad.es or message us on WhatsApp, and you won't be charged for the next period.",
-    "budget_check": "Before we charge you, we check your budget works for the area. If it doesn't, we tell you and you don't pay.",
+    "budget_check": "Before we start, we check your budget works for the area. If it doesn't, we tell you and refund your payment in full.",
     "sub_visit": "While your search is active, every visit costs €30 instead of €59.99: on your intro call we give you a discount code to use when you book the visit.",
-    "sub_visit_cta": "Book a visit with your code",
-    "submit_button": "Send request (no payment yet) →",
-    "submitting_button": "Sending…",
-    "sent_title": "Request received",
-    "sent_body": "We're now checking your budget works for the area. Within 24 hours we'll get back to you: if it works, we send you the payment link to start; if it doesn't, we tell you and you pay nothing.",
-    "sent_whatsapp": "Rather talk now? Message us on WhatsApp →",
-    "sent_whatsapp_text": "Hi, I just sent a guided search request (ref. {reference})."
+    "sub_visit_cta": "Book a visit with your code"
   },
   "scam_block": {
     "h2": "Something feel off?",

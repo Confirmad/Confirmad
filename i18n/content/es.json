@@ -444,7 +444,7 @@
     "type_other": "Otro / aún no lo sé",
     "meta_title": "Reserva tu plaza · Búsqueda guiada · ConfirMad",
     "meta_description": "Reserva tu plaza en la búsqueda guiada de piso de ConfirMad en Madrid. Desde 19,99 € cada 15 días, sin permanencia: llamada de 30 minutos, anuncios seleccionados cada día y una persona filtrando cada opción.",
-    "form_lede": "Completa esto y comprobamos que tu presupuesto da para la zona. En menos de 24 horas te escribimos: si da, te mandamos el enlace de pago; si no da, te lo decimos y no pagas nada.",
+    "form_lede": "Completa esto y pasarás directamente al pago seguro de tu suscripción. Te llamamos en menos de 24 horas para empezar tu búsqueda.",
     "name_placeholder": "Laura Gómez",
     "price_option_15": "19,99 € cada 15 días",
     "price_option_30": "24,99 € al mes",
@@ -453,15 +453,9 @@
     "duration_30_label": "1 mes",
     "renewal_note": "Se renueva sola. Cancelas cuando quieras con un mensaje por WhatsApp o email.",
     "cancel_info": "Cancelar es un mensaje: escríbenos a contacto@confirmad.es o por WhatsApp y no se te cobra el siguiente periodo.",
-    "budget_check": "Antes de cobrarte comprobamos que tu presupuesto da para la zona. Si no da, te lo decimos y no pagas.",
+    "budget_check": "Antes de empezar comprobamos que tu presupuesto da para la zona. Si no da, te lo decimos y te devolvemos el pago completo.",
     "sub_visit": "Mientras tengas la búsqueda activa, cada visita te cuesta 30 € en vez de 59,99 €: en la llamada inicial te damos un código de descuento para usarlo al reservar la visita.",
-    "sub_visit_cta": "Reservar una visita con tu código",
-    "submit_button": "Enviar solicitud (aún no pagas) →",
-    "submitting_button": "Enviando…",
-    "sent_title": "Solicitud recibida",
-    "sent_body": "Ahora comprobamos que tu presupuesto da para la zona. En menos de 24 horas te escribimos: si da, te mandamos el enlace de pago para empezar; si no da, te lo decimos y no pagas nada.",
-    "sent_whatsapp": "¿Prefieres hablarlo ya? Escríbenos por WhatsApp →",
-    "sent_whatsapp_text": "Hola, acabo de enviar una solicitud de búsqueda guiada (ref. {reference})."
+    "sub_visit_cta": "Reservar una visita con tu código"
   },
   "scam_block": {
     "h2": "¿Algo no te cuadra?",
