@@ -177,8 +177,23 @@ medición está funcionando de punta a punta, en los 4 idiomas.
 - `visit_early`: visita presencial Early Bird, 39 €. Solo se puede reservar
   mientras `earlyBirdLeft` sea mayor que 0 en `/config.js`. URL de éxito en
   Stripe: `https://confirmad.es/gracias.html?plan=visit_early&session_id={CHECKOUT_SESSION_ID}`.
-- Visita para suscriptores de la búsqueda guiada (30 €): no tiene enlace
-  propio. Se paga con el enlace normal de la visita (`visit`, 59,99 €) y un
-  código de descuento de Stripe de 29,99 €. Como la página de gracias no sabe
-  si se usó el código, en GA4 esas compras aparecen con valor 59,99 €; el
-  importe real está en Stripe.
+- `visit_sub`: visita presencial para suscriptores de la búsqueda guiada, 30 €.
+  No tiene botón propio: en el formulario de la visita el cliente escribe el
+  código que le diste en la llamada inicial, el precio cambia a 30 € y se le
+  manda al enlace de pago de 30 €. URL de éxito en Stripe:
+  `https://confirmad.es/gracias.html?plan=visit_sub&session_id={CHECKOUT_SESSION_ID}`.
+  Al aplicar el código se envía el evento `promo_code_applied`.
+
+### Cambiar el código o el enlace de 30 €
+
+El enlace de 30 € se guarda cifrado con el código en `i18n/promo.json`, así
+que ni el código ni el enlace se pueden leer en la web sin saber el código.
+Para cambiar cualquiera de los dos:
+
+```
+python3 i18n/set_promo.py CODIGO https://buy.stripe.com/...
+python3 i18n/build.py
+```
+
+Sin enlace (`python3 i18n/set_promo.py CODIGO`), el código funciona pero el
+cliente acaba en WhatsApp pidiendo el enlace de pago.

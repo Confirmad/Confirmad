@@ -29,6 +29,12 @@
       "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa",
       "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"
     },
+    "visit_sub": {
+      "name": "Visita di persona · abbonati",
+      "price": "30 €",
+      "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa",
+      "stripe": ""
+    },
     "pack": {
       "name": "Visita + consulenza legale",
       "price": "169 €",
@@ -400,8 +406,12 @@
     "addon_hint": "Lo organizziamo a parte via email o WhatsApp dopo la prenotazione — non viene aggiunto a questo pagamento.",
     "pending_whatsapp_text": "Ciao, ho appena inviato una richiesta (rif. {reference}) per {plan}. Potete inviarmi il link di pagamento?",
     "consent_medla": "Autorizzo ConfirMad a comunicare a MEDLA Asesores i miei dati di contatto e il mio contratto d’affitto, e MEDLA a contattarmi per fornirmi la consulenza legale inclusa nel pacchetto.",
-    "sub_hint": "Hai la ricerca guidata attiva? Inserisci nella pagina di pagamento il codice sconto che ti abbiamo dato nella chiamata iniziale e la visita ti costa 30 €. Non lo trovi? Chiedicelo su WhatsApp.",
-    "early_hint": "Prezzo Early Bird per le prime 10 visite, senza condizioni."
+    "early_hint": "Prezzo Early Bird per le prime 10 visite, senza condizioni.",
+    "promo_label": "Hai il codice sconto della ricerca guidata?",
+    "promo_placeholder": "Il tuo codice",
+    "promo_apply": "Applica",
+    "promo_ok": "Codice applicato: la visita ti costa 30 €.",
+    "promo_bad": "Questo codice non è valido. Se hai la ricerca guidata attiva, chiedicelo su WhatsApp."
   },
   "pilot": {
     "eyebrow": "Novità · posti limitati",
@@ -444,7 +454,7 @@
     "renewal_note": "Si rinnova da sola. Disdici quando vuoi con un messaggio su WhatsApp o via email.",
     "cancel_info": "Disdire è un messaggio: scrivici a contacto@confirmad.es o su WhatsApp e non ti addebitiamo il periodo successivo.",
     "budget_check": "Prima di iniziare controlliamo che il tuo budget basti per la zona. Se non basta, te lo diciamo e ti rimborsiamo per intero.",
-    "sub_visit": "Finché la ricerca è attiva, ogni visita ti costa 30 € invece di 59,99 €: nella chiamata iniziale ti diamo un codice sconto da usare al pagamento.",
+    "sub_visit": "Finché la ricerca è attiva, ogni visita ti costa 30 € invece di 59,99 €: nella chiamata iniziale ti diamo un codice sconto da usare quando prenoti la visita.",
     "sub_visit_cta": "Prenota una visita con il tuo codice"
   },
   "scam_block": {

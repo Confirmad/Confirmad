@@ -29,6 +29,12 @@
       "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora",
       "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"
     },
+    "visit_sub": {
+      "name": "Visita presencial · suscriptores",
+      "price": "30 €",
+      "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora",
+      "stripe": ""
+    },
     "pack": {
       "name": "Visita + asesoría legal",
       "price": "169 €",
@@ -400,8 +406,12 @@
     "addon_hint": "Lo gestionamos aparte por email o WhatsApp después de que reserves — no se añade a este pago.",
     "pending_whatsapp_text": "Hola, acabo de enviar una solicitud (ref. {reference}) para {plan}. ¿Podéis enviarme el enlace de pago?",
     "consent_medla": "Autorizo a ConfirMad a facilitar a MEDLA Asesores mis datos de contacto y mi contrato de alquiler, y a que MEDLA me contacte para prestarme el asesoramiento jurídico incluido en el pack.",
-    "sub_hint": "¿Tienes la búsqueda guiada activa? Escribe en la página de pago el código de descuento que te dimos en la llamada inicial y la visita te sale a 30 €. Si no lo encuentras, pídenoslo por WhatsApp.",
-    "early_hint": "Precio Early Bird para las 10 primeras visitas, sin condiciones."
+    "early_hint": "Precio Early Bird para las 10 primeras visitas, sin condiciones.",
+    "promo_label": "¿Tienes el código de descuento de la búsqueda guiada?",
+    "promo_placeholder": "Tu código",
+    "promo_apply": "Aplicar",
+    "promo_ok": "Código aplicado: la visita te sale a 30 €.",
+    "promo_bad": "Ese código no es válido. Si tienes la búsqueda guiada activa, pídenoslo por WhatsApp."
   },
   "pilot": {
     "eyebrow": "Nuevo · plazas limitadas",
@@ -444,7 +454,7 @@
     "renewal_note": "Se renueva sola. Cancelas cuando quieras con un mensaje por WhatsApp o email.",
     "cancel_info": "Cancelar es un mensaje: escríbenos a contacto@confirmad.es o por WhatsApp y no se te cobra el siguiente periodo.",
     "budget_check": "Antes de empezar comprobamos que tu presupuesto da para la zona. Si no da, te lo decimos y te devolvemos el pago completo.",
-    "sub_visit": "Mientras tengas la búsqueda activa, cada visita te cuesta 30 € en vez de 59,99 €: en la llamada inicial te damos un código de descuento para usarlo al pagar.",
+    "sub_visit": "Mientras tengas la búsqueda activa, cada visita te cuesta 30 € en vez de 59,99 €: en la llamada inicial te damos un código de descuento para usarlo al reservar la visita.",
     "sub_visit_cta": "Reservar una visita con tu código"
   },
   "scam_block": {

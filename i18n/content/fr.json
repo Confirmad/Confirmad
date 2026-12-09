@@ -29,6 +29,12 @@
       "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire",
       "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"
     },
+    "visit_sub": {
+      "name": "Visite sur place · abonnés",
+      "price": "30 €",
+      "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire",
+      "stripe": ""
+    },
     "pack": {
       "name": "Visite + conseil juridique",
       "price": "169 €",
@@ -400,8 +406,12 @@
     "addon_hint": "Nous nous en occupons séparément par email ou WhatsApp après votre réservation — ce n'est pas ajouté à ce paiement.",
     "pending_whatsapp_text": "Bonjour, je viens d'envoyer une demande (réf. {reference}) pour {plan}. Pouvez-vous m'envoyer le lien de paiement ?",
     "consent_medla": "J'autorise ConfirMad à transmettre à MEDLA Asesores mes coordonnées et mon bail, et MEDLA à me contacter pour me fournir le conseil juridique inclus dans le pack.",
-    "sub_hint": "Votre recherche guidée est active ? Saisissez sur la page de paiement le code de réduction donné lors de l'appel initial et la visite vous coûte 30 €. Vous ne le trouvez pas ? Demandez-le-nous sur WhatsApp.",
-    "early_hint": "Prix Early Bird pour les 10 premières visites, sans condition."
+    "early_hint": "Prix Early Bird pour les 10 premières visites, sans condition.",
+    "promo_label": "Vous avez le code de réduction de la recherche guidée ?",
+    "promo_placeholder": "Votre code",
+    "promo_apply": "Appliquer",
+    "promo_ok": "Code appliqué : la visite vous coûte 30 €.",
+    "promo_bad": "Ce code n'est pas valide. Si votre recherche guidée est active, demandez-le-nous sur WhatsApp."
   },
   "pilot": {
     "eyebrow": "Nouveau · places limitées",
@@ -444,7 +454,7 @@
     "renewal_note": "Renouvellement automatique. Résiliable à tout moment par un message sur WhatsApp ou par e-mail.",
     "cancel_info": "Résilier, c'est un message : écrivez à contacto@confirmad.es ou sur WhatsApp, et la période suivante ne vous sera pas facturée.",
     "budget_check": "Avant de commencer, nous vérifions que votre budget convient au quartier. Sinon, nous vous le disons et vous remboursons intégralement.",
-    "sub_visit": "Tant que votre recherche est active, chaque visite vous coûte 30 € au lieu de 59,99 € : lors de l'appel initial, nous vous donnons un code de réduction à utiliser au paiement.",
+    "sub_visit": "Tant que votre recherche est active, chaque visite vous coûte 30 € au lieu de 59,99 € : lors de l'appel initial, nous vous donnons un code de réduction à utiliser lors de la réservation de la visite.",
     "sub_visit_cta": "Réserver une visite avec votre code"
   },
   "scam_block": {

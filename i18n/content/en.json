@@ -29,6 +29,12 @@
       "turnaround": "Visit within 24 h of the landlord confirming a time",
       "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"
     },
+    "visit_sub": {
+      "name": "In-person visit · subscribers",
+      "price": "€30",
+      "turnaround": "Visit within 24 h of the landlord confirming a time",
+      "stripe": ""
+    },
     "pack": {
       "name": "Visit + legal review",
       "price": "€169",
@@ -400,8 +406,12 @@
     "addon_hint": "We'll arrange this separately by email or WhatsApp after you book — it isn't added to this payment.",
     "pending_whatsapp_text": "Hi, I just submitted a request (ref. {reference}) for {plan}. Could you send me the payment link?",
     "consent_medla": "I authorise ConfirMad to share my contact details and rental contract with MEDLA Asesores, and for MEDLA to contact me to provide the legal advice included in the pack.",
-    "sub_hint": "Have an active guided search? Enter the discount code we gave you on your intro call on the payment page and the visit costs €30. Can't find it? Ask us on WhatsApp.",
-    "early_hint": "Early Bird price for the first 10 visits, no strings attached."
+    "early_hint": "Early Bird price for the first 10 visits, no strings attached.",
+    "promo_label": "Have your guided search discount code?",
+    "promo_placeholder": "Your code",
+    "promo_apply": "Apply",
+    "promo_ok": "Code applied: the visit costs €30.",
+    "promo_bad": "That code isn't valid. If your guided search is active, ask us for it on WhatsApp."
   },
   "pilot": {
     "eyebrow": "New · limited slots",
@@ -444,7 +454,7 @@
     "renewal_note": "Renews automatically. Cancel any time with a message on WhatsApp or by email.",
     "cancel_info": "Cancelling takes one message: email contacto@confirmad.es or message us on WhatsApp, and you won't be charged for the next period.",
     "budget_check": "Before we start, we check your budget works for the area. If it doesn't, we tell you and refund your payment in full.",
-    "sub_visit": "While your search is active, every visit costs €30 instead of €59.99: on your intro call we give you a discount code to use at checkout.",
+    "sub_visit": "While your search is active, every visit costs €30 instead of €59.99: on your intro call we give you a discount code to use when you book the visit.",
     "sub_visit_cta": "Book a visit with your code"
   },
   "scam_block": {

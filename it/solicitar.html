@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="2e736c8">
+<meta name="confirmad-build" content="e481c97">
 <title>Prenota una verifica · ConfirMad</title>
 <meta name="description" content="Prenota una verifica indipendente di un annuncio di affitto a Madrid. Compila i dati dell'annuncio, accetta le condizioni e paga in sicurezza — iniziamo appena arrivano il pagamento e i dati.">
 <meta name="robots" content="noindex, follow">
@@ -201,6 +201,25 @@ p.lede{ font-size: 0.98rem; margin-bottom: 28px; max-width: 52ch; }
 .addon-field span{ font-size: 0.88rem; color: var(--ink); }
 .plan-hint{ font-size:0.86rem; color: var(--ink); background: rgba(47,93,69,0.08); border-radius:10px; padding:10px 12px; margin: -8px 0 18px; }
 .plan-hint[hidden]{ display:none; }
+.promo-field{ margin: -8px 0 22px; }
+.promo-field[hidden]{ display:none; }
+.promo-field label{ display:block; font-size:0.86rem; font-weight:600; color: var(--ink); margin-bottom:6px; }
+.promo-row{ display:flex; gap:8px; }
+.promo-row input{
+  flex:1; min-width:0; background:#fff; border:1px solid var(--line); color: var(--ink);
+  padding: 12px 13px; border-radius:10px; font-family: var(--font); font-size: 0.95rem;
+  text-transform:uppercase; letter-spacing:0.04em;
+}
+.promo-row input:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rgba(47,93,69,0.18); }
+.promo-row input:disabled{ background: rgba(47,93,69,0.06); color: var(--ink); }
+.promo-row input::placeholder{ text-transform:none; letter-spacing:0; }
+.promo-row .promo-btn{ flex:none; width:auto; padding: 11px 20px; border-radius:10px; background:#fff; color: var(--stamp); border-color: var(--stamp); font-size:0.92rem; }
+.promo-row .promo-btn:hover{ transform:none; background: rgba(47,93,69,0.06); }
+.promo-row .promo-btn:disabled{ opacity:0.45; }
+.promo-msg{ font-size:0.84rem; margin:6px 0 0; min-height:1px; }
+.promo-msg.ok{ color: var(--green, #2f5d45); font-weight:600; }
+.promo-msg.bad{ color:#a33a2b; }
+.old-price{ font-size:0.62em; color: var(--ink-soft); text-decoration: line-through; font-weight:400; margin-right:6px; }
 .addon-field .addon-hint{ font-size: 0.78rem; color: var(--ink-faint); margin: 6px 0 0 27px; }
 
 .medla-box{
@@ -289,6 +308,14 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
       <div class="turnaround" id="planTurnaround">Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa</div>
     </div>
     <p class="plan-hint" id="planHint" hidden></p>
+    <div class="promo-field" id="promoField" hidden>
+      <label for="promoCode">Hai il codice sconto della ricerca guidata?</label>
+      <div class="promo-row">
+        <input id="promoCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Il tuo codice">
+        <button type="button" class="btn promo-btn" id="promoApply">Applica</button>
+      </div>
+      <p class="promo-msg" id="promoMsg" role="status" aria-live="polite"></p>
+    </div>
 
     <h1 class="title">Raccontaci dell'annuncio</h1>
     <p class="lede">Compila questo modulo e passerai subito al pagamento sicuro. Iniziamo appena arrivano il pagamento e i dati dell'annuncio.</p>
@@ -388,8 +415,8 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 <script>
-  var PLANS = {"online": {"name": "Controllo online dell'annuncio", "price": "21 €", "turnaround": "Risultato in meno di 8 ore lavorative", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visita di persona", "price": "59,99 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "pack": {"name": "Visita + consulenza legale", "price": "169 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "pilot15": {"name": "Ricerca guidata · 15 giorni", "price": "19,99 €", "turnaround": "Prima chiamata entro 24 h dalla prenotazione", "stripe": "https://buy.stripe.com/4gM00dgko8AN5B70BcaZi0b", "renewal": "Si rinnova ogni 15 giorni a 19,99 € finché non disdici."}, "pilot30": {"name": "Ricerca guidata · mensile", "price": "24,99 €", "turnaround": "Prima chiamata entro 24 h dalla prenotazione", "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a", "renewal": "Si rinnova ogni mese a 24,99 € finché non disdici."}, "visit_early": {"name": "Visita di persona · Early Bird", "price": "39 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "https://buy.stripe.com/eVq9AN5FKdV7gfLfw6aZi0c"}};
-  var REQ = {"submitting_button": "Ti portiamo al pagamento…", "submit_button": "Continua al pagamento (ordine con obbligo di pagare) →", "error_prefix": "Qualcosa è andato storto nell'invio dei tuoi dati", "error_fallback": "Riprova, oppure scrivici direttamente a contacto@confirmad.es.", "reference_label": "Il tuo riferimento", "pending_whatsapp_text": "Ciao, ho appena inviato una richiesta (rif. {reference}) per {plan}. Potete inviarmi il link di pagamento?"};
+  var PLANS = {"online": {"name": "Controllo online dell'annuncio", "price": "21 €", "turnaround": "Risultato in meno di 8 ore lavorative", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visita di persona", "price": "59,99 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "visit_sub": {"name": "Visita di persona · abbonati", "price": "30 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": ""}, "pack": {"name": "Visita + consulenza legale", "price": "169 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "pilot15": {"name": "Ricerca guidata · 15 giorni", "price": "19,99 €", "turnaround": "Prima chiamata entro 24 h dalla prenotazione", "stripe": "https://buy.stripe.com/4gM00dgko8AN5B70BcaZi0b", "renewal": "Si rinnova ogni 15 giorni a 19,99 € finché non disdici."}, "pilot30": {"name": "Ricerca guidata · mensile", "price": "24,99 €", "turnaround": "Prima chiamata entro 24 h dalla prenotazione", "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a", "renewal": "Si rinnova ogni mese a 24,99 € finché non disdici."}, "visit_early": {"name": "Visita di persona · Early Bird", "price": "39 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "https://buy.stripe.com/eVq9AN5FKdV7gfLfw6aZi0c"}};
+  var REQ = {"submitting_button": "Ti portiamo al pagamento…", "submit_button": "Continua al pagamento (ordine con obbligo di pagare) →", "error_prefix": "Qualcosa è andato storto nell'invio dei tuoi dati", "error_fallback": "Riprova, oppure scrivici direttamente a contacto@confirmad.es.", "reference_label": "Il tuo riferimento", "pending_whatsapp_text": "Ciao, ho appena inviato una richiesta (rif. {reference}) per {plan}. Potete inviarmi il link di pagamento?", "promo_ok": "Codice applicato: la visita ti costa 30 €.", "promo_bad": "Questo codice non è valido. Se hai la ricerca guidata attiva, chiedicelo su WhatsApp."};
   var STRIPE_LOCALE = "it";
 
   function isValidEmail(value){
@@ -429,17 +456,71 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
   // Early Bird (39 €) only while /config.js still has places left.
   var CFG = window.CONFIRMAD_CONFIG || {};
   if (planKey === 'visit_early' && !(parseInt(CFG.earlyBirdLeft, 10) > 0)){ planKey = 'visit'; }
+  // The subscriber price (30 €) is only reachable with the discount code below.
+  if (planKey === 'visit_sub'){ planKey = 'visit'; }
   var isVisitPlan = planKey === 'visit' || planKey === 'visit_early';
   var plan = PLANS[planKey];
 
   document.getElementById('planTag').textContent = isVisitPlan ? plan.name + ' (verifica express)' : plan.name;
   document.getElementById('planAmount').innerHTML = plan.price + ' <span class="vat-note">IVA inclusa</span>';
   document.getElementById('planTurnaround').textContent = plan.turnaround;
-  var PLAN_HINTS = { visit: "Hai la ricerca guidata attiva? Inserisci nella pagina di pagamento il codice sconto che ti abbiamo dato nella chiamata iniziale e la visita ti costa 30 €. Non lo trovi? Chiedicelo su WhatsApp.", visit_early: "Prezzo Early Bird per le prime 10 visite, senza condizioni." };
+  var PLAN_HINTS = { visit_early: "Prezzo Early Bird per le prime 10 visite, senza condizioni." };
   if (PLAN_HINTS[planKey]){
     var planHint = document.getElementById('planHint');
     planHint.textContent = PLAN_HINTS[planKey];
     planHint.hidden = false;
+  }
+
+  // Guided search discount code (visit plans only). The 30 € payment link is
+  // stored encrypted with the code (see i18n/set_promo.py), so neither the
+  // code nor the link can be read from the page without the right code.
+  var PROMO = {"salt": "5b7c9c3a8e9ec3be", "blob": "ef554202c08c7e450674"};
+  var promoApplied = false;
+  var promoField = document.getElementById('promoField');
+  if (isVisitPlan && PROMO.blob && window.crypto && crypto.subtle && window.TextEncoder && window.TextDecoder){
+    promoField.hidden = false;
+    var promoInput = document.getElementById('promoCode');
+    var promoBtn = document.getElementById('promoApply');
+    var promoMsg = document.getElementById('promoMsg');
+    var tryPromo = function(showError){
+      if (promoApplied) return;
+      var code = promoInput.value.replace(/\s+/g, '').toUpperCase();
+      if (!code){ if (showError){ promoMsg.textContent = ''; } return; }
+      var ct = new Uint8Array(PROMO.blob.length / 2);
+      for (var i = 0; i < ct.length; i++){ ct[i] = parseInt(PROMO.blob.substr(i * 2, 2), 16); }
+      var blocks = [];
+      for (var j = 0; j * 32 < ct.length; j++){
+        blocks.push(crypto.subtle.digest('SHA-256', new TextEncoder().encode(PROMO.salt + '|' + code + '|' + j)));
+      }
+      Promise.all(blocks).then(function(bufs){
+        var out = new Uint8Array(ct.length);
+        for (var k = 0; k < ct.length; k++){ out[k] = ct[k] ^ new Uint8Array(bufs[k >> 5])[k & 31]; }
+        var text = '';
+        try { text = new TextDecoder('utf-8', { fatal: true }).decode(out); } catch (err) {}
+        if (promoApplied) return;
+        if (text.indexOf('CONFIRMAD|') !== 0){
+          if (showError){ promoMsg.textContent = REQ.promo_bad; promoMsg.className = 'promo-msg bad'; }
+          return;
+        }
+        promoApplied = true;
+        var oldPrice = plan.price;
+        planKey = 'visit_sub';
+        plan = PLANS.visit_sub;
+        plan.stripe = text.slice('CONFIRMAD|'.length);
+        document.getElementById('planTag').textContent = plan.name + ' (verifica express)';
+        document.getElementById('planAmount').innerHTML = '<span class="old-price">' + oldPrice + '</span>' + plan.price + ' <span class="vat-note">IVA inclusa</span>';
+        var hintEl = document.getElementById('planHint'); if (hintEl){ hintEl.hidden = true; }
+        promoMsg.textContent = '✓ ' + REQ.promo_ok;
+        promoMsg.className = 'promo-msg ok';
+        promoInput.disabled = true;
+        promoBtn.disabled = true;
+        cmTrack('promo_code_applied', { plan: 'visit_sub' });
+      });
+    };
+    promoBtn.addEventListener('click', function(){ tryPromo(true); });
+    promoInput.addEventListener('input', function(){ promoMsg.textContent = ''; promoMsg.className = 'promo-msg'; tryPromo(false); });
+    promoInput.addEventListener('blur', function(){ tryPromo(true); });
+    promoInput.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); tryPromo(true); } });
   }
 
   var addonNotaField = document.getElementById('addonNotaField');
@@ -545,6 +626,10 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
 
     if (planKey === 'pack'){
       message += '\nAuthorised sharing contact details and rental contract with MEDLA, and being contacted by MEDLA: ' + consentMedla;
+    }
+
+    if (promoApplied){
+      message += '\nGuided search discount code applied (subscriber price)';
     }
 
     if (addonNotaCheckbox && addonNotaCheckbox.checked){

@@ -268,6 +268,7 @@ def org_jsonld(lang_data):
 
 
 REVIEWS_PATH = ROOT / "i18n" / "reviews.json"
+PROMO_PATH = ROOT / "i18n" / "promo.json"
 
 
 def reviews_section(lang, lang_data):
@@ -472,11 +473,13 @@ def render(page, lang, template_text, lang_data, build_id, urls=None, extra=None
                 "error_fallback": get_path(lang_data, "request.error_fallback"),
                 "reference_label": get_path(lang_data, "request.reference_label"),
                 "pending_whatsapp_text": get_path(lang_data, "request.pending_whatsapp_text"),
+                "promo_ok": get_path(lang_data, "request.promo_ok"),
+                "promo_bad": get_path(lang_data, "request.promo_bad"),
             },
             ensure_ascii=False,
         ),
         "STRIPE_LOCALE": lang,
-        "JSON_SUB_HINT": json.dumps(get_path(lang_data, "request.sub_hint") or "", ensure_ascii=False),
+        "PROMO_JSON": json.dumps({k: v for k, v in json.loads(PROMO_PATH.read_text(encoding="utf-8")).items() if k in ("salt", "blob")} if PROMO_PATH.exists() else {}),
         "JSON_EARLY_HINT": json.dumps(get_path(lang_data, "request.early_hint") or "", ensure_ascii=False),
     }
     for gid, gpath in GUIDE_PATHS.get(lang, {}).items():

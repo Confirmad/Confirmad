@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="2e736c8">
+<meta name="confirmad-build" content="e481c97">
 <title>Madrid apartment viewing service: check before you pay | ConfirMad</title>
 <meta name="description" content="Renting in Madrid without seeing the flat? We view it for you and check it's real before you pay the deposit. Visit within 24 h, report with dated photos.">
 <link rel="canonical" href="https://confirmad.es/">
@@ -1078,7 +1078,7 @@
           </ul>
           <div class="card-guarantee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><p>If in your first 15 days we haven't sent you at least 15 listings that match your filters (area, budget and date), we refund what you've paid.</p></div>
           <p class="card-note">Before we start, we check your budget works for the area. If it doesn't, we tell you and refund your payment in full.</p>
-          <div class="addon-box"><span class="addon-label">In-person visit</span>While your search is active, every visit costs €30 instead of €59.99: on your intro call we give you a discount code to use at checkout. <a href="/solicitar.html?plan=visit" data-plan="visit" data-position="pricing_card_sub">Book a visit with your code →</a></div>
+          <div class="addon-box"><span class="addon-label">In-person visit</span>While your search is active, every visit costs €30 instead of €59.99: on your intro call we give you a discount code to use when you book the visit. <a href="/solicitar.html?plan=visit" data-plan="visit" data-position="pricing_card_sub">Book a visit with your code →</a></div>
           <a href="/busqueda.html?plan=pilot15" class="btn btn-primary" data-plan="pilot15" data-position="pricing_card">Start the search · €19.99</a>
           <a href="/busqueda.html?plan=pilot30" class="card-alt-link" data-plan="pilot30" data-position="pricing_card">I'd rather pay €24.99 a month →</a>
           <a href="/encuentra-piso.html" class="card-more-link">How the guided search works →</a>
@@ -1381,7 +1381,7 @@
   })();
 
   // GA4 event tracking — only fires if gtag is loaded (i.e. cookies accepted)
-  var PLANS = {"online": {"name": "Online listing check", "price": "€21", "turnaround": "Result in under 8 business hours", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "In-person visit", "price": "€59.99", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "pack": {"name": "Visit + legal review", "price": "€169", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "pilot15": {"name": "Guided search · 15 days", "price": "€19.99", "turnaround": "First call within 24 h of booking", "stripe": "https://buy.stripe.com/4gM00dgko8AN5B70BcaZi0b", "renewal": "Renews every 15 days at €19.99 until you cancel."}, "pilot30": {"name": "Guided search · monthly", "price": "€24.99", "turnaround": "First call within 24 h of booking", "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a", "renewal": "Renews every month at €24.99 until you cancel."}, "visit_early": {"name": "In-person visit · Early Bird", "price": "€39", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "https://buy.stripe.com/eVq9AN5FKdV7gfLfw6aZi0c"}};
+  var PLANS = {"online": {"name": "Online listing check", "price": "€21", "turnaround": "Result in under 8 business hours", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "In-person visit", "price": "€59.99", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "visit_sub": {"name": "In-person visit · subscribers", "price": "€30", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": ""}, "pack": {"name": "Visit + legal review", "price": "€169", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "pilot15": {"name": "Guided search · 15 days", "price": "€19.99", "turnaround": "First call within 24 h of booking", "stripe": "https://buy.stripe.com/4gM00dgko8AN5B70BcaZi0b", "renewal": "Renews every 15 days at €19.99 until you cancel."}, "pilot30": {"name": "Guided search · monthly", "price": "€24.99", "turnaround": "First call within 24 h of booking", "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a", "renewal": "Renews every month at €24.99 until you cancel."}, "visit_early": {"name": "In-person visit · Early Bird", "price": "€39", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "https://buy.stripe.com/eVq9AN5FKdV7gfLfw6aZi0c"}};
   function cmTrack(name, params){
     if (typeof window.gtag === 'function'){
       window.gtag('event', name, params || {});
