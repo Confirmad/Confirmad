@@ -400,7 +400,7 @@
     "addon_hint": "Lo organizziamo a parte via email o WhatsApp dopo la prenotazione — non viene aggiunto a questo pagamento.",
     "pending_whatsapp_text": "Ciao, ho appena inviato una richiesta (rif. {reference}) per {plan}. Potete inviarmi il link di pagamento?",
     "consent_medla": "Autorizzo ConfirMad a comunicare a MEDLA Asesores i miei dati di contatto e il mio contratto d’affitto, e MEDLA a contattarmi per fornirmi la consulenza legale inclusa nel pacchetto.",
-    "sub_hint": "Hai la ricerca guidata attiva? Inserisci il tuo codice sconto nella pagina di pagamento e la visita ti costa 30 €.",
+    "sub_hint": "Hai la ricerca guidata attiva? Inserisci nella pagina di pagamento il codice sconto che ti abbiamo dato nella chiamata iniziale e la visita ti costa 30 €. Non lo trovi? Chiedicelo su WhatsApp.",
     "early_hint": "Prezzo Early Bird per le prime 10 visite, senza condizioni."
   },
   "pilot": {
@@ -444,7 +444,7 @@
     "renewal_note": "Si rinnova da sola. Disdici quando vuoi con un messaggio su WhatsApp o via email.",
     "cancel_info": "Disdire è un messaggio: scrivici a contacto@confirmad.es o su WhatsApp e non ti addebitiamo il periodo successivo.",
     "budget_check": "Prima di iniziare controlliamo che il tuo budget basti per la zona. Se non basta, te lo diciamo e ti rimborsiamo per intero.",
-    "sub_visit": "Finché la ricerca è attiva, ogni visita ti costa 30 € invece di 59,99 €: ti diamo un codice sconto da usare al pagamento.",
+    "sub_visit": "Finché la ricerca è attiva, ogni visita ti costa 30 € invece di 59,99 €: nella chiamata iniziale ti diamo un codice sconto da usare al pagamento.",
     "sub_visit_cta": "Prenota una visita con il tuo codice"
   },
   "scam_block": {
@@ -530,7 +530,7 @@
     "faq_q10": "Cosa succede se non trovo casa entro il mese?",
     "faq_a10": "Decidi tu: puoi continuare per un altro periodo o disdire quando vuoi. Non possiamo prometterti una casa entro una data precisa, perché dipende dal mercato, dal budget e dalle date; quello che facciamo è non farti perdere nessuna nuova opzione adatta. E se nei tuoi primi 15 giorni non ti abbiamo inviato almeno 15 annunci che rispettano i tuoi filtri, ti rimborsiamo quanto hai pagato.",
     "faq_q11": "Potete visitare per me le case che mi piacciono?",
-    "faq_a11": "Sì. Finché la ricerca è attiva, ogni visita di persona ti costa 30 € invece di 59,99 € con il codice sconto che ti diamo all’inizio: andiamo entro 24 ore da quando l’inserzionista conferma l’orario e ti mandiamo il report con foto datate prima che tu paghi qualsiasi cosa.",
+    "faq_a11": "Sì. Finché la ricerca è attiva, ogni visita di persona ti costa 30 € invece di 59,99 € con il codice sconto che ti diamo nella chiamata iniziale: andiamo entro 24 ore da quando l’inserzionista conferma l’orario e ti mandiamo il report con foto datate prima che tu paghi qualsiasi cosa.",
     "faq_q12": "Potete aiutarmi se arrivo da fuori Europa?",
     "faq_a12": "Sì. Cerchiamo mentre sei ancora a casa tua: la chiamata iniziale è in videochiamata, ti mandiamo opzioni ogni giorno e, quando ne hai scelta una, possiamo andare a vederla per te prima che tu paghi qualsiasi cosa."
   },

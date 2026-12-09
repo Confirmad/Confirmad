@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="28f874e">
+<meta name="confirmad-build" content="2e736c8">
 <title>Reservar una comprobación · ConfirMad</title>
 <meta name="description" content="Reserva una comprobación independiente de un piso en alquiler en Madrid. Rellena los datos del anuncio, acepta las condiciones y paga de forma segura — empezamos en cuanto llegan el pago y los datos.">
 <meta name="robots" content="noindex, follow">
@@ -435,7 +435,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
   document.getElementById('planTag').textContent = isVisitPlan ? plan.name + ' (verificación exprés)' : plan.name;
   document.getElementById('planAmount').innerHTML = plan.price + ' <span class="vat-note">IVA incluido</span>';
   document.getElementById('planTurnaround').textContent = plan.turnaround;
-  var PLAN_HINTS = { visit: "¿Tienes la búsqueda guiada activa? Escribe tu código de descuento en la página de pago y la visita te sale a 30 €.", visit_early: "Precio Early Bird para las 10 primeras visitas, sin condiciones." };
+  var PLAN_HINTS = { visit: "¿Tienes la búsqueda guiada activa? Escribe en la página de pago el código de descuento que te dimos en la llamada inicial y la visita te sale a 30 €. Si no lo encuentras, pídenoslo por WhatsApp.", visit_early: "Precio Early Bird para las 10 primeras visitas, sin condiciones." };
   if (PLAN_HINTS[planKey]){
     var planHint = document.getElementById('planHint');
     planHint.textContent = PLAN_HINTS[planKey];

@@ -400,7 +400,7 @@
     "addon_hint": "Lo gestionamos aparte por email o WhatsApp después de que reserves — no se añade a este pago.",
     "pending_whatsapp_text": "Hola, acabo de enviar una solicitud (ref. {reference}) para {plan}. ¿Podéis enviarme el enlace de pago?",
     "consent_medla": "Autorizo a ConfirMad a facilitar a MEDLA Asesores mis datos de contacto y mi contrato de alquiler, y a que MEDLA me contacte para prestarme el asesoramiento jurídico incluido en el pack.",
-    "sub_hint": "¿Tienes la búsqueda guiada activa? Escribe tu código de descuento en la página de pago y la visita te sale a 30 €.",
+    "sub_hint": "¿Tienes la búsqueda guiada activa? Escribe en la página de pago el código de descuento que te dimos en la llamada inicial y la visita te sale a 30 €. Si no lo encuentras, pídenoslo por WhatsApp.",
     "early_hint": "Precio Early Bird para las 10 primeras visitas, sin condiciones."
   },
   "pilot": {
@@ -444,7 +444,7 @@
     "renewal_note": "Se renueva sola. Cancelas cuando quieras con un mensaje por WhatsApp o email.",
     "cancel_info": "Cancelar es un mensaje: escríbenos a contacto@confirmad.es o por WhatsApp y no se te cobra el siguiente periodo.",
     "budget_check": "Antes de empezar comprobamos que tu presupuesto da para la zona. Si no da, te lo decimos y te devolvemos el pago completo.",
-    "sub_visit": "Mientras tengas la búsqueda activa, cada visita te cuesta 30 € en vez de 59,99 €: te damos un código de descuento para usarlo al pagar.",
+    "sub_visit": "Mientras tengas la búsqueda activa, cada visita te cuesta 30 € en vez de 59,99 €: en la llamada inicial te damos un código de descuento para usarlo al pagar.",
     "sub_visit_cta": "Reservar una visita con tu código"
   },
   "scam_block": {
@@ -530,7 +530,7 @@
     "faq_q10": "¿Qué pasa si no encuentro piso en el mes?",
     "faq_a10": "Tú decides: puedes seguir otro periodo o cancelar cuando quieras. No podemos prometerte un piso en un plazo concreto, porque depende del mercado, de tu presupuesto y de tu fecha; lo que sí hacemos es que no se te escape ninguna opción nueva que encaje. Y si en tus primeros 15 días no te hemos enviado al menos 15 anuncios que cumplan tus filtros, te devolvemos lo que hayas pagado.",
     "faq_q11": "¿Me podéis visitar los pisos que me gusten?",
-    "faq_a11": "Sí. Mientras tengas la búsqueda activa, cada visita presencial te cuesta 30 € en vez de 59,99 € con el código de descuento que te damos al empezar: vamos en las 24 h siguientes a que el anunciante confirme la hora y te mandamos el informe con fotos fechadas antes de que pagues nada.",
+    "faq_a11": "Sí. Mientras tengas la búsqueda activa, cada visita presencial te cuesta 30 € en vez de 59,99 € con el código de descuento que te damos en la llamada inicial: vamos en las 24 h siguientes a que el anunciante confirme la hora y te mandamos el informe con fotos fechadas antes de que pagues nada.",
     "faq_q12": "¿Me ayudáis a encontrar depa en Madrid si vengo de México o Latinoamérica?",
     "faq_a12": "Sí. Lo que allí llamas depa o departamento, aquí se anuncia como piso, estudio o habitación, y te lo buscamos mientras sigues en tu país: la llamada inicial es por videollamada, te mandamos opciones cada día y, cuando tengas uno elegido, podemos ir a verlo por ti antes de que pagues nada."
   },

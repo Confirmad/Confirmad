@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="28f874e">
+<meta name="confirmad-build" content="2e736c8">
 <title>Réserver une vérification · ConfirMad</title>
 <meta name="description" content="Réservez une vérification indépendante d'une annonce de location à Madrid. Remplissez les détails de l'annonce, acceptez les conditions et payez en toute sécurité — nous commençons dès réception du paiement et des détails.">
 <meta name="robots" content="noindex, follow">
@@ -435,7 +435,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
   document.getElementById('planTag').textContent = isVisitPlan ? plan.name + ' (vérification express)' : plan.name;
   document.getElementById('planAmount').innerHTML = plan.price + ' <span class="vat-note">TVA incluse</span>';
   document.getElementById('planTurnaround').textContent = plan.turnaround;
-  var PLAN_HINTS = { visit: "Votre recherche guidée est active ? Saisissez votre code de réduction sur la page de paiement et la visite vous coûte 30 €.", visit_early: "Prix Early Bird pour les 10 premières visites, sans condition." };
+  var PLAN_HINTS = { visit: "Votre recherche guidée est active ? Saisissez sur la page de paiement le code de réduction donné lors de l'appel initial et la visite vous coûte 30 €. Vous ne le trouvez pas ? Demandez-le-nous sur WhatsApp.", visit_early: "Prix Early Bird pour les 10 premières visites, sans condition." };
   if (PLAN_HINTS[planKey]){
     var planHint = document.getElementById('planHint');
     planHint.textContent = PLAN_HINTS[planKey];

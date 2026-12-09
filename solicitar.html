@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="28f874e">
+<meta name="confirmad-build" content="2e736c8">
 <title>Book a check · ConfirMad</title>
 <meta name="description" content="Book an independent check of a Madrid rental listing. Fill in the listing details, agree to the terms, and pay securely — we start as soon as payment and the details come through.">
 <meta name="robots" content="noindex, follow">
@@ -435,7 +435,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
   document.getElementById('planTag').textContent = isVisitPlan ? plan.name + ' (express check)' : plan.name;
   document.getElementById('planAmount').innerHTML = plan.price + ' <span class="vat-note">VAT included</span>';
   document.getElementById('planTurnaround').textContent = plan.turnaround;
-  var PLAN_HINTS = { visit: "Have an active guided search? Enter your discount code on the payment page and the visit costs €30.", visit_early: "Early Bird price for the first 10 visits, no strings attached." };
+  var PLAN_HINTS = { visit: "Have an active guided search? Enter the discount code we gave you on your intro call on the payment page and the visit costs €30. Can't find it? Ask us on WhatsApp.", visit_early: "Early Bird price for the first 10 visits, no strings attached." };
   if (PLAN_HINTS[planKey]){
     var planHint = document.getElementById('planHint');
     planHint.textContent = PLAN_HINTS[planKey];
