@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="e481c97">
+<meta name="confirmad-build" content="6659b0b">
 <title>Reserva tu plaza · Búsqueda guiada · ConfirMad</title>
-<meta name="description" content="Reserva tu plaza en la búsqueda guiada de piso de ConfirMad en Madrid. Desde 19,99 € por 15 días, sin permanencia: llamada de 30 minutos, anuncios seleccionados cada día y una persona filtrando cada opción.">
+<meta name="description" content="Reserva tu plaza en la búsqueda guiada de piso de ConfirMad en Madrid. Desde 19,99 € cada 15 días, sin permanencia: llamada de 30 minutos, anuncios seleccionados cada día y una persona filtrando cada opción.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://confirmad.es/es/busqueda.html">
 <link rel="alternate" hreflang="en" href="https://confirmad.es/busqueda.html">
@@ -16,14 +16,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ConfirMad">
 <meta property="og:title" content="Reserva tu plaza · Búsqueda guiada · ConfirMad">
-<meta property="og:description" content="Reserva tu plaza en la búsqueda guiada de piso de ConfirMad en Madrid. Desde 19,99 € por 15 días, sin permanencia: llamada de 30 minutos, anuncios seleccionados cada día y una persona filtrando cada opción.">
+<meta property="og:description" content="Reserva tu plaza en la búsqueda guiada de piso de ConfirMad en Madrid. Desde 19,99 € cada 15 días, sin permanencia: llamada de 30 minutos, anuncios seleccionados cada día y una persona filtrando cada opción.">
 <meta property="og:url" content="https://confirmad.es/es/busqueda.html">
 <meta property="og:image" content="https://confirmad.es/og-image-es.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Reserva tu plaza · Búsqueda guiada · ConfirMad">
-<meta name="twitter:description" content="Reserva tu plaza en la búsqueda guiada de piso de ConfirMad en Madrid. Desde 19,99 € por 15 días, sin permanencia: llamada de 30 minutos, anuncios seleccionados cada día y una persona filtrando cada opción.">
+<meta name="twitter:description" content="Reserva tu plaza en la búsqueda guiada de piso de ConfirMad en Madrid. Desde 19,99 € cada 15 días, sin permanencia: llamada de 30 minutos, anuncios seleccionados cada día y una persona filtrando cada opción.">
 <meta name="twitter:image" content="https://confirmad.es/og-image-es.png">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -205,6 +205,12 @@ p.lede{ font-size: 0.98rem; margin-bottom: 28px; max-width: 52ch; }
   padding: 14px 16px; margin-bottom: 12px; font-size: 0.88rem; color: var(--ink-soft); line-height:1.45;
 }
 .renewal-note strong{ display:block; color: var(--ink); font-size: 0.95rem; margin-bottom: 4px; }
+.sent-panel[hidden], .duration-toggle[hidden], #detailsForm[hidden], #requestIntro[hidden]{ display:none; }
+.sent-panel{ padding: 8px 0 24px; }
+.sent-check{ width:44px; height:44px; border-radius:50%; background: var(--stamp); color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.3rem; font-weight:700; margin-bottom:16px; }
+.sent-ref{ display:flex; flex-direction:column; gap:4px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin: 0 0 20px; }
+.sent-ref span{ font-size:0.8rem; color: var(--ink-soft); }
+.sent-ref strong{ font-family: var(--font-mono); font-size:1.15rem; letter-spacing:0.02em; color: var(--ink); }
 .guarantee-note{
   background: rgba(47,93,69,0.06); border: 1px solid var(--line); border-radius: 12px;
   padding: 14px 16px; margin-bottom: 20px; font-size: 0.85rem; color: var(--ink-soft);
@@ -296,8 +302,18 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
       <div class="turnaround" id="planTurnaround">Primera llamada en menos de 24 h desde la reserva</div>
     </div>
 
-    <h1 class="title">Reserva tu plaza</h1>
-    <p class="lede">Completa esto y pasarás directamente al pago seguro de tu suscripción. Te llamamos en menos de 24 horas para empezar tu búsqueda.</p>
+    <div id="requestIntro">
+      <h1 class="title">Reserva tu plaza</h1>
+      <p class="lede">Completa esto y comprobamos que tu presupuesto da para la zona. En menos de 24 horas te escribimos: si da, te mandamos el enlace de pago; si no da, te lo decimos y no pagas nada.</p>
+    </div>
+
+    <div class="sent-panel" id="sentPanel" hidden>
+      <div class="sent-check" aria-hidden="true">✓</div>
+      <h1 class="title">Solicitud recibida</h1>
+      <p class="lede">Ahora comprobamos que tu presupuesto da para la zona. En menos de 24 horas te escribimos: si da, te mandamos el enlace de pago para empezar; si no da, te lo decimos y no pagas nada.</p>
+      <div class="sent-ref"><span>Tu referencia</span><strong id="sentRef"></strong></div>
+      <a class="btn btn-primary" id="sentWa" href="https://wa.me/34698994764" target="_blank" rel="noopener">¿Prefieres hablarlo ya? Escríbenos por WhatsApp →</a>
+    </div>
 
     <form id="detailsForm">
       <input type="hidden" id="utm_source" name="utm_source">
@@ -340,7 +356,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
         Cancelar es un mensaje: escríbenos a contacto@confirmad.es o por WhatsApp y no se te cobra el siguiente periodo.
       </div>
       <div class="guarantee-note">Si en tus primeros 15 días no te hemos enviado al menos 15 anuncios que cumplan tus filtros (zona, presupuesto y fecha), te devolvemos lo que hayas pagado.</div>
-      <div class="guarantee-note">Antes de empezar comprobamos que tu presupuesto da para la zona. Si no da, te lo decimos y te devolvemos el pago completo.</div>
+      <div class="guarantee-note">Antes de cobrarte comprobamos que tu presupuesto da para la zona. Si no da, te lo decimos y no pagas.</div>
       <div class="guarantee-note">Mientras tengas la búsqueda activa, cada visita te cuesta 30 € en vez de 59,99 €: en la llamada inicial te damos un código de descuento para usarlo al reservar la visita.</div>
 
       <div class="consent-field">
@@ -370,7 +386,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
 
       <div class="form-error" id="formError"></div>
 
-      <button type="submit" class="btn btn-primary" id="sendBtn">Continuar al pago (pedido con obligación de pago) →</button>
+      <button type="submit" class="btn btn-primary" id="sendBtn">Enviar solicitud (aún no pagas) →</button>
     </form>
 
   </div>
@@ -391,6 +407,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
   var PLANS = {"online": {"name": "Revisión online del anuncio", "price": "21 €", "turnaround": "Resultado en menos de 8 horas hábiles", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visita presencial", "price": "59,99 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "visit_sub": {"name": "Visita presencial · suscriptores", "price": "30 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": ""}, "pack": {"name": "Visita + asesoría legal", "price": "169 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "pilot15": {"name": "Búsqueda guiada · 15 días", "price": "19,99 €", "turnaround": "Primera llamada en menos de 24 h desde la reserva", "stripe": "https://buy.stripe.com/4gM00dgko8AN5B70BcaZi0b", "renewal": "Se renueva cada 15 días por 19,99 € hasta que canceles."}, "pilot30": {"name": "Búsqueda guiada · mensual", "price": "24,99 €", "turnaround": "Primera llamada en menos de 24 h desde la reserva", "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a", "renewal": "Se renueva cada mes por 24,99 € hasta que canceles."}, "visit_early": {"name": "Visita presencial · Early Bird", "price": "39 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": "https://buy.stripe.com/eVq9AN5FKdV7gfLfw6aZi0c"}};
   var REQ = {"submitting_button": "Te llevamos al pago…", "submit_button": "Continuar al pago (pedido con obligación de pago) →", "error_prefix": "Algo ha fallado al enviar tus datos", "error_fallback": "Inténtalo de nuevo, o escríbenos directamente a contacto@confirmad.es.", "reference_label": "Tu referencia", "pending_whatsapp_text": "Hola, acabo de enviar una solicitud (ref. {reference}) para {plan}. ¿Podéis enviarme el enlace de pago?", "promo_ok": "Código aplicado: la visita te sale a 30 €.", "promo_bad": "Ese código no es válido. Si tienes la búsqueda guiada activa, pídenoslo por WhatsApp."};
   var STRIPE_LOCALE = "es";
+  var PILOT_TXT = {"submit_button": "Enviar solicitud (aún no pagas) →", "submitting_button": "Enviando…", "sent_whatsapp_text": "Hola, acabo de enviar una solicitud de búsqueda guiada (ref. {reference})."};
   var planKey, plan;
 
   function isValidEmail(value){
@@ -517,7 +534,17 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
       ? Object.keys(utmParams).map(function(k){ return k + '=' + utmParams[k]; }).join(', ')
       : '(none)';
 
+    // Budget check first: nothing is charged here. The lead email carries the
+    // ready-to-send payment link for when the budget works for the area.
+    var payLink = /^https:\/\/buy\.stripe\.com\//.test(plan.stripe)
+      ? plan.stripe + '?client_reference_id=' + encodeURIComponent(reference)
+        + '&locale=' + encodeURIComponent(STRIPE_LOCALE)
+        + (contactIsEmail ? '&prefilled_email=' + encodeURIComponent(contact) : '')
+      : '(no Stripe link for this plan)';
+
     var message =
+      'STATUS: NOT PAID YET. Check the budget for the area, then send the payment link below (or tell them it does not work).\n' +
+      'Payment link to send: ' + payLink + '\n\n' +
       'Reference: ' + reference + '\n' +
       'Plan: ' + plan.name + ' (' + plan.price + ', VAT included)\n' +
       'Billing: auto-renewing subscription. ' + plan.renewal + '\n' +
@@ -534,14 +561,14 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
       'Opted in to marketing emails: ' + consentMarketing;
 
     sendBtn.disabled = true;
-    sendBtn.textContent = REQ.submitting_button;
+    sendBtn.textContent = PILOT_TXT.submitting_button;
 
     withTimeout(fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
         access_key: WEB3FORMS_KEY,
-        subject: plan.name + ' request — ' + name + ' (' + reference + ')',
+        subject: plan.name + ' — revisar presupuesto — ' + name + ' (' + reference + ')',
         from_name: name,
         name: name,
         email: web3formsEmail,
@@ -550,32 +577,22 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
     }).then(function(res){ return res.json(); }), 8000)
     .then(function(data){
       if (!data.success){ throw new Error(data.message || 'Web3Forms error'); }
-      sendAutoReply(contact, name, {
-        reference: reference,
-        plan_name: plan.name,
-        plan_amount: plan.price,
-        plan_turnaround: plan.turnaround,
-        plan_renewal: plan.renewal,
-        consent_start: consentStart ? 'Yes' : 'No',
-        consent_withdrawal: consentWithdrawal ? 'Yes' : 'No',
-        consent_timestamp: consentTimestamp
-      });
-      if (/^https:\/\/buy\.stripe\.com\//.test(plan.stripe)){
-        var stripeUrl = plan.stripe
-          + '?client_reference_id=' + encodeURIComponent(reference)
-          + '&locale=' + encodeURIComponent(STRIPE_LOCALE)
-          + (contactIsEmail ? '&prefilled_email=' + encodeURIComponent(contact) : '');
-        window.location.href = stripeUrl;
-      } else {
-        var waText = REQ.pending_whatsapp_text
-          .replace('{reference}', reference)
-          .replace('{plan}', plan.name);
-        window.location.href = 'https://wa.me/34698994764?text=' + encodeURIComponent(waText);
-      }
+      // No auto-reply email and no redirect to Stripe: the request is confirmed
+      // on the page, and we write within 24 h with the payment link (or not).
+      cmTrack('generate_lead', { plan: planKey });
+      document.getElementById('requestIntro').hidden = true;
+      form.hidden = true;
+      var durationToggle = document.querySelector('.duration-toggle');
+      if (durationToggle) durationToggle.hidden = true;
+      document.getElementById('sentRef').textContent = reference;
+      document.getElementById('sentWa').href = 'https://wa.me/34698994764?text=' + encodeURIComponent(PILOT_TXT.sent_whatsapp_text.replace('{reference}', reference));
+      var panel = document.getElementById('sentPanel');
+      panel.hidden = false;
+      window.scrollTo({ top: Math.max(0, panel.getBoundingClientRect().top + window.scrollY - 90), behavior: 'smooth' });
     })
     .catch(function(err){
       sendBtn.disabled = false;
-      sendBtn.textContent = REQ.submit_button;
+      sendBtn.textContent = PILOT_TXT.submit_button;
       formError.textContent = REQ.error_prefix + ' (' + err.message + '). ' + REQ.error_fallback;
       formError.classList.add('show');
     });

@@ -112,6 +112,12 @@ p.lede{ font-size: 0.98rem; margin-bottom: 28px; max-width: 52ch; }
   padding: 14px 16px; margin-bottom: 12px; font-size: 0.88rem; color: var(--ink-soft); line-height:1.45;
 }
 .renewal-note strong{ display:block; color: var(--ink); font-size: 0.95rem; margin-bottom: 4px; }
+.sent-panel[hidden], .duration-toggle[hidden], #detailsForm[hidden], #requestIntro[hidden]{ display:none; }
+.sent-panel{ padding: 8px 0 24px; }
+.sent-check{ width:44px; height:44px; border-radius:50%; background: var(--stamp); color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.3rem; font-weight:700; margin-bottom:16px; }
+.sent-ref{ display:flex; flex-direction:column; gap:4px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin: 0 0 20px; }
+.sent-ref span{ font-size:0.8rem; color: var(--ink-soft); }
+.sent-ref strong{ font-family: var(--font-mono); font-size:1.15rem; letter-spacing:0.02em; color: var(--ink); }
 .guarantee-note{
   background: rgba(47,93,69,0.06); border: 1px solid var(--line); border-radius: 12px;
   padding: 14px 16px; margin-bottom: 20px; font-size: 0.85rem; color: var(--ink-soft);
@@ -203,8 +209,18 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
       <div class="turnaround" id="planTurnaround">[[plans.pilot15.turnaround]]</div>
     </div>
 
-    <h1 class="title">[[pilot.form_title]]</h1>
-    <p class="lede">[[pilot.form_lede]]</p>
+    <div id="requestIntro">
+      <h1 class="title">[[pilot.form_title]]</h1>
+      <p class="lede">[[pilot.form_lede]]</p>
+    </div>
+
+    <div class="sent-panel" id="sentPanel" hidden>
+      <div class="sent-check" aria-hidden="true">✓</div>
+      <h1 class="title">[[pilot.sent_title]]</h1>
+      <p class="lede">[[pilot.sent_body]]</p>
+      <div class="sent-ref"><span>[[request.reference_label]]</span><strong id="sentRef"></strong></div>
+      <a class="btn btn-primary" id="sentWa" href="https://wa.me/34698994764" target="_blank" rel="noopener">[[pilot.sent_whatsapp]]</a>
+    </div>
 
     <form id="detailsForm">
       <input type="hidden" id="utm_source" name="utm_source">
@@ -277,7 +293,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
 
       <div class="form-error" id="formError"></div>
 
-      <button type="submit" class="btn btn-primary" id="sendBtn">[[request.submit_button]]</button>
+      <button type="submit" class="btn btn-primary" id="sendBtn">[[pilot.submit_button]]</button>
     </form>
 
   </div>
@@ -298,6 +314,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
   var PLANS = [[JSON_I18N_PLANS]];
   var REQ = [[JSON_I18N_REQUEST]];
   var STRIPE_LOCALE = "[[STRIPE_LOCALE]]";
+  var PILOT_TXT = [[JSON_PILOT_TXT]];
   var planKey, plan;
 
   function isValidEmail(value){
@@ -424,7 +441,17 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
       ? Object.keys(utmParams).map(function(k){ return k + '=' + utmParams[k]; }).join(', ')
       : '(none)';
 
+    // Budget check first: nothing is charged here. The lead email carries the
+    // ready-to-send payment link for when the budget works for the area.
+    var payLink = /^https:\/\/buy\.stripe\.com\//.test(plan.stripe)
+      ? plan.stripe + '?client_reference_id=' + encodeURIComponent(reference)
+        + '&locale=' + encodeURIComponent(STRIPE_LOCALE)
+        + (contactIsEmail ? '&prefilled_email=' + encodeURIComponent(contact) : '')
+      : '(no Stripe link for this plan)';
+
     var message =
+      'STATUS: NOT PAID YET. Check the budget for the area, then send the payment link below (or tell them it does not work).\n' +
+      'Payment link to send: ' + payLink + '\n\n' +
       'Reference: ' + reference + '\n' +
       'Plan: ' + plan.name + ' (' + plan.price + ', VAT included)\n' +
       'Billing: auto-renewing subscription. ' + plan.renewal + '\n' +
@@ -441,14 +468,14 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
       'Opted in to marketing emails: ' + consentMarketing;
 
     sendBtn.disabled = true;
-    sendBtn.textContent = REQ.submitting_button;
+    sendBtn.textContent = PILOT_TXT.submitting_button;
 
     withTimeout(fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
         access_key: WEB3FORMS_KEY,
-        subject: plan.name + ' request — ' + name + ' (' + reference + ')',
+        subject: plan.name + ' — revisar presupuesto — ' + name + ' (' + reference + ')',
         from_name: name,
         name: name,
         email: web3formsEmail,
@@ -457,32 +484,22 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
     }).then(function(res){ return res.json(); }), 8000)
     .then(function(data){
       if (!data.success){ throw new Error(data.message || 'Web3Forms error'); }
-      sendAutoReply(contact, name, {
-        reference: reference,
-        plan_name: plan.name,
-        plan_amount: plan.price,
-        plan_turnaround: plan.turnaround,
-        plan_renewal: plan.renewal,
-        consent_start: consentStart ? 'Yes' : 'No',
-        consent_withdrawal: consentWithdrawal ? 'Yes' : 'No',
-        consent_timestamp: consentTimestamp
-      });
-      if (/^https:\/\/buy\.stripe\.com\//.test(plan.stripe)){
-        var stripeUrl = plan.stripe
-          + '?client_reference_id=' + encodeURIComponent(reference)
-          + '&locale=' + encodeURIComponent(STRIPE_LOCALE)
-          + (contactIsEmail ? '&prefilled_email=' + encodeURIComponent(contact) : '');
-        window.location.href = stripeUrl;
-      } else {
-        var waText = REQ.pending_whatsapp_text
-          .replace('{reference}', reference)
-          .replace('{plan}', plan.name);
-        window.location.href = 'https://wa.me/34698994764?text=' + encodeURIComponent(waText);
-      }
+      // No auto-reply email and no redirect to Stripe: the request is confirmed
+      // on the page, and we write within 24 h with the payment link (or not).
+      cmTrack('generate_lead', { plan: planKey });
+      document.getElementById('requestIntro').hidden = true;
+      form.hidden = true;
+      var durationToggle = document.querySelector('.duration-toggle');
+      if (durationToggle) durationToggle.hidden = true;
+      document.getElementById('sentRef').textContent = reference;
+      document.getElementById('sentWa').href = 'https://wa.me/34698994764?text=' + encodeURIComponent(PILOT_TXT.sent_whatsapp_text.replace('{reference}', reference));
+      var panel = document.getElementById('sentPanel');
+      panel.hidden = false;
+      window.scrollTo({ top: Math.max(0, panel.getBoundingClientRect().top + window.scrollY - 90), behavior: 'smooth' });
     })
     .catch(function(err){
       sendBtn.disabled = false;
-      sendBtn.textContent = REQ.submit_button;
+      sendBtn.textContent = PILOT_TXT.submit_button;
       formError.textContent = REQ.error_prefix + ' (' + err.message + '). ' + REQ.error_fallback;
       formError.classList.add('show');
     });
