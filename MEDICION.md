@@ -174,7 +174,7 @@ medición está funcionando de punta a punta, en los 4 idiomas.
 
 ## Precios añadidos en diciembre de 2026
 
-- `visit_sub`: visita presencial para suscriptores de la búsqueda guiada, 47,99 €.
+- `visit_sub`: visita presencial para suscriptores de la búsqueda guiada, 30 €.
 - `visit_early`: visita presencial Early Bird, 39 €. Solo se puede reservar
   mientras `earlyBirdLeft` sea mayor que 0 en `/config.js`.
 

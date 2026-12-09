@@ -51,7 +51,7 @@
     },
     "visit_sub": {
       "name": "Visita di persona · abbonati",
-      "price": "47,99 €",
+      "price": "30 €",
       "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa",
       "stripe": ""
     },
@@ -59,7 +59,7 @@
       "name": "Visita di persona · Early Bird",
       "price": "39 €",
       "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa",
-      "stripe": ""
+      "stripe": "https://buy.stripe.com/eVq9AN5FKdV7gfLfw6aZi0c"
     }
   },
   "nav": {
@@ -210,7 +210,7 @@
     "q6": "Possono pagare i miei genitori?",
     "a6": "Sì — usa i pulsanti per condividere nella sezione prezzi per mandargli il link, oppure possono prenotare direttamente con i tuoi dati.",
     "q7": "Cos'è la ricerca guidata?",
-    "a7": "Hai una chiamata iniziale di 30 minuti con il nostro team e, poi, ti inviamo ogni giorno annunci nuovi già filtrati finché non trovi casa. È un abbonamento che si rinnova da solo — 19,99 € ogni 15 giorni o 24,99 € al mese — e lo disdici con un messaggio, senza vincoli. Non è di per sé un rilevatore di truffe: finché è attivo, ogni visita di persona ti costa 47,99 € invece di 59,99 €.",
+    "a7": "Hai una chiamata iniziale di 30 minuti con il nostro team e, poi, ti inviamo ogni giorno annunci nuovi già filtrati finché non trovi casa. È un abbonamento che si rinnova da solo — 19,99 € ogni 15 giorni o 24,99 € al mese — e lo disdici con un messaggio, senza vincoli. Non è di per sé un rilevatore di truffe: finché è attivo, ogni visita di persona ti costa 30 € invece di 59,99 €.",
     "q8": "Chi è MEDLA?",
     "a8": "MEDLA Asesores è uno studio legale indipendente con cui collaboriamo per il pacchetto visita + consulenza legale. ConfirMad non è uno studio legale e riceve un compenso per questa collaborazione.",
     "q9": "Potete visitare l'appartamento al posto mio se non sono a Madrid?",
@@ -420,7 +420,7 @@
     "step2_body": "Controlliamo centinaia di annunci sui principali canali ogni giorno e ti inviamo quelli che fanno davvero al caso tuo — così non ti sfugge nulla mentre vivi la tua vita.",
     "step3_title": "Decidi tu, noi filtriamo",
     "step3_body": "Ti inviamo sempre il link all'annuncio originale — non lo ripubblichiamo né lo copiamo mai. Usiamo strumenti di intelligenza artificiale per scandagliare il mercato più in fretta, ma ogni proposta viene filtrata da una persona prima di arrivare a te.",
-    "disclaimer": "Questo servizio non sostituisce una verifica sul posto: è un filtro a occhio umano, non un rilevatore di truffe. Se vuoi essere sicuro su un annuncio specifico, finché la ricerca è attiva una visita di persona (verifica express) ti costa 47,99 € invece di 59,99 €.",
+    "disclaimer": "Questo servizio non sostituisce una verifica sul posto: è un filtro a occhio umano, non un rilevatore di truffe. Se vuoi essere sicuro su un annuncio specifico, finché la ricerca è attiva una visita di persona (verifica express) ti costa 30 € invece di 59,99 €.",
     "guarantee": "Se nei tuoi primi 15 giorni non ti abbiamo inviato almeno 15 annunci che rispettano i tuoi filtri (zona, budget e data), ti rimborsiamo quanto hai pagato.",
     "cta": "Prenota il mio posto",
     "form_title": "Prenota il tuo posto",
@@ -450,8 +450,8 @@
     "renewal_note": "Si rinnova da sola. Disdici quando vuoi con un messaggio su WhatsApp o via email.",
     "cancel_info": "Disdire è un messaggio: scrivici a contacto@confirmad.es o su WhatsApp e non ti addebitiamo il periodo successivo.",
     "budget_check": "Prima di iniziare controlliamo che il tuo budget basti per la zona. Se non basta, te lo diciamo e ti rimborsiamo per intero.",
-    "sub_visit": "Finché la ricerca è attiva, ogni visita ti costa 47,99 € invece di 59,99 €.",
-    "sub_visit_cta": "Prenota la visita da abbonato · 47,99 €"
+    "sub_visit": "Finché la ricerca è attiva, ogni visita ti costa 30 € invece di 59,99 €.",
+    "sub_visit_cta": "Prenota la visita da abbonato · 30 €"
   },
   "scam_block": {
     "h2": "Qualcosa non ti torna?",
@@ -512,7 +512,7 @@
     "faq_q3": "Copiate o ripubblicate gli annunci?",
     "faq_a3": "No. Ti mandiamo sempre il link all'annuncio originale, sul suo portale. Usiamo strumenti per scandagliare il mercato più in fretta, ma una persona controlla ogni opzione prima di mandartela.",
     "faq_q4": "Questo mi protegge dalle truffe?",
-    "faq_a4": "Non da solo: filtriamo le opzioni, ma non visitiamo ogni appartamento. Quando ne hai uno in vista, puoi prenotare una visita di persona a 47,99 € invece di 59,99 € prima di pagare qualsiasi cosa.",
+    "faq_a4": "Non da solo: filtriamo le opzioni, ma non visitiamo ogni appartamento. Quando ne hai uno in vista, puoi prenotare una visita di persona a 30 € invece di 59,99 € prima di pagare qualsiasi cosa.",
     "faq_q5": "E se non mi convince?",
     "faq_a5": "Se nei tuoi primi 15 giorni non ti abbiamo inviato almeno 15 annunci che rispettano i tuoi filtri (zona, budget e data), ti rimborsiamo quanto hai pagato. Inoltre mantieni il tuo diritto legale di recesso di 14 giorni.",
     "closing_h2": "Lascia che sia la casa a venire da te.",
@@ -536,7 +536,7 @@
     "faq_q10": "Cosa succede se non trovo casa entro il mese?",
     "faq_a10": "Decidi tu: puoi continuare per un altro periodo o disdire quando vuoi. Non possiamo prometterti una casa entro una data precisa, perché dipende dal mercato, dal budget e dalle date; quello che facciamo è non farti perdere nessuna nuova opzione adatta. E se nei tuoi primi 15 giorni non ti abbiamo inviato almeno 15 annunci che rispettano i tuoi filtri, ti rimborsiamo quanto hai pagato.",
     "faq_q11": "Potete visitare per me le case che mi piacciono?",
-    "faq_a11": "Sì. Finché la ricerca è attiva, ogni visita di persona ti costa 47,99 € invece di 59,99 €: andiamo entro 24 ore da quando l’inserzionista conferma l’orario e ti mandiamo il report con foto datate prima che tu paghi qualsiasi cosa.",
+    "faq_a11": "Sì. Finché la ricerca è attiva, ogni visita di persona ti costa 30 € invece di 59,99 €: andiamo entro 24 ore da quando l’inserzionista conferma l’orario e ti mandiamo il report con foto datate prima che tu paghi qualsiasi cosa.",
     "faq_q12": "Potete aiutarmi se arrivo da fuori Europa?",
     "faq_a12": "Sì. Cerchiamo mentre sei ancora a casa tua: la chiamata iniziale è in videochiamata, ti mandiamo opzioni ogni giorno e, quando ne hai scelta una, possiamo andare a vederla per te prima che tu paghi qualsiasi cosa."
   },

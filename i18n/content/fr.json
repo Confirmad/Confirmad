@@ -51,7 +51,7 @@
     },
     "visit_sub": {
       "name": "Visite sur place · abonnés",
-      "price": "47,99 €",
+      "price": "30 €",
       "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire",
       "stripe": ""
     },
@@ -59,7 +59,7 @@
       "name": "Visite sur place · Early Bird",
       "price": "39 €",
       "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire",
-      "stripe": ""
+      "stripe": "https://buy.stripe.com/eVq9AN5FKdV7gfLfw6aZi0c"
     }
   },
   "nav": {
@@ -210,7 +210,7 @@
     "q6": "Mes parents peuvent-ils payer ?",
     "a6": "Oui — utilisez les boutons de partage de la section tarifs pour leur envoyer le lien, ou ils peuvent réserver directement avec vos informations.",
     "q7": "Qu'est-ce que la recherche guidée ?",
-    "a7": "Vous avez un appel initial de 30 minutes avec notre équipe, puis nous vous envoyons chaque jour de nouvelles annonces triées jusqu'à ce que vous trouviez un logement. C'est un abonnement à renouvellement automatique — 19,99 € tous les 15 jours ou 24,99 € par mois — résiliable par un simple message, sans engagement. Ce n'est pas un détecteur d'arnaques à lui seul : tant qu'il est actif, chaque visite sur place vous coûte 47,99 € au lieu de 59,99 €.",
+    "a7": "Vous avez un appel initial de 30 minutes avec notre équipe, puis nous vous envoyons chaque jour de nouvelles annonces triées jusqu'à ce que vous trouviez un logement. C'est un abonnement à renouvellement automatique — 19,99 € tous les 15 jours ou 24,99 € par mois — résiliable par un simple message, sans engagement. Ce n'est pas un détecteur d'arnaques à lui seul : tant qu'il est actif, chaque visite sur place vous coûte 30 € au lieu de 59,99 €.",
     "q8": "Qui est MEDLA ?",
     "a8": "MEDLA Asesores est un cabinet d'avocats indépendant avec lequel nous collaborons pour le pack visite + conseil juridique. ConfirMad n'est pas un cabinet d'avocats et reçoit une compensation pour ce partenariat.",
     "q9": "Pouvez-vous visiter le logement à ma place si je ne suis pas à Madrid ?",
@@ -420,7 +420,7 @@
     "step2_body": "Nous vérifions des centaines d'annonces sur les principaux canaux chaque jour et vous envoyons celles qui correspondent vraiment — pour que rien ne vous échappe pendant que vous vivez votre vie.",
     "step3_title": "Vous décidez, nous filtrons",
     "step3_body": "Nous vous envoyons toujours le lien vers l'annonce originale — nous ne la republions ni ne la copions jamais. Nous utilisons des outils d'intelligence artificielle pour parcourir le marché plus vite, mais chaque annonce est filtrée par une personne avant de vous parvenir.",
-    "disclaimer": "Ce service ne remplace pas une vérification sur place : c'est un filtre humain, pas un détecteur d'arnaques. Si vous voulez être sûr d'une annonce précise, tant que votre recherche est active une visite sur place (vérification express) vous coûte 47,99 € au lieu de 59,99 €.",
+    "disclaimer": "Ce service ne remplace pas une vérification sur place : c'est un filtre humain, pas un détecteur d'arnaques. Si vous voulez être sûr d'une annonce précise, tant que votre recherche est active une visite sur place (vérification express) vous coûte 30 € au lieu de 59,99 €.",
     "guarantee": "Si, dans vos 15 premiers jours, nous ne vous avons pas envoyé au moins 15 annonces correspondant à vos filtres (quartier, budget et date), nous vous remboursons ce que vous avez payé.",
     "cta": "Réserver ma place",
     "form_title": "Réservez votre place",
@@ -450,8 +450,8 @@
     "renewal_note": "Renouvellement automatique. Résiliable à tout moment par un message sur WhatsApp ou par e-mail.",
     "cancel_info": "Résilier, c'est un message : écrivez à contacto@confirmad.es ou sur WhatsApp, et la période suivante ne vous sera pas facturée.",
     "budget_check": "Avant de commencer, nous vérifions que votre budget convient au quartier. Sinon, nous vous le disons et vous remboursons intégralement.",
-    "sub_visit": "Tant que votre recherche est active, chaque visite vous coûte 47,99 € au lieu de 59,99 €.",
-    "sub_visit_cta": "Réserver une visite abonné · 47,99 €"
+    "sub_visit": "Tant que votre recherche est active, chaque visite vous coûte 30 € au lieu de 59,99 €.",
+    "sub_visit_cta": "Réserver une visite abonné · 30 €"
   },
   "scam_block": {
     "h2": "Un doute sur une annonce ?",
@@ -512,7 +512,7 @@
     "faq_q3": "Copiez-vous ou republiez-vous les annonces ?",
     "faq_a3": "Non. Nous vous envoyons toujours le lien vers l'annonce d'origine, sur sa plateforme. Nous utilisons des outils pour parcourir le marché plus vite, mais une personne vérifie chaque option avant de vous l'envoyer.",
     "faq_q4": "Est-ce que cela me protège des arnaques ?",
-    "faq_a4": "Pas à lui seul : nous filtrons les options, mais nous ne visitons pas chaque logement. Quand vous en avez un en vue, vous pouvez réserver une visite sur place à 47,99 € au lieu de 59,99 € avant de payer quoi que ce soit.",
+    "faq_a4": "Pas à lui seul : nous filtrons les options, mais nous ne visitons pas chaque logement. Quand vous en avez un en vue, vous pouvez réserver une visite sur place à 30 € au lieu de 59,99 € avant de payer quoi que ce soit.",
     "faq_q5": "Et si je ne suis pas convaincu ?",
     "faq_a5": "Si, dans vos 15 premiers jours, nous ne vous avons pas envoyé au moins 15 annonces correspondant à vos filtres (quartier, budget et date), nous vous remboursons ce que vous avez payé. Vous conservez aussi votre droit légal de rétractation de 14 jours.",
     "closing_h2": "Laissez le logement venir à vous.",
@@ -536,7 +536,7 @@
     "faq_q10": "Que se passe-t-il si je ne trouve pas dans le mois ?",
     "faq_a10": "C'est vous qui décidez : continuer une période de plus ou annuler quand vous voulez. Nous ne pouvons pas vous promettre un logement à une date précise, car cela dépend du marché, de votre budget et de vos dates ; ce que nous faisons, c'est qu'aucune nouvelle annonce qui vous correspond ne vous échappe. Et si, dans vos 15 premiers jours, nous ne vous avons pas envoyé au moins 15 annonces correspondant à vos filtres, nous vous remboursons ce que vous avez payé.",
     "faq_q11": "Pouvez-vous visiter pour moi les logements qui me plaisent ?",
-    "faq_a11": "Oui. Tant que votre recherche est active, chaque visite sur place vous coûte 47,99 € au lieu de 59,99 € : nous y allons dans les 24 h après que l'annonceur a confirmé l'horaire et vous envoyons un rapport avec photos datées avant que vous ne payiez quoi que ce soit.",
+    "faq_a11": "Oui. Tant que votre recherche est active, chaque visite sur place vous coûte 30 € au lieu de 59,99 € : nous y allons dans les 24 h après que l'annonceur a confirmé l'horaire et vous envoyons un rapport avec photos datées avant que vous ne payiez quoi que ce soit.",
     "faq_q12": "Pouvez-vous m'aider si j'arrive de l'extérieur de l'Europe ?",
     "faq_a12": "Oui. Nous cherchons pendant que vous êtes encore chez vous : l'appel initial se fait en visio, nous vous envoyons des options chaque jour et, une fois votre choix fait, nous pouvons le visiter pour vous avant que vous ne payiez quoi que ce soit."
   },

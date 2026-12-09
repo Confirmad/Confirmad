@@ -51,7 +51,7 @@
     },
     "visit_sub": {
       "name": "Visita presencial · suscriptores",
-      "price": "47,99 €",
+      "price": "30 €",
       "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora",
       "stripe": ""
     },
@@ -59,7 +59,7 @@
       "name": "Visita presencial · Early Bird",
       "price": "39 €",
       "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora",
-      "stripe": ""
+      "stripe": "https://buy.stripe.com/eVq9AN5FKdV7gfLfw6aZi0c"
     }
   },
   "nav": {
@@ -210,7 +210,7 @@
     "q6": "¿Pueden pagarlo mis padres?",
     "a6": "Sí — usa los botones para compartir de la sección de precios y mándales el enlace, o pueden reservar directamente con tus datos.",
     "q7": "¿Qué es la búsqueda guiada?",
-    "a7": "Tienes una llamada inicial de 30 minutos con nuestro equipo y, después, te enviamos anuncios nuevos filtrados cada día hasta que encuentres piso. Es una suscripción que se renueva sola —19,99 € cada 15 días o 24,99 € al mes— y la cancelas con un mensaje, sin permanencia. No es un detector de estafas por sí solo: mientras la tengas activa, cada visita presencial te cuesta 47,99 € en vez de 59,99 €.",
+    "a7": "Tienes una llamada inicial de 30 minutos con nuestro equipo y, después, te enviamos anuncios nuevos filtrados cada día hasta que encuentres piso. Es una suscripción que se renueva sola —19,99 € cada 15 días o 24,99 € al mes— y la cancelas con un mensaje, sin permanencia. No es un detector de estafas por sí solo: mientras la tengas activa, cada visita presencial te cuesta 30 € en vez de 59,99 €.",
     "q8": "¿Quién es MEDLA?",
     "a8": "MEDLA Asesores es un despacho de abogados independiente con el que colaboramos para el pack de visita + asesoría legal. ConfirMad no es un despacho de abogados y recibe una compensación por esta colaboración.",
     "q9": "¿Podéis ir a ver el piso por mí si no estoy en Madrid?",
@@ -420,7 +420,7 @@
     "step2_body": "Revisamos cientos de anuncios en los canales principales cada día y te enviamos los que realmente encajan contigo — para que no se te escape nada mientras sigues con tu vida.",
     "step3_title": "Tú decides, nosotros filtramos",
     "step3_body": "Siempre te enviamos el enlace al anuncio original — nunca lo copiamos ni lo republicamos. Usamos herramientas de inteligencia artificial para rastrear el mercado más rápido, pero una persona filtra cada opción antes de que te llegue.",
-    "disclaimer": "Este servicio no sustituye una comprobación presencial: es un filtro a ojo humano, no un detector de estafas. Si quieres asegurarte de un anuncio en concreto, mientras tengas la búsqueda activa la visita presencial (verificación exprés) te cuesta 47,99 € en vez de 59,99 €.",
+    "disclaimer": "Este servicio no sustituye una comprobación presencial: es un filtro a ojo humano, no un detector de estafas. Si quieres asegurarte de un anuncio en concreto, mientras tengas la búsqueda activa la visita presencial (verificación exprés) te cuesta 30 € en vez de 59,99 €.",
     "guarantee": "Si en tus primeros 15 días no te hemos enviado al menos 15 anuncios que cumplan tus filtros (zona, presupuesto y fecha), te devolvemos lo que hayas pagado.",
     "cta": "Reservar mi plaza",
     "form_title": "Reserva tu plaza",
@@ -450,8 +450,8 @@
     "renewal_note": "Se renueva sola. Cancelas cuando quieras con un mensaje por WhatsApp o email.",
     "cancel_info": "Cancelar es un mensaje: escríbenos a contacto@confirmad.es o por WhatsApp y no se te cobra el siguiente periodo.",
     "budget_check": "Antes de empezar comprobamos que tu presupuesto da para la zona. Si no da, te lo decimos y te devolvemos el pago completo.",
-    "sub_visit": "Mientras tengas la búsqueda activa, cada visita te cuesta 47,99 € en vez de 59,99 €.",
-    "sub_visit_cta": "Reservar visita de suscriptor · 47,99 €"
+    "sub_visit": "Mientras tengas la búsqueda activa, cada visita te cuesta 30 € en vez de 59,99 €.",
+    "sub_visit_cta": "Reservar visita de suscriptor · 30 €"
   },
   "scam_block": {
     "h2": "¿Algo no te cuadra?",
@@ -512,7 +512,7 @@
     "faq_q3": "¿Copiáis o publicáis los anuncios?",
     "faq_a3": "No. Siempre te mandamos el enlace al anuncio original, en su portal. Usamos herramientas para rastrear el mercado más rápido, pero una persona revisa cada opción antes de enviártela.",
     "faq_q4": "¿Esto me protege de las estafas?",
-    "faq_a4": "No por sí solo: filtramos opciones, pero no visitamos cada piso. Cuando tengas uno a la vista, puedes pedir una visita presencial por 47,99 € en vez de 59,99 € antes de pagar nada.",
+    "faq_a4": "No por sí solo: filtramos opciones, pero no visitamos cada piso. Cuando tengas uno a la vista, puedes pedir una visita presencial por 30 € en vez de 59,99 € antes de pagar nada.",
     "faq_q5": "¿Y si no me convence?",
     "faq_a5": "Si en tus primeros 15 días no te hemos enviado al menos 15 anuncios que cumplan tus filtros (zona, presupuesto y fecha), te devolvemos lo que hayas pagado. Además, conservas tu derecho legal de desistimiento de 14 días.",
     "closing_h2": "Deja que el piso venga a ti.",
@@ -536,7 +536,7 @@
     "faq_q10": "¿Qué pasa si no encuentro piso en el mes?",
     "faq_a10": "Tú decides: puedes seguir otro periodo o cancelar cuando quieras. No podemos prometerte un piso en un plazo concreto, porque depende del mercado, de tu presupuesto y de tu fecha; lo que sí hacemos es que no se te escape ninguna opción nueva que encaje. Y si en tus primeros 15 días no te hemos enviado al menos 15 anuncios que cumplan tus filtros, te devolvemos lo que hayas pagado.",
     "faq_q11": "¿Me podéis visitar los pisos que me gusten?",
-    "faq_a11": "Sí. Mientras tengas la búsqueda activa, cada visita presencial te cuesta 47,99 € en vez de 59,99 €: vamos en las 24 h siguientes a que el anunciante confirme la hora y te mandamos el informe con fotos fechadas antes de que pagues nada.",
+    "faq_a11": "Sí. Mientras tengas la búsqueda activa, cada visita presencial te cuesta 30 € en vez de 59,99 €: vamos en las 24 h siguientes a que el anunciante confirme la hora y te mandamos el informe con fotos fechadas antes de que pagues nada.",
     "faq_q12": "¿Me ayudáis a encontrar depa en Madrid si vengo de México o Latinoamérica?",
     "faq_a12": "Sí. Lo que allí llamas depa o departamento, aquí se anuncia como piso, estudio o habitación, y te lo buscamos mientras sigues en tu país: la llamada inicial es por videollamada, te mandamos opciones cada día y, cuando tengas uno elegido, podemos ir a verlo por ti antes de que pagues nada."
   },

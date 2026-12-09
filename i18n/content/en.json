@@ -51,7 +51,7 @@
     },
     "visit_sub": {
       "name": "In-person visit · subscribers",
-      "price": "€47.99",
+      "price": "€30",
       "turnaround": "Visit within 24 h of the landlord confirming a time",
       "stripe": ""
     },
@@ -59,7 +59,7 @@
       "name": "In-person visit · Early Bird",
       "price": "€39",
       "turnaround": "Visit within 24 h of the landlord confirming a time",
-      "stripe": ""
+      "stripe": "https://buy.stripe.com/eVq9AN5FKdV7gfLfw6aZi0c"
     }
   },
   "nav": {
@@ -210,7 +210,7 @@
     "q6": "Can my parents pay for it?",
     "a6": "Yes — use the share buttons in the pricing section to send them the link, or they can book directly using your details.",
     "q7": "What's the guided search?",
-    "a7": "You get a 30-minute intro call with our team, then hand-picked new listings sent to you daily until you find a flat. It's a subscription that renews automatically — €19.99 every 15 days or €24.99 a month — and you cancel with one message, no commitment. It's not a scam check on its own: while it's active, every in-person visit costs €47.99 instead of €59.99.",
+    "a7": "You get a 30-minute intro call with our team, then hand-picked new listings sent to you daily until you find a flat. It's a subscription that renews automatically — €19.99 every 15 days or €24.99 a month — and you cancel with one message, no commitment. It's not a scam check on its own: while it's active, every in-person visit costs €30 instead of €59.99.",
     "q8": "Who is MEDLA?",
     "a8": "MEDLA Asesores is an independent law firm we partner with for the visit + legal review pack. ConfirMad isn't a law firm, and we receive compensation for this partnership.",
     "q9": "Can you view the flat for me if I'm not in Madrid?",
@@ -420,7 +420,7 @@
     "step2_body": "We check hundreds of listings across the main channels every day and send you the ones that actually fit — so nothing slips past you while you're busy living your life.",
     "step3_title": "You decide, we just filter",
     "step3_body": "We always send the link to the original listing — we never republish or copy it. We use software to help us scan the market faster, but a person filters every match before it reaches you.",
-    "disclaimer": "This service doesn't replace an on-the-ground check: it's a human-eye filter, not a scam detector. If you want to be sure about a specific listing, while your search is active an in-person visit (express check) costs €47.99 instead of €59.99.",
+    "disclaimer": "This service doesn't replace an on-the-ground check: it's a human-eye filter, not a scam detector. If you want to be sure about a specific listing, while your search is active an in-person visit (express check) costs €30 instead of €59.99.",
     "guarantee": "If in your first 15 days we haven't sent you at least 15 listings that match your filters (area, budget and date), we refund what you've paid.",
     "cta": "Reserve my slot",
     "form_title": "Reserve your slot",
@@ -450,8 +450,8 @@
     "renewal_note": "Renews automatically. Cancel any time with a message on WhatsApp or by email.",
     "cancel_info": "Cancelling takes one message: email contacto@confirmad.es or message us on WhatsApp, and you won't be charged for the next period.",
     "budget_check": "Before we start, we check your budget works for the area. If it doesn't, we tell you and refund your payment in full.",
-    "sub_visit": "While your search is active, every visit costs €47.99 instead of €59.99.",
-    "sub_visit_cta": "Book a subscriber visit · €47.99"
+    "sub_visit": "While your search is active, every visit costs €30 instead of €59.99.",
+    "sub_visit_cta": "Book a subscriber visit · €30"
   },
   "scam_block": {
     "h2": "Something feel off?",
@@ -512,7 +512,7 @@
     "faq_q3": "Do you copy or republish listings?",
     "faq_a3": "No. We always send you the link to the original listing on its own platform. We use software to scan the market faster, but a person reviews every option before it's sent to you.",
     "faq_q4": "Does this protect me from scams?",
-    "faq_a4": "Not on its own: we filter options, but we don't visit every flat. When you have one in mind, you can book an in-person visit for €47.99 instead of €59.99 before paying anything.",
+    "faq_a4": "Not on its own: we filter options, but we don't visit every flat. When you have one in mind, you can book an in-person visit for €30 instead of €59.99 before paying anything.",
     "faq_q5": "What if I'm not happy?",
     "faq_a5": "If in your first 15 days we haven't sent you at least 15 listings that match your filters (area, budget and date), we refund what you've paid. You also keep your legal 14-day right of withdrawal.",
     "closing_h2": "Let the flat come to you.",
@@ -536,7 +536,7 @@
     "faq_q10": "What happens if I don't find a flat within the month?",
     "faq_a10": "It's your call: carry on for another period or cancel whenever you like. We can't promise a flat by a set date, because that depends on the market, your budget and your dates; what we do make sure of is that you don't miss any new listing that fits. And if in your first 15 days we haven't sent you at least 15 listings that match your filters, we refund what you've paid.",
     "faq_q11": "Can you view the flats I like for me?",
-    "faq_a11": "Yes. While your search is active, every in-person visit costs €47.99 instead of €59.99: we go within 24 hours of the advertiser confirming a time and send you a report with dated photos before you pay anything.",
+    "faq_a11": "Yes. While your search is active, every in-person visit costs €30 instead of €59.99: we go within 24 hours of the advertiser confirming a time and send you a report with dated photos before you pay anything.",
     "faq_q12": "Can you help if I'm moving from outside Europe?",
     "faq_a12": "Yes. We search while you're still at home: the intro call is a video call, we send you options every day and, once you've picked one, we can view it for you before you pay anything. Coming from Latin America? What you'd call a depa or departamento is advertised here as a piso, estudio or habitación."
   },
