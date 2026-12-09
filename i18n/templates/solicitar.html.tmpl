@@ -336,13 +336,13 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
   // Early Bird (39 €) only while /config.js still has places left.
   var CFG = window.CONFIRMAD_CONFIG || {};
   if (planKey === 'visit_early' && !(parseInt(CFG.earlyBirdLeft, 10) > 0)){ planKey = 'visit'; }
-  var isVisitPlan = planKey === 'visit' || planKey === 'visit_sub' || planKey === 'visit_early';
+  var isVisitPlan = planKey === 'visit' || planKey === 'visit_early';
   var plan = PLANS[planKey];
 
   document.getElementById('planTag').textContent = isVisitPlan ? plan.name + ' ([[pricing.visit_alias]])' : plan.name;
   document.getElementById('planAmount').innerHTML = plan.price + ' <span class="vat-note">[[pricing.vat_note]]</span>';
   document.getElementById('planTurnaround').textContent = plan.turnaround;
-  var PLAN_HINTS = { visit_sub: [[JSON_SUB_HINT]], visit_early: [[JSON_EARLY_HINT]] };
+  var PLAN_HINTS = { visit: [[JSON_SUB_HINT]], visit_early: [[JSON_EARLY_HINT]] };
   if (PLAN_HINTS[planKey]){
     var planHint = document.getElementById('planHint');
     planHint.textContent = PLAN_HINTS[planKey];

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="49e2f15">
+<meta name="confirmad-build" content="28f874e">
 <title>Prenota il tuo posto · Ricerca guidata · ConfirMad</title>
 <meta name="description" content="Prenota il tuo posto nella ricerca guidata di ConfirMad a Madrid. Da 19,99 € per 15 giorni, senza vincoli: chiamata di 30 minuti, annunci selezionati ogni giorno e una persona che filtra ogni opzione.">
 <meta name="robots" content="noindex, follow">
@@ -341,7 +341,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
       </div>
       <div class="guarantee-note">Se nei tuoi primi 15 giorni non ti abbiamo inviato almeno 15 annunci che rispettano i tuoi filtri (zona, budget e data), ti rimborsiamo quanto hai pagato.</div>
       <div class="guarantee-note">Prima di iniziare controlliamo che il tuo budget basti per la zona. Se non basta, te lo diciamo e ti rimborsiamo per intero.</div>
-      <div class="guarantee-note">Finché la ricerca è attiva, ogni visita ti costa 30 € invece di 59,99 €.</div>
+      <div class="guarantee-note">Finché la ricerca è attiva, ogni visita ti costa 30 € invece di 59,99 €: ti diamo un codice sconto da usare al pagamento.</div>
 
       <div class="consent-field">
         <label>
@@ -388,7 +388,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 <script>
-  var PLANS = {"online": {"name": "Controllo online dell'annuncio", "price": "21 €", "turnaround": "Risultato in meno di 8 ore lavorative", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visita di persona", "price": "59,99 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "pack": {"name": "Visita + consulenza legale", "price": "169 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "pilot15": {"name": "Ricerca guidata · 15 giorni", "price": "19,99 €", "turnaround": "Prima chiamata entro 24 h dalla prenotazione", "stripe": "https://buy.stripe.com/4gM00dgko8AN5B70BcaZi0b", "renewal": "Si rinnova ogni 15 giorni a 19,99 € finché non disdici."}, "pilot30": {"name": "Ricerca guidata · mensile", "price": "24,99 €", "turnaround": "Prima chiamata entro 24 h dalla prenotazione", "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a", "renewal": "Si rinnova ogni mese a 24,99 € finché non disdici."}, "visit_sub": {"name": "Visita di persona · abbonati", "price": "30 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": ""}, "visit_early": {"name": "Visita di persona · Early Bird", "price": "39 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "https://buy.stripe.com/eVq9AN5FKdV7gfLfw6aZi0c"}};
+  var PLANS = {"online": {"name": "Controllo online dell'annuncio", "price": "21 €", "turnaround": "Risultato in meno di 8 ore lavorative", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visita di persona", "price": "59,99 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "pack": {"name": "Visita + consulenza legale", "price": "169 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "pilot15": {"name": "Ricerca guidata · 15 giorni", "price": "19,99 €", "turnaround": "Prima chiamata entro 24 h dalla prenotazione", "stripe": "https://buy.stripe.com/4gM00dgko8AN5B70BcaZi0b", "renewal": "Si rinnova ogni 15 giorni a 19,99 € finché non disdici."}, "pilot30": {"name": "Ricerca guidata · mensile", "price": "24,99 €", "turnaround": "Prima chiamata entro 24 h dalla prenotazione", "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a", "renewal": "Si rinnova ogni mese a 24,99 € finché non disdici."}, "visit_early": {"name": "Visita di persona · Early Bird", "price": "39 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "https://buy.stripe.com/eVq9AN5FKdV7gfLfw6aZi0c"}};
   var REQ = {"submitting_button": "Ti portiamo al pagamento…", "submit_button": "Continua al pagamento (ordine con obbligo di pagare) →", "error_prefix": "Qualcosa è andato storto nell'invio dei tuoi dati", "error_fallback": "Riprova, oppure scrivici direttamente a contacto@confirmad.es.", "reference_label": "Il tuo riferimento", "pending_whatsapp_text": "Ciao, ho appena inviato una richiesta (rif. {reference}) per {plan}. Potete inviarmi il link di pagamento?"};
   var STRIPE_LOCALE = "it";
   var planKey, plan;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="49e2f15">
+<meta name="confirmad-build" content="28f874e">
 <title>Book a check · ConfirMad</title>
 <meta name="description" content="Book an independent check of a Madrid rental listing. Fill in the listing details, agree to the terms, and pay securely — we start as soon as payment and the details come through.">
 <meta name="robots" content="noindex, follow">
@@ -388,7 +388,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 <script>
-  var PLANS = {"online": {"name": "Online listing check", "price": "€21", "turnaround": "Result in under 8 business hours", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "In-person visit", "price": "€59.99", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "pack": {"name": "Visit + legal review", "price": "€169", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "pilot15": {"name": "Guided search · 15 days", "price": "€19.99", "turnaround": "First call within 24 h of booking", "stripe": "https://buy.stripe.com/4gM00dgko8AN5B70BcaZi0b", "renewal": "Renews every 15 days at €19.99 until you cancel."}, "pilot30": {"name": "Guided search · monthly", "price": "€24.99", "turnaround": "First call within 24 h of booking", "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a", "renewal": "Renews every month at €24.99 until you cancel."}, "visit_sub": {"name": "In-person visit · subscribers", "price": "€30", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": ""}, "visit_early": {"name": "In-person visit · Early Bird", "price": "€39", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "https://buy.stripe.com/eVq9AN5FKdV7gfLfw6aZi0c"}};
+  var PLANS = {"online": {"name": "Online listing check", "price": "€21", "turnaround": "Result in under 8 business hours", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "In-person visit", "price": "€59.99", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "pack": {"name": "Visit + legal review", "price": "€169", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "pilot15": {"name": "Guided search · 15 days", "price": "€19.99", "turnaround": "First call within 24 h of booking", "stripe": "https://buy.stripe.com/4gM00dgko8AN5B70BcaZi0b", "renewal": "Renews every 15 days at €19.99 until you cancel."}, "pilot30": {"name": "Guided search · monthly", "price": "€24.99", "turnaround": "First call within 24 h of booking", "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a", "renewal": "Renews every month at €24.99 until you cancel."}, "visit_early": {"name": "In-person visit · Early Bird", "price": "€39", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "https://buy.stripe.com/eVq9AN5FKdV7gfLfw6aZi0c"}};
   var REQ = {"submitting_button": "Taking you to payment…", "submit_button": "Continue to payment (order with obligation to pay) →", "error_prefix": "Something went wrong sending your details", "error_fallback": "Please try again, or email us directly at contacto@confirmad.es.", "reference_label": "Your reference", "pending_whatsapp_text": "Hi, I just submitted a request (ref. {reference}) for {plan}. Could you send me the payment link?"};
   var STRIPE_LOCALE = "en";
 
@@ -429,13 +429,13 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
   // Early Bird (39 €) only while /config.js still has places left.
   var CFG = window.CONFIRMAD_CONFIG || {};
   if (planKey === 'visit_early' && !(parseInt(CFG.earlyBirdLeft, 10) > 0)){ planKey = 'visit'; }
-  var isVisitPlan = planKey === 'visit' || planKey === 'visit_sub' || planKey === 'visit_early';
+  var isVisitPlan = planKey === 'visit' || planKey === 'visit_early';
   var plan = PLANS[planKey];
 
   document.getElementById('planTag').textContent = isVisitPlan ? plan.name + ' (express check)' : plan.name;
   document.getElementById('planAmount').innerHTML = plan.price + ' <span class="vat-note">VAT included</span>';
   document.getElementById('planTurnaround').textContent = plan.turnaround;
-  var PLAN_HINTS = { visit_sub: "Subscriber price for the guided search. Use the same email as your subscription: we check it before the visit.", visit_early: "Early Bird price for the first 10 visits, no strings attached." };
+  var PLAN_HINTS = { visit: "Have an active guided search? Enter your discount code on the payment page and the visit costs €30.", visit_early: "Early Bird price for the first 10 visits, no strings attached." };
   if (PLAN_HINTS[planKey]){
     var planHint = document.getElementById('planHint');
     planHint.textContent = PLAN_HINTS[planKey];

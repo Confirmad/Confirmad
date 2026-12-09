@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="49e2f15">
+<meta name="confirmad-build" content="28f874e">
 <title>Réserver une vérification · ConfirMad</title>
 <meta name="description" content="Réservez une vérification indépendante d'une annonce de location à Madrid. Remplissez les détails de l'annonce, acceptez les conditions et payez en toute sécurité — nous commençons dès réception du paiement et des détails.">
 <meta name="robots" content="noindex, follow">
@@ -388,7 +388,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 <script>
-  var PLANS = {"online": {"name": "Contrôle en ligne de l'annonce", "price": "21 €", "turnaround": "Résultat en moins de 8 heures ouvrées", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visite sur place", "price": "59,99 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "pack": {"name": "Visite + conseil juridique", "price": "169 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "pilot15": {"name": "Recherche guidée · 15 jours", "price": "19,99 €", "turnaround": "Premier appel sous 24 h après la réservation", "stripe": "https://buy.stripe.com/4gM00dgko8AN5B70BcaZi0b", "renewal": "Se renouvelle tous les 15 jours à 19,99 € jusqu'à résiliation."}, "pilot30": {"name": "Recherche guidée · mensuelle", "price": "24,99 €", "turnaround": "Premier appel sous 24 h après la réservation", "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a", "renewal": "Se renouvelle chaque mois à 24,99 € jusqu'à résiliation."}, "visit_sub": {"name": "Visite sur place · abonnés", "price": "30 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": ""}, "visit_early": {"name": "Visite sur place · Early Bird", "price": "39 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "https://buy.stripe.com/eVq9AN5FKdV7gfLfw6aZi0c"}};
+  var PLANS = {"online": {"name": "Contrôle en ligne de l'annonce", "price": "21 €", "turnaround": "Résultat en moins de 8 heures ouvrées", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visite sur place", "price": "59,99 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "pack": {"name": "Visite + conseil juridique", "price": "169 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "pilot15": {"name": "Recherche guidée · 15 jours", "price": "19,99 €", "turnaround": "Premier appel sous 24 h après la réservation", "stripe": "https://buy.stripe.com/4gM00dgko8AN5B70BcaZi0b", "renewal": "Se renouvelle tous les 15 jours à 19,99 € jusqu'à résiliation."}, "pilot30": {"name": "Recherche guidée · mensuelle", "price": "24,99 €", "turnaround": "Premier appel sous 24 h après la réservation", "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a", "renewal": "Se renouvelle chaque mois à 24,99 € jusqu'à résiliation."}, "visit_early": {"name": "Visite sur place · Early Bird", "price": "39 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "https://buy.stripe.com/eVq9AN5FKdV7gfLfw6aZi0c"}};
   var REQ = {"submitting_button": "Direction le paiement…", "submit_button": "Continuer vers le paiement (commande avec obligation de paiement) →", "error_prefix": "Un problème est survenu lors de l'envoi de vos informations", "error_fallback": "Veuillez réessayer, ou écrivez-nous directement à contacto@confirmad.es.", "reference_label": "Votre référence", "pending_whatsapp_text": "Bonjour, je viens d'envoyer une demande (réf. {reference}) pour {plan}. Pouvez-vous m'envoyer le lien de paiement ?"};
   var STRIPE_LOCALE = "fr";
 
@@ -429,13 +429,13 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
   // Early Bird (39 €) only while /config.js still has places left.
   var CFG = window.CONFIRMAD_CONFIG || {};
   if (planKey === 'visit_early' && !(parseInt(CFG.earlyBirdLeft, 10) > 0)){ planKey = 'visit'; }
-  var isVisitPlan = planKey === 'visit' || planKey === 'visit_sub' || planKey === 'visit_early';
+  var isVisitPlan = planKey === 'visit' || planKey === 'visit_early';
   var plan = PLANS[planKey];
 
   document.getElementById('planTag').textContent = isVisitPlan ? plan.name + ' (vérification express)' : plan.name;
   document.getElementById('planAmount').innerHTML = plan.price + ' <span class="vat-note">TVA incluse</span>';
   document.getElementById('planTurnaround').textContent = plan.turnaround;
-  var PLAN_HINTS = { visit_sub: "Prix abonné de la recherche guidée. Utilisez le même e-mail que pour votre abonnement : nous le vérifions avant la visite.", visit_early: "Prix Early Bird pour les 10 premières visites, sans condition." };
+  var PLAN_HINTS = { visit: "Votre recherche guidée est active ? Saisissez votre code de réduction sur la page de paiement et la visite vous coûte 30 €.", visit_early: "Prix Early Bird pour les 10 premières visites, sans condition." };
   if (PLAN_HINTS[planKey]){
     var planHint = document.getElementById('planHint');
     planHint.textContent = PLAN_HINTS[planKey];

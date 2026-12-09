@@ -49,12 +49,6 @@
       "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a",
       "renewal": "Renews every month at €24.99 until you cancel."
     },
-    "visit_sub": {
-      "name": "In-person visit · subscribers",
-      "price": "€30",
-      "turnaround": "Visit within 24 h of the landlord confirming a time",
-      "stripe": ""
-    },
     "visit_early": {
       "name": "In-person visit · Early Bird",
       "price": "€39",
@@ -406,7 +400,7 @@
     "addon_hint": "We'll arrange this separately by email or WhatsApp after you book — it isn't added to this payment.",
     "pending_whatsapp_text": "Hi, I just submitted a request (ref. {reference}) for {plan}. Could you send me the payment link?",
     "consent_medla": "I authorise ConfirMad to share my contact details and rental contract with MEDLA Asesores, and for MEDLA to contact me to provide the legal advice included in the pack.",
-    "sub_hint": "Subscriber price for the guided search. Use the same email as your subscription: we check it before the visit.",
+    "sub_hint": "Have an active guided search? Enter your discount code on the payment page and the visit costs €30.",
     "early_hint": "Early Bird price for the first 10 visits, no strings attached."
   },
   "pilot": {
@@ -450,8 +444,8 @@
     "renewal_note": "Renews automatically. Cancel any time with a message on WhatsApp or by email.",
     "cancel_info": "Cancelling takes one message: email contacto@confirmad.es or message us on WhatsApp, and you won't be charged for the next period.",
     "budget_check": "Before we start, we check your budget works for the area. If it doesn't, we tell you and refund your payment in full.",
-    "sub_visit": "While your search is active, every visit costs €30 instead of €59.99.",
-    "sub_visit_cta": "Book a subscriber visit · €30"
+    "sub_visit": "While your search is active, every visit costs €30 instead of €59.99: we give you a discount code to use at checkout.",
+    "sub_visit_cta": "Book a visit with your code"
   },
   "scam_block": {
     "h2": "Something feel off?",
@@ -536,7 +530,7 @@
     "faq_q10": "What happens if I don't find a flat within the month?",
     "faq_a10": "It's your call: carry on for another period or cancel whenever you like. We can't promise a flat by a set date, because that depends on the market, your budget and your dates; what we do make sure of is that you don't miss any new listing that fits. And if in your first 15 days we haven't sent you at least 15 listings that match your filters, we refund what you've paid.",
     "faq_q11": "Can you view the flats I like for me?",
-    "faq_a11": "Yes. While your search is active, every in-person visit costs €30 instead of €59.99: we go within 24 hours of the advertiser confirming a time and send you a report with dated photos before you pay anything.",
+    "faq_a11": "Yes. While your search is active, every in-person visit costs €30 instead of €59.99 with the discount code we give you when you start: we go within 24 hours of the advertiser confirming a time and send you a report with dated photos before you pay anything.",
     "faq_q12": "Can you help if I'm moving from outside Europe?",
     "faq_a12": "Yes. We search while you're still at home: the intro call is a video call, we send you options every day and, once you've picked one, we can view it for you before you pay anything. Coming from Latin America? What you'd call a depa or departamento is advertised here as a piso, estudio or habitación."
   },

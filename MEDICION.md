@@ -174,12 +174,11 @@ medición está funcionando de punta a punta, en los 4 idiomas.
 
 ## Precios añadidos en diciembre de 2026
 
-- `visit_sub`: visita presencial para suscriptores de la búsqueda guiada, 30 €.
 - `visit_early`: visita presencial Early Bird, 39 €. Solo se puede reservar
-  mientras `earlyBirdLeft` sea mayor que 0 en `/config.js`.
-
-Hasta que existan sus enlaces de pago de Stripe, el formulario de estos dos
-precios manda al cliente a WhatsApp con su referencia en lugar de a Stripe.
-Cuando los tengas, la URL de éxito de cada uno debe ser
-`https://confirmad.es/gracias.html?plan=visit_sub&session_id={CHECKOUT_SESSION_ID}`
-y `https://confirmad.es/gracias.html?plan=visit_early&session_id={CHECKOUT_SESSION_ID}`.
+  mientras `earlyBirdLeft` sea mayor que 0 en `/config.js`. URL de éxito en
+  Stripe: `https://confirmad.es/gracias.html?plan=visit_early&session_id={CHECKOUT_SESSION_ID}`.
+- Visita para suscriptores de la búsqueda guiada (30 €): no tiene enlace
+  propio. Se paga con el enlace normal de la visita (`visit`, 59,99 €) y un
+  código de descuento de Stripe de 29,99 €. Como la página de gracias no sabe
+  si se usó el código, en GA4 esas compras aparecen con valor 59,99 €; el
+  importe real está en Stripe.
