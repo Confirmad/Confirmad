@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="07252a2">
+<meta name="confirmad-build" content="2dc331b">
 <title>Book a check · ConfirMad</title>
 <meta name="description" content="Book an independent check of a Madrid rental listing. Fill in the listing details, agree to the terms, and pay securely — we start as soon as payment and the details come through.">
 <meta name="robots" content="noindex, follow">
@@ -474,7 +474,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
   // Guided search discount code (visit plans only). The 30 € payment link is
   // stored encrypted with the code (see i18n/set_promo.py), so neither the
   // code nor the link can be read from the page without the right code.
-  var PROMO = {"salt": "5b7c9c3a8e9ec3be", "blob": "ef554202c08c7e450674"};
+  var PROMO = {"salt": "f73318120a177b92", "blob": "c5703a1f01973a5753b0dbab1ea4af47d64f970dde0fbf0ee219847ea8e69bf44f2d184ce4eb452fe83b5838783d8e0e43bc6c7e1a431db0"};
   var promoApplied = false;
   var promoField = document.getElementById('promoField');
   if (isVisitPlan && PROMO.blob && window.crypto && crypto.subtle && window.TextEncoder && window.TextDecoder){
