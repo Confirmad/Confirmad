@@ -10,7 +10,7 @@ positivos). Todo lo de abajo asume que el visitante ha aceptado.
 
 | Evento | Cuándo se dispara | Dónde | Parámetros |
 |---|---|---|---|
-| `begin_checkout` | Al hacer **clic** en cualquier botón de reservar un plan (hero, tarjetas de precio, banner del pilot, cierre de página, página de ejemplo, botón del resultado del chequeo gratuito) — no al cargar la página de checkout | `index.html`, `check.html`, `sample-report.html` | `plan` (`online`/`visit`/`pack`/`pilot15`/`pilot30`), `value` (precio numérico, con IVA), `currency` (`EUR`), `items` |
+| `begin_checkout` | Al hacer **clic** en cualquier botón de reservar un plan (hero, tarjetas de precio, banner del pilot, cierre de página, página de ejemplo, botón del resultado del chequeo gratuito) — no al cargar la página de checkout | `index.html`, `check.html`, `sample-report.html` | `plan` (`online`/`visit`/`visit_sub`/`visit_early`/`pack`/`pilot15`/`pilot30`), `value` (precio numérico, con IVA), `currency` (`EUR`), `items` |
 | `purchase` | Al llegar a `gracias.html` después de pagar, con `?session_id=...` en la URL | `gracias.html` | `transaction_id` (el `session_id` de Stripe), `value` (con IVA), `currency` (`EUR`), `items` con el plan |
 | `free_check` | Al lanzar la comprobación gratuita de un anuncio en `check.html` (al enviar el formulario, o al abrir un enlace compartido que la ejecuta automáticamente) | `check.html` | `risk_level` (`green`/`amber`/`red`), `score` (puntuación interna) |
 | `whatsapp_click` | Al hacer clic en **cualquier** enlace de WhatsApp del sitio (botón flotante, pie de página, cierre de página, compartir, fotos del pedido, contacto en el aviso legal) | todas las páginas | `position` (`float`, `footer`, `closing`, `pricing_share`, `gracias_photos`, `gracias_share`, `contact_body`) |
@@ -170,3 +170,16 @@ medición está funcionando de punta a punta, en los 4 idiomas.
   tanto, `gracias.html` sigue mostrando la página de agradecimiento
   correctamente, pero sin ese dato.
 - **`purchase` no se repite al recargar:** es intencional.
+
+
+## Precios añadidos en diciembre de 2026
+
+- `visit_sub`: visita presencial para suscriptores de la búsqueda guiada, 47,99 €.
+- `visit_early`: visita presencial Early Bird, 39 €. Solo se puede reservar
+  mientras `earlyBirdLeft` sea mayor que 0 en `/config.js`.
+
+Hasta que existan sus enlaces de pago de Stripe, el formulario de estos dos
+precios manda al cliente a WhatsApp con su referencia en lugar de a Stripe.
+Cuando los tengas, la URL de éxito de cada uno debe ser
+`https://confirmad.es/gracias.html?plan=visit_sub&session_id={CHECKOUT_SESSION_ID}`
+y `https://confirmad.es/gracias.html?plan=visit_early&session_id={CHECKOUT_SESSION_ID}`.

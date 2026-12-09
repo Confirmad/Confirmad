@@ -10,18 +10,21 @@
 [[HREFLANG_LINKS]]
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ConfirMad">
-<meta property="og:title" content="[[meta.index_title]]">
+<meta property="og:title" content="[[meta.index_og_title]]">
 <meta property="og:description" content="[[meta.index_og_description]]">
 <meta property="og:url" content="[[OG_URL]]">
-<meta property="og:image" content="https://confirmad.es/og-image.png">
+<meta property="og:image" content="[[OG_IMAGE]]">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="[[meta.index_title]]">
+<meta name="twitter:title" content="[[meta.index_og_title]]">
 <meta name="twitter:description" content="[[meta.index_twitter_description]]">
-<meta name="twitter:image" content="https://confirmad.es/og-image.png">
+<meta name="twitter:image" content="[[OG_IMAGE]]">
 [[HEAD_ICONS]]
 [[ORG_JSONLD]]
 <!--FAQ_JSONLD-->
 [[HEAD_FONTS]]
+<script src="/config.js"></script>
 <style>
 :root{
     --paper: #EEF1EF;
@@ -234,15 +237,21 @@
     margin-bottom: 12px; letter-spacing: 0.01em; line-height:1.4;
   }
   .hero h1{
-    font-size: clamp(2.3rem, 10.6vw, 2.75rem); font-weight:800;
-    letter-spacing:-0.035em; line-height:1.05; margin:0; text-wrap:balance;
+    font-size: clamp(1.7rem, 7.4vw, 2.1rem); font-weight:800;
+    letter-spacing:-0.03em; line-height:1.12; margin:0; text-wrap:balance;
   }
   .hero-tagline{ margin:14px 0 0; font-size:1.18rem; font-weight:600; color: var(--ink); letter-spacing:-0.01em; }
   .hero-tagline::before{
     content:""; display:inline-block; width:8px; height:8px; border-radius:50%;
     background: var(--stamp); margin-right:8px; vertical-align:middle; position:relative; top:-2px;
   }
-  .hero-desc{ margin:8px 0 0; font-size:1rem; color: var(--ink-soft); max-width:44ch; }
+  .hero-desc{ margin:12px 0 0; font-size:1.02rem; color: var(--ink-soft); max-width:46ch; }
+  .hero-cta + .hero-cta{ margin-top:10px; }
+  .hero-cta-2{ border-color: var(--ink); color: var(--ink); background: var(--card); }
+  .hero-cta-2:hover{ background: var(--ink); color:#fff; }
+  .hero-small{ margin:14px 0 0; font-size:0.88rem; color: var(--ink-soft); line-height:1.55; max-width:none; }
+  .hero-small a{ color: var(--ink); font-weight:700; text-underline-offset:3px; }
+  .hero-small a:hover{ color: var(--stamp); }
   .hero-actions{ margin-top:20px; }
   .hero-cta{
     display:flex; width:100%; min-height:52px; padding:12px 22px;
@@ -258,11 +267,12 @@
   .hero-proof-icon svg{ width:16px; height:16px; }
   .hero-proof strong{ color: var(--ink); font-weight:700; }
   @media (min-width: 960px){
-    .hero h1{ font-size: clamp(3.6rem, 5.4vw, 4.6rem); line-height:1.02; }
+    .hero h1{ font-size: clamp(2.3rem, 3.2vw, 2.9rem); line-height:1.1; }
     .hero-tagline{ font-size:1.45rem; margin-top:20px; }
     .hero-desc{ font-size:1.08rem; }
-    .hero-actions{ display:flex; align-items:center; gap:20px; flex-wrap:wrap; margin-top:26px; }
-    .hero-cta{ display:inline-flex; width:auto; padding:14px 30px; font-size:1.05rem; }
+    .hero-actions{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:26px; }
+    .hero-cta{ display:inline-flex; width:auto; padding:14px 24px; font-size:1.02rem; }
+    .hero-cta + .hero-cta{ margin-top:0; }
     .hero-secondary-link{ margin-top:0; }
   }
 
@@ -482,6 +492,51 @@
   .medla-partner img{ height: 26px; width:auto; flex:none; display:block; }
   .medla-partner p{ margin:0; font-size:0.72rem; color: var(--ink-soft); line-height:1.35; }
   .custom-pack-line{ font-size: 0.86rem; color: var(--ink-soft); margin-top: 4px; }
+  /* main offers (guided search + in-person visit) and the smaller ones below */
+  @media (min-width: 900px){ .price-grid.main-offers{ grid-template-columns: 1fr 1fr; align-items:start; } }
+  .visit-col{ display:flex; flex-direction:column; gap:12px; }
+  .price-card .amount-alt{ font-size:0.92rem; color: var(--ink-soft); margin: 4px 0 6px; }
+  .price-card .renewal-line{ font-size:0.86rem; color: var(--ink); background: rgba(47,93,69,0.07); border-radius:10px; padding:8px 10px; margin: 6px 0 14px; max-width:none; }
+  .card-guarantee{ display:flex; gap:9px; align-items:flex-start; margin: 10px 0; }
+  .card-guarantee svg{ flex:none; width:18px; height:18px; color: var(--stamp); margin-top:2px; }
+  .card-guarantee p{ margin:0; font-size:0.86rem; color: var(--ink); max-width:none; }
+  .card-note{ font-size:0.84rem; color: var(--ink-soft); margin: 6px 0 10px; max-width:none; }
+  .addon-box a{ color: var(--stamp); font-weight:700; text-underline-offset:3px; }
+  .card-alt-link, .card-more-link{ display:block; text-align:center; margin-top:10px; font-size:0.88rem; color: var(--ink); font-weight:600; text-underline-offset:3px; }
+  .card-more-link{ color: var(--ink-soft); font-weight:500; margin-top:6px; }
+  .early-bird{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; background: var(--ink); color:#fff; border-radius:12px; padding:12px 14px; }
+  .early-bird[hidden]{ display:none; }
+  .early-bird-text{ margin:0; color:#fff; font-size:0.9rem; font-weight:600; max-width:none; }
+  .early-bird-cta{ background:#fff; color: var(--ink); padding:8px 16px; font-size:0.86rem; }
+  .early-bird-cta:hover{ background: var(--paper); color: var(--ink); }
+  .more-offers-h{ font-size:1.02rem; margin: 34px 0 14px; color: var(--ink-soft); font-weight:700; }
+  .mini-grid{ display:grid; grid-template-columns:1fr; gap:14px; }
+  @media (min-width: 760px){ .mini-grid{ grid-template-columns: repeat(3, 1fr); } }
+  .mini-card{ display:flex; flex-direction:column; gap:6px; background: var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
+  .mini-card .tag{ font-family: var(--font-mono); font-size:0.74rem; font-weight:700; letter-spacing:0.02em; color: var(--ink-soft); }
+  .mini-amount{ font-family: var(--font-mono); font-size:1.25rem; font-weight:700; color: var(--ink); }
+  .mini-amount .vat-note{ font-family: var(--font-sans); font-size:0.74rem; font-weight:500; color: var(--ink-faint); margin-left:4px; }
+  .mini-card p{ font-size:0.86rem; margin:0 0 6px; max-width:none; }
+  .mini-card .btn{ margin-top:auto; white-space:normal; text-align:center; font-size:0.86rem; padding:9px 14px; }
+  .mini-card .medla-partner{ margin: 2px 0 8px; }
+  .mini-more{ font-size:0.8rem; color: var(--ink-soft); text-underline-offset:3px; }
+  /* who is this for */
+  .whofor-section{ padding: 44px 0; }
+  .whofor-card{ max-width: 760px; background: var(--card); border:1px solid var(--line); border-left:4px solid var(--stamp); border-radius:14px; padding:22px 24px; }
+  .whofor-card h2{ font-size: clamp(1.3rem, 2.4vw, 1.6rem); margin-bottom:10px; }
+  .whofor-card p{ margin:0 0 10px; max-width:none; }
+  .whofor-source{ font-size:0.9rem; }
+  .whofor-source a{ color: var(--stamp); font-weight:700; text-underline-offset:3px; }
+  /* reviews (hidden until switched on in /config.js) */
+  .reviews-section[hidden]{ display:none; }
+  .reviews-grid{ display:grid; grid-template-columns:1fr; gap:14px; }
+  @media (min-width: 760px){ .reviews-grid{ grid-template-columns: repeat(3, 1fr); } }
+  .review-card{ background: var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; margin:0; }
+  .review-stars{ color:#C9971C; letter-spacing:2px; font-size:1rem; }
+  .review-card blockquote{ margin:8px 0 10px; color: var(--ink); font-size:0.94rem; }
+  .review-card figcaption{ font-size:0.82rem; color: var(--ink-faint); }
+  .reviews-note{ font-size:0.84rem; color: var(--ink-faint); margin-top:14px; }
+  .reviews-note a{ color: var(--stamp); font-weight:700; }
   .custom-pack-line a{ color: var(--stamp); font-weight:600; text-decoration:underline; }
 
   /* ---------- SCAM CHECK BLOCK ---------- */
@@ -612,6 +667,14 @@
   @keyframes waFloatIn{ 0%{ opacity:0; transform: scale(0.5); } 100%{ opacity:1; transform: scale(1); } }
   @media (prefers-reduced-motion: reduce){ .whatsapp-float{ animation:none; } }
   @media (max-width: 480px){ .whatsapp-float{ right:12px; bottom:12px; width:44px; height:44px; } .whatsapp-float svg{ width:21px; height:21px; } }
+  /* founder card stays compact on phones so it shows without much scrolling */
+  @media (max-width: 759px){
+    .about-card{ grid-template-columns: auto 1fr; gap:16px; padding:20px 18px; align-items:start; }
+    .about-avatar{ width:84px; height:84px; }
+    .about-avatar img{ width:84px; height:84px; }
+    .about-card .section-head h2{ font-size:1.05rem; }
+    .about-quote{ font-size:1.02rem; margin-bottom:10px; }
+  }
 </style>
 </head>
 <body>
@@ -652,13 +715,13 @@
   <section class="hero" style="border-top:none;">
     <div class="wrap hero-grid">
       <div>
-        <h1><span class="hero-audience">[[hero.kicker]]</span>[[hero.h1]]</h1>
-        <p class="hero-tagline">[[hero.tagline]]</p>
-        <p class="hero-desc">[[hero.desc]]</p>
+        <h1>[[hero.h1]]</h1>
+        <p class="hero-desc">[[hero.subtitle]]</p>
         <div class="hero-actions">
-          <a href="[[LANG_PREFIX]]/solicitar.html?plan=visit" class="btn btn-primary hero-cta" data-plan="visit" data-position="hero">[[hero.cta_primary]]</a>
-          <a href="[[LANG_PREFIX]]/solicitar.html?plan=online" class="hero-secondary-link" data-plan="online" data-position="hero_secondary">[[hero.cta_secondary]]</a>
+          <a href="[[LANG_PREFIX]]/busqueda.html?plan=pilot15" class="btn btn-primary hero-cta" data-plan="pilot15" data-position="hero">[[hero.cta_search]]</a>
+          <a href="[[LANG_PREFIX]]/solicitar.html?plan=visit" class="btn btn-ghost hero-cta hero-cta-2" data-plan="visit" data-position="hero">[[hero.cta_primary]]</a>
         </div>
+        <p class="hero-small">[[hero.small_online_q]] <a href="[[LANG_PREFIX]]/solicitar.html?plan=online" data-plan="online" data-position="hero_small">[[hero.small_online_link]]</a><br><a href="[[LANG_PREFIX]]/check.html">[[hero.small_check]] →</a></p>
         <div class="hero-proof">
           <span class="hero-proof-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M16 11l2 2 4-4"/></svg></span>
           <span><strong>[[hero.proof_name]]</strong> [[hero.proof_text]]</span>
@@ -709,6 +772,30 @@
       if (cmp) cmp.style.setProperty('--pos', '80%');
     })(document.currentScript.previousElementSibling);
   </script>
+
+  <!-- ABOUT / FOUNDER -->
+  <section id="about">
+    <div class="wrap">
+    <div class="about-card">
+      <div class="about-photo">
+        <div class="about-avatar">
+          <img src="/confirmad-founder-santiago.jpg" alt="Santiago, founder of ConfirMad" loading="lazy" decoding="async" width="172" height="172">
+        </div>
+      </div>
+      <div>
+        <div class="section-head" style="margin-bottom:16px;">
+          <h2>[[about.h2]]</h2>
+        </div>
+        <p class="about-quote">[[about.quote]]</p>
+        <div class="about-name">Santiago Antonio Platas Rengel<span>[[about.role]]</span></div>
+        <ul class="about-trust">
+          <li>[[about.independent_line]]</li>
+        </ul>
+        <a href="https://www.linkedin.com/in/santiagoplatas/" target="_blank" rel="noopener" class="about-linkedin">[[about.linkedin_label]] ↗</a>
+      </div>
+    </div>
+    </div>
+  </section>
 
   <!-- WHAT YOU GET -->
   <section id="get">
@@ -798,7 +885,7 @@
     </div>
   </section>
 
-  <!-- PRICING -->
+  <!-- PRICING: guided search and in-person visit first, the rest below -->
   <section id="pricing">
     <div class="wrap">
       <div class="section-head">
@@ -806,67 +893,100 @@
         <p>[[pricing.sub]]</p>
       </div>
       <p class="speed-note">[[pricing.speed_note]] <span class="speed-source">[[pricing.speed_source_label]] <a href="https://www.elespanol.com/sociedad/20260321/cambio-mercado-ciudades-viviendas-alquilan-horas/1003744175890_0.html" target="_blank" rel="noopener">[[pricing.speed_source_name]]</a></span></p>
-      <div class="price-grid">
-        <div class="price-card">
-          <a class="coverage-badge" href="[[pageurl.verificar]]">[[pricing.online_coverage]] →</a>
-          <div class="tag">[[plans.online.name]]</div>
-          <div class="amount">[[plans.online.price]] <span class="vat-note">[[pricing.vat_note]]</span></div>
-          <div class="turnaround">[[plans.online.turnaround]]</div>
-          <p class="schedule-note">[[pricing.online_schedule_note]]</p>
+      <div class="price-grid main-offers">
+        <div class="price-card search-card">
+          <div class="tag">[[pricing.search_tag]]</div>
+          <div class="amount">[[plans.pilot15.price]] <span class="vat-note">[[pricing.search_per15]]</span></div>
+          <div class="amount-alt">[[pricing.search_or30]] · [[pricing.vat_note]]</div>
+          <p class="renewal-line">[[pricing.search_renewal]]</p>
           <ul>
-            <li>[[pricing.online_li1]]</li>
-            <li>[[pricing.online_li2]]</li>
-            <li>[[pricing.online_li3]]</li>
+            <li>[[pilot_page.plan_li1]]</li>
+            <li>[[pilot_page.plan_li2]]</li>
+            <li>[[pilot_page.plan_li3]]</li>
           </ul>
-          <a href="[[LANG_PREFIX]]/solicitar.html?plan=online" class="btn btn-ghost" data-plan="online" data-position="pricing_card">[[pricing.online_cta]]</a>
+          <div class="card-guarantee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><p>[[pilot.guarantee]]</p></div>
+          <p class="card-note">[[pilot.budget_check]]</p>
+          <div class="addon-box"><span class="addon-label">[[pricing.visit_tag]]</span>[[pilot.sub_visit]] <a href="[[LANG_PREFIX]]/solicitar.html?plan=visit_sub" data-plan="visit_sub" data-position="pricing_card">[[pilot.sub_visit_cta]] →</a></div>
+          <a href="[[LANG_PREFIX]]/busqueda.html?plan=pilot15" class="btn btn-primary" data-plan="pilot15" data-position="pricing_card">[[pricing.search_cta]]</a>
+          <a href="[[LANG_PREFIX]]/busqueda.html?plan=pilot30" class="card-alt-link" data-plan="pilot30" data-position="pricing_card">[[pricing.search_cta_30]]</a>
+          <a href="[[LANG_PREFIX]]/encuentra-piso.html" class="card-more-link">[[pricing.search_more]]</a>
         </div>
-        <div class="price-card featured">
-          <span class="ribbon">[[pricing.visit_ribbon]]</span>
-          <div class="tag">[[plans.visit.name]]</div>
-          <div class="amount">[[plans.visit.price]] <span class="vat-note">[[pricing.vat_note]]</span></div>
-          <div class="turnaround">[[plans.visit.turnaround]]</div>
-          <ul>
-            <li>[[pricing.visit_li1]]</li>
-            <li>[[pricing.visit_li2]]</li>
-            <li>[[pricing.visit_li3]]</li>
-          </ul>
-          <div class="addon-box">
-            <span class="addon-label">[[pricing.visit_addon_label]]</span>
-            [[pricing.visit_addon_nota]]
+        <div class="visit-col">
+          <div class="early-bird" id="earlyBird" hidden data-text="[[early_bird.text]]">
+            <p class="early-bird-text"></p>
+            <a href="[[LANG_PREFIX]]/solicitar.html?plan=visit_early" class="btn early-bird-cta" data-plan="visit_early" data-position="early_bird">[[early_bird.cta]]</a>
           </div>
-          <a href="[[LANG_PREFIX]]/solicitar.html?plan=visit" class="btn btn-primary" data-plan="visit" data-position="pricing_card">[[pricing.visit_cta]]</a>
+          <div class="price-card featured">
+            <span class="ribbon">[[pricing.visit_ribbon]]</span>
+            <div class="tag">[[pricing.visit_tag]] ([[pricing.visit_alias]])</div>
+            <div class="amount">[[plans.visit.price]] <span class="vat-note">[[pricing.vat_note]]</span></div>
+            <div class="turnaround">[[plans.visit.turnaround]]</div>
+            <ul>
+              <li>[[pricing.visit_li1]]</li>
+              <li>[[pricing.visit_li2]]</li>
+              <li>[[pricing.visit_li3]]</li>
+            </ul>
+            <div class="card-guarantee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><p>[[pricing.guarantee_access]]</p></div>
+            <div class="card-guarantee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p>[[pricing.visit_report_guarantee]]</p></div>
+            <div class="addon-box">
+              <span class="addon-label">[[pricing.visit_addon_label]]</span>
+              [[pricing.visit_addon_nota]]
+            </div>
+            <a href="[[LANG_PREFIX]]/solicitar.html?plan=visit" class="btn btn-primary" data-plan="visit" data-position="pricing_card">[[pricing.visit_cta]]</a>
+          </div>
         </div>
-        <div class="price-card">
+      </div>
+
+      <h3 class="more-offers-h">[[pricing.more_h3]]</h3>
+      <div class="mini-grid">
+        <div class="mini-card">
+          <div class="tag">[[plans.online.name]]</div>
+          <div class="mini-amount">[[plans.online.price]] <span class="vat-note">[[pricing.vat_note]]</span></div>
+          <p>[[pricing.online_short]]</p>
+          <a href="[[LANG_PREFIX]]/solicitar.html?plan=online" class="btn btn-ghost" data-plan="online" data-position="pricing_card">[[pricing.online_cta]]</a>
+          <a class="mini-more" href="[[pageurl.verificar]]">[[pricing.online_coverage]] →</a>
+        </div>
+        <div class="mini-card">
           <div class="tag">[[plans.pack.name]]</div>
-          <div class="amount">[[plans.pack.price]] <span class="vat-note">[[pricing.vat_note]]</span></div>
-          <div class="turnaround">[[plans.pack.turnaround]]</div>
-          <ul>
-            <li>[[pricing.pack_li1]]</li>
-            <li>[[pricing.pack_li2]]</li>
-            <li>[[pricing.pack_li3]]</li>
-          </ul>
+          <div class="mini-amount">[[plans.pack.price]] <span class="vat-note">[[pricing.vat_note]]</span></div>
+          <p>[[pricing.pack_short]]</p>
           <div class="medla-partner">
             <img src="/medla-logo.png" alt="MEDLA Asesores" loading="lazy" decoding="async" width="94" height="26">
             <p>[[pricing.pack_disclosure]]</p>
           </div>
           <a href="[[LANG_PREFIX]]/solicitar.html?plan=pack" class="btn btn-ghost" data-plan="pack" data-position="pricing_card">[[pricing.pack_cta]]</a>
         </div>
-      </div>
-      <div class="pricing-extras">
-        <div class="guarantee-box" style="margin-top:0;">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-          <p>[[pricing.guarantee_access]]</p>
+        <div class="mini-card">
+          <div class="tag">[[pricing.check_title]]</div>
+          <div class="mini-amount">[[pricing.check_price]]</div>
+          <p>[[pricing.check_short]]</p>
+          <a href="[[LANG_PREFIX]]/check.html" class="btn btn-ghost">[[pricing.check_cta]]</a>
         </div>
+      </div>
+
+      <div class="pricing-extras">
         <div class="payment-methods">[[pricing.payment_methods]]</div>
         <div class="share-row-light">
           <a href="https://wa.me/?text=[[WA_SHARE_TEXT]]" target="_blank" rel="noopener" class="btn btn-ghost" data-wa-position="pricing_share">[[pricing.share_cta]] (WhatsApp)</a>
           <a href="mailto:?subject=[[EMAIL_SHARE_SUBJECT]]&amp;body=[[WA_SHARE_TEXT]]" class="btn btn-ghost">[[pricing.share_cta]] (Email)</a>
         </div>
-        <a href="check.html" class="free-check-link">[[pricing.free_check_link]] →</a>
-        <p class="custom-pack-line">[[pricing.custom_pack_line]] <a href="https://wa.me/34698994764?text=[[WA_CUSTOM_PACK_TEXT]]" target="_blank" rel="noopener" data-wa-position="custom_pack">[[pricing.custom_pack_cta]] →</a></p>
+        <p class="custom-pack-line">[[pricing.custom_pack_line]] <a href="https://wa.me/34698994764?text=[[WA_CUSTOM_PACK_TEXT]]" target="_blank" rel="noopener" data-wa-position="custom_pack">[[pricing.custom_pack_cta]]</a></p>
       </div>
     </div>
   </section>
+
+  <!-- WHO IS THIS FOR -->
+  <section id="para-quien" class="whofor-section">
+    <div class="wrap">
+      <div class="whofor-card">
+        <h2>[[whofor.h2]]</h2>
+        <p>[[whofor.body]]</p>
+        <p class="whofor-source">[[whofor.uc3m_before]] <a href="https://www.uc3m.es/uc3m/media/uc3m/doc/archivo/doc_estafas_alojamiento/estafas.pdf" target="_blank" rel="noopener">[[whofor.uc3m_link]]</a> [[whofor.uc3m_after]]</p>
+      </div>
+    </div>
+  </section>
+
+[[REVIEWS_SECTION]]
 
   <!-- SCAM CHECK BLOCK -->
   <section id="scam">
@@ -914,32 +1034,6 @@
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ABOUT / FOUNDER -->
-  <section id="about">
-    <div class="wrap">
-    <div class="about-card">
-      <div class="about-photo">
-        <div class="about-avatar">
-          <img src="/confirmad-founder-santiago.jpg" alt="Santiago, founder of ConfirMad" loading="lazy" decoding="async" width="172" height="172">
-        </div>
-      </div>
-      <div>
-        <div class="section-head" style="margin-bottom:16px;">
-          <h2>[[about.h2]]</h2>
-        </div>
-        <p class="about-quote">[[about.quote]]</p>
-        <div class="about-name">Santiago Antonio Platas Rengel<span>[[about.role]]</span></div>
-        <ul class="about-trust">
-          <li>[[about.independent_line]]</li>
-        </ul>
-        <a href="https://www.linkedin.com/in/santiagoplatas/" target="_blank" rel="noopener" class="about-linkedin">[[about.linkedin_label]] ↗</a>
-        <!-- {{PENDIENTE: número real de verificaciones realizadas, para mostrar aquí cuando exista}} -->
-        <!-- {{PENDIENTE: reseñas verificadas de clientes, para mostrar aquí cuando existan}} -->
-      </div>
-    </div>
     </div>
   </section>
 
@@ -1089,6 +1183,22 @@
       });
     });
   }
+
+  // Early Bird banner and the reviews section are both switched from
+  // /config.js, the one file meant to be edited by hand.
+  (function(){
+    var cfg = window.CONFIRMAD_CONFIG || {};
+    var eb = document.getElementById('earlyBird');
+    var left = parseInt(cfg.earlyBirdLeft, 10);
+    if (eb && left > 0){
+      eb.querySelector('.early-bird-text').textContent = eb.getAttribute('data-text').replace('{n}', left);
+      eb.hidden = false;
+    }
+    var rv = document.getElementById('reviews');
+    if (rv && cfg.showReviews === true && rv.querySelectorAll('.review-card').length >= 3){
+      rv.hidden = false;
+    }
+  })();
 
   // GA4 event tracking — only fires if gtag is loaded (i.e. cookies accepted)
   var PLANS = [[JSON_I18N_PLANS]];

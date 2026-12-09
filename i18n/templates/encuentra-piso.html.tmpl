@@ -13,11 +13,13 @@
 <meta property="og:title" content="[[pilot_page.meta_title]]">
 <meta property="og:description" content="[[pilot_page.meta_description]]">
 <meta property="og:url" content="[[OG_URL]]">
-<meta property="og:image" content="https://confirmad.es/og-image.png">
+<meta property="og:image" content="[[OG_IMAGE]]">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="[[pilot_page.meta_title]]">
 <meta name="twitter:description" content="[[pilot_page.meta_description]]">
-<meta name="twitter:image" content="https://confirmad.es/og-image.png">
+<meta name="twitter:image" content="[[OG_IMAGE]]">
 [[HEAD_ICONS]]
 [[ORG_JSONLD]]
 <script type="application/ld+json">
@@ -701,6 +703,7 @@
   .cross-card h3{ margin:0 0 8px; font-size:1.1rem; }
   .cross-card p{ margin:0 0 10px; color: var(--ink-soft); }
   .cross-card a{ font-weight:700; color: var(--stamp); }
+  .sub-visit-link{ color: var(--stamp); font-weight:700; text-underline-offset:3px; }
 </style>
 </head>
 <body>
@@ -881,6 +884,8 @@
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
         <p>[[pilot.guarantee]]</p>
       </div>
+      <p class="price-foot">[[pilot.budget_check]]</p>
+      <p class="price-foot">[[pilot.sub_visit]] <a href="[[LANG_PREFIX]]/solicitar.html?plan=visit_sub" class="sub-visit-link" data-plan="visit_sub" data-position="find_pricing">[[pilot.sub_visit_cta]] →</a></p>
       <p class="price-foot">[[pilot.cancel_info]]</p>
     </div>
   </section>

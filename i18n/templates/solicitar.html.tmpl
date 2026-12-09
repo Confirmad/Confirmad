@@ -14,14 +14,17 @@
 <meta property="og:title" content="[[request.meta_title]]">
 <meta property="og:description" content="[[request.meta_description]]">
 <meta property="og:url" content="[[OG_URL]]">
-<meta property="og:image" content="https://confirmad.es/og-image.png">
+<meta property="og:image" content="[[OG_IMAGE]]">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="[[request.meta_title]]">
 <meta name="twitter:description" content="[[request.meta_description]]">
-<meta name="twitter:image" content="https://confirmad.es/og-image.png">
+<meta name="twitter:image" content="[[OG_IMAGE]]">
 [[HEAD_ICONS]]
 [[ORG_JSONLD]]
 [[HEAD_FONTS]]
+<script src="/config.js"></script>
 <style>
 
 :root{
@@ -103,6 +106,8 @@ p.lede{ font-size: 0.98rem; margin-bottom: 28px; max-width: 52ch; }
   margin-top:3px; flex:none; width:17px; height:17px; accent-color: var(--stamp); cursor:pointer;
 }
 .addon-field span{ font-size: 0.88rem; color: var(--ink); }
+.plan-hint{ font-size:0.86rem; color: var(--ink); background: rgba(47,93,69,0.08); border-radius:10px; padding:10px 12px; margin: -8px 0 18px; }
+.plan-hint[hidden]{ display:none; }
 .addon-field .addon-hint{ font-size: 0.78rem; color: var(--ink-faint); margin: 6px 0 0 27px; }
 
 .medla-box{
@@ -190,6 +195,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
       </div>
       <div class="turnaround" id="planTurnaround">[[plans.visit.turnaround]]</div>
     </div>
+    <p class="plan-hint" id="planHint" hidden></p>
 
     <h1 class="title">[[request.title]]</h1>
     <p class="lede">[[request.lede]]</p>
@@ -327,15 +333,25 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
 
   var params = new URLSearchParams(window.location.search);
   var planKey = PLANS[params.get('plan')] ? params.get('plan') : 'visit';
+  // Early Bird (39 €) only while /config.js still has places left.
+  var CFG = window.CONFIRMAD_CONFIG || {};
+  if (planKey === 'visit_early' && !(parseInt(CFG.earlyBirdLeft, 10) > 0)){ planKey = 'visit'; }
+  var isVisitPlan = planKey === 'visit' || planKey === 'visit_sub' || planKey === 'visit_early';
   var plan = PLANS[planKey];
 
-  document.getElementById('planTag').textContent = plan.name;
+  document.getElementById('planTag').textContent = isVisitPlan ? plan.name + ' ([[pricing.visit_alias]])' : plan.name;
   document.getElementById('planAmount').innerHTML = plan.price + ' <span class="vat-note">[[pricing.vat_note]]</span>';
   document.getElementById('planTurnaround').textContent = plan.turnaround;
+  var PLAN_HINTS = { visit_sub: [[JSON_SUB_HINT]], visit_early: [[JSON_EARLY_HINT]] };
+  if (PLAN_HINTS[planKey]){
+    var planHint = document.getElementById('planHint');
+    planHint.textContent = PLAN_HINTS[planKey];
+    planHint.hidden = false;
+  }
 
   var addonNotaField = document.getElementById('addonNotaField');
   var addonNotaCheckbox = document.getElementById('addonNota');
-  if (planKey === 'visit'){ addonNotaField.classList.add('show'); }
+  if (isVisitPlan){ addonNotaField.classList.add('show'); }
   else { addonNotaField.classList.remove('show'); addonNotaCheckbox.checked = false; }
 
   var medlaBox = document.getElementById('medlaBox');

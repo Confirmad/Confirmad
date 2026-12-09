@@ -2,22 +2,23 @@
   "meta": {
     "index_title": "Verificar piso de alquiler en Madrid antes de pagar | ConfirMad",
     "index_description": "¿Alquilas en Madrid sin poder ver el piso? Vamos por ti y comprobamos que es real antes de que pagues la fianza. Visita en 24 h e informe con fotos.",
-    "index_og_description": "Comprobamos el piso en Madrid por ti, antes de que pagues — estado, precio y si coincide con lo que te prometieron.",
-    "index_twitter_description": "Comprobamos el piso en Madrid por ti, antes de que pagues.",
+    "index_og_description": "Para estudiantes y gente que llega a Madrid y no puede ver el piso en persona. Búsqueda guiada desde 19,99 € · Visita presencial 59,99 €.",
+    "index_twitter_description": "Para estudiantes y gente que llega a Madrid y no puede ver el piso en persona.",
     "check_title": "¿Es estafa este anuncio de alquiler? Compruébalo gratis | ConfirMad",
     "check_description": "Responde unas preguntas sobre el anuncio y mira al momento si tiene las señales típicas de estafa: precio irreal, fianza sin visita, casero en el extranjero.",
     "check_og_description": "Comprobación gratuita e instantánea de las señales de alarma más comunes en alquileres en Madrid. Sin registro, nada se envía a ningún sitio — funciona entero en tu navegador.",
     "check_twitter_description": "Comprobación gratuita e instantánea de las señales de alarma más comunes en alquileres en Madrid.",
-    "jsonld_description": "Verificación independiente de pisos de alquiler antes de pagar: visitas presenciales en Madrid y verificación online para cualquier piso en España.",
+    "jsonld_description": "Búsqueda guiada de piso en Madrid, visitas presenciales en Madrid y revisión online del anuncio para cualquier piso en España, antes de que pagues.",
     "jsonld_offer_online": "Comprobación en el Registro de la Propiedad frente al anunciante, búsqueda inversa de fotos y comparación de precio, con un veredicto claro. Válido para cualquier piso en España.",
-    "jsonld_offer_visit": "Todo lo de la verificación online, más una visita presencial con informe escrito, fotos fechadas y análisis de precio.",
+    "jsonld_offer_visit": "Todo lo de la revisión online del anuncio, más una visita presencial con informe escrito, fotos fechadas y análisis de precio.",
     "jsonld_offer_pack": "Todo lo de la visita presencial, más una revisión del contrato de alquiler y asesoramiento legal de nuestro socio MEDLA.",
     "business_title": "Verificación de pisos en Madrid para universidades y empresas | ConfirMad",
-    "business_description": "Verificaciones online y visitas presenciales de pisos en Madrid para los estudiantes, empleados o clientes que traes de fuera. Precio según volumen."
+    "business_description": "Revisiones online de anuncios y visitas presenciales de pisos en Madrid para los estudiantes, empleados o clientes que traes de fuera. Precio según volumen.",
+    "index_og_title": "Encuentra piso en Madrid desde tu país y que alguien de confianza lo vea por ti antes de que pagues un euro."
   },
   "plans": {
     "online": {
-      "name": "Verificación online exprés",
+      "name": "Revisión online del anuncio",
       "price": "21 €",
       "turnaround": "Resultado en menos de 8 horas hábiles",
       "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"
@@ -47,6 +48,18 @@
       "turnaround": "Primera llamada en menos de 24 h desde la reserva",
       "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a",
       "renewal": "Se renueva cada mes por 24,99 € hasta que canceles."
+    },
+    "visit_sub": {
+      "name": "Visita presencial · suscriptores",
+      "price": "47,99 €",
+      "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora",
+      "stripe": ""
+    },
+    "visit_early": {
+      "name": "Visita presencial · Early Bird",
+      "price": "39 €",
+      "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora",
+      "stripe": ""
     }
   },
   "nav": {
@@ -63,12 +76,9 @@
   },
   "hero": {
     "audience": "Para quien alquila en Madrid desde fuera",
-    "h1": "Antes de pagar, mira el piso real.",
+    "h1": "Encuentra piso en Madrid desde tu país y que alguien de confianza lo vea por ti antes de que pagues un euro.",
     "cta_primary": "Reservar una visita · 59,99 €",
-    "cta_secondary": "¿Solo el anuncio? Verificación online · 21 €",
     "sample_link": "Ver un informe de ejemplo",
-    "tagline": "Alquilar nunca había sido tan seguro.",
-    "desc": "¿Alquilas desde fuera? Vamos al piso por ti y te mandamos un informe con fotos fechadas.",
     "proof_name": "Agentes independientes en Madrid.",
     "proof_text": "Ningún casero ni agencia nos paga.",
     "cmp_listing": "ANUNCIO",
@@ -88,7 +98,11 @@
     "cmp_btn_report": "Informe",
     "cmp_alt_listing": "El anuncio: foto del salón tal como la publica el anunciante",
     "cmp_alt_report": "El informe: el mismo salón visto en persona",
-    "kicker": "Verificación de pisos de alquiler en Madrid"
+    "subtitle": "Para estudiantes y gente que llega a Madrid y no puede ver el piso en persona.",
+    "cta_search": "Empezar la búsqueda · 19,99 €",
+    "small_online_q": "¿Ya tienes un anuncio y solo quieres revisarlo?",
+    "small_online_link": "Revisión online · 21 €",
+    "small_check": "Detector gratuito de señales de alarma"
   },
   "get": {
     "h2": "Qué incluye",
@@ -118,18 +132,18 @@
   },
   "pricing": {
     "h2": "Precios",
-    "sub": "Una tarifa fija, pagada de forma segura con tarjeta al reservar. IVA incluido.",
+    "sub": "Pago seguro con tarjeta a través de Stripe. IVA incluido.",
     "vat_note": "IVA incluido",
     "speed_note": "Los pisos buenos en Madrid vuelan: el 11 % se alquila en menos de 24 horas. Por eso visitamos en 24 h.",
     "speed_source_label": "Fuente:",
     "speed_source_name": "datos de idealista, cuarto trimestre de 2025, vía El Español",
-    "online_tag": "Verificación online exprés",
+    "online_tag": "Revisión online del anuncio",
     "online_amount": "21 €",
     "online_turnaround": "Resultado en menos de 8 horas hábiles",
     "online_li1": "Registro de la Propiedad y Catastro frente al anuncio",
     "online_li2": "Búsqueda inversa de fotos y comprobación del anunciante",
     "online_li3": "Comparación de precio y un veredicto claro",
-    "online_cta": "Pedir la verificación online · 21 €",
+    "online_cta": "Pedir la revisión online · 21 €",
     "visit_ribbon": "Recomendado",
     "visit_tag": "Visita presencial",
     "visit_amount": "59,99 €",
@@ -141,7 +155,6 @@
     "guarantee_access": "Si el anunciante no nos deja entrar, lo intentamos otra vez gratis. Si tampoco, te devolvemos el 100 %.",
     "payment_methods": "Pago seguro con tarjeta a través de Stripe.",
     "share_cta": "Envíaselo a quien te paga el alquiler",
-    "free_check_link": "¿Aún no estás listo? Prueba el detector gratuito de señales de alarma",
     "online_schedule_note": "Horas hábiles: lunes a viernes de 9:00 a 18:00, excepto festivos en Madrid. Si lo pides en fin de semana, lo recibes el lunes.",
     "online_coverage": "Válido para cualquier piso en España, no solo en Madrid",
     "visit_addon_label": "Extra opcional",
@@ -154,12 +167,28 @@
     "pack_li3": "Respuesta directa a tus dudas antes de firmar",
     "pack_disclosure": "El asesoramiento jurídico lo presta MEDLA, socio externo de ConfirMad. ConfirMad recibe una compensación por esta colaboración.",
     "pack_cta": "Reservar el pack · 169 €",
-    "custom_pack_line": "¿Quieres comprobar varios pisos? Escríbenos y te preparamos un pack a medida — más barato que reservar las visitas por separado.",
-    "custom_pack_cta": "Pregunta por un pack a medida"
+    "custom_pack_line": "¿Varios pisos?",
+    "custom_pack_cta": "Escríbenos por WhatsApp.",
+    "visit_alias": "verificación exprés",
+    "visit_report_guarantee": "Recibes el informe en menos de 24 h desde la hora de visita acordada. Si no, te devolvemos el 100 %.",
+    "search_tag": "Búsqueda guiada",
+    "search_per15": "cada 15 días",
+    "search_or30": "o 24,99 € al mes",
+    "search_renewal": "Se renueva sola. Para cancelar, basta con un mensaje por WhatsApp o email.",
+    "search_cta": "Empezar la búsqueda · 19,99 €",
+    "search_cta_30": "Prefiero 24,99 € al mes →",
+    "search_more": "Cómo funciona la búsqueda guiada →",
+    "more_h3": "Otras opciones",
+    "online_short": "Revisamos Registro de la Propiedad, fotos, anunciante y precio. Para cualquier piso en España.",
+    "pack_short": "La visita presencial y, además, un abogado de MEDLA revisa tu contrato antes de firmar.",
+    "check_title": "Detector de señales de alarma",
+    "check_price": "Gratis",
+    "check_short": "Pasa un anuncio por las señales de estafa más comunes en 2 minutos.",
+    "check_cta": "Probar el detector"
   },
   "about": {
     "h2": "Quién está detrás de esto",
-    "quote": "\"Creé ConfirMad para que cualquiera que se mude a Madrid tenga a alguien de confianza que compruebe un piso antes de pagarlo.\"",
+    "quote": "\"Soy Santiago, vivo en Madrid y reviso cada informe antes de enviártelo.\"",
     "role": "Fundador, ConfirMad",
     "independent_line": "Independiente: ningún casero ni agencia nos paga por tu comprobación.",
     "linkedin_label": "LinkedIn"
@@ -171,7 +200,7 @@
     "q2": "Ya he pagado una fianza — ¿podéis ayudarme igualmente?",
     "a2": "Podemos ir igualmente y decirte si el piso coincide con lo que has pagado, pero no podemos recuperar el dinero que ya se ha enviado. Siempre es mejor reservar una comprobación antes de pagar nada.",
     "q3": "¿Comprobáis pisos fuera de Madrid?",
-    "a3": "Las visitas presenciales son dentro del municipio de Madrid. La verificación online (21 €) sirve para cualquier piso en España: el Registro de la Propiedad, las fotos y el precio se comprueban a distancia.",
+    "a3": "Las visitas presenciales son dentro del municipio de Madrid. La revisión online del anuncio (21 €) sirve para cualquier piso en España: el Registro de la Propiedad, las fotos y el precio se comprueban a distancia.",
     "q4": "¿Esto es asesoría legal?",
     "a4": "No. Comprobamos que lo que te prometieron coincide con la realidad. No somos abogados, y no revisamos contratos para comprobar su validez legal — salvo en el pack de visita + asesoramiento jurídico, donde nuestro socio MEDLA sí lo hace (ver más abajo).",
     "q5": "¿Cómo de comunes son las estafas de alquiler?",
@@ -181,13 +210,13 @@
     "q6": "¿Pueden pagarlo mis padres?",
     "a6": "Sí — usa los botones para compartir de la sección de precios y mándales el enlace, o pueden reservar directamente con tus datos.",
     "q7": "¿Qué es la búsqueda guiada?",
-    "a7": "Tienes una llamada inicial de 30 minutos con nuestro equipo y, después, te enviamos anuncios nuevos filtrados cada día hasta que encuentres piso. Es una suscripción que se renueva sola —19,99 € cada 15 días o 24,99 € al mes— y la cancelas cuando quieras, sin permanencia. No es un detector de estafas por sí solo — si quieres asegurarte de un anuncio en concreto, la visita presencial tiene un 20 % de descuento.",
+    "a7": "Tienes una llamada inicial de 30 minutos con nuestro equipo y, después, te enviamos anuncios nuevos filtrados cada día hasta que encuentres piso. Es una suscripción que se renueva sola —19,99 € cada 15 días o 24,99 € al mes— y la cancelas con un mensaje, sin permanencia. No es un detector de estafas por sí solo: mientras la tengas activa, cada visita presencial te cuesta 47,99 € en vez de 59,99 €.",
     "q8": "¿Quién es MEDLA?",
     "a8": "MEDLA Asesores es un despacho de abogados independiente con el que colaboramos para el pack de visita + asesoría legal. ConfirMad no es un despacho de abogados y recibe una compensación por esta colaboración.",
     "q9": "¿Podéis ir a ver el piso por mí si no estoy en Madrid?",
     "a9": "Sí, para eso existimos. Vamos en las 24 h siguientes a que el anunciante confirme la hora, comprobamos que el piso existe y coincide con el anuncio, y te mandamos un informe con fotos fechadas para que decidas antes de pagar.",
     "a7_link": "Ver la búsqueda guiada →",
-    "a3_link": "Cómo funciona la verificación online en toda España →"
+    "a3_link": "Cómo funciona la revisión online en toda España →"
   },
   "closing": {
     "h2": "Firma sabiendo lo que firmas.",
@@ -204,11 +233,11 @@
     "guides": "Guías",
     "free_check": "Detector gratuito",
     "business_pilot": "Para universidades y empresas",
-    "verify": "Verificar un piso online"
+    "verify": "Revisión online del anuncio"
   },
   "whatsapp": {
     "aria_label": "Escríbenos por WhatsApp",
-    "float_message": "Hola, tengo una pregunta sobre comprobar un anuncio en Madrid",
+    "float_message": "Hola, vengo de la web. Busco piso en Madrid desde [país] para [fecha].",
     "early_message": "Hola, me gustaría reservar una comprobación antes de enviar la fianza",
     "share_message": "Estoy usando ConfirMad para verificar un piso en Madrid antes de pagar nada — pensé que te interesaría verlo: https://confirmad.es",
     "share_email_subject": "Un anuncio que estoy comprobando con ConfirMad",
@@ -218,7 +247,7 @@
   },
   "business": {
     "h2": "Para agencias de relocation, universidades y empresas",
-    "body": "¿Mandas a Madrid a personas que no pueden ver un piso por sí mismas? Ofrecemos verificaciones online y visitas presenciales por volumen, con precio según volumen, para tus estudiantes, empleados o clientes que llegan de fuera.",
+    "body": "¿Mandas a Madrid a personas que no pueden ver un piso por sí mismas? Ofrecemos revisiones online de anuncios y visitas presenciales por volumen, con precio según volumen, para tus estudiantes, empleados o clientes que llegan de fuera.",
     "name_label": "Tu nombre",
     "org_label": "Nombre de la organización",
     "org_type_label": "Tipo de organización",
@@ -266,8 +295,8 @@
     "f_lang": "El anuncio o los mensajes tienen errores raros de ortografía o gramática",
     "submit": "Comprobar este anuncio",
     "disclaimer": "Esto es una autocomprobación rápida basada en patrones habituales de estafa — solo tiene en cuenta lo que le has contado, nada más. No es prueba de nada, y no puede sustituir a alguien que compruebe en persona que el piso es real.",
-    "cta_primary": "Verifícalo online por 21 €",
-    "cta_secondary": "¿Por qué una comprobación presencial?",
+    "cta_primary": "Revisión online del anuncio · 21 €",
+    "cta_secondary": "¿Por qué una visita presencial (verificación exprés)?",
     "copy_text_btn": "Copiar resultado como texto",
     "copy_link_btn": "Copiar enlace para compartir",
     "signs_h2": "Las señales de estafa más comunes en un anuncio de alquiler",
@@ -341,11 +370,11 @@
     "copy_text_checked_at": "Comprobado en",
     "copied_to_clipboard": "Copiado al portapapeles",
     "link_copied": "Enlace copiado",
-    "cta_online": "Verifícalo online por 21 €",
+    "cta_online": "Revisión online del anuncio · 21 €",
     "cta_visit": "Reserva una visita por 59,99 €",
     "cta_faq": "¿Por qué una comprobación presencial?",
     "cta_visit_secondary": "¿Prefieres que alguien visite el piso en persona? · 59,99 €",
-    "cta_online_secondary": "O haz una comprobación online rápida · 21 €"
+    "cta_online_secondary": "O pide la revisión online del anuncio · 21 €"
   },
   "request": {
     "meta_title": "Reservar una comprobación · ConfirMad",
@@ -376,7 +405,9 @@
     "reference_label": "Tu referencia",
     "addon_hint": "Lo gestionamos aparte por email o WhatsApp después de que reserves — no se añade a este pago.",
     "pending_whatsapp_text": "Hola, acabo de enviar una solicitud (ref. {reference}) para {plan}. ¿Podéis enviarme el enlace de pago?",
-    "consent_medla": "Autorizo a ConfirMad a facilitar a MEDLA Asesores mis datos de contacto y mi contrato de alquiler, y a que MEDLA me contacte para prestarme el asesoramiento jurídico incluido en el pack."
+    "consent_medla": "Autorizo a ConfirMad a facilitar a MEDLA Asesores mis datos de contacto y mi contrato de alquiler, y a que MEDLA me contacte para prestarme el asesoramiento jurídico incluido en el pack.",
+    "sub_hint": "Precio para suscriptores de la búsqueda guiada. Usa el mismo email que en tu suscripción: lo comprobamos antes de la visita.",
+    "early_hint": "Precio Early Bird para las 10 primeras visitas, sin condiciones."
   },
   "pilot": {
     "eyebrow": "Nuevo · plazas limitadas",
@@ -389,8 +420,8 @@
     "step2_body": "Revisamos cientos de anuncios en los canales principales cada día y te enviamos los que realmente encajan contigo — para que no se te escape nada mientras sigues con tu vida.",
     "step3_title": "Tú decides, nosotros filtramos",
     "step3_body": "Siempre te enviamos el enlace al anuncio original — nunca lo copiamos ni lo republicamos. Usamos herramientas de inteligencia artificial para rastrear el mercado más rápido, pero una persona filtra cada opción antes de que te llegue.",
-    "disclaimer": "Este servicio no sustituye una comprobación presencial — es un filtro a ojo humano, no un detector de estafas. Si quieres asegurarte de un anuncio en concreto, te ofrecemos un 20 % de descuento en una visita presencial.",
-    "guarantee": "¿No te convence en los primeros 7 días? Te devolvemos el primer pago completo, sin preguntas (una garantía por persona). Además, conservas tu derecho legal de desistimiento de 14 días.",
+    "disclaimer": "Este servicio no sustituye una comprobación presencial: es un filtro a ojo humano, no un detector de estafas. Si quieres asegurarte de un anuncio en concreto, mientras tengas la búsqueda activa la visita presencial (verificación exprés) te cuesta 47,99 € en vez de 59,99 €.",
+    "guarantee": "Si en tus primeros 15 días no te hemos enviado al menos 15 anuncios que cumplan tus filtros (zona, presupuesto y fecha), te devolvemos lo que hayas pagado.",
     "cta": "Reservar mi plaza",
     "form_title": "Reserva tu plaza",
     "name_label": "Tu nombre",
@@ -411,13 +442,16 @@
     "meta_description": "Reserva tu plaza en la búsqueda guiada de piso de ConfirMad en Madrid. Desde 19,99 € por 15 días, sin permanencia: llamada de 30 minutos, anuncios seleccionados cada día y una persona filtrando cada opción.",
     "form_lede": "Completa esto y pasarás directamente al pago seguro de tu suscripción. Te llamamos en menos de 24 horas para empezar tu búsqueda.",
     "name_placeholder": "Laura Gómez",
-    "price_option_15": "19,99 € por 15 días",
+    "price_option_15": "19,99 € cada 15 días",
     "price_option_30": "24,99 € al mes",
     "duration_label": "Elige tu plan",
     "duration_15_label": "15 días",
     "duration_30_label": "1 mes",
-    "renewal_note": "Se renueva sola · sin permanencia, cancelas cuando quieras.",
-    "cancel_info": "Sin permanencia: cancela cuando quieras escribiendo a contacto@confirmad.es o por WhatsApp, y no se te cobra el siguiente periodo."
+    "renewal_note": "Se renueva sola. Cancelas cuando quieras con un mensaje por WhatsApp o email.",
+    "cancel_info": "Cancelar es un mensaje: escríbenos a contacto@confirmad.es o por WhatsApp y no se te cobra el siguiente periodo.",
+    "budget_check": "Antes de empezar comprobamos que tu presupuesto da para la zona. Si no da, te lo decimos y te devolvemos el pago completo.",
+    "sub_visit": "Mientras tengas la búsqueda activa, cada visita te cuesta 47,99 € en vez de 59,99 €.",
+    "sub_visit_cta": "Reservar visita de suscriptor · 47,99 €"
   },
   "scam_block": {
     "h2": "¿Algo no te cuadra?",
@@ -441,7 +475,7 @@
   "switcher": {
     "aria": "Elige un servicio",
     "safe_title": "Alquila seguro",
-    "find_title": "Encuentra piso"
+    "find_title": "Búsqueda guiada"
   },
   "pilot_page": {
     "meta_title": "Te buscamos piso o habitación en Madrid | ConfirMad",
@@ -464,12 +498,12 @@
     "chip_date": "Fecha",
     "feed_link": "Ver anuncio original ↗",
     "feed_foot": "Revisado por una persona · siempre con el enlace al original",
-    "pricing_sub": "Sin permanencia: cancelas cuando quieras.",
+    "pricing_sub": "Se renueva sola. Cancelas con un mensaje, sin permanencia.",
     "plan_li1": "Llamada inicial de 30 minutos",
     "plan_li2": "Anuncios seleccionados a mano cada día",
     "plan_li3": "Siempre con el enlace al anuncio original",
     "plan_badge_30": "Más barato por día",
-    "plan_cta_15": "Empezar · 19,99 € por 15 días",
+    "plan_cta_15": "Empezar · 19,99 € cada 15 días",
     "plan_cta_30": "Empezar · 24,99 € al mes",
     "cross_h": "¿Ya tienes un piso a la vista?",
     "cross_cta": "Ver cómo lo comprobamos →",
@@ -478,9 +512,9 @@
     "faq_q3": "¿Copiáis o publicáis los anuncios?",
     "faq_a3": "No. Siempre te mandamos el enlace al anuncio original, en su portal. Usamos herramientas para rastrear el mercado más rápido, pero una persona revisa cada opción antes de enviártela.",
     "faq_q4": "¿Esto me protege de las estafas?",
-    "faq_a4": "No por sí solo: filtramos opciones, pero no visitamos cada piso. Cuando tengas uno a la vista, puedes pedir una visita presencial con un 20 % de descuento antes de pagar nada.",
+    "faq_a4": "No por sí solo: filtramos opciones, pero no visitamos cada piso. Cuando tengas uno a la vista, puedes pedir una visita presencial por 47,99 € en vez de 59,99 € antes de pagar nada.",
     "faq_q5": "¿Y si no me convence?",
-    "faq_a5": "Si en los primeros 7 días no te convence, te devolvemos el primer pago completo, sin preguntas (una garantía por persona). Además, conservas tu derecho legal de desistimiento de 14 días.",
+    "faq_a5": "Si en tus primeros 15 días no te hemos enviado al menos 15 anuncios que cumplan tus filtros (zona, presupuesto y fecha), te devolvemos lo que hayas pagado. Además, conservas tu derecho legal de desistimiento de 14 días.",
     "closing_h2": "Deja que el piso venga a ti.",
     "kicker": "Te buscamos piso o habitación en Madrid",
     "what_h2": "Pisos, estudios y habitaciones",
@@ -496,13 +530,13 @@
     "faq_q7": "¿Buscáis también habitaciones y alquileres de temporada para estudiantes?",
     "faq_a7": "Sí. Pisos enteros, estudios y habitaciones en piso compartido, de larga duración o de temporada (por ejemplo, un cuatrimestre de Erasmus o un máster). Nos dices cuándo llegas y cuánto tiempo te quedas, y filtramos con eso.",
     "faq_q8": "¿Cuánto cuesta que alguien me busque piso en Madrid?",
-    "faq_a8": "19,99 € por 15 días o 24,99 € al mes, IVA incluido. Se renueva sola hasta que canceles, sin permanencia. No hay ningún pago extra cuando encuentras piso: pagas la búsqueda, no el resultado.",
+    "faq_a8": "19,99 € cada 15 días o 24,99 € al mes, IVA incluido. Se renueva sola hasta que canceles con un mensaje, sin permanencia. No hay ningún pago extra cuando encuentras piso: pagas la búsqueda, no el resultado.",
     "faq_q9": "¿Es legal que me cobren por buscarme piso en España?",
     "faq_a9": "Sí, si es un servicio que contratas tú, para ti. Desde la Ley de Vivienda de 2023, los gastos de gestión inmobiliaria y de formalización del contrato corren a cargo del casero (artículo 20.1 de la Ley de Arrendamientos Urbanos): quien te alquila el piso no te los puede cobrar. Nosotros no trabajamos para ningún casero ni le cobramos nada, no gestionamos su alquiler ni redactamos tu contrato: buscamos y filtramos anuncios para ti, a precio cerrado. Si alguien que alquila un piso por cuenta del casero te pide dinero por gestionarlo, puedes reclamar ante los servicios de consumo.",
     "faq_q10": "¿Qué pasa si no encuentro piso en el mes?",
-    "faq_a10": "Tú decides: puedes seguir otro periodo o cancelar cuando quieras. No podemos prometerte un piso en un plazo concreto, porque depende del mercado, de tu presupuesto y de tu fecha; lo que sí hacemos es que no se te escape ninguna opción nueva que encaje. Si en los primeros 7 días no te convence, te devolvemos el primer pago.",
+    "faq_a10": "Tú decides: puedes seguir otro periodo o cancelar cuando quieras. No podemos prometerte un piso en un plazo concreto, porque depende del mercado, de tu presupuesto y de tu fecha; lo que sí hacemos es que no se te escape ninguna opción nueva que encaje. Y si en tus primeros 15 días no te hemos enviado al menos 15 anuncios que cumplan tus filtros, te devolvemos lo que hayas pagado.",
     "faq_q11": "¿Me podéis visitar los pisos que me gusten?",
-    "faq_a11": "Sí. Cuando tengas uno a la vista, reservas una visita presencial con un 20 % de descuento: vamos en las 24 h siguientes a que el anunciante confirme la hora y te mandamos el informe con fotos fechadas antes de que pagues nada.",
+    "faq_a11": "Sí. Mientras tengas la búsqueda activa, cada visita presencial te cuesta 47,99 € en vez de 59,99 €: vamos en las 24 h siguientes a que el anunciante confirme la hora y te mandamos el informe con fotos fechadas antes de que pagues nada.",
     "faq_q12": "¿Me ayudáis a encontrar depa en Madrid si vengo de México o Latinoamérica?",
     "faq_a12": "Sí. Lo que allí llamas depa o departamento, aquí se anuncia como piso, estudio o habitación, y te lo buscamos mientras sigues en tu país: la llamada inicial es por videollamada, te mandamos opciones cada día y, cuando tengas uno elegido, podemos ir a verlo por ti antes de que pagues nada."
   },
@@ -522,7 +556,7 @@
     "disclaimer": "Es información general, no asesoramiento legal. Si ya has pagado o tienes un caso concreto, habla con tu banco, la policía o un abogado.",
     "closing_h2": "¿Tienes un piso delante y no te fías?",
     "closing_sub": "Lo comprobamos antes de que pagues: online en menos de 8 horas hábiles, o en persona en Madrid.",
-    "closing_cta_online": "Verificación online · 21 €",
+    "closing_cta_online": "Revisión online · 21 €",
     "closing_cta_visit": "Reservar una visita · 59,99 €",
     "hub_title": "Guías para alquilar en Madrid sin sorpresas",
     "hub_meta_title": "Guías para alquilar piso en Madrid sin estafas | ConfirMad",
@@ -531,33 +565,33 @@
     "cta_check_title": "¿Tienes un anuncio delante?",
     "cta_check_text": "Pásalo por el detector gratuito: dos minutos, sin registro y sin enviarnos nada.",
     "cta_check_btn": "Probar el detector",
-    "cta_online_title": "Verificación online · 21 €",
+    "cta_online_title": "Revisión online del anuncio · 21 €",
     "cta_online_text": "Comprobamos el Registro de la Propiedad, las fotos y el precio, con un veredicto claro en menos de 8 horas hábiles. Vale para cualquier piso en España.",
-    "cta_online_btn": "Pedir la verificación",
-    "cta_visit_title": "Visita presencial en Madrid · 59,99 €",
+    "cta_online_btn": "Pedir la revisión",
+    "cta_visit_title": "Visita presencial (verificación exprés) en Madrid · 59,99 €",
     "cta_visit_text": "Vamos al piso por ti en las 24 h siguientes a que el anunciante confirme la hora y te mandamos un informe con fotos fechadas.",
     "cta_visit_btn": "Reservar una visita",
     "cta_pack_title": "Visita + asesoría legal · 169 €",
     "cta_pack_text": "La visita y, además, un abogado de MEDLA revisa tu contrato antes de que firmes.",
     "cta_pack_btn": "Ver el pack",
     "cta_pilot_title": "¿Te está costando encontrar piso?",
-    "cta_pilot_text": "Cada día te mandamos pisos y habitaciones nuevos que encajan contigo, revisados por una persona. Desde 19,99 € por 15 días.",
+    "cta_pilot_text": "Cada día te mandamos pisos y habitaciones nuevos que encajan contigo, revisados por una persona. Desde 19,99 € cada 15 días.",
     "cta_pilot_btn": "Ver la búsqueda guiada"
   },
   "verify_page": {
     "meta_title": "Verificar un piso de alquiler online en toda España | ConfirMad",
     "meta_description": "Comprobamos Registro de la Propiedad, fotos, anunciante y precio de cualquier piso en España antes de que pagues. Veredicto en menos de 8 horas hábiles. 21 €.",
-    "service_name": "Verificación online de pisos de alquiler en España",
+    "service_name": "Revisión online del anuncio para pisos de alquiler en toda España",
     "nav_what": "Qué comprobamos",
-    "nav_cta": "Verificar un anuncio",
-    "nav_cta_short": "Verificar",
-    "kicker": "Verificación online · toda España",
+    "nav_cta": "Pedir la revisión",
+    "nav_cta_short": "Revisar",
+    "kicker": "Revisión online del anuncio · toda España",
     "h1": "Verifica un piso de alquiler antes de pagar, esté donde esté.",
     "lede": "Comprobamos quién es el dueño en el Registro de la Propiedad, buscamos las fotos del anuncio en internet, revisamos al anunciante y comparamos el precio con la zona. En menos de 8 horas hábiles tienes un veredicto claro.",
     "proof_name": "Independientes.",
     "proof_text": "Ningún casero ni portal nos paga.",
-    "card_aria": "Ejemplo de informe de verificación online: propietario, fotos, anunciante y precio comprobados, con un veredicto final.",
-    "card_title": "Verificación online",
+    "card_aria": "Ejemplo de revisión online del anuncio: propietario, fotos, anunciante y precio comprobados, con un veredicto final.",
+    "card_title": "Revisión online del anuncio",
     "card_place": "Piso en Valencia · 2 hab.",
     "card_row1": "Propietario en el Registro",
     "card_ok1": "Coincide",
@@ -582,7 +616,7 @@
     "spain_body": "Todo lo que comprobamos está en registros y datos públicos, así que no hace falta que estemos en la ciudad. Sirve para pisos enteros, estudios y habitaciones, de larga duración o de temporada.",
     "spain_cities": "Madrid, Barcelona, Valencia, Sevilla, Málaga, Bilbao, Zaragoza, Granada, Salamanca, Alicante, Palma… o cualquier otro municipio.",
     "madrid_h": "¿El piso está en Madrid?",
-    "madrid_body": "Además de la verificación online, podemos ir a verlo en persona: comprobamos el estado real, el edificio y la calle, y te mandamos un informe con fotos fechadas.",
+    "madrid_body": "Además de la revisión online, podemos ir a verlo con la visita presencial (verificación exprés): comprobamos el estado real, el edificio y la calle, y te mandamos un informe con fotos fechadas.",
     "madrid_cta": "Ver la visita presencial · 59,99 € →",
     "step1_title": "Envía el enlace del anuncio",
     "step1_body": "Y, si los tienes, el nombre y el teléfono del anunciante. Tardas dos minutos.",
@@ -607,5 +641,22 @@
     "faq_a6": "Te explicamos qué no cuadra y por qué, para que decidas con datos antes de pagar nada al anunciante. Muchas veces basta con pedirle una aclaración o un documento; otras, lo mejor es no seguir.",
     "closing_h2": "Antes de pagar la fianza, verifícalo.",
     "closing_sub": "21 €, IVA incluido. Para cualquier piso en España, con veredicto en menos de 8 horas hábiles."
+  },
+  "early_bird": {
+    "text": "Early Bird: las 10 primeras visitas a 39 €. Quedan {n}.",
+    "cta": "Reservar a 39 €"
+  },
+  "whofor": {
+    "h2": "¿Para quién es esto?",
+    "body": "Si reservas en una plataforma que retiene tu pago hasta que entras al piso, ya tienes cierta protección. Si alquilas por idealista, Badi, Facebook o directamente con el casero, nadie comprueba el piso por ti antes de que pagues. Ahí entramos nosotros.",
+    "uc3m_before": "La",
+    "uc3m_link": "guía antiestafas de UC3M",
+    "uc3m_after": "recomienda no pagar nada antes de llegar a Madrid. Si no puedes esperar a llegar, que alguien lo vea por ti."
+  },
+  "reviews": {
+    "h2": "Reseñas",
+    "note": "Reseñas copiadas de nuestro perfil de Google, sin editar.",
+    "link": "Ver todas en Google",
+    "stars_label": "{n} de 5 estrellas"
   }
 }

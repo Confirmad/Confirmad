@@ -267,6 +267,48 @@ def org_jsonld(lang_data):
             + json.dumps(data, ensure_ascii=False, indent=1) + "\n</script>")
 
 
+REVIEWS_PATH = ROOT / "i18n" / "reviews.json"
+
+
+def reviews_section(lang, lang_data):
+    """Google reviews block for the home page. Always rendered hidden; the
+    page shows it only when /config.js has showReviews: true and there are
+    at least 3 reviews. Texts are copied word for word, never edited."""
+    try:
+        data = json.loads(REVIEWS_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        data = {}
+    ui = lang_data.get("reviews", {})
+    cards = []
+    for item in data.get("items", []):
+        stars = max(0, min(5, int(item.get("stars", 5))))
+        date_txt = human_date(item["date"], lang) if item.get("date") else ""
+        cards.append(
+            '        <figure class="review-card">'
+            '<div class="review-stars" role="img" aria-label="{label}">{full}{empty}</div>'
+            '<blockquote>{text}</blockquote>'
+            '<figcaption>{name}{sep}{date}</figcaption></figure>'.format(
+                label=htmllib.escape(ui.get("stars_label", "{n}/5").replace("{n}", str(stars))),
+                full="★" * stars, empty="☆" * (5 - stars),
+                text=htmllib.escape(item.get("text", "")),
+                name=htmllib.escape(item.get("name", "")),
+                sep=" · " if date_txt else "", date=htmllib.escape(date_txt)))
+    link = ""
+    if data.get("google_url"):
+        link = ' <a href="{0}" target="_blank" rel="noopener">{1}</a>'.format(
+            htmllib.escape(data["google_url"]), htmllib.escape(ui.get("link", "")))
+    return (
+        '  <section id="reviews" class="reviews-section" hidden>\n'
+        '    <div class="wrap">\n'
+        '      <div class="section-head"><h2>{h2}</h2></div>\n'
+        '      <div class="reviews-grid">\n{cards}\n      </div>\n'
+        '      <p class="reviews-note">{note}{link}</p>\n'
+        '    </div>\n'
+        '  </section>'
+    ).format(h2=htmllib.escape(ui.get("h2", "")), cards="\n".join(cards),
+             note=htmllib.escape(ui.get("note", "")), link=link)
+
+
 TAG_RE = re.compile(r"<[^>]+>")
 
 
@@ -387,6 +429,8 @@ def render(page, lang, template_text, lang_data, build_id, urls=None, extra=None
         "ORG_JSONLD": org_jsonld(lang_data),
         "GUIDES_URL": "/" + GUIDES_DIRS[lang] + "/",
         "HOME_URL": "/" if lang == "en" else "/" + lang + "/",
+        "OG_IMAGE": "{0}/og-image-{1}.png".format(SITE, lang),
+        "REVIEWS_SECTION": reviews_section(lang, lang_data),
         "JSON_I18N_FORM": json.dumps(
             {
                 "sending": get_path(lang_data, "request.sending"),
@@ -432,6 +476,8 @@ def render(page, lang, template_text, lang_data, build_id, urls=None, extra=None
             ensure_ascii=False,
         ),
         "STRIPE_LOCALE": lang,
+        "JSON_SUB_HINT": json.dumps(get_path(lang_data, "request.sub_hint") or "", ensure_ascii=False),
+        "JSON_EARLY_HINT": json.dumps(get_path(lang_data, "request.early_hint") or "", ensure_ascii=False),
     }
     for gid, gpath in GUIDE_PATHS.get(lang, {}).items():
         special["guideurl." + gid] = gpath
