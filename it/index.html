@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="2dc331b">
+<meta name="confirmad-build" content="9b6a790">
 <title>Visita dell'appartamento a Madrid prima di pagare | ConfirMad</title>
 <meta name="description" content="Affitti a Madrid senza poter vedere la casa? Andiamo noi e verifichiamo che sia reale prima che paghi la caparra. Visita entro 24 h, report con foto.">
 <link rel="canonical" href="https://confirmad.es/it/">
@@ -847,6 +847,27 @@
     .about-card .section-head h2{ font-size:1.05rem; }
     .about-quote{ font-size:1.02rem; margin-bottom:10px; }
   }
+
+/* Pricing: free check on top, three services aligned below */
+.free-check-banner{ display:flex; align-items:center; justify-content:space-between; gap:20px; background: var(--card, #fff); border:1px solid var(--line); border-left:4px solid var(--stamp); border-radius:18px; padding:20px 24px; margin: 0 0 26px; }
+.free-check-banner .tag{ margin-bottom:4px; }
+.free-check-banner .tag strong{ color: var(--stamp); }
+.free-check-banner p{ margin:0; font-size:0.95rem; }
+.free-check-banner .btn{ flex:none; width:auto; }
+.service-grid{ display:grid; grid-template-columns:1fr; gap:20px; align-items:stretch; }
+.service-grid .price-card{ display:flex; flex-direction:column; margin:0; }
+.service-grid .price-card > .btn{ margin-top:auto; }
+.service-grid .price-card ul{ margin-bottom:16px; }
+.service-grid .card-note a{ font-weight:600; }
+.service-grid .early-bird{ margin:0; }
+@media (min-width: 900px){
+  .service-grid{ grid-template-columns: repeat(3, 1fr); grid-template-rows: auto 1fr; column-gap:20px; row-gap:12px; }
+  .service-grid .early-bird{ grid-column:2; grid-row:1; flex-direction:column; align-items:flex-start; gap:10px; }
+  .service-grid .svc-online{ grid-column:1; grid-row:2; }
+  .service-grid .svc-visit{ grid-column:2; grid-row:2; }
+  .service-grid .svc-pack{ grid-column:3; grid-row:2; }
+}
+@media (max-width: 640px){ .free-check-banner{ flex-direction:column; align-items:stretch; } .free-check-banner .btn{ width:100%; } }
 </style>
 </head>
 <body>
@@ -1065,74 +1086,63 @@
         <p>Pagamento sicuro con carta tramite Stripe. IVA inclusa.</p>
       </div>
       <p class="speed-note">I buoni appartamenti a Madrid vanno a ruba: l'11% viene affittato in meno di 24 ore. Per questo visitiamo entro 24 h. <span class="speed-source">Fonte: <a href="https://www.elespanol.com/sociedad/20260321/cambio-mercado-ciudades-viviendas-alquilan-horas/1003744175890_0.html" target="_blank" rel="noopener">dati idealista, quarto trimestre 2025, via El Español</a></span></p>
-      <div class="price-grid main-offers">
-        <div class="price-card search-card">
-          <div class="tag">Ricerca guidata</div>
-          <div class="amount">19,99 € <span class="vat-note">ogni 15 giorni</span></div>
-          <div class="amount-alt">o 24,99 € al mese · IVA inclusa</div>
-          <p class="renewal-line">Si rinnova da sola. Per disdire basta un messaggio su WhatsApp o via email.</p>
-          <ul>
-            <li>Chiamata iniziale di 30 minuti</li>
-            <li>Annunci selezionati a mano ogni giorno</li>
-            <li>Sempre con il link all'annuncio originale</li>
-          </ul>
-          <div class="card-guarantee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><p>Se nei tuoi primi 15 giorni non ti abbiamo inviato almeno 15 annunci che rispettano i tuoi filtri (zona, budget e data), ti rimborsiamo quanto hai pagato.</p></div>
-          <p class="card-note">Prima di iniziare controlliamo che il tuo budget basti per la zona. Se non basta, te lo diciamo e ti rimborsiamo per intero.</p>
-          <div class="addon-box"><span class="addon-label">Visita di persona</span>Finché la ricerca è attiva, ogni visita ti costa 30 € invece di 59,99 €: nella chiamata iniziale ti diamo un codice sconto da usare quando prenoti la visita. <a href="/it/solicitar.html?plan=visit" data-plan="visit" data-position="pricing_card_sub">Prenota una visita con il tuo codice →</a></div>
-          <a href="/it/busqueda.html?plan=pilot15" class="btn btn-primary" data-plan="pilot15" data-position="pricing_card">Inizia la ricerca · 19,99 €</a>
-          <a href="/it/busqueda.html?plan=pilot30" class="card-alt-link" data-plan="pilot30" data-position="pricing_card">Preferisco 24,99 € al mese →</a>
-          <a href="/it/encuentra-piso.html" class="card-more-link">Come funziona la ricerca guidata →</a>
+      <div class="free-check-banner">
+        <div class="fcb-text">
+          <div class="tag">Verifica dei segnali d'allarme · <strong>Gratis</strong></div>
+          <p>Controlla un annuncio contro i segnali di truffa più comuni in 2 minuti.</p>
         </div>
-        <div class="visit-col">
-          <div class="early-bird" id="earlyBird" hidden data-text="Early Bird: le prime 10 visite a 39 €. Ne restano {n}.">
-            <p class="early-bird-text"></p>
-            <a href="/it/solicitar.html?plan=visit_early" class="btn early-bird-cta" data-plan="visit_early" data-position="early_bird">Prenota a 39 €</a>
-          </div>
-          <div class="price-card featured">
-            <span class="ribbon">Consigliata</span>
-            <div class="tag">Visita di persona (verifica express)</div>
-            <div class="amount">59,99 € <span class="vat-note">IVA inclusa</span></div>
-            <div class="turnaround">Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa</div>
-            <ul>
-              <li>Qualcuno visita l'appartamento di persona e ne verifica le condizioni reali</li>
-              <li>L'edificio, la strada e la zona, visti dal vivo</li>
-              <li>Report scritto con foto datate e confronto del prezzo</li>
-            </ul>
-            <div class="card-guarantee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><p>Se il padrone di casa non ci fa entrare, riproviamo gratis. Se fallisce anche quello, ti rimborsiamo al 100%.</p></div>
-            <div class="card-guarantee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p>Ricevi il report entro 24 h dall'orario di visita concordato. Altrimenti ti rimborsiamo al 100%.</p></div>
-            <div class="addon-box">
-              <span class="addon-label">Extra facoltativo</span>
-              + Visura del Registro immobiliare (nota simple) · +14,99 € (IVA inclusa)
-            </div>
-            <a href="/it/solicitar.html?plan=visit" class="btn btn-primary" data-plan="visit" data-position="pricing_card">Prenota una visita · 59,99 €</a>
-          </div>
-        </div>
+        <a href="/it/check.html" class="btn btn-primary">Prova la verifica →</a>
       </div>
 
-      <h3 class="more-offers-h">Altre opzioni</h3>
-      <div class="mini-grid">
-        <div class="mini-card">
+      <div class="service-grid">
+        <div class="price-card svc-online">
           <div class="tag">Controllo online dell'annuncio</div>
-          <div class="mini-amount">21 € <span class="vat-note">IVA inclusa</span></div>
-          <p>Controlliamo Registro immobiliare, foto, inserzionista e prezzo. Per qualsiasi casa in Spagna.</p>
+          <div class="amount">21 € <span class="vat-note">IVA inclusa</span></div>
+          <div class="turnaround">Risultato in meno di 8 ore lavorative</div>
+          <ul>
+            <li>Controllo al Registro de la Propiedad e al Catastro rispetto all'annuncio</li>
+            <li>Ricerca inversa delle foto e controllo dell'inserzionista</li>
+            <li>Confronto del prezzo e un verdetto chiaro</li>
+          </ul>
+          <p class="card-note">Valido per qualsiasi appartamento in Spagna, non solo a Madrid. <a href="/it/verificare-appartamento-online.html">→</a></p>
           <a href="/it/solicitar.html?plan=online" class="btn btn-ghost" data-plan="online" data-position="pricing_card">Richiedi il controllo online · 21 €</a>
-          <a class="mini-more" href="/it/verificare-appartamento-online.html">Valido per qualsiasi appartamento in Spagna, non solo a Madrid →</a>
         </div>
-        <div class="mini-card">
+        <div class="early-bird" id="earlyBird" hidden data-text="Early Bird: le prime 10 visite a 39 €. Ne restano {n}.">
+          <p class="early-bird-text"></p>
+          <a href="/it/solicitar.html?plan=visit_early" class="btn early-bird-cta" data-plan="visit_early" data-position="early_bird">Prenota a 39 €</a>
+        </div>
+        <div class="price-card featured svc-visit">
+          <span class="ribbon">Consigliata</span>
+          <div class="tag">Visita di persona (verifica express)</div>
+          <div class="amount">59,99 € <span class="vat-note">IVA inclusa</span></div>
+          <div class="turnaround">Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa</div>
+          <ul>
+            <li>Qualcuno visita l'appartamento di persona e ne verifica le condizioni reali</li>
+            <li>L'edificio, la strada e la zona, visti dal vivo</li>
+            <li>Report scritto con foto datate e confronto del prezzo</li>
+          </ul>
+          <div class="card-guarantee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><p>Se il padrone di casa non ci fa entrare, riproviamo gratis. Se fallisce anche quello, ti rimborsiamo al 100%.</p></div>
+          <div class="card-guarantee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p>Ricevi il report entro 24 h dall'orario di visita concordato. Altrimenti ti rimborsiamo al 100%.</p></div>
+          <div class="addon-box">
+            <span class="addon-label">Extra facoltativo</span>
+            + Visura del Registro immobiliare (nota simple) · +14,99 € (IVA inclusa)
+          </div>
+          <a href="/it/solicitar.html?plan=visit" class="btn btn-primary" data-plan="visit" data-position="pricing_card">Prenota una visita · 59,99 €</a>
+        </div>
+        <div class="price-card svc-pack">
           <div class="tag">Visita + consulenza legale</div>
-          <div class="mini-amount">169 € <span class="vat-note">IVA inclusa</span></div>
-          <p>La visita di persona e, in più, un avvocato di MEDLA rivede il tuo contratto prima della firma.</p>
+          <div class="amount">169 € <span class="vat-note">IVA inclusa</span></div>
+          <div class="turnaround">Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa</div>
+          <ul>
+            <li>Tutto quello della visita di persona</li>
+            <li>Il tuo contratto d'affitto esaminato da un avvocato di MEDLA, il nostro partner legale</li>
+            <li>Una risposta diretta ai tuoi dubbi prima di firmare</li>
+          </ul>
           <div class="medla-partner">
             <img src="/medla-logo.png" alt="MEDLA Asesores" loading="lazy" decoding="async" width="94" height="26">
             <p>La consulenza legale è fornita da MEDLA, partner esterno di ConfirMad. ConfirMad riceve un compenso per questa collaborazione.</p>
           </div>
           <a href="/it/solicitar.html?plan=pack" class="btn btn-ghost" data-plan="pack" data-position="pricing_card">Prenota il pacchetto · 169 €</a>
-        </div>
-        <div class="mini-card">
-          <div class="tag">Verifica dei segnali d'allarme</div>
-          <div class="mini-amount">Gratis</div>
-          <p>Controlla un annuncio contro i segnali di truffa più comuni in 2 minuti.</p>
-          <a href="/it/check.html" class="btn btn-ghost">Prova la verifica</a>
         </div>
       </div>
 

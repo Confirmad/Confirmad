@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="2dc331b">
+<meta name="confirmad-build" content="9b6a790">
 <title>Madrid apartment viewing service: check before you pay | ConfirMad</title>
 <meta name="description" content="Renting in Madrid without seeing the flat? We view it for you and check it's real before you pay the deposit. Visit within 24 h, report with dated photos.">
 <link rel="canonical" href="https://confirmad.es/">
@@ -847,6 +847,27 @@
     .about-card .section-head h2{ font-size:1.05rem; }
     .about-quote{ font-size:1.02rem; margin-bottom:10px; }
   }
+
+/* Pricing: free check on top, three services aligned below */
+.free-check-banner{ display:flex; align-items:center; justify-content:space-between; gap:20px; background: var(--card, #fff); border:1px solid var(--line); border-left:4px solid var(--stamp); border-radius:18px; padding:20px 24px; margin: 0 0 26px; }
+.free-check-banner .tag{ margin-bottom:4px; }
+.free-check-banner .tag strong{ color: var(--stamp); }
+.free-check-banner p{ margin:0; font-size:0.95rem; }
+.free-check-banner .btn{ flex:none; width:auto; }
+.service-grid{ display:grid; grid-template-columns:1fr; gap:20px; align-items:stretch; }
+.service-grid .price-card{ display:flex; flex-direction:column; margin:0; }
+.service-grid .price-card > .btn{ margin-top:auto; }
+.service-grid .price-card ul{ margin-bottom:16px; }
+.service-grid .card-note a{ font-weight:600; }
+.service-grid .early-bird{ margin:0; }
+@media (min-width: 900px){
+  .service-grid{ grid-template-columns: repeat(3, 1fr); grid-template-rows: auto 1fr; column-gap:20px; row-gap:12px; }
+  .service-grid .early-bird{ grid-column:2; grid-row:1; flex-direction:column; align-items:flex-start; gap:10px; }
+  .service-grid .svc-online{ grid-column:1; grid-row:2; }
+  .service-grid .svc-visit{ grid-column:2; grid-row:2; }
+  .service-grid .svc-pack{ grid-column:3; grid-row:2; }
+}
+@media (max-width: 640px){ .free-check-banner{ flex-direction:column; align-items:stretch; } .free-check-banner .btn{ width:100%; } }
 </style>
 </head>
 <body>
@@ -1065,74 +1086,63 @@
         <p>Pay securely by card through Stripe. VAT included.</p>
       </div>
       <p class="speed-note">Good flats in Madrid go fast: 11% are let in under 24 hours. That's why we visit within 24 h. <span class="speed-source">Source: <a href="https://www.elespanol.com/sociedad/20260321/cambio-mercado-ciudades-viviendas-alquilan-horas/1003744175890_0.html" target="_blank" rel="noopener">idealista data, Q4 2025, via El Español</a></span></p>
-      <div class="price-grid main-offers">
-        <div class="price-card search-card">
-          <div class="tag">Guided search</div>
-          <div class="amount">€19.99 <span class="vat-note">every 15 days</span></div>
-          <div class="amount-alt">or €24.99 a month · VAT included</div>
-          <p class="renewal-line">Renews automatically. To cancel, just send us a message on WhatsApp or by email.</p>
-          <ul>
-            <li>30-minute intro call</li>
-            <li>Hand-picked listings every day</li>
-            <li>Always with the link to the original listing</li>
-          </ul>
-          <div class="card-guarantee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><p>If in your first 15 days we haven't sent you at least 15 listings that match your filters (area, budget and date), we refund what you've paid.</p></div>
-          <p class="card-note">Before we start, we check your budget works for the area. If it doesn't, we tell you and refund your payment in full.</p>
-          <div class="addon-box"><span class="addon-label">In-person visit</span>While your search is active, every visit costs €30 instead of €59.99: on your intro call we give you a discount code to use when you book the visit. <a href="/solicitar.html?plan=visit" data-plan="visit" data-position="pricing_card_sub">Book a visit with your code →</a></div>
-          <a href="/busqueda.html?plan=pilot15" class="btn btn-primary" data-plan="pilot15" data-position="pricing_card">Start the search · €19.99</a>
-          <a href="/busqueda.html?plan=pilot30" class="card-alt-link" data-plan="pilot30" data-position="pricing_card">I'd rather pay €24.99 a month →</a>
-          <a href="/encuentra-piso.html" class="card-more-link">How the guided search works →</a>
+      <div class="free-check-banner">
+        <div class="fcb-text">
+          <div class="tag">Red-flag check · <strong>Free</strong></div>
+          <p>Run a listing past the most common scam signs in 2 minutes.</p>
         </div>
-        <div class="visit-col">
-          <div class="early-bird" id="earlyBird" hidden data-text="Early Bird: the first 10 visits at €39. {n} left.">
-            <p class="early-bird-text"></p>
-            <a href="/solicitar.html?plan=visit_early" class="btn early-bird-cta" data-plan="visit_early" data-position="early_bird">Book at €39</a>
-          </div>
-          <div class="price-card featured">
-            <span class="ribbon">Recommended</span>
-            <div class="tag">In-person visit (express check)</div>
-            <div class="amount">€59.99 <span class="vat-note">VAT included</span></div>
-            <div class="turnaround">Visit within 24 h of the landlord confirming a time</div>
-            <ul>
-              <li>Someone visits the flat in person and checks its real condition</li>
-              <li>The building, the street and the area, seen for real</li>
-              <li>Written report with dated photos and a price comparison</li>
-            </ul>
-            <div class="card-guarantee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><p>If the landlord won't let us in, we try again for free. If that fails too, you get a full refund.</p></div>
-            <div class="card-guarantee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p>You get the report within 24 h of the agreed visit time. If not, you get a full refund.</p></div>
-            <div class="addon-box">
-              <span class="addon-label">Optional add-on</span>
-              + Land Registry extract (nota simple) · +€14.99 (VAT included)
-            </div>
-            <a href="/solicitar.html?plan=visit" class="btn btn-primary" data-plan="visit" data-position="pricing_card">Book a visit · €59.99</a>
-          </div>
-        </div>
+        <a href="/check.html" class="btn btn-primary">Try the free check →</a>
       </div>
 
-      <h3 class="more-offers-h">Other options</h3>
-      <div class="mini-grid">
-        <div class="mini-card">
+      <div class="service-grid">
+        <div class="price-card svc-online">
           <div class="tag">Online listing check</div>
-          <div class="mini-amount">€21 <span class="vat-note">VAT included</span></div>
-          <p>We check the Land Registry, the photos, the advertiser and the price. For any flat in Spain.</p>
+          <div class="amount">€21 <span class="vat-note">VAT included</span></div>
+          <div class="turnaround">Result in under 8 business hours</div>
+          <ul>
+            <li>Land Registry and Catastro check against the listing</li>
+            <li>Reverse photo search and advertiser check</li>
+            <li>Price comparison and a clear verdict</li>
+          </ul>
+          <p class="card-note">Valid for any flat in Spain, not just Madrid. <a href="/verify-a-rental-online.html">→</a></p>
           <a href="/solicitar.html?plan=online" class="btn btn-ghost" data-plan="online" data-position="pricing_card">Book the online listing check · €21</a>
-          <a class="mini-more" href="/verify-a-rental-online.html">Valid for any flat in Spain, not just Madrid →</a>
         </div>
-        <div class="mini-card">
+        <div class="early-bird" id="earlyBird" hidden data-text="Early Bird: the first 10 visits at €39. {n} left.">
+          <p class="early-bird-text"></p>
+          <a href="/solicitar.html?plan=visit_early" class="btn early-bird-cta" data-plan="visit_early" data-position="early_bird">Book at €39</a>
+        </div>
+        <div class="price-card featured svc-visit">
+          <span class="ribbon">Recommended</span>
+          <div class="tag">In-person visit (express check)</div>
+          <div class="amount">€59.99 <span class="vat-note">VAT included</span></div>
+          <div class="turnaround">Visit within 24 h of the landlord confirming a time</div>
+          <ul>
+            <li>Someone visits the flat in person and checks its real condition</li>
+            <li>The building, the street and the area, seen for real</li>
+            <li>Written report with dated photos and a price comparison</li>
+          </ul>
+          <div class="card-guarantee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><p>If the landlord won't let us in, we try again for free. If that fails too, you get a full refund.</p></div>
+          <div class="card-guarantee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p>You get the report within 24 h of the agreed visit time. If not, you get a full refund.</p></div>
+          <div class="addon-box">
+            <span class="addon-label">Optional add-on</span>
+            + Land Registry extract (nota simple) · +€14.99 (VAT included)
+          </div>
+          <a href="/solicitar.html?plan=visit" class="btn btn-primary" data-plan="visit" data-position="pricing_card">Book a visit · €59.99</a>
+        </div>
+        <div class="price-card svc-pack">
           <div class="tag">Visit + legal review</div>
-          <div class="mini-amount">€169 <span class="vat-note">VAT included</span></div>
-          <p>The in-person visit, plus a MEDLA lawyer reviews your contract before you sign.</p>
+          <div class="amount">€169 <span class="vat-note">VAT included</span></div>
+          <div class="turnaround">Visit within 24 h of the landlord confirming a time</div>
+          <ul>
+            <li>Everything in the in-person visit</li>
+            <li>Your rental contract reviewed by a lawyer at MEDLA, our legal partner</li>
+            <li>A direct answer to your questions before you sign</li>
+          </ul>
           <div class="medla-partner">
             <img src="/medla-logo.png" alt="MEDLA Asesores" loading="lazy" decoding="async" width="94" height="26">
             <p>Legal advice is provided by MEDLA, an external partner of ConfirMad. ConfirMad receives compensation for this partnership.</p>
           </div>
           <a href="/solicitar.html?plan=pack" class="btn btn-ghost" data-plan="pack" data-position="pricing_card">Book the pack · €169</a>
-        </div>
-        <div class="mini-card">
-          <div class="tag">Red-flag check</div>
-          <div class="mini-amount">Free</div>
-          <p>Run a listing past the most common scam signs in 2 minutes.</p>
-          <a href="/check.html" class="btn btn-ghost">Try the free check</a>
         </div>
       </div>
 

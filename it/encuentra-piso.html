@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="2dc331b">
-<title>Ti cerchiamo casa o una stanza a Madrid | ConfirMad</title>
-<meta name="description" content="Servizio di ricerca casa a Madrid: appartamenti, monolocali e stanze, anche per studenti ed Erasmus, scelti a mano ogni giorno. Da 19,99 € per 15 giorni.">
+<meta name="confirmad-build" content="9b6a790">
+<title>Ti cerchiamo casa o una stanza a Madrid e in tutta la Spagna | ConfirMad</title>
+<meta name="description" content="Servizio di ricerca casa in tutta la Spagna, Madrid inclusa: appartamenti, monolocali e stanze, scelti ogni giorno. Da 19,99 €. Non sei soddisfatto in 15 giorni? Rimborso del 100%.">
 <link rel="canonical" href="https://confirmad.es/it/encuentra-piso.html">
 <link rel="alternate" hreflang="en" href="https://confirmad.es/encuentra-piso.html">
 <link rel="alternate" hreflang="es" href="https://confirmad.es/es/encuentra-piso.html">
@@ -14,15 +14,15 @@
 <link rel="alternate" hreflang="x-default" href="https://confirmad.es/encuentra-piso.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ConfirMad">
-<meta property="og:title" content="Ti cerchiamo casa o una stanza a Madrid | ConfirMad">
-<meta property="og:description" content="Servizio di ricerca casa a Madrid: appartamenti, monolocali e stanze, anche per studenti ed Erasmus, scelti a mano ogni giorno. Da 19,99 € per 15 giorni.">
+<meta property="og:title" content="Ti cerchiamo casa o una stanza a Madrid e in tutta la Spagna | ConfirMad">
+<meta property="og:description" content="Servizio di ricerca casa in tutta la Spagna, Madrid inclusa: appartamenti, monolocali e stanze, scelti ogni giorno. Da 19,99 €. Non sei soddisfatto in 15 giorni? Rimborso del 100%.">
 <meta property="og:url" content="https://confirmad.es/it/encuentra-piso.html">
 <meta property="og:image" content="https://confirmad.es/og-image-it.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Ti cerchiamo casa o una stanza a Madrid | ConfirMad">
-<meta name="twitter:description" content="Servizio di ricerca casa a Madrid: appartamenti, monolocali e stanze, anche per studenti ed Erasmus, scelti a mano ogni giorno. Da 19,99 € per 15 giorni.">
+<meta name="twitter:title" content="Ti cerchiamo casa o una stanza a Madrid e in tutta la Spagna | ConfirMad">
+<meta name="twitter:description" content="Servizio di ricerca casa in tutta la Spagna, Madrid inclusa: appartamenti, monolocali e stanze, scelti ogni giorno. Da 19,99 €. Non sei soddisfatto in 15 giorni? Rimborso del 100%.">
 <meta name="twitter:image" content="https://confirmad.es/og-image-it.png">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -116,7 +116,7 @@
   "@context": "https://schema.org",
   "@type": "Service",
   "name": "Ricerca guidata · ConfirMad",
-  "description": "Servizio di ricerca casa a Madrid: appartamenti, monolocali e stanze, anche per studenti ed Erasmus, scelti a mano ogni giorno. Da 19,99 € per 15 giorni.",
+  "description": "Servizio di ricerca casa in tutta la Spagna, Madrid inclusa: appartamenti, monolocali e stanze, scelti ogni giorno. Da 19,99 €. Non sei soddisfatto in 15 giorni? Rimborso del 100%.",
   "areaServed": { "@type": "City", "name": "Madrid" },
   "provider": { "@id": "https://confirmad.es/#business" },
   "offers": [
@@ -175,7 +175,7 @@
    "name": "Cosa succede se non trovo casa entro il mese?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Decidi tu: puoi continuare per un altro periodo o disdire quando vuoi. Non possiamo prometterti una casa entro una data precisa, perché dipende dal mercato, dal budget e dalle date; quello che facciamo è non farti perdere nessuna nuova opzione adatta. E se nei tuoi primi 15 giorni non ti abbiamo inviato almeno 15 annunci che rispettano i tuoi filtri, ti rimborsiamo quanto hai pagato."
+    "text": "Decidi tu: puoi continuare per un altro periodo o disdire quando vuoi. Non possiamo prometterti una casa entro una data precisa, perché dipende dal mercato, dal budget e dalle date; quello che facciamo è non farti perdere nessuna nuova opzione adatta. E se nei primi 15 giorni non sei soddisfatto, ti rimborsiamo il 100% di quanto hai pagato."
    }
   },
   {
@@ -223,7 +223,7 @@
    "name": "E se non mi convince?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Se nei tuoi primi 15 giorni non ti abbiamo inviato almeno 15 annunci che rispettano i tuoi filtri (zona, budget e data), ti rimborsiamo quanto hai pagato. Inoltre mantieni il tuo diritto legale di recesso di 14 giorni."
+    "text": "Se nei primi 15 giorni non sei soddisfatto, ti rimborsiamo il 100% di quanto hai pagato, senza domande. Inoltre mantieni il tuo diritto legale di recesso di 14 giorni."
    }
   }
  ]
@@ -607,6 +607,30 @@
 
   /* ---------- PRICING WATERMARK ---------- */
   #pricing{ position:relative; overflow:hidden; }
+
+  /* How it works: large numbered cards */
+  .how-section{ background: linear-gradient(180deg, rgba(47,93,69,0.07), rgba(47,93,69,0.02)); padding: 76px 0; }
+  .how-section .section-head h2{ font-size: clamp(1.9rem, 4vw, 2.6rem); }
+  .how-steps{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr; gap:18px; position:relative; }
+  .how-step{ position:relative; background: var(--card); border:1px solid var(--line); border-radius:22px; padding:30px 28px 32px; box-shadow: 0 18px 40px -28px rgba(22,35,59,0.35); }
+  .how-top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:22px; }
+  .how-num{ width:56px; height:56px; border-radius:50%; background: var(--stamp); color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.5rem; font-weight:800; box-shadow: 0 0 0 7px rgba(47,93,69,0.12); }
+  .how-icon{ width:48px; height:48px; border-radius:14px; background: rgba(47,93,69,0.09); color: var(--stamp); display:flex; align-items:center; justify-content:center; }
+  .how-icon svg{ width:26px; height:26px; }
+  .how-step h3{ font-size:1.3rem; line-height:1.3; margin:0 0 10px; font-weight:700; }
+  .how-step p{ font-size:1rem; line-height:1.6; margin:0; }
+  @media (min-width: 860px){
+    .how-steps{ grid-template-columns: repeat(3, 1fr); gap:24px; }
+    .how-steps::before{ content:""; position:absolute; top:58px; left:12%; right:12%; border-top:2px dashed rgba(47,93,69,0.35); z-index:0; }
+    .how-step{ z-index:1; }
+  }
+
+  /* Big money-back banner above the plans */
+  .refund-banner{ display:flex; align-items:center; gap:22px; background: var(--stamp); color:#fff; border-radius:22px; padding:26px 28px; margin: 0 0 28px; box-shadow: 0 22px 44px -26px rgba(47,93,69,0.8); }
+  .refund-banner h3{ color:#fff; font-size: clamp(1.35rem, 3.2vw, 1.8rem); line-height:1.2; margin:0 0 6px; font-weight:800; }
+  .refund-banner p{ color: rgba(255,255,255,0.92); font-size:1.02rem; margin:0; line-height:1.5; }
+  .refund-badge{ flex:none; width:86px; height:86px; border-radius:50%; background:#fff; color: var(--stamp); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.35rem; box-shadow: 0 0 0 6px rgba(255,255,255,0.22); }
+  @media (max-width: 560px){ .refund-banner{ flex-direction:column; align-items:flex-start; padding:22px; } .refund-badge{ width:68px; height:68px; font-size:1.1rem; } }
   #pricing::before{
     content:""; position:absolute; top:-30px; right:-40px; width:260px; height:260px;
     background: url('/confirmad-simbolo-sello.png') center/contain no-repeat;
@@ -889,7 +913,10 @@
   .feed-chips span{ font-size:0.7rem; font-weight:700; color: var(--stamp); background: rgba(47,93,69,0.1); border-radius:999px; padding:2px 8px; }
   .feed-link{ font-size:0.78rem; font-weight:700; color: var(--ink); }
   .feed-foot{ margin:2px 0 0; padding-top:10px; border-top:1px solid #EDF0EE; font-size:0.76rem; color: var(--ink-soft); }
-  .price-grid.two{ max-width: 760px; }
+  .price-grid.two{ max-width: none; }
+  .price-grid.two .price-card{ display:flex; flex-direction:column; }
+  .price-grid.two .price-card > .btn{ margin-top:auto; }
+  .price-grid.two .plan-badge{ align-self:flex-start; }
   @media (min-width: 900px){ .price-grid.two{ grid-template-columns: repeat(2, 1fr); } }
   .plan-badge{ display:inline-block; margin-bottom:10px; font-family: var(--font-mono); font-size:0.66rem; font-weight:700; letter-spacing:0.04em; color:#fff; background: var(--stamp); border-radius:999px; padding:4px 10px; }
   .plan-renewal{ font-size:0.84rem; color: var(--ink-soft); margin: -8px 0 18px; }
@@ -939,14 +966,8 @@
   <section id="pilot" class="find-hero">
     <div class="wrap find-grid">
       <div class="pilot-card">
-        <h1><span class="pilot-eyebrow">Ti cerchiamo casa o una stanza a Madrid</span>Più opzioni, decisioni migliori.</h1>
-        <p class="lede">Basta aggiornare dieci schede al giorno. Raccontaci una volta cosa cerchi (appartamento, monolocale o stanza, anche per un semestre) e te lo portiamo finché non lo trovi.</p>
-        <div class="pilot-price-row">
-          <span class="pilot-price">19,99 € ogni 15 giorni</span>
-          <span class="pilot-price-divider">·</span>
-          <span class="pilot-price pilot-price-alt">24,99 € al mese</span>
-        </div>
-        <p class="pilot-renewal">Si rinnova da sola. Disdici quando vuoi con un messaggio su WhatsApp o via email.</p>
+        <h1><span class="pilot-eyebrow">Ti cerchiamo casa o una stanza in tutta la Spagna</span>Più opzioni, decisioni migliori.</h1>
+        <p class="lede">Dicci una volta cosa cerchi e lo troviamo noi per te. Usiamo strumenti basati sull’intelligenza artificiale per trovare ogni giorno nuove opportunità di affitto per te.</p>
         <a href="/it/busqueda.html?plan=pilot15" class="btn btn-primary find-cta" data-plan="pilot15" data-position="find_hero">Prenota il mio posto</a>
         <div class="pilot-price-row"><span class="pilot-slots">Accettiamo solo poche persone ogni trimestre — restano 4 posti questo trimestre.</span></div>
         <div class="find-proof">
@@ -992,53 +1013,29 @@
     </div>
   </section>
 
-  <!-- WHAT WE LOOK FOR -->
-  <section id="what">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Appartamenti, monolocali e stanze</h2>
-        <p>Che tu resti un anno o un semestre.</p>
-      </div>
-      <div class="steps what-grid">
-        <div class="step">
-          <h3>Appartamento o monolocale intero</h3>
-          <p>A lungo termine, per vivere da solo, in coppia o con amici.</p>
-        </div>
-        <div class="step">
-          <h3>Stanza in appartamento condiviso</h3>
-          <p>Con i coinquilini e le condizioni chiare fin dall’inizio.</p>
-        </div>
-        <div class="step">
-          <h3>Affitti temporanei per studenti</h3>
-          <p>Un semestre Erasmus o un master: cerchiamo in base alle tue date di arrivo e di partenza.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- HOW IT WORKS -->
-  <section id="how">
+  <section id="how" class="how-section">
     <div class="wrap">
       <div class="section-head">
         <h2>Come funziona</h2>
       </div>
-      <div class="steps">
-        <div class="step">
-          <div class="num">01</div>
+      <ol class="how-steps">
+        <li class="how-step">
+          <div class="how-top"><span class="how-num">1</span><span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span></div>
           <h3>Una chiamata iniziale di 30 minuti</h3>
           <p>Qualcuno del nostro team parla con te di cosa cerchi: zona, budget, data d'ingresso, tipo di alloggio. Niente copione, solo una conversazione vera.</p>
-        </div>
-        <div class="step">
-          <div class="num">02</div>
+        </li>
+        <li class="how-step">
+          <div class="how-top"><span class="how-num">2</span><span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg></span></div>
           <h3>Nuove proposte, ogni giorno</h3>
-          <p>Controlliamo centinaia di annunci sui principali canali ogni giorno e ti inviamo quelli che fanno davvero al caso tuo — così non ti sfugge nulla mentre vivi la tua vita.</p>
-        </div>
-        <div class="step">
-          <div class="num">03</div>
+          <p>Ogni giorno controlliamo annunci su centinaia di canali e ti inviamo quelli che fanno davvero al caso tuo, così non ti sfugge nulla mentre vivi la tua vita.</p>
+        </li>
+        <li class="how-step">
+          <div class="how-top"><span class="how-num">3</span><span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 15l2 2 4-4"/></svg></span></div>
           <h3>Decidi tu, noi filtriamo</h3>
           <p>Ti inviamo sempre il link all'annuncio originale — non lo ripubblichiamo né lo copiamo mai. Usiamo strumenti di intelligenza artificiale per scandagliare il mercato più in fretta, ma ogni proposta viene filtrata da una persona prima di arrivare a te.</p>
-        </div>
-      </div>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -1048,6 +1045,13 @@
       <div class="section-head">
         <h2>Scegli il tuo piano</h2>
         <p>Si rinnova da sola. Disdici con un messaggio, senza vincoli.</p>
+      </div>
+      <div class="refund-banner">
+        <div class="refund-badge" aria-hidden="true"><span>100%</span></div>
+        <div>
+          <h3>Se non ti piace, è gratis</h3>
+          <p>Se nei primi 15 giorni non sei soddisfatto, ti rimborsiamo il 100% di quanto hai pagato, senza domande.</p>
+        </div>
       </div>
       <div class="price-grid two">
         <div class="price-card">
@@ -1075,10 +1079,6 @@
           <p class="plan-renewal">Si rinnova ogni mese a 24,99 € finché non disdici.</p>
           <a href="/it/busqueda.html?plan=pilot30" class="btn btn-primary" data-plan="pilot30" data-position="find_pricing">Inizia · 24,99 € al mese</a>
         </div>
-      </div>
-      <div class="guarantee-box">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-        <p>Se nei tuoi primi 15 giorni non ti abbiamo inviato almeno 15 annunci che rispettano i tuoi filtri (zona, budget e data), ti rimborsiamo quanto hai pagato.</p>
       </div>
       <p class="price-foot">Prima di iniziare controlliamo che il tuo budget basti per la zona. Se non basta, te lo diciamo e ti rimborsiamo per intero.</p>
       <p class="price-foot">Finché la ricerca è attiva, ogni visita ti costa 30 € invece di 59,99 €: nella chiamata iniziale ti diamo un codice sconto da usare quando prenoti la visita. <a href="/it/solicitar.html?plan=visit" class="sub-visit-link" data-plan="visit" data-position="find_pricing">Prenota una visita con il tuo codice →</a></p>
@@ -1126,7 +1126,7 @@
         </details>
         <details>
           <summary aria-expanded="false">Cosa succede se non trovo casa entro il mese?<span class="ind"></span></summary>
-          <p>Decidi tu: puoi continuare per un altro periodo o disdire quando vuoi. Non possiamo prometterti una casa entro una data precisa, perché dipende dal mercato, dal budget e dalle date; quello che facciamo è non farti perdere nessuna nuova opzione adatta. E se nei tuoi primi 15 giorni non ti abbiamo inviato almeno 15 annunci che rispettano i tuoi filtri, ti rimborsiamo quanto hai pagato.</p>
+          <p>Decidi tu: puoi continuare per un altro periodo o disdire quando vuoi. Non possiamo prometterti una casa entro una data precisa, perché dipende dal mercato, dal budget e dalle date; quello che facciamo è non farti perdere nessuna nuova opzione adatta. E se nei primi 15 giorni non sei soddisfatto, ti rimborsiamo il 100% di quanto hai pagato.</p>
         </details>
         <details>
           <summary aria-expanded="false">Potete visitare per me le case che mi piacciono?<span class="ind"></span></summary>
@@ -1150,7 +1150,7 @@
         </details>
         <details>
           <summary aria-expanded="false">E se non mi convince?<span class="ind"></span></summary>
-          <p>Se nei tuoi primi 15 giorni non ti abbiamo inviato almeno 15 annunci che rispettano i tuoi filtri (zona, budget e data), ti rimborsiamo quanto hai pagato. Inoltre mantieni il tuo diritto legale di recesso di 14 giorni.</p>
+          <p>Se nei primi 15 giorni non sei soddisfatto, ti rimborsiamo il 100% di quanto hai pagato, senza domande. Inoltre mantieni il tuo diritto legale di recesso di 14 giorni.</p>
         </details>
       </div>
     </div>

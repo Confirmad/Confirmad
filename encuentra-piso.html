@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="2dc331b">
-<title>Apartment search service in Madrid: flats and rooms | ConfirMad</title>
-<meta name="description" content="A flat-finding service for Madrid: flats, studios and rooms, student and mid-term rentals included, hand-picked every day. From €19.99 for 15 days.">
+<meta name="confirmad-build" content="9b6a790">
+<title>Flat and room search service in Madrid and all of Spain | ConfirMad</title>
+<meta name="description" content="A flat-finding service anywhere in Spain, Madrid included: flats, studios and rooms, picked every day. From €19.99. Not happy in 15 days? 100% refund.">
 <link rel="canonical" href="https://confirmad.es/encuentra-piso.html">
 <link rel="alternate" hreflang="en" href="https://confirmad.es/encuentra-piso.html">
 <link rel="alternate" hreflang="es" href="https://confirmad.es/es/encuentra-piso.html">
@@ -14,15 +14,15 @@
 <link rel="alternate" hreflang="x-default" href="https://confirmad.es/encuentra-piso.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ConfirMad">
-<meta property="og:title" content="Apartment search service in Madrid: flats and rooms | ConfirMad">
-<meta property="og:description" content="A flat-finding service for Madrid: flats, studios and rooms, student and mid-term rentals included, hand-picked every day. From €19.99 for 15 days.">
+<meta property="og:title" content="Flat and room search service in Madrid and all of Spain | ConfirMad">
+<meta property="og:description" content="A flat-finding service anywhere in Spain, Madrid included: flats, studios and rooms, picked every day. From €19.99. Not happy in 15 days? 100% refund.">
 <meta property="og:url" content="https://confirmad.es/encuentra-piso.html">
 <meta property="og:image" content="https://confirmad.es/og-image-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Apartment search service in Madrid: flats and rooms | ConfirMad">
-<meta name="twitter:description" content="A flat-finding service for Madrid: flats, studios and rooms, student and mid-term rentals included, hand-picked every day. From €19.99 for 15 days.">
+<meta name="twitter:title" content="Flat and room search service in Madrid and all of Spain | ConfirMad">
+<meta name="twitter:description" content="A flat-finding service anywhere in Spain, Madrid included: flats, studios and rooms, picked every day. From €19.99. Not happy in 15 days? 100% refund.">
 <meta name="twitter:image" content="https://confirmad.es/og-image-en.png">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -116,7 +116,7 @@
   "@context": "https://schema.org",
   "@type": "Service",
   "name": "Guided search · ConfirMad",
-  "description": "A flat-finding service for Madrid: flats, studios and rooms, student and mid-term rentals included, hand-picked every day. From €19.99 for 15 days.",
+  "description": "A flat-finding service anywhere in Spain, Madrid included: flats, studios and rooms, picked every day. From €19.99. Not happy in 15 days? 100% refund.",
   "areaServed": { "@type": "City", "name": "Madrid" },
   "provider": { "@id": "https://confirmad.es/#business" },
   "offers": [
@@ -175,7 +175,7 @@
    "name": "What happens if I don't find a flat within the month?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "It's your call: carry on for another period or cancel whenever you like. We can't promise a flat by a set date, because that depends on the market, your budget and your dates; what we do make sure of is that you don't miss any new listing that fits. And if in your first 15 days we haven't sent you at least 15 listings that match your filters, we refund what you've paid."
+    "text": "It's your call: carry on for another period or cancel whenever you like. We can't promise a flat by a set date, because that depends on the market, your budget and your dates; what we do make sure of is that you don't miss any new listing that fits. And if you're not happy in your first 15 days, we refund 100% of what you've paid."
    }
   },
   {
@@ -223,7 +223,7 @@
    "name": "What if I'm not happy?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "If in your first 15 days we haven't sent you at least 15 listings that match your filters (area, budget and date), we refund what you've paid. You also keep your legal 14-day right of withdrawal."
+    "text": "If you're not happy in your first 15 days, we refund 100% of what you've paid, no questions asked. You also keep your legal 14-day right of withdrawal."
    }
   }
  ]
@@ -607,6 +607,30 @@
 
   /* ---------- PRICING WATERMARK ---------- */
   #pricing{ position:relative; overflow:hidden; }
+
+  /* How it works: large numbered cards */
+  .how-section{ background: linear-gradient(180deg, rgba(47,93,69,0.07), rgba(47,93,69,0.02)); padding: 76px 0; }
+  .how-section .section-head h2{ font-size: clamp(1.9rem, 4vw, 2.6rem); }
+  .how-steps{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr; gap:18px; position:relative; }
+  .how-step{ position:relative; background: var(--card); border:1px solid var(--line); border-radius:22px; padding:30px 28px 32px; box-shadow: 0 18px 40px -28px rgba(22,35,59,0.35); }
+  .how-top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:22px; }
+  .how-num{ width:56px; height:56px; border-radius:50%; background: var(--stamp); color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.5rem; font-weight:800; box-shadow: 0 0 0 7px rgba(47,93,69,0.12); }
+  .how-icon{ width:48px; height:48px; border-radius:14px; background: rgba(47,93,69,0.09); color: var(--stamp); display:flex; align-items:center; justify-content:center; }
+  .how-icon svg{ width:26px; height:26px; }
+  .how-step h3{ font-size:1.3rem; line-height:1.3; margin:0 0 10px; font-weight:700; }
+  .how-step p{ font-size:1rem; line-height:1.6; margin:0; }
+  @media (min-width: 860px){
+    .how-steps{ grid-template-columns: repeat(3, 1fr); gap:24px; }
+    .how-steps::before{ content:""; position:absolute; top:58px; left:12%; right:12%; border-top:2px dashed rgba(47,93,69,0.35); z-index:0; }
+    .how-step{ z-index:1; }
+  }
+
+  /* Big money-back banner above the plans */
+  .refund-banner{ display:flex; align-items:center; gap:22px; background: var(--stamp); color:#fff; border-radius:22px; padding:26px 28px; margin: 0 0 28px; box-shadow: 0 22px 44px -26px rgba(47,93,69,0.8); }
+  .refund-banner h3{ color:#fff; font-size: clamp(1.35rem, 3.2vw, 1.8rem); line-height:1.2; margin:0 0 6px; font-weight:800; }
+  .refund-banner p{ color: rgba(255,255,255,0.92); font-size:1.02rem; margin:0; line-height:1.5; }
+  .refund-badge{ flex:none; width:86px; height:86px; border-radius:50%; background:#fff; color: var(--stamp); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.35rem; box-shadow: 0 0 0 6px rgba(255,255,255,0.22); }
+  @media (max-width: 560px){ .refund-banner{ flex-direction:column; align-items:flex-start; padding:22px; } .refund-badge{ width:68px; height:68px; font-size:1.1rem; } }
   #pricing::before{
     content:""; position:absolute; top:-30px; right:-40px; width:260px; height:260px;
     background: url('/confirmad-simbolo-sello.png') center/contain no-repeat;
@@ -889,7 +913,10 @@
   .feed-chips span{ font-size:0.7rem; font-weight:700; color: var(--stamp); background: rgba(47,93,69,0.1); border-radius:999px; padding:2px 8px; }
   .feed-link{ font-size:0.78rem; font-weight:700; color: var(--ink); }
   .feed-foot{ margin:2px 0 0; padding-top:10px; border-top:1px solid #EDF0EE; font-size:0.76rem; color: var(--ink-soft); }
-  .price-grid.two{ max-width: 760px; }
+  .price-grid.two{ max-width: none; }
+  .price-grid.two .price-card{ display:flex; flex-direction:column; }
+  .price-grid.two .price-card > .btn{ margin-top:auto; }
+  .price-grid.two .plan-badge{ align-self:flex-start; }
   @media (min-width: 900px){ .price-grid.two{ grid-template-columns: repeat(2, 1fr); } }
   .plan-badge{ display:inline-block; margin-bottom:10px; font-family: var(--font-mono); font-size:0.66rem; font-weight:700; letter-spacing:0.04em; color:#fff; background: var(--stamp); border-radius:999px; padding:4px 10px; }
   .plan-renewal{ font-size:0.84rem; color: var(--ink-soft); margin: -8px 0 18px; }
@@ -939,14 +966,8 @@
   <section id="pilot" class="find-hero">
     <div class="wrap find-grid">
       <div class="pilot-card">
-        <h1><span class="pilot-eyebrow">We find you a flat or room in Madrid</span>More options, better decisions.</h1>
-        <p class="lede">Stop refreshing ten tabs a day. Tell us once what you're looking for (a flat, a studio or a room, mid-term stays included) and we bring it to you until you find it.</p>
-        <div class="pilot-price-row">
-          <span class="pilot-price">€19.99 every 15 days</span>
-          <span class="pilot-price-divider">·</span>
-          <span class="pilot-price pilot-price-alt">€24.99 a month</span>
-        </div>
-        <p class="pilot-renewal">Renews automatically. Cancel any time with a message on WhatsApp or by email.</p>
+        <h1><span class="pilot-eyebrow">We find you a flat or room anywhere in Spain</span>More options, better decisions.</h1>
+        <p class="lede">Tell us once what you're looking for and we'll find it for you. We use AI-powered tools to find new rental opportunities for you every day.</p>
         <a href="/busqueda.html?plan=pilot15" class="btn btn-primary find-cta" data-plan="pilot15" data-position="find_hero">Reserve my slot</a>
         <div class="pilot-price-row"><span class="pilot-slots">We only take a handful of people on each quarter — 4 slots left this quarter.</span></div>
         <div class="find-proof">
@@ -992,53 +1013,29 @@
     </div>
   </section>
 
-  <!-- WHAT WE LOOK FOR -->
-  <section id="what">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Flats, studios and rooms</h2>
-        <p>Your flat finder in Madrid, whether you're staying a year or a semester.</p>
-      </div>
-      <div class="steps what-grid">
-        <div class="step">
-          <h3>A whole flat or studio</h3>
-          <p>Long-term, to live on your own, as a couple or with friends.</p>
-        </div>
-        <div class="step">
-          <h3>A room in a shared flat</h3>
-          <p>With the flatmates and the conditions clear from the start.</p>
-        </div>
-        <div class="step">
-          <h3>Student and mid-term stays</h3>
-          <p>An Erasmus semester or a master's: we search around your arrival and departure dates.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- HOW IT WORKS -->
-  <section id="how">
+  <section id="how" class="how-section">
     <div class="wrap">
       <div class="section-head">
         <h2>How it works</h2>
       </div>
-      <div class="steps">
-        <div class="step">
-          <div class="num">01</div>
+      <ol class="how-steps">
+        <li class="how-step">
+          <div class="how-top"><span class="how-num">1</span><span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span></div>
           <h3>A 30-minute intro call</h3>
           <p>Someone from our team talks to you about what you're after — area, budget, move-in date, type of place. No script, just a real conversation.</p>
-        </div>
-        <div class="step">
-          <div class="num">02</div>
+        </li>
+        <li class="how-step">
+          <div class="how-top"><span class="how-num">2</span><span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg></span></div>
           <h3>New matches, every day</h3>
-          <p>We check hundreds of listings across the main channels every day and send you the ones that actually fit — so nothing slips past you while you're busy living your life.</p>
-        </div>
-        <div class="step">
-          <div class="num">03</div>
+          <p>Every day we check listings across hundreds of channels and send you the ones that actually fit, so nothing slips past you while you're busy living your life.</p>
+        </li>
+        <li class="how-step">
+          <div class="how-top"><span class="how-num">3</span><span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 15l2 2 4-4"/></svg></span></div>
           <h3>You decide, we just filter</h3>
           <p>We always send the link to the original listing — we never republish or copy it. We use software to help us scan the market faster, but a person filters every match before it reaches you.</p>
-        </div>
-      </div>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -1048,6 +1045,13 @@
       <div class="section-head">
         <h2>Choose your plan</h2>
         <p>Renews automatically. Cancel with one message, no commitment.</p>
+      </div>
+      <div class="refund-banner">
+        <div class="refund-badge" aria-hidden="true"><span>100%</span></div>
+        <div>
+          <h3>If you don't like it, it's free</h3>
+          <p>If you're not happy in your first 15 days, we refund 100% of what you've paid, no questions asked.</p>
+        </div>
       </div>
       <div class="price-grid two">
         <div class="price-card">
@@ -1075,10 +1079,6 @@
           <p class="plan-renewal">Renews every month at €24.99 until you cancel.</p>
           <a href="/busqueda.html?plan=pilot30" class="btn btn-primary" data-plan="pilot30" data-position="find_pricing">Start · €24.99 a month</a>
         </div>
-      </div>
-      <div class="guarantee-box">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-        <p>If in your first 15 days we haven't sent you at least 15 listings that match your filters (area, budget and date), we refund what you've paid.</p>
       </div>
       <p class="price-foot">Before we start, we check your budget works for the area. If it doesn't, we tell you and refund your payment in full.</p>
       <p class="price-foot">While your search is active, every visit costs €30 instead of €59.99: on your intro call we give you a discount code to use when you book the visit. <a href="/solicitar.html?plan=visit" class="sub-visit-link" data-plan="visit" data-position="find_pricing">Book a visit with your code →</a></p>
@@ -1126,7 +1126,7 @@
         </details>
         <details>
           <summary aria-expanded="false">What happens if I don't find a flat within the month?<span class="ind"></span></summary>
-          <p>It's your call: carry on for another period or cancel whenever you like. We can't promise a flat by a set date, because that depends on the market, your budget and your dates; what we do make sure of is that you don't miss any new listing that fits. And if in your first 15 days we haven't sent you at least 15 listings that match your filters, we refund what you've paid.</p>
+          <p>It's your call: carry on for another period or cancel whenever you like. We can't promise a flat by a set date, because that depends on the market, your budget and your dates; what we do make sure of is that you don't miss any new listing that fits. And if you're not happy in your first 15 days, we refund 100% of what you've paid.</p>
         </details>
         <details>
           <summary aria-expanded="false">Can you view the flats I like for me?<span class="ind"></span></summary>
@@ -1150,7 +1150,7 @@
         </details>
         <details>
           <summary aria-expanded="false">What if I'm not happy?<span class="ind"></span></summary>
-          <p>If in your first 15 days we haven't sent you at least 15 listings that match your filters (area, budget and date), we refund what you've paid. You also keep your legal 14-day right of withdrawal.</p>
+          <p>If you're not happy in your first 15 days, we refund 100% of what you've paid, no questions asked. You also keep your legal 14-day right of withdrawal.</p>
         </details>
       </div>
     </div>
