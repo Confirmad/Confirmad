@@ -102,7 +102,8 @@
     "cta_search": "Lancer la recherche · 19,99 €",
     "small_online_q": "Vous avez déjà une annonce et voulez juste la faire vérifier ?",
     "small_online_link": "Contrôle en ligne de l'annonce · 21 €",
-    "small_check": "Détecteur gratuit de signaux d'alerte"
+    "small_check": "Détecteur gratuit de signaux d'alerte",
+    "cta_contact": "Contactez-nous"
   },
   "get": {
     "h2": "Ce que vous obtenez",
@@ -184,7 +185,11 @@
     "check_title": "Détecteur de signaux d'alerte",
     "check_price": "Gratuit",
     "check_short": "Passez une annonce au crible des signes d'arnaque les plus courants en 2 minutes.",
-    "check_cta": "Essayer le détecteur"
+    "check_cta": "Essayer le détecteur",
+    "tailored_eyebrow": "Forfait sur mesure",
+    "tailored_title": "Plusieurs logements à visiter ? On vous prépare un forfait sur mesure",
+    "tailored_body": "Dites-nous combien de logements vous voulez voir et où, et nous vous préparons un prix forfaitaire, moins cher que de réserver chaque visite séparément.",
+    "tailored_cta": "Demander mon forfait sur WhatsApp"
   },
   "about": {
     "h2": "Qui est derrière tout ça",
@@ -415,7 +420,7 @@
   },
   "pilot": {
     "eyebrow": "Nouveau · places limitées",
-    "h2": "Plus d'options, de meilleures décisions.",
+    "h2": "Soyez le premier sur chaque nouveau logement.",
     "lede": "Dites-nous une fois ce que vous cherchez et nous le trouvons pour vous. Nous utilisons des outils d'intelligence artificielle pour trouver chaque jour de nouvelles offres de location pour vous.",
     "slots_line": "Nous ne prenons qu'une poignée de personnes chaque trimestre — il reste 4 places ce trimestre.",
     "step1_title": "Un appel de 30 minutes",
@@ -521,7 +526,7 @@
     "faq_q5": "Et si je ne suis pas convaincu ?",
     "faq_a5": "Si vous n'êtes pas satisfait pendant vos 15 premiers jours, nous vous remboursons 100 % de ce que vous avez payé, sans poser de questions. Vous conservez aussi votre droit légal de rétractation de 14 jours.",
     "closing_h2": "Laissez le logement venir à vous.",
-    "kicker": "On vous trouve un logement ou une chambre partout en Espagne",
+    "kicker": "Recherche par IA · partout en Espagne",
     "what_h2": "Appartements, studios et chambres",
     "what_sub": "Un chasseur d'appartement à prix fixe, que vous restiez un an ou un semestre.",
     "what1_title": "Appartement ou studio entier",
@@ -543,7 +548,14 @@
     "faq_q11": "Pouvez-vous visiter pour moi les logements qui me plaisent ?",
     "faq_a11": "Oui. Tant que votre recherche est active, chaque visite sur place vous coûte 30 € au lieu de 59,99 € avec le code de réduction que nous vous donnons lors de l'appel initial : nous y allons dans les 24 h après que l'annonceur a confirmé l'horaire et vous envoyons un rapport avec photos datées avant que vous ne payiez quoi que ce soit.",
     "faq_q12": "Pouvez-vous m'aider si j'arrive de l'extérieur de l'Europe ?",
-    "faq_a12": "Oui. Nous cherchons pendant que vous êtes encore chez vous : l'appel initial se fait en visio, nous vous envoyons des options chaque jour et, une fois votre choix fait, nous pouvons le visiter pour vous avant que vous ne payiez quoi que ce soit."
+    "faq_a12": "Oui. Nous cherchons pendant que vous êtes encore chez vous : l'appel initial se fait en visio, nous vous envoyons des options chaque jour et, une fois votre choix fait, nous pouvons le visiter pour vous avant que vous ne payiez quoi que ce soit.",
+    "chip1": "Des centaines de canaux, chaque jour",
+    "chip2": "L'IA filtre selon votre budget, quartier et dates",
+    "chip3": "Une personne vérifie chaque annonce",
+    "scan_label": "IA · analyse en cours",
+    "scan_s1": "canaux",
+    "scan_s2": "annonces vérifiées aujourd’hui",
+    "scan_s3": "vous correspondent"
   },
   "guides_ui": {
     "kicker": "Guide",
@@ -663,5 +675,8 @@
     "note": "Avis copiés de notre profil Google, sans modification.",
     "link": "Voir tous les avis sur Google",
     "stars_label": "{n} étoiles sur 5"
+  },
+  "resources": {
+    "h2": "Ressources utiles"
   }
 }

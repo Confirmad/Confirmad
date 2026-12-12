@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="9b6a790">
+<meta name="confirmad-build" content="ab06397">
 <title>Visite d'appartement à Madrid avant de payer | ConfirMad</title>
 <meta name="description" content="Vous louez à Madrid sans pouvoir visiter ? On visite pour vous et on vérifie que le logement existe avant que vous payiez la caution. Visite sous 24 h.">
 <link rel="canonical" href="https://confirmad.es/fr/">
@@ -868,6 +868,42 @@
   .service-grid .svc-pack{ grid-column:3; grid-row:2; }
 }
 @media (max-width: 640px){ .free-check-banner{ flex-direction:column; align-items:stretch; } .free-check-banner .btn{ width:100%; } }
+
+/* Hero: one contact button */
+.hero-contact{ gap:10px; padding:16px 30px; font-size:1.05rem; }
+.hero-contact svg{ width:20px; height:20px; flex:none; }
+/* How it works: large numbered cards */
+.how-section{ background: linear-gradient(180deg, rgba(47,93,69,0.07), rgba(47,93,69,0.02)); }
+.how-steps{ list-style:none; margin:0 0 22px; padding:0; display:grid; grid-template-columns:1fr; gap:18px; position:relative; }
+.how-step{ position:relative; background: var(--card, #fff); border:1px solid var(--line); border-radius:22px; padding:28px 26px 30px; box-shadow: 0 18px 40px -28px rgba(22,35,59,0.35); }
+.how-top{ display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; }
+.how-num{ width:54px; height:54px; border-radius:50%; background: var(--stamp); color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.45rem; font-weight:800; box-shadow: 0 0 0 7px rgba(47,93,69,0.12); }
+.how-icon{ width:46px; height:46px; border-radius:14px; background: rgba(47,93,69,0.09); color: var(--stamp); display:flex; align-items:center; justify-content:center; }
+.how-icon svg{ width:24px; height:24px; }
+.how-step h3{ font-size:1.25rem; line-height:1.3; margin:0 0 10px; font-weight:700; }
+.how-step p{ font-size:1rem; line-height:1.6; margin:0; }
+@media (min-width: 860px){
+  .how-steps{ grid-template-columns: repeat(3, 1fr); gap:24px; }
+  .how-steps::before{ content:""; position:absolute; top:55px; left:12%; right:12%; border-top:2px dashed rgba(47,93,69,0.35); z-index:0; }
+  .how-step{ z-index:1; }
+}
+/* Tailored package banner */
+.tailored-banner{ display:flex; align-items:center; gap:24px; margin-top:34px; padding:30px 32px; border-radius:24px; background: linear-gradient(120deg, var(--ink) 0%, #23395a 100%); color:#fff; box-shadow: 0 26px 50px -30px rgba(22,35,59,0.8); }
+.tailored-icon{ flex:none; width:68px; height:68px; border-radius:20px; background: rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; color:#9fd3b4; }
+.tailored-icon svg{ width:36px; height:36px; }
+.tailored-text{ flex:1; }
+.tailored-eyebrow{ display:inline-block; font-family: var(--font-mono); font-size:0.74rem; letter-spacing:0.06em; text-transform:uppercase; color:#9fd3b4; margin-bottom:6px; }
+.tailored-banner h3{ color:#fff; font-size: clamp(1.3rem, 2.6vw, 1.7rem); line-height:1.25; margin:0 0 8px; }
+.tailored-banner p{ color: rgba(255,255,255,0.85); margin:0; font-size:1rem; max-width:60ch; }
+.tailored-cta{ flex:none; width:auto; gap:10px; background:#25D366; color:#0b2a17; border-color:#25D366; padding:15px 24px; }
+.tailored-cta:hover{ background:#1fbd5a; }
+.tailored-cta svg{ width:20px; height:20px; }
+@media (max-width: 760px){ .tailored-banner{ flex-direction:column; align-items:flex-start; padding:24px 22px; } .tailored-cta{ width:100%; } }
+/* Supporting resources */
+.resources-section{ padding:34px 0; }
+.resources-section h2{ font-size:1rem; margin:0 0 6px; color: var(--ink-soft); font-weight:700; }
+.resources-section p{ margin:0; font-size:0.9rem; color: var(--ink-soft); max-width:none; }
+.resources-section a{ color: var(--ink); font-weight:600; }
 </style>
 </head>
 <body>
@@ -911,10 +947,8 @@
         <h1>Trouvez votre logement à Madrid depuis chez vous, et faites-le voir par quelqu'un de confiance avant de payer un euro.</h1>
         <p class="hero-desc">Pour les étudiants et les nouveaux arrivants qui ne peuvent pas visiter le logement en personne.</p>
         <div class="hero-actions">
-          <a href="/fr/busqueda.html?plan=pilot15" class="btn btn-primary hero-cta" data-plan="pilot15" data-position="hero">Lancer la recherche · 19,99 €</a>
-          <a href="/fr/solicitar.html?plan=visit" class="btn btn-ghost hero-cta hero-cta-2" data-plan="visit" data-position="hero">Réserver une visite · 59,99 €</a>
+          <a href="https://wa.me/34698994764?text=Bonjour%2C%20je%20vous%20ai%20trouv%C3%A9s%20sur%20votre%20site.%20Je%20cherche%20un%20logement%20%C3%A0%20Madrid%20depuis%20%5Bpays%5D%20pour%20%5Bdate%5D." class="btn btn-primary hero-cta hero-contact" target="_blank" rel="noopener" data-wa-position="hero"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.004 3C9.377 3 4 8.377 4 15.004c0 2.313.638 4.474 1.746 6.323L4 29l7.868-1.706A11.94 11.94 0 0 0 16.004 27C22.63 27 28 21.63 28 15.004 28 8.377 22.63 3 16.004 3zm0 21.6c-1.98 0-3.87-.52-5.52-1.5l-.396-.235-4.67 1.013 1.024-4.55-.258-.416A9.55 9.55 0 0 1 6.4 15.004C6.4 9.69 10.69 5.4 16.004 5.4S25.6 9.69 25.6 15.004 21.318 24.6 16.004 24.6z"/></svg><span>Contactez-nous</span></a>
         </div>
-        <p class="hero-small">Vous avez déjà une annonce et voulez juste la faire vérifier ? <a href="/fr/solicitar.html?plan=online" data-plan="online" data-position="hero_small">Contrôle en ligne de l'annonce · 21 €</a><br><a href="/fr/check.html">Détecteur gratuit de signaux d'alerte →</a></p>
         <div class="hero-proof">
           <span class="hero-proof-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M16 11l2 2 4-4"/></svg></span>
           <span><strong>Des agents indépendants à Madrid.</strong> Aucun propriétaire ni agence ne nous paie.</span>
@@ -1048,36 +1082,6 @@
     </div>
   </section>
 
-  <!-- HOW IT WORKS -->
-  <section id="how">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Comment ça marche</h2>
-      </div>
-      <div class="steps">
-        <div class="step">
-          <div class="num">01</div>
-          <h3>Envoyez le lien de l'annonce</h3>
-          <p>Cela prend 2 minutes.</p>
-        </div>
-        <div class="step">
-          <div class="num">02</div>
-          <h3>Nous le vérifions</h3>
-          <p>En ligne en moins de 8 heures ouvrées, ou une visite sous 24 h après confirmation de l'horaire par le propriétaire.</p>
-        </div>
-        <div class="step">
-          <div class="num">03</div>
-          <h3>Vous décidez</h3>
-          <p>Avec le rapport en main.</p>
-        </div>
-      </div>
-      <div class="guarantee-box">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-        <p>Si le propriétaire ne nous laisse pas entrer, nous réessayons gratuitement. Si cela échoue aussi, vous êtes remboursé à 100 %.</p>
-      </div>
-    </div>
-  </section>
-
   <!-- PRICING: guided search and in-person visit first, the rest below -->
   <section id="pricing">
     <div class="wrap">
@@ -1148,22 +1152,45 @@
 
       <div class="pricing-extras">
         <div class="payment-methods">Paiement sécurisé par carte via Stripe.</div>
-        <div class="share-row-light">
-          <a href="https://wa.me/?text=J%27utilise%20ConfirMad%20pour%20v%C3%A9rifier%20un%20logement%20%C3%A0%20Madrid%20avant%20de%20payer%20quoi%20que%20ce%20soit%20%E2%80%94%20je%20pensais%20que%20%C3%A7a%20pourrait%20t%27int%C3%A9resser%20%3A%20https%3A//confirmad.es" target="_blank" rel="noopener" class="btn btn-ghost" data-wa-position="pricing_share">Envoyez ceci à la personne qui paie (WhatsApp)</a>
-          <a href="mailto:?subject=Une%20annonce%20que%20je%20v%C3%A9rifie%20avec%20ConfirMad&amp;body=J%27utilise%20ConfirMad%20pour%20v%C3%A9rifier%20un%20logement%20%C3%A0%20Madrid%20avant%20de%20payer%20quoi%20que%20ce%20soit%20%E2%80%94%20je%20pensais%20que%20%C3%A7a%20pourrait%20t%27int%C3%A9resser%20%3A%20https%3A//confirmad.es" class="btn btn-ghost">Envoyez ceci à la personne qui paie (Email)</a>
+      </div>
+      <div class="tailored-banner">
+        <div class="tailored-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l6-5 6 5"/><path d="M5 9v10h8V9"/><path d="M13 12l4-3 4 3"/><path d="M15 11v8h5v-8"/></svg></div>
+        <div class="tailored-text">
+          <span class="tailored-eyebrow">Forfait sur mesure</span>
+          <h3>Plusieurs logements à visiter ? On vous prépare un forfait sur mesure</h3>
+          <p>Dites-nous combien de logements vous voulez voir et où, et nous vous préparons un prix forfaitaire, moins cher que de réserver chaque visite séparément.</p>
         </div>
-        <p class="custom-pack-line">Plusieurs logements ? <a href="https://wa.me/34698994764?text=Bonjour%2C%20je%20souhaite%20visiter%20plusieurs%20logements%20%E2%80%94%20pouvez-vous%20me%20pr%C3%A9parer%20un%20pack%20sur%20mesure%20%3F" target="_blank" rel="noopener" data-wa-position="custom_pack">Écrivez-nous sur WhatsApp.</a></p>
+        <a href="https://wa.me/34698994764?text=Bonjour%2C%20je%20souhaite%20visiter%20plusieurs%20logements%20%E2%80%94%20pouvez-vous%20me%20pr%C3%A9parer%20un%20pack%20sur%20mesure%20%3F" class="btn tailored-cta" target="_blank" rel="noopener" data-wa-position="custom_pack"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.004 3C9.377 3 4 8.377 4 15.004c0 2.313.638 4.474 1.746 6.323L4 29l7.868-1.706A11.94 11.94 0 0 0 16.004 27C22.63 27 28 21.63 28 15.004 28 8.377 22.63 3 16.004 3zm0 21.6c-1.98 0-3.87-.52-5.52-1.5l-.396-.235-4.67 1.013 1.024-4.55-.258-.416A9.55 9.55 0 0 1 6.4 15.004C6.4 9.69 10.69 5.4 16.004 5.4S25.6 9.69 25.6 15.004 21.318 24.6 16.004 24.6z"/></svg><span>Demander mon forfait sur WhatsApp</span></a>
       </div>
     </div>
   </section>
 
-  <!-- WHO IS THIS FOR -->
-  <section id="para-quien" class="whofor-section">
+  <!-- HOW IT WORKS -->
+  <section id="how" class="how-section">
     <div class="wrap">
-      <div class="whofor-card">
-        <h2>C'est pour qui ?</h2>
-        <p>Si vous réservez sur une plateforme qui bloque votre paiement jusqu'à votre emménagement, vous avez déjà une certaine protection. Si vous louez via idealista, Badi, Facebook ou directement avec le propriétaire, personne ne vérifie le logement pour vous avant que vous payiez. C'est là que nous intervenons.</p>
-        <p class="whofor-source">Le <a href="https://www.uc3m.es/uc3m/media/uc3m/doc/archivo/doc_estafas_alojamiento/estafas.pdf" target="_blank" rel="noopener">guide anti-arnaques de l'UC3M</a> recommande de ne rien payer avant d'arriver à Madrid. Si vous ne pouvez pas attendre d'être sur place, faites-le voir par quelqu'un.</p>
+      <div class="section-head">
+        <h2>Comment ça marche</h2>
+      </div>
+      <ol class="how-steps">
+        <li class="how-step">
+          <div class="how-top"><span class="how-num">1</span><span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/></svg></span></div>
+          <h3>Envoyez le lien de l'annonce</h3>
+          <p>Cela prend 2 minutes.</p>
+        </li>
+        <li class="how-step">
+          <div class="how-top"><span class="how-num">2</span><span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span></div>
+          <h3>Nous le vérifions</h3>
+          <p>En ligne en moins de 8 heures ouvrées, ou une visite sous 24 h après confirmation de l'horaire par le propriétaire.</p>
+        </li>
+        <li class="how-step">
+          <div class="how-top"><span class="how-num">3</span><span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M9 15l2 2 4-4"/></svg></span></div>
+          <h3>Vous décidez</h3>
+          <p>Avec le rapport en main.</p>
+        </li>
+      </ol>
+      <div class="guarantee-box">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        <p>Si le propriétaire ne nous laisse pas entrer, nous réessayons gratuitement. Si cela échoue aussi, vous êtes remboursé à 100 %.</p>
       </div>
     </div>
   </section>
@@ -1286,6 +1313,14 @@
         <a href="/fr/solicitar.html?plan=visit" class="btn btn-primary" data-plan="visit" data-position="closing">Réserver une visite · 59,99 €</a>
         <a href="https://wa.me/34698994764?text=Bonjour%2C%20je%20voudrais%20r%C3%A9server%20une%20v%C3%A9rification%20avant%20d%27envoyer%20la%20caution" class="btn btn-outline-invert" data-wa-position="closing">Des questions ? Écrivez-nous sur WhatsApp</a>
       </div>
+    </div>
+  </section>
+
+  <!-- SUPPORTING RESOURCES -->
+  <section id="resources" class="resources-section">
+    <div class="wrap">
+      <h2>Ressources utiles</h2>
+      <p>Le <a href="https://www.uc3m.es/uc3m/media/uc3m/doc/archivo/doc_estafas_alojamiento/estafas.pdf" target="_blank" rel="noopener">guide anti-arnaques de l'UC3M (PDF)</a> recommande de ne rien payer avant d'arriver à Madrid. Si vous ne pouvez pas attendre d'être sur place, faites-le voir par quelqu'un.</p>
     </div>
   </section>
 

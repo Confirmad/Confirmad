@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="9b6a790">
+<meta name="confirmad-build" content="ab06397">
 <title>Ti cerchiamo casa o una stanza a Madrid e in tutta la Spagna | ConfirMad</title>
 <meta name="description" content="Servizio di ricerca casa in tutta la Spagna, Madrid inclusa: appartamenti, monolocali e stanze, scelti ogni giorno. Da 19,99 €. Non sei soddisfatto in 15 giorni? Rimborso del 100%.">
 <link rel="canonical" href="https://confirmad.es/it/encuentra-piso.html">
@@ -927,6 +927,36 @@
   .cross-card p{ margin:0 0 10px; color: var(--ink-soft); }
   .cross-card a{ font-weight:700; color: var(--stamp); }
   .sub-visit-link{ color: var(--stamp); font-weight:700; text-underline-offset:3px; }
+
+  /* AI / speed hero */
+  .find-hero{ position:relative; overflow:hidden; }
+  .find-hero::before{ content:""; position:absolute; inset:-30% -10% auto auto; width:680px; height:680px; border-radius:50%; background: radial-gradient(circle, rgba(37,211,140,0.22), rgba(37,211,140,0) 65%); pointer-events:none; }
+  .find-hero::after{ content:""; position:absolute; inset:0; background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px); background-size: 38px 38px; mask-image: linear-gradient(180deg, rgba(0,0,0,0.9), transparent 85%); -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.9), transparent 85%); pointer-events:none; }
+  .ai-eyebrow svg{ width:14px; height:14px; color:#5ee0a0; }
+  .ai-eyebrow{ background: linear-gradient(90deg, rgba(37,211,140,0.22), rgba(80,140,255,0.18)); border-color: rgba(94,224,160,0.55); }
+  .pilot-card h1{ background: linear-gradient(90deg, #fff 55%, #a8f0cb); -webkit-background-clip:text; background-clip:text; }
+  .ai-chips{ list-style:none; margin:0 0 26px; padding:0; display:flex; flex-direction:column; gap:10px; }
+  .ai-chips li{ display:flex; align-items:center; gap:10px; color:#fff; font-size:0.98rem; font-weight:600; }
+  .ai-chips svg{ flex:none; width:22px; height:22px; padding:4px; border-radius:50%; background: rgba(37,211,140,0.2); color:#5ee0a0; }
+  .find-cta-xl{ gap:12px; min-height:64px; font-size:1.22rem; font-weight:800; padding:18px 38px; border-radius:999px; background: linear-gradient(90deg, #2F5D45, #3c8a62); box-shadow: 0 18px 40px -14px rgba(37,211,140,0.65), 0 0 0 1px rgba(94,224,160,0.4) inset; }
+  .find-cta-xl svg{ width:22px; height:22px; transition: transform .2s ease; }
+  .find-cta-xl:hover svg{ transform: translateX(4px); }
+  @media (min-width: 960px){ .find-cta-xl{ padding:20px 44px; } }
+  .scan-box{ background: #0f1a2c; color:#fff; border-radius:14px; padding:14px 14px 12px; margin: -2px -2px 14px; }
+  .scan-top{ display:flex; align-items:center; gap:8px; font-family: var(--font-mono); font-size:0.74rem; letter-spacing:0.04em; text-transform:uppercase; }
+  .scan-top .feed-tag{ margin-left:auto; color:#cfe; border-color: rgba(255,255,255,0.3); }
+  .scan-dot{ width:9px; height:9px; border-radius:50%; background:#25D38C; box-shadow:0 0 0 0 rgba(37,211,140,0.7); animation: scanPulse 1.6s infinite; }
+  @keyframes scanPulse{ 0%{ box-shadow:0 0 0 0 rgba(37,211,140,0.7);} 70%{ box-shadow:0 0 0 9px rgba(37,211,140,0);} 100%{ box-shadow:0 0 0 0 rgba(37,211,140,0);} }
+  .scan-bar{ height:5px; border-radius:999px; background: rgba(255,255,255,0.1); overflow:hidden; margin:12px 0; }
+  .scan-bar span{ display:block; height:100%; width:40%; border-radius:999px; background: linear-gradient(90deg, transparent, #25D38C, #7fb2ff); animation: scanMove 1.8s ease-in-out infinite; }
+  @keyframes scanMove{ 0%{ transform: translateX(-100%);} 100%{ transform: translateX(260%);} }
+  .scan-stats{ display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; }
+  .scan-stats div{ background: rgba(255,255,255,0.06); border-radius:10px; padding:8px 10px; }
+  .scan-stats strong{ display:block; font-family: var(--font-mono); font-size:1.15rem; }
+  .scan-stats span{ display:block; font-size:0.7rem; color: rgba(255,255,255,0.7); line-height:1.25; }
+  .scan-stats .scan-hit{ background: rgba(37,211,140,0.18); }
+  .scan-stats .scan-hit strong{ color:#5ee0a0; }
+  @media (prefers-reduced-motion: reduce){ .scan-dot, .scan-bar span{ animation:none; } }
 </style>
 </head>
 <body>
@@ -966,9 +996,14 @@
   <section id="pilot" class="find-hero">
     <div class="wrap find-grid">
       <div class="pilot-card">
-        <h1><span class="pilot-eyebrow">Ti cerchiamo casa o una stanza in tutta la Spagna</span>Più opzioni, decisioni migliori.</h1>
+        <h1><span class="pilot-eyebrow ai-eyebrow"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9z"/><path d="M19 15l.9 2.1 2.1.9-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>Ricerca con IA · in tutta la Spagna</span>Arriva per primo su ogni nuova casa.</h1>
         <p class="lede">Dicci una volta cosa cerchi e lo troviamo noi per te. Usiamo strumenti basati sull’intelligenza artificiale per trovare ogni giorno nuove opportunità di affitto per te.</p>
-        <a href="/it/busqueda.html?plan=pilot15" class="btn btn-primary find-cta" data-plan="pilot15" data-position="find_hero">Prenota il mio posto</a>
+        <ul class="ai-chips">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Centinaia di canali, ogni giorno</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>L'IA filtra per budget, zona e date</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Una persona controlla ogni annuncio</li>
+        </ul>
+        <a href="/it/busqueda.html?plan=pilot15" class="btn btn-primary find-cta find-cta-xl" data-plan="pilot15" data-position="find_hero"><span>Prenota il mio posto</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <div class="pilot-price-row"><span class="pilot-slots">Accettiamo solo poche persone ogni trimestre — restano 4 posti questo trimestre.</span></div>
         <div class="find-proof">
           <span class="find-proof-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M16 11l2 2 4-4"/></svg></span>
@@ -976,10 +1011,18 @@
         </div>
       </div>
 
-      <div class="feed" role="img" aria-label="Esempio della selezione giornaliera: tre annunci in linea con il tuo budget, la zona e la data, ognuno con il link all'annuncio originale.">
+      <div class="feed ai-feed" role="img" aria-label="Esempio della selezione giornaliera: tre annunci in linea con il tuo budget, la zona e la data, ognuno con il link all'annuncio originale.">
+        <div class="scan-box">
+          <div class="scan-top"><span class="scan-dot"></span><span class="scan-label">IA · scansione in corso</span><span class="feed-tag">ESEMPIO</span></div>
+          <div class="scan-bar"><span></span></div>
+          <div class="scan-stats">
+            <div><strong>300+</strong><span>canali</span></div>
+            <div><strong class="scan-count" data-to="1248">1.248</strong><span>annunci controllati oggi</span></div>
+            <div class="scan-hit"><strong>3</strong><span>fanno per te</span></div>
+          </div>
+        </div>
         <div class="feed-head">
           <div><span class="feed-title">La tua selezione di oggi</span><span class="feed-count">3 nuove opzioni</span></div>
-          <span class="feed-tag">ESEMPIO</span>
         </div>
         <div class="feed-item">
           <div class="feed-thumb"><picture><source srcset="/image-dormitorio.webp" type="image/webp"><img src="/image-dormitorio.jpg" alt="" width="128" height="128" decoding="async"></picture></div>
@@ -1285,5 +1328,14 @@
   });
 </script>
 <script src="/consent.js" defer></script>
+<script>
+(function(){
+  var el = document.querySelector('.scan-count'); if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var to = +el.getAttribute('data-to'), sep = (document.documentElement.lang || 'en').indexOf('en') === 0 ? ',' : '.', t0 = null;
+  function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep); }
+  function step(ts){ if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / 1600); el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); }
+  el.textContent = '0'; requestAnimationFrame(step);
+})();
+</script>
 </body>
 </html>

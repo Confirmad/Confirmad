@@ -102,7 +102,8 @@
     "cta_search": "Empezar la búsqueda · 19,99 €",
     "small_online_q": "¿Ya tienes un anuncio y solo quieres revisarlo?",
     "small_online_link": "Revisión online · 21 €",
-    "small_check": "Detector gratuito de señales de alarma"
+    "small_check": "Detector gratuito de señales de alarma",
+    "cta_contact": "Contáctanos"
   },
   "get": {
     "h2": "Qué incluye",
@@ -184,7 +185,11 @@
     "check_title": "Detector de señales de alarma",
     "check_price": "Gratis",
     "check_short": "Pasa un anuncio por las señales de estafa más comunes en 2 minutos.",
-    "check_cta": "Probar el detector"
+    "check_cta": "Probar el detector",
+    "tailored_eyebrow": "Paquete a medida",
+    "tailored_title": "¿Quieres visitar varios pisos? Te hacemos un paquete a medida",
+    "tailored_body": "Dinos cuántos pisos quieres ver y en qué zonas, y te preparamos un precio por paquete, más barato que reservar cada visita por separado.",
+    "tailored_cta": "Pedir mi paquete por WhatsApp"
   },
   "about": {
     "h2": "Quién está detrás de esto",
@@ -415,7 +420,7 @@
   },
   "pilot": {
     "eyebrow": "Nuevo · plazas limitadas",
-    "h2": "Más opciones, mejores decisiones.",
+    "h2": "Llega antes que nadie a cada piso nuevo.",
     "lede": "Dinos una vez qué buscas y nosotros lo encontramos por ti. Usamos herramientas con inteligencia artificial para encontrar cada día nuevas oportunidades de alquiler para ti.",
     "slots_line": "Solo aceptamos a unas pocas personas cada trimestre — quedan 4 plazas este trimestre.",
     "step1_title": "Una llamada inicial de 30 minutos",
@@ -521,7 +526,7 @@
     "faq_q5": "¿Y si no me convence?",
     "faq_a5": "Si no estás contento en tus primeros 15 días, te devolvemos el 100 % de lo que hayas pagado, sin preguntas. Además, conservas tu derecho legal de desistimiento de 14 días.",
     "closing_h2": "Deja que el piso venga a ti.",
-    "kicker": "Te buscamos piso o habitación en toda España",
+    "kicker": "Búsqueda con IA · en toda España",
     "what_h2": "Pisos, estudios y habitaciones",
     "what_sub": "Tanto si te quedas un año como un cuatrimestre.",
     "what1_title": "Piso o estudio entero",
@@ -543,7 +548,14 @@
     "faq_q11": "¿Me podéis visitar los pisos que me gusten?",
     "faq_a11": "Sí. Mientras tengas la búsqueda activa, cada visita presencial te cuesta 30 € en vez de 59,99 € con el código de descuento que te damos en la llamada inicial: vamos en las 24 h siguientes a que el anunciante confirme la hora y te mandamos el informe con fotos fechadas antes de que pagues nada.",
     "faq_q12": "¿Me ayudáis a encontrar depa en Madrid si vengo de México o Latinoamérica?",
-    "faq_a12": "Sí. Lo que allí llamas depa o departamento, aquí se anuncia como piso, estudio o habitación, y te lo buscamos mientras sigues en tu país: la llamada inicial es por videollamada, te mandamos opciones cada día y, cuando tengas uno elegido, podemos ir a verlo por ti antes de que pagues nada."
+    "faq_a12": "Sí. Lo que allí llamas depa o departamento, aquí se anuncia como piso, estudio o habitación, y te lo buscamos mientras sigues en tu país: la llamada inicial es por videollamada, te mandamos opciones cada día y, cuando tengas uno elegido, podemos ir a verlo por ti antes de que pagues nada.",
+    "chip1": "Cientos de canales, cada día",
+    "chip2": "La IA filtra por tu presupuesto, zona y fecha",
+    "chip3": "Una persona revisa cada anuncio",
+    "scan_label": "IA · escaneando ahora",
+    "scan_s1": "canales",
+    "scan_s2": "anuncios revisados hoy",
+    "scan_s3": "encajan contigo"
   },
   "guides_ui": {
     "kicker": "Guía",
@@ -663,5 +675,8 @@
     "note": "Reseñas copiadas de nuestro perfil de Google, sin editar.",
     "link": "Ver todas en Google",
     "stars_label": "{n} de 5 estrellas"
+  },
+  "resources": {
+    "h2": "Recursos de apoyo"
   }
 }

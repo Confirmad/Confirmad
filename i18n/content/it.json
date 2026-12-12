@@ -102,7 +102,8 @@
     "cta_search": "Inizia la ricerca · 19,99 €",
     "small_online_q": "Hai già un annuncio e vuoi solo controllarlo?",
     "small_online_link": "Controllo online dell'annuncio · 21 €",
-    "small_check": "Verifica gratuita dei segnali d'allarme"
+    "small_check": "Verifica gratuita dei segnali d'allarme",
+    "cta_contact": "Contattaci"
   },
   "get": {
     "h2": "Cosa include",
@@ -184,7 +185,11 @@
     "check_title": "Verifica dei segnali d'allarme",
     "check_price": "Gratis",
     "check_short": "Controlla un annuncio contro i segnali di truffa più comuni in 2 minuti.",
-    "check_cta": "Prova la verifica"
+    "check_cta": "Prova la verifica",
+    "tailored_eyebrow": "Pacchetto su misura",
+    "tailored_title": "Vuoi visitare più appartamenti? Ti prepariamo un pacchetto su misura",
+    "tailored_body": "Dicci quanti appartamenti vuoi vedere e in quali zone, e ti prepariamo un prezzo a pacchetto, più conveniente che prenotare ogni visita a parte.",
+    "tailored_cta": "Chiedi il pacchetto su WhatsApp"
   },
   "about": {
     "h2": "Chi c'è dietro",
@@ -415,7 +420,7 @@
   },
   "pilot": {
     "eyebrow": "Novità · posti limitati",
-    "h2": "Più opzioni, decisioni migliori.",
+    "h2": "Arriva per primo su ogni nuova casa.",
     "lede": "Dicci una volta cosa cerchi e lo troviamo noi per te. Usiamo strumenti basati sull’intelligenza artificiale per trovare ogni giorno nuove opportunità di affitto per te.",
     "slots_line": "Accettiamo solo poche persone ogni trimestre — restano 4 posti questo trimestre.",
     "step1_title": "Una chiamata iniziale di 30 minuti",
@@ -521,7 +526,7 @@
     "faq_q5": "E se non mi convince?",
     "faq_a5": "Se nei primi 15 giorni non sei soddisfatto, ti rimborsiamo il 100% di quanto hai pagato, senza domande. Inoltre mantieni il tuo diritto legale di recesso di 14 giorni.",
     "closing_h2": "Lascia che sia la casa a venire da te.",
-    "kicker": "Ti cerchiamo casa o una stanza in tutta la Spagna",
+    "kicker": "Ricerca con IA · in tutta la Spagna",
     "what_h2": "Appartamenti, monolocali e stanze",
     "what_sub": "Che tu resti un anno o un semestre.",
     "what1_title": "Appartamento o monolocale intero",
@@ -543,7 +548,14 @@
     "faq_q11": "Potete visitare per me le case che mi piacciono?",
     "faq_a11": "Sì. Finché la ricerca è attiva, ogni visita di persona ti costa 30 € invece di 59,99 € con il codice sconto che ti diamo nella chiamata iniziale: andiamo entro 24 ore da quando l’inserzionista conferma l’orario e ti mandiamo il report con foto datate prima che tu paghi qualsiasi cosa.",
     "faq_q12": "Potete aiutarmi se arrivo da fuori Europa?",
-    "faq_a12": "Sì. Cerchiamo mentre sei ancora a casa tua: la chiamata iniziale è in videochiamata, ti mandiamo opzioni ogni giorno e, quando ne hai scelta una, possiamo andare a vederla per te prima che tu paghi qualsiasi cosa."
+    "faq_a12": "Sì. Cerchiamo mentre sei ancora a casa tua: la chiamata iniziale è in videochiamata, ti mandiamo opzioni ogni giorno e, quando ne hai scelta una, possiamo andare a vederla per te prima che tu paghi qualsiasi cosa.",
+    "chip1": "Centinaia di canali, ogni giorno",
+    "chip2": "L'IA filtra per budget, zona e date",
+    "chip3": "Una persona controlla ogni annuncio",
+    "scan_label": "IA · scansione in corso",
+    "scan_s1": "canali",
+    "scan_s2": "annunci controllati oggi",
+    "scan_s3": "fanno per te"
   },
   "guides_ui": {
     "kicker": "Guida",
@@ -663,5 +675,8 @@
     "note": "Recensioni copiate dal nostro profilo Google, senza modifiche.",
     "link": "Vedi tutte su Google",
     "stars_label": "{n} stelle su 5"
+  },
+  "resources": {
+    "h2": "Risorse utili"
   }
 }
