@@ -454,7 +454,7 @@ function createConfi(config = 'v5B', { idle = true, seed = 7 } = {}) {
 
 // ---- web/mascota.js ----
 // <confi-mascota>: Confi v5-B vivo en cualquier web. Depende de createConfi, VEREDICTOS y aplicarExpresion (mismo bundle).
-// Atributos: modo="flotante" (esquina, por defecto) | "inline" (llena su contenedor) · lang="es"|"en" · lado="derecha"|"izquierda"
+// Atributos: modo="flotante" (esquina, por defecto) | "acompanante" (sigue al ratón sin estorbar) | "inline" (llena su contenedor) · lang="es"|"en" · lado="derecha"|"izquierda"
 //            tamano="170" (px de ancho en modo flotante) · scroll="si"|"no" (la rueda sigue el progreso de la página) · saludo="texto"
 // Secciones de la página: data-confi="confirmado|nocuadra|porconfirmar|scan|celebrate|alarm|sad" · data-confi-dice="texto del bocadillo"
 // API JS: el.sellar('confirmado') · el.decir('texto', ms) · el.expresion('alegria') · el.animar('celebrate')
@@ -479,6 +479,8 @@ canvas{width:100%;height:100%;display:block;pointer-events:auto;cursor:pointer;-
 :host(:not([modo="inline"])) .bocadillo::after{left:auto;right:calc(var(--confi-w,170px) / 2 - 13px)}
 :host([lado="izquierda"]:not([modo="inline"])) .bocadillo{right:auto;left:6px;transform-origin:15% 100%}
 :host([lado="izquierda"]:not([modo="inline"])) .bocadillo::after{right:auto;left:calc(var(--confi-w,170px) / 2 - 13px)}
+:host([modo="acompanante"]){position:fixed;left:0;top:0;width:var(--confi-w,112px);height:calc(var(--confi-w,112px)*1.25);will-change:transform,opacity;transition:opacity .3s}
+:host([modo="acompanante"]) canvas{pointer-events:none;cursor:default}
 @media (max-width:640px){:host([modo="flotante"]),:host(:not([modo])){--confi-w:var(--confi-w-movil,118px);bottom:8px;right:8px}}`;
 
 class ConfiMascota extends HTMLElement {
@@ -490,6 +492,9 @@ class ConfiMascota extends HTMLElement {
     this.cv = sh.querySelector('canvas'); this.bo = sh.querySelector('.bocadillo');
     this.cv.setAttribute('aria-label', this.lang === 'en' ? 'Confi, the ConfirMad stamp. Click to stamp.' : 'Confi, el sello de ConfirMad. Pulsa para sellar.');
     this.quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // acompañante: solo con ratón real y sin «reducir movimiento»; en táctil vuelve a la esquina
+    if (this.getAttribute('modo') === 'acompanante' && (this.quieto || !matchMedia('(hover: hover) and (pointer: fine)').matches)) this.setAttribute('modo', 'flotante');
+    this.acompa = this.getAttribute('modo') === 'acompanante';
     // arranque perezoso: solo cuando el componente entra en pantalla
     this._io = new IntersectionObserver(es => { this.visible = es[0].isIntersecting; if (this.visible && !this.c) this._iniciar(); }, { rootMargin: '200px' }); this._io.observe(this);
   }
@@ -516,7 +521,10 @@ class ConfiMascota extends HTMLElement {
     this.veredicto = 'porconfirmar'; this.c.setVerdict('porconfirmar'); this.bloqueo = 0; this.finalHecho = false; this.yPrev = scrollY;
     // ratón / dedo: los ojos y la cabeza siguen al puntero
     this._onMove = e => { const r = this.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * .35;
-      this.miraObj = [Math.max(-1, Math.min(1, (e.clientX - cx) / (innerWidth * .45))), Math.max(-1, Math.min(1, -(e.clientY - cy) / (innerHeight * .45)))]; this.tQuieto = 0; };
+      this.miraObj = [Math.max(-1, Math.min(1, (e.clientX - cx) / (innerWidth * .45))), Math.max(-1, Math.min(1, -(e.clientY - cy) / (innerHeight * .45)))]; this.tQuieto = 0;
+      this.ptr = [e.clientX, e.clientY]; this.bajo = e.target; this.tMueve = performance.now(); };
+    if (this.acompa) { const w = this.clientWidth || 112, h = this.clientHeight || 140; this.pos = [innerWidth - w - 16, innerHeight - h - 16]; this.velX = 0; this.tMueve = -1e9; this.ptr = null; this.ladoX = 1; this.ladoY = 1; this.opa = 1;
+      document.addEventListener('pointerleave', () => { this.tMueve = -1e9; }); }
     addEventListener('pointermove', this._onMove, { passive: true });
     // scroll: velocidad → se inclina y la gota se bambolea; progreso → gira la rueda de veredictos
     this._onScroll = () => { this.vel += (scrollY - this.yPrev); this.yPrev = scrollY; this.tQuieto = 0;
@@ -546,6 +554,7 @@ class ConfiMascota extends HTMLElement {
     // sin interacción un rato: escanea la página; luego vuelve a mirar al frente
     if (this.tQuieto > 7 && !this.c.estado.anim && performance.now() > this.bloqueo) { this.c.play('scan'); this.tQuieto = -5; }
     if (this.tQuieto > -.1 && this.tQuieto < 0 && this.c.estado.anim === 'scan') { this.c.setPose('reposo'); this.c.setVerdict(this.veredicto); }
+    if (this.acompa) this._seguir(dt, now);
     this.vel *= Math.pow(.02, dt); const objInc = Math.max(-.22, Math.min(.22, this.vel * .004)) * q; this.inclina += (objInc - this.inclina) * Math.min(1, dt * 10);
     for (let i = 0; i < 2; i++) this.mira[i] += (this.miraObj[i] - this.mira[i]) * Math.min(1, dt * 8);
     this.c.update(dt);
@@ -558,6 +567,33 @@ class ConfiMascota extends HTMLElement {
     this.pivote.scale.setScalar(Math.max(.001, eb)); this.pivote.rotation.x = this.inclina; this.pivote.rotation.y = this.mira[0] * .25 * q;
     this.sombra.scale.setScalar(Math.max(.001, eb) * (1 - Math.min(.4, Math.max(0, (parts.base.position.y || 0)) * 1.4)));
     this.R.render(this.escena, this.cam);
+  }
+  // Acompañante: va detrás del cursor con un muelle suave, siempre desplazado para no tapar lo que señalas;
+  // se aparta y se vuelve translúcido sobre enlaces, botones y campos; si lees (ratón quieto) se retira a la esquina.
+  _seguir(dt, now) {
+    const w = this.clientWidth, h = this.clientHeight, M = 14, quieto = now - this.tMueve > 2200, sel = String(getSelection?.() || '').length > 0;
+    const act = document.activeElement, escribiendo = act && (act.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(act.tagName));
+    const inter = this.bajo?.closest?.('a,button,input,textarea,select,label,summary,[role="button"],[role="link"],[contenteditable="true"],[data-confi-evita]');
+    let tx, ty;
+    if (!this.ptr || quieto || escribiendo) { tx = innerWidth - w - M; ty = innerHeight - h - M; }   // a su rincón, sin molestar
+    else if (inter) {   // sobre un botón, enlace o campo: se coloca FUERA de su caja, al lado con más sitio
+      const r = inter.getBoundingClientRect(), dcha = innerWidth - r.right, izda = r.left;
+      tx = dcha >= w + 30 || dcha >= izda ? r.right + 22 : r.left - w - 22; ty = Math.min(r.top, this.ptr[1] - h * .5);
+      if (tx < M || tx + w > innerWidth - M) { tx = this.ptr[0] - w / 2; ty = r.top - h - 18 < M ? r.bottom + 18 : r.top - h - 18; } }
+    else { const [px, py] = this.ptr, sep = 22;   // abajo a la derecha del cursor, sin tapar la línea que señalas
+      if (px + sep + w > innerWidth - M) this.ladoX = -1; else if (px - sep - w < M) this.ladoX = 1;      // cambia de lado cerca de los bordes (con histéresis)
+      if (py + 26 + h > innerHeight - M) this.ladoY = -1; else if (py - h - 26 < M) this.ladoY = 1;
+      tx = this.ladoX > 0 ? px + sep : px - sep - w; ty = this.ladoY > 0 ? py + 26 : py - h - 26; }
+    tx = Math.max(M, Math.min(innerWidth - w - M, tx)); ty = Math.max(M, Math.min(innerHeight - h - M, ty));
+    const k = 1 - Math.exp(-dt * (quieto ? 2.2 : 4.5)), nx = this.pos[0] + (tx - this.pos[0]) * k, ny = this.pos[1] + (ty - this.pos[1]) * k;
+    const vx = dt > 0 ? (nx - this.pos[0]) / dt : 0, vy = dt > 0 ? (ny - this.pos[1]) / dt : 0; this.pos = [nx, ny];
+    this.velX += (vx - this.velX) * Math.min(1, dt * 8);
+    this.vel += vy * dt * .6;                                                                                       // el vaivén vertical alimenta la inclinación
+    if (this.pivote) { this.pivote.rotation.z = Math.max(-.16, Math.min(.16, -this.velX * .0005)); this.pivote.position.y = Math.abs(Math.sin(now / 90)) * Math.min(.05, Math.hypot(vx, vy) * .00006); }
+    const texto = !quieto && this.bajo?.closest?.('p,h1,h2,h3,h4,h5,h6,li,td,blockquote,figcaption');
+    const objO = sel ? .15 : escribiendo ? .35 : inter ? .55 : texto ? .8 : 1; this.opa += (objO - this.opa) * Math.min(1, dt * 8);
+    this.style.transform = `translate3d(${nx.toFixed(1)}px,${ny.toFixed(1)}px,0)`; this.style.opacity = this.opa.toFixed(2);
+    if (quieto || escribiendo) this.miraObj = [0, 0];
   }
   // ---- API pública ----
   sellar(v = 'confirmado', texto) { if (!this.c) return; if (!GRITO[v]) v = 'confirmado'; this.bloqueo = performance.now() + 1700; this.veredicto = v;

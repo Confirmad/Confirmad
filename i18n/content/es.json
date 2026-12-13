@@ -687,6 +687,7 @@
     "visit": "Voy al piso por ti.",
     "confirmado": "Visto en persona. Ya puedes decidir.",
     "search": "Busco anuncios nuevos cada día.",
-    "recibido": "¡Recibido!"
+    "recibido": "¡Recibido!",
+    "saludo_acompa": "¡Hola! Te acompaño mientras miras."
   }
 }

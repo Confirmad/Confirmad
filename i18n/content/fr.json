@@ -687,6 +687,7 @@
     "visit": "Je visite le logement pour toi.",
     "confirmado": "Vu en personne. Tu peux décider.",
     "search": "Je cherche de nouvelles annonces chaque jour.",
-    "recibido": "Reçu !"
+    "recibido": "Reçu !",
+    "saludo_acompa": "Salut ! Je t'accompagne pendant que tu regardes."
   }
 }
