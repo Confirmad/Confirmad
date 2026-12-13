@@ -678,5 +678,15 @@
   },
   "resources": {
     "h2": "Ressources utiles"
+  },
+  "confi": {
+    "lang": "en",
+    "saludo": "Salut ! Avant de payer, vérifie-le.",
+    "nocuadra": "Si personne ne l'a vu, méfie-toi.",
+    "scan": "D'abord, j'examine l'annonce à la loupe.",
+    "visit": "Je visite le logement pour toi.",
+    "confirmado": "Vu en personne. Tu peux décider.",
+    "search": "Je cherche de nouvelles annonces chaque jour.",
+    "recibido": "Reçu !"
   }
 }

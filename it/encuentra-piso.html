@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="563acd2">
+<meta name="confirmad-build" content="61e2a7b">
 <title>Ti cerchiamo casa o una stanza a Madrid e in tutta la Spagna | ConfirMad</title>
 <meta name="description" content="Servizio di ricerca casa in tutta la Spagna, Madrid inclusa: appartamenti, monolocali e stanze, scelti ogni giorno. Da 19,99 €. Non sei soddisfatto in 15 giorni? Rimborso del 100%.">
 <link rel="canonical" href="https://confirmad.es/it/encuentra-piso.html">
@@ -1057,7 +1057,7 @@
   </section>
 
   <!-- HOW IT WORKS -->
-  <section id="how" class="how-section">
+  <section id="how" data-confi="scan" data-confi-dice="Cerco nuovi annunci ogni giorno." class="how-section">
     <div class="wrap">
       <div class="section-head">
         <h2>Come funziona</h2>
@@ -1130,7 +1130,7 @@
   </section>
 
   <!-- CHECK IT BEFORE YOU PAY -->
-  <section id="check-first">
+  <section id="check-first" data-confi="nocuadra" data-confi-dice="Se nessuno l'ha visto, non fidarti.">
     <div class="wrap">
       <div class="cross-card">
         <h3>Hai già una casa in vista?</h3>
@@ -1200,7 +1200,7 @@
   </section>
 
   <!-- CLOSING -->
-  <section id="closing" class="closing-section">
+  <section id="closing" data-confi="celebrate" class="closing-section">
     <div class="wrap">
       <div class="section-head">
         <h2>Lascia che sia la casa a venire da te.</h2>
@@ -1337,5 +1337,7 @@
   el.textContent = '0'; requestAnimationFrame(step);
 })();
 </script>
+<confi-mascota lado="izquierda" lang="en" saludo="Ciao! Prima di pagare, verificalo."></confi-mascota>
+<script src="/confi-loader.js" defer></script>
 </body>
 </html>

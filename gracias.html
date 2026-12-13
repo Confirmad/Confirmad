@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="563acd2">
+<meta name="confirmad-build" content="61e2a7b">
 <title>Thank you · ConfirMad</title>
 <meta name="description" content="Your ConfirMad request is confirmed.">
 <meta name="robots" content="noindex, nofollow">
@@ -432,5 +432,19 @@ footer a:hover{ color: var(--ink); }
     if (el) { el.href = 'https://wa.me/34698994764?text=' + encodeURIComponent(MSG[l] || MSG.en); }
   })();
 </script>
+<confi-mascota lado="izquierda" id="confi"></confi-mascota>
+<script>
+(function(){
+  var p = new URLSearchParams(location.search), l = (p.get('lang') || document.documentElement.lang || 'en').slice(0, 2);
+  try { var o = JSON.parse(sessionStorage.getItem('confirmad_order') || 'null'); if (o && o.lang) l = o.lang; } catch (e) {}
+  var T = { es: '¡Recibido!', en: 'Got it!', it: 'Ricevuto!', fr: 'Reçu !' };
+  var el = document.getElementById('confi');
+  el.setAttribute('lang', l === 'es' ? 'es' : 'en');
+  window.addEventListener('load', function(){
+    if (window.confiCuando) confiCuando(function(c){ c.animar('celebrate'); setTimeout(function(){ c.decir(T[l] || T.en, 2800); }, 600); }, el);
+  });
+})();
+</script>
+<script src="/confi-loader.js" defer></script>
 </body>
 </html>

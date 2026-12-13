@@ -734,6 +734,15 @@
 .resources-section h2{ font-size:1rem; margin:0 0 6px; color: var(--ink-soft); font-weight:700; }
 .resources-section p{ margin:0; font-size:0.9rem; color: var(--ink-soft); max-width:none; }
 .resources-section a{ color: var(--ink); font-weight:600; }
+
+/* Confi in the hero, next to the contact button */
+.hero-cta-row{ display:flex; align-items:center; gap:4px; }
+.hero-cta-stack{ flex:1; min-width:0; }
+.hero-confi{ flex:none; width:220px; height:330px; margin: -20px -10px -30px 0; }
+@media (max-width: 959px){
+  .hero-cta-row{ flex-direction:column; align-items:stretch; }
+  .hero-confi{ width:100%; height:300px; margin:4px 0 0; }
+}
 </style>
 </head>
 <body>
@@ -776,12 +785,17 @@
       <div>
         <h1>[[hero.h1]]</h1>
         <p class="hero-desc">[[hero.subtitle]]</p>
+        <div class="hero-cta-row">
+          <div class="hero-cta-stack">
         <div class="hero-actions">
           <a href="https://wa.me/34698994764?text=[[WA_FLOAT_TEXT]]" class="btn btn-primary hero-cta hero-contact" target="_blank" rel="noopener" data-wa-position="hero"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.004 3C9.377 3 4 8.377 4 15.004c0 2.313.638 4.474 1.746 6.323L4 29l7.868-1.706A11.94 11.94 0 0 0 16.004 27C22.63 27 28 21.63 28 15.004 28 8.377 22.63 3 16.004 3zm0 21.6c-1.98 0-3.87-.52-5.52-1.5l-.396-.235-4.67 1.013 1.024-4.55-.258-.416A9.55 9.55 0 0 1 6.4 15.004C6.4 9.69 10.69 5.4 16.004 5.4S25.6 9.69 25.6 15.004 21.318 24.6 16.004 24.6z"/></svg><span>[[hero.cta_contact]]</span></a>
         </div>
         <div class="hero-proof">
           <span class="hero-proof-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M16 11l2 2 4-4"/></svg></span>
           <span><strong>[[hero.proof_name]]</strong> [[hero.proof_text]]</span>
+        </div>
+          </div>
+          <div class="hero-confi">[[CONFI_INLINE]]</div>
         </div>
       </div>
 
@@ -855,7 +869,7 @@
   </section>
 
   <!-- WHAT YOU GET -->
-  <section id="get">
+  <section id="get" data-confi="confirmado" data-confi-dice="[[confi.confirmado]]">
     <div class="wrap">
       <div class="section-head">
         <h2>[[get.h2]]</h2>
@@ -913,7 +927,7 @@
   </section>
 
   <!-- PRICING: guided search and in-person visit first, the rest below -->
-  <section id="pricing">
+  <section id="pricing" data-confi="porconfirmar" data-confi-dice="[[confi.visit]]">
     <div class="wrap">
       <div class="section-head">
         <h2>[[pricing.h2]]</h2>
@@ -996,7 +1010,7 @@
   </section>
 
   <!-- HOW IT WORKS -->
-  <section id="how" class="how-section">
+  <section id="how" data-confi="scan" data-confi-dice="[[confi.scan]]" class="how-section">
     <div class="wrap">
       <div class="section-head">
         <h2>[[how.h2]]</h2>
@@ -1028,7 +1042,7 @@
 [[REVIEWS_SECTION]]
 
   <!-- SCAM CHECK BLOCK -->
-  <section id="scam">
+  <section id="scam" data-confi="nocuadra" data-confi-dice="[[confi.nocuadra]]">
     <div class="wrap">
       <div class="scam-grid">
         <div>
@@ -1125,7 +1139,7 @@
   </section>
 
   <!-- CLOSING -->
-  <section id="closing" class="closing-section">
+  <section id="closing" data-confi="celebrate" class="closing-section">
     <div class="wrap">
       <div class="section-head">
         <h2>[[closing.h2]]</h2>
@@ -1282,5 +1296,6 @@
   });
 </script>
 <script src="/consent.js" defer></script>
+<script src="/confi-loader.js" defer></script>
 </body>
 </html>

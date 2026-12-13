@@ -480,6 +480,9 @@ def render(page, lang, template_text, lang_data, build_id, urls=None, extra=None
         ),
         "STRIPE_LOCALE": lang,
         "PROMO_JSON": json.dumps({k: v for k, v in json.loads(PROMO_PATH.read_text(encoding="utf-8")).items() if k in ("salt", "blob")} if PROMO_PATH.exists() else {}),
+        "CONFI_FLOAT": '<confi-mascota lado="izquierda" lang="{0}" saludo="{1}"></confi-mascota>\n<script src="/confi-loader.js" defer></script>'.format(get_path(lang_data, "confi.lang"), htmllib.escape(get_path(lang_data, "confi.saludo"))),
+        "JSON_CONFI_RECIBIDO": json.dumps(get_path(lang_data, "confi.recibido"), ensure_ascii=False),
+        "CONFI_INLINE": '<confi-mascota modo="inline" scroll="no" lang="{0}" saludo="{1}"></confi-mascota>'.format(get_path(lang_data, "confi.lang"), htmllib.escape(get_path(lang_data, "confi.saludo"))),
         "JSON_EARLY_HINT": json.dumps(get_path(lang_data, "request.early_hint") or "", ensure_ascii=False),
     }
     for gid, gpath in GUIDE_PATHS.get(lang, {}).items():

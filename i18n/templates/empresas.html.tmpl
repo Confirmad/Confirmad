@@ -275,6 +275,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
       sendBtn.textContent = BIZ.submit;
       form.reset();
       successBox.classList.add('show');
+      if (window.confiCuando) confiCuando(function(c){ c.animar('celebrate'); setTimeout(function(){ c.decir([[JSON_CONFI_RECIBIDO]], 2800); }, 600); });
     })
     .catch(function(err){
       sendBtn.disabled = false;
@@ -285,5 +286,6 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
 </script>
 
 <script src="/consent.js" defer></script>
+[[CONFI_FLOAT]]
 </body>
 </html>

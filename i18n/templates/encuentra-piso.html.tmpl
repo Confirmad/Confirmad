@@ -861,7 +861,7 @@
   </section>
 
   <!-- HOW IT WORKS -->
-  <section id="how" class="how-section">
+  <section id="how" data-confi="scan" data-confi-dice="[[confi.search]]" class="how-section">
     <div class="wrap">
       <div class="section-head">
         <h2>[[how.h2]]</h2>
@@ -934,7 +934,7 @@
   </section>
 
   <!-- CHECK IT BEFORE YOU PAY -->
-  <section id="check-first">
+  <section id="check-first" data-confi="nocuadra" data-confi-dice="[[confi.nocuadra]]">
     <div class="wrap">
       <div class="cross-card">
         <h3>[[pilot_page.cross_h]]</h3>
@@ -1004,7 +1004,7 @@
   </section>
 
   <!-- CLOSING -->
-  <section id="closing" class="closing-section">
+  <section id="closing" data-confi="celebrate" class="closing-section">
     <div class="wrap">
       <div class="section-head">
         <h2>[[pilot_page.closing_h2]]</h2>
@@ -1141,5 +1141,6 @@
   el.textContent = '0'; requestAnimationFrame(step);
 })();
 </script>
+[[CONFI_FLOAT]]
 </body>
 </html>

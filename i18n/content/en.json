@@ -678,5 +678,15 @@
   },
   "resources": {
     "h2": "Helpful resources"
+  },
+  "confi": {
+    "lang": "en",
+    "saludo": "Hi! Before you pay, confirm it.",
+    "nocuadra": "If nobody's seen it, don't trust it.",
+    "scan": "First I check the listing closely.",
+    "visit": "I'll visit the flat for you.",
+    "confirmado": "Seen in person. Now you can decide.",
+    "search": "I look for new listings every day.",
+    "recibido": "Got it!"
   }
 }

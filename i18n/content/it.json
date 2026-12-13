@@ -678,5 +678,15 @@
   },
   "resources": {
     "h2": "Risorse utili"
+  },
+  "confi": {
+    "lang": "en",
+    "saludo": "Ciao! Prima di pagare, verificalo.",
+    "nocuadra": "Se nessuno l'ha visto, non fidarti.",
+    "scan": "Prima controllo l'annuncio con la lente.",
+    "visit": "Vado io a vedere la casa.",
+    "confirmado": "Visto di persona. Ora puoi decidere.",
+    "search": "Cerco nuovi annunci ogni giorno.",
+    "recibido": "Ricevuto!"
   }
 }

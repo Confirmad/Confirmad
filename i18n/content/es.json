@@ -678,5 +678,15 @@
   },
   "resources": {
     "h2": "Recursos de apoyo"
+  },
+  "confi": {
+    "lang": "es",
+    "saludo": "¡Hola! Antes de pagar, confírmalo.",
+    "nocuadra": "Si no lo ha visto nadie, no te fíes.",
+    "scan": "Primero reviso el anuncio con lupa.",
+    "visit": "Voy al piso por ti.",
+    "confirmado": "Visto en persona. Ya puedes decidir.",
+    "search": "Busco anuncios nuevos cada día.",
+    "recibido": "¡Recibido!"
   }
 }
