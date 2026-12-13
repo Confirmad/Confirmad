@@ -59,7 +59,54 @@
     s.src = '/confi-mascota.js';
     document.head.appendChild(s);
     // the component may switch modo (companion -> corner on touch screens) when it starts
-    if (window.customElements) customElements.whenDefined('confi-mascota').then(function () { setTimeout(placeAboveBanner, 0); });
+    if (window.customElements) customElements.whenDefined('confi-mascota').then(function () { setTimeout(placeAboveBanner, 0); setupHover(); });
+  }
+
+  // Hover lines: on a button or link, the companion Confi says what will happen.
+  var HOVER = {
+    search:  { es: '¡A un clic de encontrar tu nuevo hogar!', en: 'One click away from finding your new home!', it: 'A un clic dalla tua nuova casa!', fr: 'À un clic de ton nouveau chez-toi !' },
+    find:    { es: 'Te busco piso cada día.', en: "I'll hunt for flats for you every day.", it: 'Ti cerco casa ogni giorno.', fr: 'Je te cherche un logement chaque jour.' },
+    visit:   { es: '¡Voy al piso por ti!', en: "I'll go and see the flat for you!", it: 'Vado io a vedere la casa!', fr: 'Je vais voir le logement pour toi !' },
+    online:  { es: 'Reviso el anuncio a fondo.', en: "I'll check the listing inside out.", it: "Controllo l'annuncio a fondo.", fr: "J'examine l'annonce à fond." },
+    pack:    { es: 'Visita y abogado, todo en uno.', en: 'Visit and lawyer, all in one.', it: 'Visita e avvocato, tutto in uno.', fr: 'Visite et avocat, tout en un.' },
+    check:   { es: 'Busquemos señales de alarma.', en: "Let's look for red flags.", it: "Cerchiamo i campanelli d'allarme.", fr: "Cherchons les signaux d'alerte." },
+    whatsapp:{ es: '¡Hablamos por WhatsApp!', en: "Let's chat on WhatsApp!", it: 'Parliamo su WhatsApp!', fr: 'On parle sur WhatsApp !' },
+    email:   { es: 'Escríbenos un email.', en: 'Drop us an email.', it: "Scrivici un'email.", fr: 'Écris-nous un email.' },
+    guide:   { es: 'Una guía para ir sobre seguro.', en: 'A guide to play it safe.', it: 'Una guida per andare sul sicuro.', fr: 'Un guide pour jouer la sécurité.' },
+    pay:     { es: '¡Último paso: el pago seguro!', en: 'Last step: secure payment!', it: 'Ultimo passo: pagamento sicuro!', fr: 'Dernière étape : paiement sécurisé !' },
+    contact: { es: '¡Te respondemos pronto!', en: "We'll get back to you soon!", it: 'Ti rispondiamo presto!', fr: 'On te répond vite !' }
+  };
+  function hoverKey(el) {
+    if (el.matches('button[type=submit], input[type=submit]')) {
+      var path = location.pathname;
+      return /empresas/.test(path) ? 'contact' : /check/.test(path) ? 'check' : 'pay';
+    }
+    var h = el.getAttribute('href') || '';
+    if (/wa\.me/.test(h)) return 'whatsapp';
+    if (/^mailto:/.test(h)) return 'email';
+    if (/busqueda\.html/.test(h)) return 'search';
+    if (/encuentra-piso\.html/.test(h)) return 'find';
+    if (/plan=(visit|visit_early)\b/.test(h)) return 'visit';
+    if (/plan=online/.test(h)) return 'online';
+    if (/plan=pack/.test(h)) return 'pack';
+    if (/check\.html/.test(h)) return 'check';
+    if (/\/(guias|guides|guide)\/./.test(h)) return 'guide';
+    return null;
+  }
+  function setupHover() {
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var confi = document.querySelector('confi-mascota[modo="acompanante"]');
+    if (!confi) return;
+    var lang = (document.documentElement.lang || 'es').slice(0, 2), last = null, lastAt = 0;
+    document.addEventListener('pointerover', function (e) {
+      var el = e.target.closest && e.target.closest('a, button');
+      if (!el || el === last || !confi.c) return;
+      var key = hoverKey(el); if (!key) return;
+      var now = Date.now(); if (now - lastAt < 900) return;
+      last = el; lastAt = now;
+      confi.decir(HOVER[key][lang] || HOVER[key].es, 2200);
+    });
+    document.addEventListener('pointerout', function (e) { if (last && !last.contains(e.relatedTarget)) last = null; });
   }
 
   function later() {
