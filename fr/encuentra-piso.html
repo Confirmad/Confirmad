@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="23c84f3">
+<meta name="confirmad-build" content="b495806">
 <title>On vous trouve un logement à Madrid et partout en Espagne | ConfirMad</title>
 <meta name="description" content="Service de recherche de logement partout en Espagne, Madrid compris : appartements, studios et chambres, triés chaque jour. Dès 19,99 €. Pas satisfait en 15 jours ? Remboursé à 100 %.">
 <link rel="canonical" href="https://confirmad.es/fr/encuentra-piso.html">
@@ -294,8 +294,8 @@
   html.has-reveal .faq-list details,
   html.has-reveal .pilot-step,
   html.has-reveal .scam-points li{
-    opacity:0; transform: translateY(16px);
-    transition: opacity .6s ease, transform .6s ease;
+    transform: translateY(12px);
+    transition: transform .45s ease;
   }
   html.has-reveal .section-head.is-visible,
   html.has-reveal .step.is-visible,
@@ -305,7 +305,7 @@
   html.has-reveal .faq-list details.is-visible,
   html.has-reveal .pilot-step.is-visible,
   html.has-reveal .scam-points li.is-visible{
-    opacity:1; transform: translateY(0);
+    transform: none;
   }
   html.has-reveal .step:nth-child(2){ transition-delay:.08s; }
   html.has-reveal .step:nth-child(3){ transition-delay:.16s; }
@@ -1004,7 +1004,6 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Une personne vérifie chaque annonce</li>
         </ul>
         <a href="/fr/busqueda.html?plan=pilot15" class="btn btn-primary find-cta find-cta-xl" data-plan="pilot15" data-position="find_hero"><span>Réserver ma place</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <div class="pilot-price-row"><span class="pilot-slots">Nous ne prenons qu'une poignée de personnes chaque trimestre — il reste 4 places ce trimestre.</span></div>
         <div class="find-proof">
           <span class="find-proof-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M16 11l2 2 4-4"/></svg></span>
           <span><strong>Un de nos agents à Madrid</strong> vérifie chaque annonce avant de vous l'envoyer.</span>
@@ -1124,7 +1123,7 @@
         </div>
       </div>
       <p class="price-foot">Avant de commencer, nous vérifions que votre budget convient au quartier. Sinon, nous vous le disons et vous remboursons intégralement.</p>
-      <p class="price-foot">Tant que votre recherche est active, chaque visite vous coûte 30 € au lieu de 59,99 € : lors de l'appel initial, nous vous donnons un code de réduction à utiliser lors de la réservation de la visite. <a href="/fr/solicitar.html?plan=visit" class="sub-visit-link" data-plan="visit" data-position="find_pricing">Réserver une visite avec votre code →</a></p>
+      <p class="price-foot">Tant que votre recherche est active, chaque visite vous coûte 30 € au lieu de 59,99 € : lors de l'appel initial, nous vous donnons un code de réduction à utiliser lors de la réservation de la visite. <a href="/fr/solicitar.html?plan=visit_early" class="sub-visit-link" data-plan="visit_early" data-position="find_pricing">Réserver une visite avec votre code →</a></p>
       <p class="price-foot">Résilier, c'est un message : écrivez à contacto@confirmad.es ou sur WhatsApp, et la période suivante ne vous sera pas facturée.</p>
     </div>
   </section>
@@ -1204,7 +1203,6 @@
     <div class="wrap">
       <div class="section-head">
         <h2>Laissez le logement venir à vous.</h2>
-        <p class="closing-sub">Nous ne prenons qu'une poignée de personnes chaque trimestre — il reste 4 places ce trimestre.</p>
       </div>
       <div class="closing-ctas">
         <a href="/fr/busqueda.html?plan=pilot15" class="btn btn-primary" data-plan="pilot15" data-position="find_closing">Réserver ma place</a>
@@ -1225,7 +1223,7 @@
   </div>
 </footer>
 
-<a class="whatsapp-float" href="https://wa.me/34698994764?text=Bonjour%2C%20je%20vous%20ai%20trouv%C3%A9s%20sur%20votre%20site.%20Je%20cherche%20un%20logement%20%C3%A0%20Madrid%20depuis%20%5Bpays%5D%20pour%20%5Bdate%5D." target="_blank" rel="noopener" aria-label="Écrivez-nous sur WhatsApp" data-wa-position="float">
+<a class="whatsapp-float" href="https://wa.me/34698994764?text=Bonjour%2C%20je%20viens%20de%20votre%20site%20et%20j%27ai%20une%20question%20sur%20un%20logement%20%C3%A0%20Madrid." target="_blank" rel="noopener" aria-label="Écrivez-nous sur WhatsApp" data-wa-position="float">
   <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.004 3C9.377 3 4 8.377 4 15.004c0 2.313.638 4.474 1.746 6.323L4 29l7.868-1.706A11.94 11.94 0 0 0 16.004 27C22.63 27 28 21.63 28 15.004 28 8.377 22.63 3 16.004 3zm0 21.6c-1.98 0-3.87-.52-5.52-1.5l-.396-.235-4.67 1.013 1.024-4.55-.258-.416A9.55 9.55 0 0 1 6.4 15.004C6.4 9.69 10.69 5.4 16.004 5.4S25.6 9.69 25.6 15.004 21.318 24.6 16.004 24.6zm5.36-7.19c-.294-.147-1.737-.858-2.006-.956-.27-.098-.466-.147-.663.147-.196.294-.76.956-.932 1.152-.172.196-.343.22-.637.073-.294-.147-1.24-.457-2.362-1.457-.873-.778-1.462-1.74-1.633-2.034-.172-.294-.018-.453.129-.6.132-.132.294-.343.44-.514.147-.172.196-.294.294-.49.098-.196.049-.368-.024-.514-.073-.147-.663-1.6-.909-2.19-.24-.577-.484-.5-.663-.51-.172-.008-.368-.01-.564-.01-.196 0-.514.073-.784.368-.27.294-1.03 1.007-1.03 2.457 0 1.45 1.055 2.85 1.202 3.046.147.196 2.077 3.17 5.032 4.445.703.303 1.252.484 1.68.62.706.225 1.348.193 1.856.117.566-.084 1.737-.71 1.982-1.396.245-.686.245-1.274.172-1.396-.073-.122-.27-.196-.564-.343z"/></svg>
 </a>
 
@@ -1240,7 +1238,7 @@
           revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0, rootMargin: '0px' });
     revealTargets.forEach(function(el){ revealObserver.observe(el); });
   }
 
@@ -1299,7 +1297,7 @@
   }
 
   // GA4 event tracking — only fires if gtag is loaded (i.e. cookies accepted)
-  var PLANS = {"online": {"name": "Contrôle en ligne de l'annonce", "price": "21 €", "turnaround": "Résultat en moins de 8 heures ouvrées", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visite sur place", "price": "59,99 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "visit_sub": {"name": "Visite sur place · abonnés", "price": "30 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": ""}, "pack": {"name": "Visite + conseil juridique", "price": "169 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "pilot15": {"name": "Recherche guidée · 15 jours", "price": "19,99 €", "turnaround": "Premier appel sous 24 h après la réservation", "stripe": "https://buy.stripe.com/4gM00dgko8AN5B70BcaZi0b", "renewal": "Se renouvelle tous les 15 jours à 19,99 € jusqu'à résiliation."}, "pilot30": {"name": "Recherche guidée · mensuelle", "price": "24,99 €", "turnaround": "Premier appel sous 24 h après la réservation", "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a", "renewal": "Se renouvelle chaque mois à 24,99 € jusqu'à résiliation."}, "visit_early": {"name": "Visite sur place · Early Bird", "price": "39 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "https://buy.stripe.com/eVq9AN5FKdV7gfLfw6aZi0c"}};
+  var PLANS = {"online": {"name": "Contrôle en ligne de l'annonce", "price": "21 €", "turnaround": "Résultat en moins de 8 heures ouvrées", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visite sur place", "price": "59,99 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "visit_sub": {"name": "Visite sur place · abonnés", "price": "30 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": ""}, "pack": {"name": "Visite + conseil juridique", "price": "169 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "pilot15": {"name": "Recherche guidée · 15 jours", "price": "19,99 €", "turnaround": "Premier appel sous 24 h après la réservation", "stripe": "https://buy.stripe.com/4gM00dgko8AN5B70BcaZi0b", "renewal": "Se renouvelle tous les 15 jours à 19,99 € jusqu'à résiliation."}, "pilot30": {"name": "Recherche guidée · mensuelle", "price": "24,99 €", "turnaround": "Premier appel sous 24 h après la réservation", "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a", "renewal": "Se renouvelle chaque mois à 24,99 € jusqu'à résiliation."}, "visit_early": {"name": "Visite sur place · Prix de lancement", "price": "39 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "https://buy.stripe.com/eVq9AN5FKdV7gfLfw6aZi0c"}};
   function cmTrack(name, params){
     if (typeof window.gtag === 'function'){
       window.gtag('event', name, params || {});
@@ -1339,5 +1337,6 @@
 </script>
 <confi-mascota modo="acompanante" lado="izquierda" lang="en" saludo="Salut ! Je t&#x27;accompagne pendant que tu regardes."></confi-mascota>
 <script src="/confi-loader.js" defer></script>
+<script src="/sticky-cta.js" defer></script>
 </body>
 </html>

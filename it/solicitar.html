@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="23c84f3">
+<meta name="confirmad-build" content="b495806">
 <title>Prenota una verifica · ConfirMad</title>
 <meta name="description" content="Prenota una verifica indipendente di un annuncio di affitto a Madrid. Compila i dati dell'annuncio, accetta le condizioni e paga in sicurezza — iniziamo appena arrivano il pagamento e i dati.">
 <meta name="robots" content="noindex, follow">
@@ -286,6 +286,19 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
 @keyframes waFloatIn{ 0%{ opacity:0; transform: scale(0.5); } 100%{ opacity:1; transform: scale(1); } }
 @media (prefers-reduced-motion: reduce){ .whatsapp-float{ animation:none; } }
 @media (max-width: 480px){ .whatsapp-float{ right:14px; bottom:14px; width:50px; height:50px; } .whatsapp-float svg{ width:24px; height:24px; } }
+
+.steps-indicator{ list-style:none; display:flex; align-items:center; gap:10px; margin:0 0 18px; padding:0; font-size:0.86rem; font-weight:600; color: var(--ink-soft); flex-wrap:wrap; }
+.steps-indicator li{ display:flex; align-items:center; gap:8px; }
+.steps-indicator li span{ width:24px; height:24px; border-radius:50%; border:1.5px solid var(--line); display:inline-flex; align-items:center; justify-content:center; font-size:0.78rem; color: var(--ink-soft); background:#fff; }
+.steps-indicator li.is-current{ color: var(--ink); }
+.steps-indicator li.is-current span{ background: var(--stamp); border-color: var(--stamp); color:#fff; }
+.steps-indicator .steps-arrow{ color: var(--ink-soft); }
+.pay-trust{ margin-top:14px; border:1px solid var(--line); border-radius:14px; background:#fff; padding:14px 16px; display:grid; gap:10px; }
+.pay-trust-line{ display:flex; align-items:flex-start; gap:8px; margin:0; font-size:0.86rem; color: var(--ink); line-height:1.45; }
+.pay-trust-line svg{ flex:none; width:17px; height:17px; color: var(--stamp); margin-top:1px; }
+.pay-trust-founder{ display:flex; align-items:center; gap:10px; border-top:1px solid var(--line); padding-top:10px; }
+.pay-trust-founder img{ width:44px; height:44px; border-radius:50%; object-fit:cover; flex:none; }
+.pay-trust-founder p{ margin:0; font-size:0.86rem; color: var(--ink); }
 </style>
 </head>
 <body>
@@ -300,10 +313,15 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
 <main>
   <div class="wrap">
 
+    <ol class="steps-indicator" aria-label="Dati dell'annuncio → Pagamento sicuro">
+      <li class="is-current"><span>1</span>Dati dell'annuncio</li>
+      <li class="steps-arrow" aria-hidden="true">→</li>
+      <li><span>2</span>Pagamento sicuro</li>
+    </ol>
     <div class="plan-card">
       <div>
-        <div class="tag" id="planTag">Visita di persona</div>
-        <div class="amount" id="planAmount">59,99 € <span class="vat-note">IVA inclusa</span></div>
+        <div class="tag" id="planTag">Visita di persona · Prezzo di lancio</div>
+        <div class="amount" id="planAmount"><span class="old-price">59,99 €</span>39 € <span class="vat-note">IVA inclusa</span></div>
       </div>
       <div class="turnaround" id="planTurnaround">Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa</div>
     </div>
@@ -398,6 +416,14 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
       <div class="form-error" id="formError"></div>
 
       <button type="submit" class="btn btn-primary" id="sendBtn">Continua al pagamento (ordine con obbligo di pagare) →</button>
+      <div class="pay-trust">
+        <p class="pay-trust-line"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span>Se il proprietario non ci fa entrare o il report non arriva entro 24 h, ti rimborsiamo il 100%</span></p>
+        <p class="pay-trust-line"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Pagamento sicuro con carta tramite Stripe</span></p>
+        <div class="pay-trust-founder">
+          <img src="/confirmad-founder-santiago.jpg" alt="Santiago" width="44" height="44" loading="lazy" decoding="async">
+          <p><strong>Santiago</strong> · Controllo ogni report prima di inviartelo.</p>
+        </div>
+      </div>
     </form>
 
   </div>
@@ -409,13 +435,13 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
   <div class="lang-switch"><a href="https://confirmad.es/solicitar.html">EN</a> · <a href="https://confirmad.es/es/solicitar.html">ES</a> · <a href="https://confirmad.es/it/solicitar.html" class="lang-current">IT</a> · <a href="https://confirmad.es/fr/solicitar.html">FR</a></div>
 </footer>
 
-<a class="whatsapp-float" href="https://wa.me/34698994764?text=Ciao%2C%20vi%20ho%20trovato%20sul%20sito.%20Cerco%20casa%20a%20Madrid%20da%20%5Bpaese%5D%20per%20%5Bdata%5D." target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp">
+<a class="whatsapp-float" href="https://wa.me/34698994764?text=Ciao%2C%20vi%20ho%20trovato%20sul%20sito%20e%20ho%20una%20domanda%20su%20una%20casa%20a%20Madrid." target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp">
   <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.004 3C9.377 3 4 8.377 4 15.004c0 2.313.638 4.474 1.746 6.323L4 29l7.868-1.706A11.94 11.94 0 0 0 16.004 27C22.63 27 28 21.63 28 15.004 28 8.377 22.63 3 16.004 3zm0 21.6c-1.98 0-3.87-.52-5.52-1.5l-.396-.235-4.67 1.013 1.024-4.55-.258-.416A9.55 9.55 0 0 1 6.4 15.004C6.4 9.69 10.69 5.4 16.004 5.4S25.6 9.69 25.6 15.004 21.318 24.6 16.004 24.6zm5.36-7.19c-.294-.147-1.737-.858-2.006-.956-.27-.098-.466-.147-.663.147-.196.294-.76.956-.932 1.152-.172.196-.343.22-.637.073-.294-.147-1.24-.457-2.362-1.457-.873-.778-1.462-1.74-1.633-2.034-.172-.294-.018-.453.129-.6.132-.132.294-.343.44-.514.147-.172.196-.294.294-.49.098-.196.049-.368-.024-.514-.073-.147-.663-1.6-.909-2.19-.24-.577-.484-.5-.663-.51-.172-.008-.368-.01-.564-.01-.196 0-.514.073-.784.368-.27.294-1.03 1.007-1.03 2.457 0 1.45 1.055 2.85 1.202 3.046.147.196 2.077 3.17 5.032 4.445.703.303 1.252.484 1.68.62.706.225 1.348.193 1.856.117.566-.084 1.737-.71 1.982-1.396.245-.686.245-1.274.172-1.396-.073-.122-.27-.196-.564-.343z"/></svg>
 </a>
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 <script>
-  var PLANS = {"online": {"name": "Controllo online dell'annuncio", "price": "21 €", "turnaround": "Risultato in meno di 8 ore lavorative", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visita di persona", "price": "59,99 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "visit_sub": {"name": "Visita di persona · abbonati", "price": "30 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": ""}, "pack": {"name": "Visita + consulenza legale", "price": "169 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "pilot15": {"name": "Ricerca guidata · 15 giorni", "price": "19,99 €", "turnaround": "Prima chiamata entro 24 h dalla prenotazione", "stripe": "https://buy.stripe.com/4gM00dgko8AN5B70BcaZi0b", "renewal": "Si rinnova ogni 15 giorni a 19,99 € finché non disdici."}, "pilot30": {"name": "Ricerca guidata · mensile", "price": "24,99 €", "turnaround": "Prima chiamata entro 24 h dalla prenotazione", "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a", "renewal": "Si rinnova ogni mese a 24,99 € finché non disdici."}, "visit_early": {"name": "Visita di persona · Early Bird", "price": "39 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "https://buy.stripe.com/eVq9AN5FKdV7gfLfw6aZi0c"}};
+  var PLANS = {"online": {"name": "Controllo online dell'annuncio", "price": "21 €", "turnaround": "Risultato in meno di 8 ore lavorative", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visita di persona", "price": "59,99 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "visit_sub": {"name": "Visita di persona · abbonati", "price": "30 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": ""}, "pack": {"name": "Visita + consulenza legale", "price": "169 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "pilot15": {"name": "Ricerca guidata · 15 giorni", "price": "19,99 €", "turnaround": "Prima chiamata entro 24 h dalla prenotazione", "stripe": "https://buy.stripe.com/4gM00dgko8AN5B70BcaZi0b", "renewal": "Si rinnova ogni 15 giorni a 19,99 € finché non disdici."}, "pilot30": {"name": "Ricerca guidata · mensile", "price": "24,99 €", "turnaround": "Prima chiamata entro 24 h dalla prenotazione", "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a", "renewal": "Si rinnova ogni mese a 24,99 € finché non disdici."}, "visit_early": {"name": "Visita di persona · Prezzo di lancio", "price": "39 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "https://buy.stripe.com/eVq9AN5FKdV7gfLfw6aZi0c"}};
   var REQ = {"submitting_button": "Ti portiamo al pagamento…", "submit_button": "Continua al pagamento (ordine con obbligo di pagare) →", "error_prefix": "Qualcosa è andato storto nell'invio dei tuoi dati", "error_fallback": "Riprova, oppure scrivici direttamente a contacto@confirmad.es.", "reference_label": "Il tuo riferimento", "pending_whatsapp_text": "Ciao, ho appena inviato una richiesta (rif. {reference}) per {plan}. Potete inviarmi il link di pagamento?", "promo_ok": "Codice applicato: la visita ti costa 30 €.", "promo_bad": "Questo codice non è valido. Se hai la ricerca guidata attiva, chiedicelo su WhatsApp."};
   var STRIPE_LOCALE = "it";
 
@@ -453,18 +479,21 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
 
   var params = new URLSearchParams(window.location.search);
   var planKey = PLANS[params.get('plan')] ? params.get('plan') : 'visit';
-  // Early Bird (39 €) only while /config.js still has places left.
+  // Launch price switch (see /config.js).
   var CFG = window.CONFIRMAD_CONFIG || {};
-  if (planKey === 'visit_early' && !(parseInt(CFG.earlyBirdLeft, 10) > 0)){ planKey = 'visit'; }
+  // Launch price: every in-person visit is booked at 39 € while /config.js
+  // has launchPrice on (the default). Set it to false to go back to 59,99 €.
+  if (CFG.launchPrice !== false && planKey === 'visit'){ planKey = 'visit_early'; }
+  if (CFG.launchPrice === false && planKey === 'visit_early'){ planKey = 'visit'; }
   // The subscriber price (30 €) is only reachable with the discount code below.
   if (planKey === 'visit_sub'){ planKey = 'visit'; }
   var isVisitPlan = planKey === 'visit' || planKey === 'visit_early';
   var plan = PLANS[planKey];
 
   document.getElementById('planTag').textContent = isVisitPlan ? plan.name + ' (verifica express)' : plan.name;
-  document.getElementById('planAmount').innerHTML = plan.price + ' <span class="vat-note">IVA inclusa</span>';
+  document.getElementById('planAmount').innerHTML = (planKey === 'visit_early' ? '<span class="old-price">' + PLANS.visit.price + '</span>' : '') + plan.price + ' <span class="vat-note">IVA inclusa</span>';
   document.getElementById('planTurnaround').textContent = plan.turnaround;
-  var PLAN_HINTS = { visit_early: "Prezzo Early Bird per le prime 10 visite, senza condizioni." };
+  var PLAN_HINTS = { visit_early: "" };
   if (PLAN_HINTS[planKey]){
     var planHint = document.getElementById('planHint');
     planHint.textContent = PLAN_HINTS[planKey];

@@ -37,6 +37,9 @@ TEMPLATES_DIR = ROOT / "i18n" / "templates"
 # together", which is all the check in README/Santiago's instructions needs.
 STATIC_PAGES = [
     "sample-report.html",
+    "es/sample-report.html",
+    "it/sample-report.html",
+    "fr/sample-report.html",
     "terminos.html",
     "privacidad.html",
     "aviso-legal.html",
@@ -200,7 +203,12 @@ GUIDES_DIRS = {"en": "guides", "es": "es/guias", "it": "it/guide", "fr": "fr/gui
 # checkout/thank-you pages). Used to build sitemap.xml.
 INDEXABLE_PAGES = ["index", "encuentra-piso", "verificar", "check", "empresas"]
 # Hand-maintained pages that are indexable but exist in English only.
-INDEXABLE_STATIC = {"sample-report.html": SITE + "/sample-report.html"}
+INDEXABLE_STATIC = {
+    "sample-report.html": SITE + "/sample-report.html",
+    "es/sample-report.html": SITE + "/es/sample-report.html",
+    "it/sample-report.html": SITE + "/it/sample-report.html",
+    "fr/sample-report.html": SITE + "/fr/sample-report.html",
+}
 
 HEAD_ICONS = (
     '<link rel="icon" href="/favicon.ico" sizes="48x48">\n'
@@ -479,6 +487,7 @@ def render(page, lang, template_text, lang_data, build_id, urls=None, extra=None
             ensure_ascii=False,
         ),
         "STRIPE_LOCALE": lang,
+        "SAMPLE_REPORT_URL": "/sample-report.html" if lang == "en" else "/{0}/sample-report.html".format(lang),
         "PROMO_JSON": json.dumps({k: v for k, v in json.loads(PROMO_PATH.read_text(encoding="utf-8")).items() if k in ("salt", "blob")} if PROMO_PATH.exists() else {}),
         "CONFI_FLOAT": '<confi-mascota modo="acompanante" lado="izquierda" lang="{0}" saludo="{1}"></confi-mascota>\n<script src="/confi-loader.js" defer></script>'.format(get_path(lang_data, "confi.lang"), htmllib.escape(get_path(lang_data, "confi.saludo_acompa"))),
         "JSON_CONFI_RECIBIDO": json.dumps(get_path(lang_data, "confi.recibido"), ensure_ascii=False),
@@ -591,7 +600,7 @@ def cta_box(kind, lang, lang_data):
     hrefs = {
         "check": prefix + "/check.html",
         "online": prefix + "/solicitar.html?plan=online",
-        "visit": prefix + "/solicitar.html?plan=visit",
+        "visit": prefix + "/solicitar.html?plan=visit_early",
         "pack": prefix + "/solicitar.html?plan=pack",
         "pilot": prefix + "/encuentra-piso.html",
     }
@@ -599,7 +608,7 @@ def cta_box(kind, lang, lang_data):
         raise SystemExit("Unknown CTA kind: " + kind)
     attrs = ' data-position="guide"'
     if kind in ("online", "visit", "pack"):
-        attrs = ' data-plan="{0}" data-position="guide"'.format(kind)
+        attrs = ' data-plan="{0}" data-position="guide"'.format("visit_early" if kind == "visit" else kind)
     else:
         attrs = ' data-guide-cta="{0}"'.format(kind)
     return (

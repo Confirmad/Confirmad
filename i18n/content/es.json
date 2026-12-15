@@ -2,7 +2,7 @@
   "meta": {
     "index_title": "Verificar piso de alquiler en Madrid antes de pagar | ConfirMad",
     "index_description": "¿Alquilas en Madrid sin poder ver el piso? Vamos por ti y comprobamos que es real antes de que pagues la fianza. Visita en 24 h e informe con fotos.",
-    "index_og_description": "Para estudiantes y gente que llega a Madrid y no puede ver el piso en persona. Búsqueda guiada desde 19,99 € · Visita presencial 59,99 €.",
+    "index_og_description": "Para estudiantes y gente que llega a Madrid y no puede ver el piso en persona. Visita presencial a 39 € (precio de lanzamiento), con informe en 24 h.",
     "index_twitter_description": "Para estudiantes y gente que llega a Madrid y no puede ver el piso en persona.",
     "check_title": "¿Es estafa este anuncio de alquiler? Compruébalo gratis | ConfirMad",
     "check_description": "Responde unas preguntas sobre el anuncio y mira al momento si tiene las señales típicas de estafa: precio irreal, fianza sin visita, casero en el extranjero.",
@@ -14,7 +14,7 @@
     "jsonld_offer_pack": "Todo lo de la visita presencial, más una revisión del contrato de alquiler y asesoramiento legal de nuestro socio MEDLA.",
     "business_title": "Verificación de pisos en Madrid para universidades y empresas | ConfirMad",
     "business_description": "Revisiones online de anuncios y visitas presenciales de pisos en Madrid para los estudiantes, empleados o clientes que traes de fuera. Precio según volumen.",
-    "index_og_title": "Encuentra piso en Madrid desde tu país y que alguien de confianza lo vea por ti antes de que pagues un euro."
+    "index_og_title": "¿Vas a pagar un piso en Madrid que no has visto? Lo vemos por ti en 24 h"
   },
   "plans": {
     "online": {
@@ -56,7 +56,7 @@
       "renewal": "Se renueva cada mes por 24,99 € hasta que canceles."
     },
     "visit_early": {
-      "name": "Visita presencial · Early Bird",
+      "name": "Visita presencial · Precio de lanzamiento",
       "price": "39 €",
       "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora",
       "stripe": "https://buy.stripe.com/eVq9AN5FKdV7gfLfw6aZi0c"
@@ -76,7 +76,7 @@
   },
   "hero": {
     "audience": "Para quien alquila en Madrid desde fuera",
-    "h1": "Encuentra piso en Madrid desde tu país y que alguien de confianza lo vea por ti antes de que pagues un euro.",
+    "h1": "¿Vas a pagar un piso en Madrid que no has visto? Lo vemos por ti en 24 h",
     "cta_primary": "Reservar una visita · 59,99 €",
     "sample_link": "Ver un informe de ejemplo",
     "proof_name": "Agentes independientes en Madrid.",
@@ -103,7 +103,11 @@
     "small_online_q": "¿Ya tienes un anuncio y solo quieres revisarlo?",
     "small_online_link": "Revisión online · 21 €",
     "small_check": "Detector gratuito de señales de alarma",
-    "cta_contact": "Contáctanos"
+    "cta_contact": "Contáctanos",
+    "cta_visit": "Reservar visita",
+    "cta_check": "Probar el check gratis",
+    "wa_link": "¿Dudas? Escríbenos por WhatsApp",
+    "guarantee": "Si el casero no nos deja entrar o el informe no llega en 24 h, te devolvemos el 100 %"
   },
   "get": {
     "h2": "Qué incluye",
@@ -152,7 +156,7 @@
     "visit_li1": "Alguien visita el piso en persona y comprueba su estado real",
     "visit_li2": "El edificio, la calle y la zona, vistos de verdad",
     "visit_li3": "Informe escrito con fotos fechadas y comparación de precio",
-    "visit_cta": "Reservar una visita · 59,99 €",
+    "visit_cta": "Reservar visita · 39 €",
     "guarantee_access": "Si el anunciante no nos deja entrar, lo intentamos otra vez gratis. Si tampoco, te devolvemos el 100 %.",
     "payment_methods": "Pago seguro con tarjeta a través de Stripe.",
     "share_cta": "Envíaselo a quien te paga el alquiler",
@@ -189,7 +193,9 @@
     "tailored_eyebrow": "Paquete a medida",
     "tailored_title": "¿Quieres visitar varios pisos? Te hacemos un paquete a medida",
     "tailored_body": "Dinos cuántos pisos quieres ver y en qué zonas, y te preparamos un precio por paquete, más barato que reservar cada visita por separado.",
-    "tailored_cta": "Pedir mi paquete por WhatsApp"
+    "tailored_cta": "Pedir mi paquete por WhatsApp",
+    "launch_label": "Precio de lanzamiento",
+    "tailored_short": "¿Quieres ver varios pisos? Te preparamos un precio por paquete."
   },
   "about": {
     "h2": "Quién está detrás de esto",
@@ -225,7 +231,7 @@
   },
   "closing": {
     "h2": "Firma sabiendo lo que firmas.",
-    "cta": "Reservar una visita · 59,99 €",
+    "cta": "Reservar visita · 39 €",
     "whatsapp_cta": "¿Dudas? Escríbenos por WhatsApp",
     "sub": "¿Has encontrado un piso que te gusta? Que lo comprobemos antes de que pagues."
   },
@@ -242,7 +248,7 @@
   },
   "whatsapp": {
     "aria_label": "Escríbenos por WhatsApp",
-    "float_message": "Hola, vengo de la web. Busco piso en Madrid desde [país] para [fecha].",
+    "float_message": "Hola, vengo de la web y tengo una duda sobre un piso en Madrid.",
     "early_message": "Hola, me gustaría reservar una comprobación antes de enviar la fianza",
     "share_message": "Estoy usando ConfirMad para verificar un piso en Madrid antes de pagar nada — pensé que te interesaría verlo: https://confirmad.es",
     "share_email_subject": "Un anuncio que estoy comprobando con ConfirMad",
@@ -375,10 +381,10 @@
     "copy_text_checked_at": "Comprobado en",
     "copied_to_clipboard": "Copiado al portapapeles",
     "link_copied": "Enlace copiado",
-    "cta_online": "Revisión online del anuncio · 21 €",
-    "cta_visit": "Reserva una visita por 59,99 €",
+    "cta_online": "Check online del anuncio · 21 €",
+    "cta_visit": "Reservar visita · 39 €",
     "cta_faq": "¿Por qué una comprobación presencial?",
-    "cta_visit_secondary": "¿Prefieres que alguien visite el piso en persona? · 59,99 €",
+    "cta_visit_secondary": "O reserva una visita presencial · 39 €",
     "cta_online_secondary": "O pide la revisión online del anuncio · 21 €"
   },
   "request": {
@@ -411,12 +417,16 @@
     "addon_hint": "Lo gestionamos aparte por email o WhatsApp después de que reserves — no se añade a este pago.",
     "pending_whatsapp_text": "Hola, acabo de enviar una solicitud (ref. {reference}) para {plan}. ¿Podéis enviarme el enlace de pago?",
     "consent_medla": "Autorizo a ConfirMad a facilitar a MEDLA Asesores mis datos de contacto y mi contrato de alquiler, y a que MEDLA me contacte para prestarme el asesoramiento jurídico incluido en el pack.",
-    "early_hint": "Precio Early Bird para las 10 primeras visitas, sin condiciones.",
+    "early_hint": "",
     "promo_label": "¿Tienes el código de descuento de la búsqueda guiada?",
     "promo_placeholder": "Tu código",
     "promo_apply": "Aplicar",
     "promo_ok": "Código aplicado: la visita te sale a 30 €.",
-    "promo_bad": "Ese código no es válido. Si tienes la búsqueda guiada activa, pídenoslo por WhatsApp."
+    "promo_bad": "Ese código no es válido. Si tienes la búsqueda guiada activa, pídenoslo por WhatsApp.",
+    "step1": "Datos del anuncio",
+    "step2": "Pago seguro",
+    "trust_stripe": "Pago seguro con tarjeta a través de Stripe",
+    "trust_founder": "Reviso cada informe antes de enviártelo."
   },
   "pilot": {
     "eyebrow": "Nuevo · plazas limitadas",
@@ -574,7 +584,7 @@
     "closing_h2": "¿Tienes un piso delante y no te fías?",
     "closing_sub": "Lo comprobamos antes de que pagues: online en menos de 8 horas hábiles, o en persona en Madrid.",
     "closing_cta_online": "Revisión online · 21 €",
-    "closing_cta_visit": "Reservar una visita · 59,99 €",
+    "closing_cta_visit": "Reservar visita · 39 €",
     "hub_title": "Guías para alquilar en Madrid sin sorpresas",
     "hub_meta_title": "Guías para alquilar piso en Madrid sin estafas | ConfirMad",
     "hub_meta_description": "Guías prácticas y gratuitas para alquilar en Madrid sin caer en estafas: cómo comprobar un anuncio, qué pedir antes de pagar y qué hacer si algo no cuadra.",
@@ -585,7 +595,7 @@
     "cta_online_title": "Revisión online del anuncio · 21 €",
     "cta_online_text": "Comprobamos el Registro de la Propiedad, las fotos y el precio, con un veredicto claro en menos de 8 horas hábiles. Vale para cualquier piso en España.",
     "cta_online_btn": "Pedir la revisión",
-    "cta_visit_title": "Visita presencial (verificación exprés) en Madrid · 59,99 €",
+    "cta_visit_title": "Visita presencial (verificación exprés) en Madrid · 39 €",
     "cta_visit_text": "Vamos al piso por ti en las 24 h siguientes a que el anunciante confirme la hora y te mandamos un informe con fotos fechadas.",
     "cta_visit_btn": "Reservar una visita",
     "cta_pack_title": "Visita + asesoría legal · 169 €",
@@ -634,7 +644,7 @@
     "spain_cities": "Madrid, Barcelona, Valencia, Sevilla, Málaga, Bilbao, Zaragoza, Granada, Salamanca, Alicante, Palma… o cualquier otro municipio.",
     "madrid_h": "¿El piso está en Madrid?",
     "madrid_body": "Además de la revisión online, podemos ir a verlo con la visita presencial (verificación exprés): comprobamos el estado real, el edificio y la calle, y te mandamos un informe con fotos fechadas.",
-    "madrid_cta": "Ver la visita presencial · 59,99 € →",
+    "madrid_cta": "Ver la visita presencial · 39 € →",
     "step1_title": "Envía el enlace del anuncio",
     "step1_body": "Y, si los tienes, el nombre y el teléfono del anunciante. Tardas dos minutos.",
     "step2_title": "Lo comprobamos",
@@ -689,5 +699,8 @@
     "search": "Busco anuncios nuevos cada día.",
     "recibido": "¡Recibido!",
     "saludo_acompa": "¡Hola! Te acompaño mientras miras."
+  },
+  "ui": {
+    "sticky_cta": "Reservar visita · 39 €"
   }
 }

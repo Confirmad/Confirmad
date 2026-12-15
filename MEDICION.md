@@ -174,8 +174,9 @@ medición está funcionando de punta a punta, en los 4 idiomas.
 
 ## Precios añadidos en diciembre de 2026
 
-- `visit_early`: visita presencial Early Bird, 39 €. Solo se puede reservar
-  mientras `earlyBirdLeft` sea mayor que 0 en `/config.js`. URL de éxito en
+- `visit_early`: visita presencial a precio de lanzamiento, 39 €. Todas las
+  reservas de visita van a este plan mientras `launchPrice` sea `true` en
+  `/config.js` (también los enlaces antiguos con `plan=visit`). URL de éxito en
   Stripe: `https://confirmad.es/gracias.html?plan=visit_early&session_id={CHECKOUT_SESSION_ID}`.
 - `visit_sub`: visita presencial para suscriptores de la búsqueda guiada, 30 €.
   No tiene botón propio: en el formulario de la visita el cliente escribe el
@@ -197,3 +198,8 @@ python3 i18n/build.py
 
 Sin enlace (`python3 i18n/set_promo.py CODIGO`), el código funciona pero el
 cliente acaba en WhatsApp pidiendo el enlace de pago.
+
+## Barra fija de reserva en móvil
+
+`/sticky-cta.js` muestra en móvil la barra «Reservar visita · 39 €» al pasar
+el hero. El clic envía `begin_checkout` con `position: sticky_bar`.

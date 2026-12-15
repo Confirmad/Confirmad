@@ -2,7 +2,7 @@
   "meta": {
     "index_title": "Madrid apartment viewing service: check before you pay | ConfirMad",
     "index_description": "Renting in Madrid without seeing the flat? We view it for you and check it's real before you pay the deposit. Visit within 24 h, report with dated photos.",
-    "index_og_description": "For students and newcomers who can't view the flat in person. Guided search from €19.99 · In-person visit €59.99.",
+    "index_og_description": "For students and newcomers who can't view the flat in person. In-person visit for €39 (launch price), report within 24 h.",
     "index_twitter_description": "For students and newcomers who can't view the flat in person.",
     "check_title": "Is this rental listing a scam? Check it for free | ConfirMad",
     "check_description": "Answer a few questions about the listing and see straight away if it shows the classic scam signs: unrealistic price, deposit before viewing, landlord abroad.",
@@ -14,7 +14,7 @@
     "jsonld_offer_pack": "Everything in the in-person visit, plus a rental contract review and legal advice from our partner MEDLA.",
     "business_title": "Apartment checks in Madrid for universities and companies | ConfirMad",
     "business_description": "Online listing checks and in-person visits in Madrid for the students, staff or clients you bring from abroad. Priced by volume.",
-    "index_og_title": "Find your Madrid flat from home, and have someone you trust see it before you pay a cent."
+    "index_og_title": "Paying for a Madrid flat you haven't seen? We'll see it for you within 24 h"
   },
   "plans": {
     "online": {
@@ -56,7 +56,7 @@
       "renewal": "Renews every month at €24.99 until you cancel."
     },
     "visit_early": {
-      "name": "In-person visit · Early Bird",
+      "name": "In-person visit · Launch price",
       "price": "€39",
       "turnaround": "Visit within 24 h of the landlord confirming a time",
       "stripe": "https://buy.stripe.com/eVq9AN5FKdV7gfLfw6aZi0c"
@@ -76,7 +76,7 @@
   },
   "hero": {
     "audience": "For anyone renting in Madrid from abroad",
-    "h1": "Find your Madrid flat from home, and have someone you trust see it before you pay a cent.",
+    "h1": "Paying for a Madrid flat you haven't seen? We'll see it for you within 24 h",
     "cta_primary": "Book a visit · €59.99",
     "sample_link": "See a sample report",
     "proof_name": "Independent agents in Madrid.",
@@ -103,7 +103,11 @@
     "small_online_q": "Already have a listing and just want it checked?",
     "small_online_link": "Online listing check · €21",
     "small_check": "Free red-flag check",
-    "cta_contact": "Contact us"
+    "cta_contact": "Contact us",
+    "cta_visit": "Book a visit",
+    "cta_check": "Try the free check",
+    "wa_link": "Questions? Message us on WhatsApp",
+    "guarantee": "If the landlord won't let us in or the report doesn't arrive within 24 h, you get 100% back"
   },
   "get": {
     "h2": "What you get",
@@ -152,7 +156,7 @@
     "visit_li1": "Someone visits the flat in person and checks its real condition",
     "visit_li2": "The building, the street and the area, seen for real",
     "visit_li3": "Written report with dated photos and a price comparison",
-    "visit_cta": "Book a visit · €59.99",
+    "visit_cta": "Book a visit · €39",
     "guarantee_access": "If the landlord won't let us in, we try again for free. If that fails too, you get a full refund.",
     "payment_methods": "Secure card payment via Stripe.",
     "share_cta": "Send this to whoever is paying",
@@ -189,7 +193,9 @@
     "tailored_eyebrow": "Tailored package",
     "tailored_title": "Visiting several flats? We'll build you a tailored package",
     "tailored_body": "Tell us how many flats you want to see and where, and we'll put together a package price, cheaper than booking each visit separately.",
-    "tailored_cta": "Get my package on WhatsApp"
+    "tailored_cta": "Get my package on WhatsApp",
+    "launch_label": "Launch price",
+    "tailored_short": "Want to see several flats? We'll put together a package price."
   },
   "about": {
     "h2": "Who's behind this",
@@ -225,7 +231,7 @@
   },
   "closing": {
     "h2": "Sign knowing exactly what you're signing.",
-    "cta": "Book a visit · €59.99",
+    "cta": "Book a visit · €39",
     "whatsapp_cta": "Questions? WhatsApp us",
     "sub": "Found a flat you like? Get it checked before you pay."
   },
@@ -242,7 +248,7 @@
   },
   "whatsapp": {
     "aria_label": "Chat with us on WhatsApp",
-    "float_message": "Hi, I found you on your website. I'm looking for a flat in Madrid from [country] for [date].",
+    "float_message": "Hi, I found you on your website and I have a question about a flat in Madrid.",
     "early_message": "Hi, I'd like to book a check before I send a deposit",
     "share_message": "I'm using ConfirMad to verify a Madrid rental before paying anything — thought you should see this too: https://confirmad.es",
     "share_email_subject": "A listing I'm checking with ConfirMad",
@@ -376,9 +382,9 @@
     "copied_to_clipboard": "Copied to clipboard",
     "link_copied": "Link copied",
     "cta_online": "Online listing check · €21",
-    "cta_visit": "Book a visit for €59.99",
+    "cta_visit": "Book a visit · €39",
     "cta_faq": "Why an in-person check?",
-    "cta_visit_secondary": "Prefer someone to visit in person? · €59.99",
+    "cta_visit_secondary": "Or book an in-person visit · €39",
     "cta_online_secondary": "Or get the online listing check · €21"
   },
   "request": {
@@ -411,12 +417,16 @@
     "addon_hint": "We'll arrange this separately by email or WhatsApp after you book — it isn't added to this payment.",
     "pending_whatsapp_text": "Hi, I just submitted a request (ref. {reference}) for {plan}. Could you send me the payment link?",
     "consent_medla": "I authorise ConfirMad to share my contact details and rental contract with MEDLA Asesores, and for MEDLA to contact me to provide the legal advice included in the pack.",
-    "early_hint": "Early Bird price for the first 10 visits, no strings attached.",
+    "early_hint": "",
     "promo_label": "Have your guided search discount code?",
     "promo_placeholder": "Your code",
     "promo_apply": "Apply",
     "promo_ok": "Code applied: the visit costs €30.",
-    "promo_bad": "That code isn't valid. If your guided search is active, ask us for it on WhatsApp."
+    "promo_bad": "That code isn't valid. If your guided search is active, ask us for it on WhatsApp.",
+    "step1": "Listing details",
+    "step2": "Secure payment",
+    "trust_stripe": "Secure card payment through Stripe",
+    "trust_founder": "I review every report before it's sent to you."
   },
   "pilot": {
     "eyebrow": "New · limited slots",
@@ -574,7 +584,7 @@
     "closing_h2": "Got a flat in front of you and not sure about it?",
     "closing_sub": "We check it before you pay: online in under 8 business hours, or in person in Madrid.",
     "closing_cta_online": "Online listing check · €21",
-    "closing_cta_visit": "Book a viewing · €59.99",
+    "closing_cta_visit": "Book a visit · €39",
     "hub_title": "Guides to renting in Madrid without nasty surprises",
     "hub_meta_title": "Guides to renting in Madrid without getting scammed | ConfirMad",
     "hub_meta_description": "Free, practical guides to renting in Madrid without getting scammed: how to check a listing, what to ask before you pay and what to do if something's off.",
@@ -585,7 +595,7 @@
     "cta_online_title": "Online listing check · €21",
     "cta_online_text": "We check the Land Registry, the photos and the price, with a clear verdict in under 8 business hours. Works for any flat in Spain.",
     "cta_online_btn": "Order the check",
-    "cta_visit_title": "In-person visit (express check) in Madrid · €59.99",
+    "cta_visit_title": "In-person visit (express check) in Madrid · €39",
     "cta_visit_text": "We go to the flat for you within 24 hours of the advertiser confirming a time and send you a report with dated photos.",
     "cta_visit_btn": "Book a viewing",
     "cta_pack_title": "Viewing + legal review · €169",
@@ -634,7 +644,7 @@
     "spain_cities": "Madrid, Barcelona, Valencia, Seville, Málaga, Bilbao, Zaragoza, Granada, Salamanca, Alicante, Palma… or anywhere else.",
     "madrid_h": "Is the flat in Madrid?",
     "madrid_body": "On top of the online check, we can go and see it with an in-person visit (express check): we check its real condition, the building and the street, and send you a report with dated photos.",
-    "madrid_cta": "See the in-person viewing · €59.99 →",
+    "madrid_cta": "See the in-person visit · €39 →",
     "step1_title": "Send us the listing link",
     "step1_body": "And the advertiser's name and phone number, if you have them. It takes two minutes.",
     "step2_title": "We check it",
@@ -689,5 +699,8 @@
     "search": "I look for new listings every day.",
     "recibido": "Got it!",
     "saludo_acompa": "Hi! I'll keep you company while you look."
+  },
+  "ui": {
+    "sticky_cta": "Book a visit · €39"
   }
 }

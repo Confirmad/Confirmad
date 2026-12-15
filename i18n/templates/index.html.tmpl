@@ -85,8 +85,8 @@
   html.has-reveal .faq-list details,
   html.has-reveal .pilot-step,
   html.has-reveal .scam-points li{
-    opacity:0; transform: translateY(16px);
-    transition: opacity .6s ease, transform .6s ease;
+    transform: translateY(12px);
+    transition: transform .45s ease;
   }
   html.has-reveal .section-head.is-visible,
   html.has-reveal .step.is-visible,
@@ -96,7 +96,7 @@
   html.has-reveal .faq-list details.is-visible,
   html.has-reveal .pilot-step.is-visible,
   html.has-reveal .scam-points li.is-visible{
-    opacity:1; transform: translateY(0);
+    transform: none;
   }
   html.has-reveal .step:nth-child(2){ transition-delay:.08s; }
   html.has-reveal .step:nth-child(3){ transition-delay:.16s; }
@@ -689,11 +689,7 @@
 .service-grid .card-note a{ font-weight:600; }
 .service-grid .early-bird{ margin:0; }
 @media (min-width: 900px){
-  .service-grid{ grid-template-columns: repeat(3, 1fr); grid-template-rows: auto 1fr; column-gap:20px; row-gap:12px; }
-  .service-grid .early-bird{ grid-column:2; grid-row:1; flex-direction:column; align-items:flex-start; gap:10px; }
-  .service-grid .svc-online{ grid-column:1; grid-row:2; }
-  .service-grid .svc-visit{ grid-column:2; grid-row:2; }
-  .service-grid .svc-pack{ grid-column:3; grid-row:2; }
+  .service-grid{ grid-template-columns: repeat(3, 1fr); column-gap:20px; }
 }
 @media (max-width: 640px){ .free-check-banner{ flex-direction:column; align-items:stretch; } .free-check-banner .btn{ width:100%; } }
 
@@ -743,6 +739,23 @@
   .hero-cta-row{ flex-direction:column; align-items:stretch; }
   .hero-confi{ width:100%; height:300px; margin:4px 0 0; }
 }
+
+/* Hero: two buttons, guarantee line, WhatsApp as a text link */
+.hero-guarantee{ display:flex; align-items:flex-start; gap:8px; margin:16px 0 0; font-size:0.92rem; font-weight:600; color: var(--ink); max-width:52ch; }
+.hero-guarantee svg{ flex:none; width:18px; height:18px; color: var(--stamp); margin-top:2px; }
+.hero-wa{ margin:10px 0 0; font-size:0.9rem; }
+.hero-wa a{ color: var(--stamp); font-weight:700; text-underline-offset:3px; }
+/* Launch price in the visit card */
+.launch-label{ display:inline-block; align-self:flex-start; background: var(--stamp); color:#fff; font-size:0.72rem; font-weight:700; letter-spacing:0.03em; border-radius:999px; padding:4px 10px; margin-bottom:6px; }
+.amount .old-price{ font-size:0.55em; color: var(--ink-soft); font-weight:400; margin-right:4px; }
+/* Secondary row under the three cards */
+.secondary-row{ display:grid; grid-template-columns:1fr; gap:12px; margin-top:22px; }
+@media (min-width: 760px){ .secondary-row{ grid-template-columns: repeat(3, 1fr); } }
+.sec-item{ border:1px dashed var(--line); border-radius:14px; padding:14px 16px; background: transparent; }
+.sec-label{ display:block; font-size:0.8rem; font-weight:700; color: var(--ink); margin-bottom:4px; }
+.sec-label strong{ color: var(--stamp); }
+.sec-item p{ margin:0 0 6px; font-size:0.86rem; color: var(--ink-soft); }
+.sec-item a{ font-size:0.86rem; font-weight:700; color: var(--stamp); }
 </style>
 </head>
 <body>
@@ -759,7 +772,7 @@
     </ul>
     <div class="nav-right">
       [[LANG_SELECTOR]]
-      <a href="[[LANG_PREFIX]]/solicitar.html?plan=visit" class="btn btn-primary nav-cta" data-plan="visit" data-position="nav"><span class="cta-long">[[nav.request_cta]]</span><span class="cta-short">[[nav.request_cta_short]]</span></a>
+      <a href="[[LANG_PREFIX]]/solicitar.html?plan=visit_early" class="btn btn-primary nav-cta" data-plan="visit_early" data-position="nav"><span class="cta-long">[[nav.request_cta]]</span><span class="cta-short">[[nav.request_cta_short]]</span></a>
     </div>
     <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="[[nav.menu_label]]">
       <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -785,16 +798,15 @@
       <div>
         <h1>[[hero.h1]]</h1>
         <p class="hero-desc">[[hero.subtitle]]</p>
-        <div class="hero-cta-row">
-          <div class="hero-cta-stack">
         <div class="hero-actions">
-          <a href="https://wa.me/34698994764?text=[[WA_FLOAT_TEXT]]" class="btn btn-primary hero-cta hero-contact" target="_blank" rel="noopener" data-wa-position="hero"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.004 3C9.377 3 4 8.377 4 15.004c0 2.313.638 4.474 1.746 6.323L4 29l7.868-1.706A11.94 11.94 0 0 0 16.004 27C22.63 27 28 21.63 28 15.004 28 8.377 22.63 3 16.004 3zm0 21.6c-1.98 0-3.87-.52-5.52-1.5l-.396-.235-4.67 1.013 1.024-4.55-.258-.416A9.55 9.55 0 0 1 6.4 15.004C6.4 9.69 10.69 5.4 16.004 5.4S25.6 9.69 25.6 15.004 21.318 24.6 16.004 24.6z"/></svg><span>[[hero.cta_contact]]</span></a>
+          <a href="[[LANG_PREFIX]]/solicitar.html?plan=visit_early" class="btn btn-primary hero-cta hero-main" data-plan="visit_early" data-position="hero">[[hero.cta_visit]]</a>
+          <a href="[[LANG_PREFIX]]/check.html" class="btn btn-ghost hero-cta hero-cta-2" data-position="hero">[[hero.cta_check]]</a>
         </div>
+        <p class="hero-guarantee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span>[[hero.guarantee]]</span></p>
+        <p class="hero-wa"><a href="https://wa.me/34698994764?text=[[WA_FLOAT_TEXT]]" target="_blank" rel="noopener" data-wa-position="hero">[[hero.wa_link]] →</a></p>
         <div class="hero-proof">
           <span class="hero-proof-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M16 11l2 2 4-4"/></svg></span>
           <span><strong>[[hero.proof_name]]</strong> [[hero.proof_text]]</span>
-        </div>
-          </div>
         </div>
       </div>
 
@@ -830,7 +842,7 @@
           <button type="button" data-pos="100" aria-pressed="false">[[hero.cmp_btn_listing]]</button>
           <button type="button" data-pos="0" aria-pressed="false">[[hero.cmp_btn_report]]</button>
         </div>
-        <a class="cmp-sample" href="/sample-report.html">[[hero.sample_link]] →</a>
+        <a class="cmp-sample" href="[[SAMPLE_REPORT_URL]]">[[hero.sample_link]] →</a>
       </div>
     </div>
   </section>
@@ -843,27 +855,33 @@
     })(document.currentScript.previousElementSibling);
   </script>
 
-  <!-- ABOUT / FOUNDER -->
-  <section id="about">
+  <!-- HOW IT WORKS -->
+  <section id="how" data-confi="scan" data-confi-dice="[[confi.scan]]" class="how-section">
     <div class="wrap">
-    <div class="about-card">
-      <div class="about-photo">
-        <div class="about-avatar">
-          <img src="/confirmad-founder-santiago.jpg" alt="Santiago, founder of ConfirMad" loading="lazy" decoding="async" width="172" height="172">
-        </div>
+      <div class="section-head">
+        <h2>[[how.h2]]</h2>
       </div>
-      <div>
-        <div class="section-head" style="margin-bottom:16px;">
-          <h2>[[about.h2]]</h2>
-        </div>
-        <p class="about-quote">[[about.quote]]</p>
-        <div class="about-name">Santiago Antonio Platas Rengel<span>[[about.role]]</span></div>
-        <ul class="about-trust">
-          <li>[[about.independent_line]]</li>
-        </ul>
-        <a href="https://www.linkedin.com/in/santiagoplatas/" target="_blank" rel="noopener" class="about-linkedin">[[about.linkedin_label]] ↗</a>
+      <ol class="how-steps">
+        <li class="how-step">
+          <div class="how-top"><span class="how-num">1</span><span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/></svg></span></div>
+          <h3>[[how.step1_title]]</h3>
+          <p>[[how.step1_body]]</p>
+        </li>
+        <li class="how-step">
+          <div class="how-top"><span class="how-num">2</span><span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span></div>
+          <h3>[[how.step2_title]]</h3>
+          <p>[[how.step2_body]]</p>
+        </li>
+        <li class="how-step">
+          <div class="how-top"><span class="how-num">3</span><span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M9 15l2 2 4-4"/></svg></span></div>
+          <h3>[[how.step3_title]]</h3>
+          <p>[[how.step3_body]]</p>
+        </li>
+      </ol>
+      <div class="guarantee-box">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        <p>[[how.guarantee]]</p>
       </div>
-    </div>
     </div>
   </section>
 
@@ -920,7 +938,7 @@
         </div>
       </div>
       <div class="get-cta">
-        <a href="/sample-report.html">[[get.secondary_cta]] →</a>
+        <a href="[[SAMPLE_REPORT_URL]]">[[get.secondary_cta]] →</a>
       </div>
     </div>
   </section>
@@ -933,14 +951,6 @@
         <p>[[pricing.sub]]</p>
       </div>
       <p class="speed-note">[[pricing.speed_note]] <span class="speed-source">[[pricing.speed_source_label]] <a href="https://www.elespanol.com/sociedad/20260321/cambio-mercado-ciudades-viviendas-alquilan-horas/1003744175890_0.html" target="_blank" rel="noopener">[[pricing.speed_source_name]]</a></span></p>
-      <div class="free-check-banner">
-        <div class="fcb-text">
-          <div class="tag">[[pricing.check_title]] · <strong>[[pricing.check_price]]</strong></div>
-          <p>[[pricing.check_short]]</p>
-        </div>
-        <a href="[[LANG_PREFIX]]/check.html" class="btn btn-primary">[[pricing.check_cta]] →</a>
-      </div>
-
       <div class="service-grid">
         <div class="price-card svc-online">
           <div class="tag">[[plans.online.name]]</div>
@@ -954,14 +964,11 @@
           <p class="card-note">[[pricing.online_coverage]]. <a href="[[pageurl.verificar]]">→</a></p>
           <a href="[[LANG_PREFIX]]/solicitar.html?plan=online" class="btn btn-ghost" data-plan="online" data-position="pricing_card">[[pricing.online_cta]]</a>
         </div>
-        <div class="early-bird" id="earlyBird" hidden data-text="[[early_bird.text]]">
-          <p class="early-bird-text"></p>
-          <a href="[[LANG_PREFIX]]/solicitar.html?plan=visit_early" class="btn early-bird-cta" data-plan="visit_early" data-position="early_bird">[[early_bird.cta]]</a>
-        </div>
         <div class="price-card featured svc-visit">
           <span class="ribbon">[[pricing.visit_ribbon]]</span>
           <div class="tag">[[pricing.visit_tag]] ([[pricing.visit_alias]])</div>
-          <div class="amount">[[plans.visit.price]] <span class="vat-note">[[pricing.vat_note]]</span></div>
+          <span class="launch-label">[[pricing.launch_label]]</span>
+          <div class="amount"><s class="old-price">[[plans.visit.price]]</s> [[plans.visit_early.price]] <span class="vat-note">[[pricing.vat_note]]</span></div>
           <div class="turnaround">[[plans.visit.turnaround]]</div>
           <ul>
             <li>[[pricing.visit_li1]]</li>
@@ -970,11 +977,7 @@
           </ul>
           <div class="card-guarantee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><p>[[pricing.guarantee_access]]</p></div>
           <div class="card-guarantee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p>[[pricing.visit_report_guarantee]]</p></div>
-          <div class="addon-box">
-            <span class="addon-label">[[pricing.visit_addon_label]]</span>
-            [[pricing.visit_addon_nota]]
-          </div>
-          <a href="[[LANG_PREFIX]]/solicitar.html?plan=visit" class="btn btn-primary" data-plan="visit" data-position="pricing_card">[[pricing.visit_cta]]</a>
+          <a href="[[LANG_PREFIX]]/solicitar.html?plan=visit_early" class="btn btn-primary" data-plan="visit_early" data-position="pricing_card">[[pricing.visit_cta]]</a>
         </div>
         <div class="price-card svc-pack">
           <div class="tag">[[plans.pack.name]]</div>
@@ -996,49 +999,98 @@
       <div class="pricing-extras">
         <div class="payment-methods">[[pricing.payment_methods]]</div>
       </div>
-      <div class="tailored-banner">
-        <div class="tailored-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l6-5 6 5"/><path d="M5 9v10h8V9"/><path d="M13 12l4-3 4 3"/><path d="M15 11v8h5v-8"/></svg></div>
-        <div class="tailored-text">
-          <span class="tailored-eyebrow">[[pricing.tailored_eyebrow]]</span>
-          <h3>[[pricing.tailored_title]]</h3>
-          <p>[[pricing.tailored_body]]</p>
+      <div class="secondary-row">
+        <div class="sec-item">
+          <span class="sec-label">[[pricing.check_title]] · <strong>[[pricing.check_price]]</strong></span>
+          <p>[[pricing.check_short]]</p>
+          <a href="[[LANG_PREFIX]]/check.html">[[pricing.check_cta]] →</a>
         </div>
-        <a href="https://wa.me/34698994764?text=[[WA_CUSTOM_PACK_TEXT]]" class="btn tailored-cta" target="_blank" rel="noopener" data-wa-position="custom_pack"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.004 3C9.377 3 4 8.377 4 15.004c0 2.313.638 4.474 1.746 6.323L4 29l7.868-1.706A11.94 11.94 0 0 0 16.004 27C22.63 27 28 21.63 28 15.004 28 8.377 22.63 3 16.004 3zm0 21.6c-1.98 0-3.87-.52-5.52-1.5l-.396-.235-4.67 1.013 1.024-4.55-.258-.416A9.55 9.55 0 0 1 6.4 15.004C6.4 9.69 10.69 5.4 16.004 5.4S25.6 9.69 25.6 15.004 21.318 24.6 16.004 24.6z"/></svg><span>[[pricing.tailored_cta]]</span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- HOW IT WORKS -->
-  <section id="how" data-confi="scan" data-confi-dice="[[confi.scan]]" class="how-section">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>[[how.h2]]</h2>
-      </div>
-      <ol class="how-steps">
-        <li class="how-step">
-          <div class="how-top"><span class="how-num">1</span><span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/></svg></span></div>
-          <h3>[[how.step1_title]]</h3>
-          <p>[[how.step1_body]]</p>
-        </li>
-        <li class="how-step">
-          <div class="how-top"><span class="how-num">2</span><span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span></div>
-          <h3>[[how.step2_title]]</h3>
-          <p>[[how.step2_body]]</p>
-        </li>
-        <li class="how-step">
-          <div class="how-top"><span class="how-num">3</span><span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M9 15l2 2 4-4"/></svg></span></div>
-          <h3>[[how.step3_title]]</h3>
-          <p>[[how.step3_body]]</p>
-        </li>
-      </ol>
-      <div class="guarantee-box">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-        <p>[[how.guarantee]]</p>
+        <div class="sec-item">
+          <span class="sec-label">[[pricing.tailored_eyebrow]]</span>
+          <p>[[pricing.tailored_short]]</p>
+          <a href="https://wa.me/34698994764?text=[[WA_CUSTOM_PACK_TEXT]]" target="_blank" rel="noopener" data-wa-position="custom_pack">[[pricing.custom_pack_cta]] →</a>
+        </div>
+        <div class="sec-item">
+          <span class="sec-label">[[pricing.visit_addon_label]]</span>
+          <p>[[pricing.visit_addon_nota]]</p>
+        </div>
       </div>
     </div>
   </section>
 
 [[REVIEWS_SECTION]]
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>[[faq.h2]]</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary aria-expanded="false">[[faq.q9]]<span class="ind"></span></summary>
+          <p>[[faq.a9]]</p>
+        </details>
+        <details open>
+          <summary aria-expanded="true">[[faq.q1]]<span class="ind"></span></summary>
+          <p>[[faq.a1]]</p>
+        </details>
+        <details>
+          <summary aria-expanded="false">[[faq.q2]]<span class="ind"></span></summary>
+          <p>[[faq.a2]]</p>
+        </details>
+        <details>
+          <summary aria-expanded="false">[[faq.q3]]<span class="ind"></span></summary>
+          <p>[[faq.a3]] <a class="faq-inline-link" href="[[pageurl.verificar]]">[[faq.a3_link]]</a></p>
+        </details>
+        <details>
+          <summary aria-expanded="false">[[faq.q4]]<span class="ind"></span></summary>
+          <p>[[faq.a4]]</p>
+        </details>
+        <details>
+          <summary aria-expanded="false">[[faq.q5]]<span class="ind"></span></summary>
+          <p>[[faq.a5]]</p>
+          <p class="faq-source">[[faq.a5_source_label]] <a href="https://esn.org/sites/default/files/news/international_student_housing_report.pdf" target="_blank" rel="noopener">[[faq.a5_source_name]]</a></p>
+        </details>
+        <details open>
+          <summary aria-expanded="true">[[faq.q6]]<span class="ind"></span></summary>
+          <p>[[faq.a6]]</p>
+        </details>
+        <details>
+          <summary aria-expanded="false">[[faq.q7]]<span class="ind"></span></summary>
+          <p>[[faq.a7]] <a class="faq-inline-link" href="[[LANG_PREFIX]]/encuentra-piso.html">[[faq.a7_link]]</a></p>
+        </details>
+        <details>
+          <summary aria-expanded="false">[[faq.q8]]<span class="ind"></span></summary>
+          <p>[[faq.a8]]</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / FOUNDER -->
+  <section id="about">
+    <div class="wrap">
+    <div class="about-card">
+      <div class="about-photo">
+        <div class="about-avatar">
+          <img src="/confirmad-founder-santiago.jpg" alt="Santiago, founder of ConfirMad" loading="lazy" decoding="async" width="172" height="172">
+        </div>
+      </div>
+      <div>
+        <div class="section-head" style="margin-bottom:16px;">
+          <h2>[[about.h2]]</h2>
+        </div>
+        <p class="about-quote">[[about.quote]]</p>
+        <div class="about-name">Santiago Antonio Platas Rengel<span>[[about.role]]</span></div>
+        <ul class="about-trust">
+          <li>[[about.independent_line]]</li>
+        </ul>
+        <a href="https://www.linkedin.com/in/santiagoplatas/" target="_blank" rel="noopener" class="about-linkedin">[[about.linkedin_label]] ↗</a>
+      </div>
+    </div>
+    </div>
+  </section>
 
   <!-- SCAM CHECK BLOCK -->
   <section id="scam" data-confi="nocuadra" data-confi-dice="[[confi.nocuadra]]">
@@ -1089,54 +1141,6 @@
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section id="faq">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>[[faq.h2]]</h2>
-      </div>
-      <div class="faq-list">
-        <details>
-          <summary aria-expanded="false">[[faq.q9]]<span class="ind"></span></summary>
-          <p>[[faq.a9]]</p>
-        </details>
-        <details>
-          <summary aria-expanded="false">[[faq.q1]]<span class="ind"></span></summary>
-          <p>[[faq.a1]]</p>
-        </details>
-        <details>
-          <summary aria-expanded="false">[[faq.q2]]<span class="ind"></span></summary>
-          <p>[[faq.a2]]</p>
-        </details>
-        <details>
-          <summary aria-expanded="false">[[faq.q3]]<span class="ind"></span></summary>
-          <p>[[faq.a3]] <a class="faq-inline-link" href="[[pageurl.verificar]]">[[faq.a3_link]]</a></p>
-        </details>
-        <details>
-          <summary aria-expanded="false">[[faq.q4]]<span class="ind"></span></summary>
-          <p>[[faq.a4]]</p>
-        </details>
-        <details>
-          <summary aria-expanded="false">[[faq.q5]]<span class="ind"></span></summary>
-          <p>[[faq.a5]]</p>
-          <p class="faq-source">[[faq.a5_source_label]] <a href="https://esn.org/sites/default/files/news/international_student_housing_report.pdf" target="_blank" rel="noopener">[[faq.a5_source_name]]</a></p>
-        </details>
-        <details>
-          <summary aria-expanded="false">[[faq.q6]]<span class="ind"></span></summary>
-          <p>[[faq.a6]]</p>
-        </details>
-        <details>
-          <summary aria-expanded="false">[[faq.q7]]<span class="ind"></span></summary>
-          <p>[[faq.a7]] <a class="faq-inline-link" href="[[LANG_PREFIX]]/encuentra-piso.html">[[faq.a7_link]]</a></p>
-        </details>
-        <details>
-          <summary aria-expanded="false">[[faq.q8]]<span class="ind"></span></summary>
-          <p>[[faq.a8]]</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
   <!-- CLOSING -->
   <section id="closing" data-confi="celebrate" class="closing-section">
     <div class="wrap">
@@ -1145,7 +1149,7 @@
         <p class="closing-sub">[[closing.sub]]</p>
       </div>
       <div class="closing-ctas">
-        <a href="[[LANG_PREFIX]]/solicitar.html?plan=visit" class="btn btn-primary" data-plan="visit" data-position="closing">[[closing.cta]]</a>
+        <a href="[[LANG_PREFIX]]/solicitar.html?plan=visit_early" class="btn btn-primary" data-plan="visit_early" data-position="closing">[[closing.cta]]</a>
         <a href="https://wa.me/34698994764?text=[[WA_EARLY_TEXT]]" class="btn btn-outline-invert" data-wa-position="closing">[[closing.whatsapp_cta]]</a>
       </div>
     </div>
@@ -1186,7 +1190,7 @@
           revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0, rootMargin: '0px' });
     revealTargets.forEach(function(el){ revealObserver.observe(el); });
   }
 
@@ -1244,16 +1248,10 @@
     });
   }
 
-  // Early Bird banner and the reviews section are both switched from
+  // The reviews section is switched on from
   // /config.js, the one file meant to be edited by hand.
   (function(){
     var cfg = window.CONFIRMAD_CONFIG || {};
-    var eb = document.getElementById('earlyBird');
-    var left = parseInt(cfg.earlyBirdLeft, 10);
-    if (eb && left > 0){
-      eb.querySelector('.early-bird-text').textContent = eb.getAttribute('data-text').replace('{n}', left);
-      eb.hidden = false;
-    }
     var rv = document.getElementById('reviews');
     if (rv && cfg.showReviews === true && rv.querySelectorAll('.review-card').length >= 3){
       rv.hidden = false;
@@ -1296,5 +1294,6 @@
 </script>
 <script src="/consent.js" defer></script>
 [[CONFI_FLOAT]]
+<script src="/sticky-cta.js" defer></script>
 </body>
 </html>

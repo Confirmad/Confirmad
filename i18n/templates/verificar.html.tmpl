@@ -96,8 +96,8 @@
   html.has-reveal .faq-list details,
   html.has-reveal .pilot-step,
   html.has-reveal .scam-points li{
-    opacity:0; transform: translateY(16px);
-    transition: opacity .6s ease, transform .6s ease;
+    transform: translateY(12px);
+    transition: transform .45s ease;
   }
   html.has-reveal .section-head.is-visible,
   html.has-reveal .step.is-visible,
@@ -107,7 +107,7 @@
   html.has-reveal .faq-list details.is-visible,
   html.has-reveal .pilot-step.is-visible,
   html.has-reveal .scam-points li.is-visible{
-    opacity:1; transform: translateY(0);
+    transform: none;
   }
   html.has-reveal .step:nth-child(2){ transition-delay:.08s; }
   html.has-reveal .step:nth-child(3){ transition-delay:.16s; }
@@ -768,7 +768,7 @@
         <p class="v-lede">[[verify_page.lede]]</p>
         <div class="v-actions">
           <a href="[[LANG_PREFIX]]/solicitar.html?plan=online" class="btn btn-primary v-cta" data-plan="online" data-position="verify_hero">[[pricing.online_cta]]</a>
-          <a href="/sample-report.html" class="hero-secondary-link">[[hero.sample_link]]</a>
+          <a href="[[SAMPLE_REPORT_URL]]" class="hero-secondary-link">[[hero.sample_link]]</a>
         </div>
         <p class="v-meta">[[plans.online.turnaround]] · [[pricing.vat_note]]</p>
         <div class="hero-proof">
@@ -828,7 +828,7 @@
         <div class="cross-card">
           <h3>[[verify_page.madrid_h]]</h3>
           <p>[[verify_page.madrid_body]]</p>
-          <a href="[[LANG_PREFIX]]/solicitar.html?plan=visit" data-plan="visit" data-position="verify_madrid">[[verify_page.madrid_cta]]</a>
+          <a href="[[LANG_PREFIX]]/solicitar.html?plan=visit_early" data-plan="visit_early" data-position="verify_madrid">[[verify_page.madrid_cta]]</a>
         </div>
         <div class="cross-card">
           <h3>[[verify_page.guide_h]]</h3>
@@ -938,7 +938,7 @@
           revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0, rootMargin: '0px' });
     revealTargets.forEach(function(el){ revealObserver.observe(el); });
   }
 
@@ -1027,5 +1027,6 @@
 </script>
 <script src="/consent.js" defer></script>
 [[CONFI_FLOAT]]
+<script src="/sticky-cta.js" defer></script>
 </body>
 </html>

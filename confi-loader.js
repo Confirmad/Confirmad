@@ -12,7 +12,8 @@
     'confi-mascota[modo="acompanante"]{left:0;z-index:58}' +
     'confi-mascota[modo="inline"]{z-index:1}' +
     // phones: no corner Confi on pages with a form, so it never sits on a field or button
-    '@media (max-width:640px){confi-mascota[data-sin-movil]{display:none}}';
+    // phones: no Confi at all, so it never covers text, photos or buttons
+    '@media (max-width:640px){confi-mascota{display:none !important}}';
   document.head.appendChild(css);
 
   function hideOnPhoneFormPages() {
@@ -50,6 +51,8 @@
 
   function load() {
     if (!document.querySelector('confi-mascota')) return;
+    // phones: Confi is hidden, so don't download Three.js at all
+    if (window.matchMedia && matchMedia('(max-width: 640px)').matches) return;
     hideOnPhoneFormPages();
     onPageChange();
     new MutationObserver(onPageChange).observe(document.body, { childList: true });

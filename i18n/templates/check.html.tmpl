@@ -286,7 +286,7 @@ footer .lang-switch a.lang-current{ color:#fff; }
     </ul>
     <div class="nav-right">
       [[LANG_SELECTOR]]
-      <a href="[[LANG_PREFIX]]/solicitar.html?plan=visit" class="btn btn-primary nav-cta" data-plan="visit" data-position="nav">[[nav.request_cta]]</a>
+      <a href="[[LANG_PREFIX]]/solicitar.html?plan=visit_early" class="btn btn-primary nav-cta" data-plan="visit_early" data-position="nav">[[nav.request_cta]]</a>
     </div>
   </nav>
 </header>
@@ -623,24 +623,16 @@ footer .lang-switch a.lang-current{ color:#fff; }
       flagList.appendChild(li);
     }
 
-    // Route the result CTAs by risk level: a red result goes straight to
-    // the plan that actually resolves it (a human visiting in person),
-    // amber offers the online check with a secondary nudge toward a visit,
-    // and green keeps pointing at the online check with the usual FAQ link.
-    if (result.level === 'red') {
-      ctaPrimary.href = '[[LANG_PREFIX]]/solicitar.html?plan=visit';
-      ctaPrimary.textContent = I18N.cta_visit;
-      ctaPrimary.setAttribute('data-plan', 'visit');
-      ctaSecondary.href = '[[LANG_PREFIX]]/solicitar.html?plan=online';
-      ctaSecondary.textContent = I18N.cta_online_secondary;
-      ctaSecondary.setAttribute('data-plan', 'online');
-    } else if (result.level === 'amber') {
+    // Route the result CTAs by risk level: red and amber lead with the
+    // online listing check and offer the in-person visit (launch price) as
+    // the secondary option; green keeps the online check with the FAQ link.
+    if (result.level === 'red' || result.level === 'amber') {
       ctaPrimary.href = '[[LANG_PREFIX]]/solicitar.html?plan=online';
       ctaPrimary.textContent = I18N.cta_online;
       ctaPrimary.setAttribute('data-plan', 'online');
-      ctaSecondary.href = '[[LANG_PREFIX]]/solicitar.html?plan=visit';
+      ctaSecondary.href = '[[LANG_PREFIX]]/solicitar.html?plan=visit_early';
       ctaSecondary.textContent = I18N.cta_visit_secondary;
-      ctaSecondary.setAttribute('data-plan', 'visit');
+      ctaSecondary.setAttribute('data-plan', 'visit_early');
     } else {
       ctaPrimary.href = '[[LANG_PREFIX]]/solicitar.html?plan=online';
       ctaPrimary.textContent = I18N.cta_online;
@@ -791,5 +783,6 @@ footer .lang-switch a.lang-current{ color:#fff; }
 
 <script src="/consent.js" defer></script>
 [[CONFI_FLOAT]]
+<script src="/sticky-cta.js" defer></script>
 </body>
 </html>

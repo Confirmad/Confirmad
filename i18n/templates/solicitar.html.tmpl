@@ -193,6 +193,19 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
 @keyframes waFloatIn{ 0%{ opacity:0; transform: scale(0.5); } 100%{ opacity:1; transform: scale(1); } }
 @media (prefers-reduced-motion: reduce){ .whatsapp-float{ animation:none; } }
 @media (max-width: 480px){ .whatsapp-float{ right:14px; bottom:14px; width:50px; height:50px; } .whatsapp-float svg{ width:24px; height:24px; } }
+
+.steps-indicator{ list-style:none; display:flex; align-items:center; gap:10px; margin:0 0 18px; padding:0; font-size:0.86rem; font-weight:600; color: var(--ink-soft); flex-wrap:wrap; }
+.steps-indicator li{ display:flex; align-items:center; gap:8px; }
+.steps-indicator li span{ width:24px; height:24px; border-radius:50%; border:1.5px solid var(--line); display:inline-flex; align-items:center; justify-content:center; font-size:0.78rem; color: var(--ink-soft); background:#fff; }
+.steps-indicator li.is-current{ color: var(--ink); }
+.steps-indicator li.is-current span{ background: var(--stamp); border-color: var(--stamp); color:#fff; }
+.steps-indicator .steps-arrow{ color: var(--ink-soft); }
+.pay-trust{ margin-top:14px; border:1px solid var(--line); border-radius:14px; background:#fff; padding:14px 16px; display:grid; gap:10px; }
+.pay-trust-line{ display:flex; align-items:flex-start; gap:8px; margin:0; font-size:0.86rem; color: var(--ink); line-height:1.45; }
+.pay-trust-line svg{ flex:none; width:17px; height:17px; color: var(--stamp); margin-top:1px; }
+.pay-trust-founder{ display:flex; align-items:center; gap:10px; border-top:1px solid var(--line); padding-top:10px; }
+.pay-trust-founder img{ width:44px; height:44px; border-radius:50%; object-fit:cover; flex:none; }
+.pay-trust-founder p{ margin:0; font-size:0.86rem; color: var(--ink); }
 </style>
 </head>
 <body>
@@ -207,12 +220,17 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
 <main>
   <div class="wrap">
 
+    <ol class="steps-indicator" aria-label="[[request.step1]] → [[request.step2]]">
+      <li class="is-current"><span>1</span>[[request.step1]]</li>
+      <li class="steps-arrow" aria-hidden="true">→</li>
+      <li><span>2</span>[[request.step2]]</li>
+    </ol>
     <div class="plan-card">
       <div>
-        <div class="tag" id="planTag">[[plans.visit.name]]</div>
-        <div class="amount" id="planAmount">[[plans.visit.price]] <span class="vat-note">[[pricing.vat_note]]</span></div>
+        <div class="tag" id="planTag">[[plans.visit_early.name]]</div>
+        <div class="amount" id="planAmount"><span class="old-price">[[plans.visit.price]]</span>[[plans.visit_early.price]] <span class="vat-note">[[pricing.vat_note]]</span></div>
       </div>
-      <div class="turnaround" id="planTurnaround">[[plans.visit.turnaround]]</div>
+      <div class="turnaround" id="planTurnaround">[[plans.visit_early.turnaround]]</div>
     </div>
     <p class="plan-hint" id="planHint" hidden></p>
     <div class="promo-field" id="promoField" hidden>
@@ -305,6 +323,14 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
       <div class="form-error" id="formError"></div>
 
       <button type="submit" class="btn btn-primary" id="sendBtn">[[request.submit_button]]</button>
+      <div class="pay-trust">
+        <p class="pay-trust-line"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span>[[hero.guarantee]]</span></p>
+        <p class="pay-trust-line"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>[[request.trust_stripe]]</span></p>
+        <div class="pay-trust-founder">
+          <img src="/confirmad-founder-santiago.jpg" alt="Santiago" width="44" height="44" loading="lazy" decoding="async">
+          <p><strong>Santiago</strong> · [[request.trust_founder]]</p>
+        </div>
+      </div>
     </form>
 
   </div>
@@ -360,16 +386,19 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
 
   var params = new URLSearchParams(window.location.search);
   var planKey = PLANS[params.get('plan')] ? params.get('plan') : 'visit';
-  // Early Bird (39 €) only while /config.js still has places left.
+  // Launch price switch (see /config.js).
   var CFG = window.CONFIRMAD_CONFIG || {};
-  if (planKey === 'visit_early' && !(parseInt(CFG.earlyBirdLeft, 10) > 0)){ planKey = 'visit'; }
+  // Launch price: every in-person visit is booked at 39 € while /config.js
+  // has launchPrice on (the default). Set it to false to go back to 59,99 €.
+  if (CFG.launchPrice !== false && planKey === 'visit'){ planKey = 'visit_early'; }
+  if (CFG.launchPrice === false && planKey === 'visit_early'){ planKey = 'visit'; }
   // The subscriber price (30 €) is only reachable with the discount code below.
   if (planKey === 'visit_sub'){ planKey = 'visit'; }
   var isVisitPlan = planKey === 'visit' || planKey === 'visit_early';
   var plan = PLANS[planKey];
 
   document.getElementById('planTag').textContent = isVisitPlan ? plan.name + ' ([[pricing.visit_alias]])' : plan.name;
-  document.getElementById('planAmount').innerHTML = plan.price + ' <span class="vat-note">[[pricing.vat_note]]</span>';
+  document.getElementById('planAmount').innerHTML = (planKey === 'visit_early' ? '<span class="old-price">' + PLANS.visit.price + '</span>' : '') + plan.price + ' <span class="vat-note">[[pricing.vat_note]]</span>';
   document.getElementById('planTurnaround').textContent = plan.turnaround;
   var PLAN_HINTS = { visit_early: [[JSON_EARLY_HINT]] };
   if (PLAN_HINTS[planKey]){

@@ -85,8 +85,8 @@
   html.has-reveal .faq-list details,
   html.has-reveal .pilot-step,
   html.has-reveal .scam-points li{
-    opacity:0; transform: translateY(16px);
-    transition: opacity .6s ease, transform .6s ease;
+    transform: translateY(12px);
+    transition: transform .45s ease;
   }
   html.has-reveal .section-head.is-visible,
   html.has-reveal .step.is-visible,
@@ -96,7 +96,7 @@
   html.has-reveal .faq-list details.is-visible,
   html.has-reveal .pilot-step.is-visible,
   html.has-reveal .scam-points li.is-visible{
-    opacity:1; transform: translateY(0);
+    transform: none;
   }
   html.has-reveal .step:nth-child(2){ transition-delay:.08s; }
   html.has-reveal .step:nth-child(3){ transition-delay:.16s; }
@@ -374,7 +374,7 @@
     </ul>
     <div class="nav-right">
       [[LANG_SELECTOR]]
-      <a href="[[LANG_PREFIX]]/solicitar.html?plan=visit" class="btn btn-primary nav-cta" data-plan="visit" data-position="nav"><span class="cta-long">[[nav.request_cta]]</span><span class="cta-short">[[nav.request_cta_short]]</span></a>
+      <a href="[[LANG_PREFIX]]/solicitar.html?plan=visit_early" class="btn btn-primary nav-cta" data-plan="visit_early" data-position="nav"><span class="cta-long">[[nav.request_cta]]</span><span class="cta-short">[[nav.request_cta_short]]</span></a>
     </div>
     <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="[[nav.menu_label]]">
       <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -485,5 +485,6 @@
 </script>
 <script src="/consent.js" defer></script>
 [[CONFI_FLOAT]]
+<script src="/sticky-cta.js" defer></script>
 </body>
 </html>

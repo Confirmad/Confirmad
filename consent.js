@@ -7,24 +7,32 @@
   var STRINGS = {
     en: {
       text: 'We use cookies to understand how you use ConfirMad.',
+      short: 'Analytics cookies.',
+      shortLink: 'Info',
       link: 'Cookie policy',
       accept: 'Accept',
       reject: 'Reject'
     },
     es: {
       text: 'Usamos cookies para entender cómo usas ConfirMad.',
+      short: 'Cookies de análisis.',
+      shortLink: 'Info',
       link: 'Política de cookies',
       accept: 'Aceptar',
       reject: 'Rechazar'
     },
     it: {
       text: 'Usiamo i cookie per capire come usi ConfirMad.',
+      short: 'Cookie di analisi.',
+      shortLink: 'Info',
       link: 'Informativa sui cookie',
       accept: 'Accetta',
       reject: 'Rifiuta'
     },
     fr: {
       text: 'Nous utilisons des cookies pour comprendre votre usage de ConfirMad.',
+      short: "Cookies d'analyse.",
+      shortLink: 'Info',
       link: 'Politique de cookies',
       accept: 'Accepter',
       reject: 'Refuser'
@@ -67,13 +75,15 @@
       'padding:8px 16px;border-radius:999px;cursor:pointer;border:1.5px solid var(--stamp,#2F5D45);' +
       'background:transparent;color:var(--stamp,#2F5D45);transition:transform .15s ease;white-space:nowrap;}' +
       '#cm-consent-banner button:hover{transform:translateY(-2px);}' +
-      '#cm-consent-banner button.cm-reject{border-color:var(--ink-faint,#636C79);color:var(--ink-faint,#636C79);}' +
+      '#cm-consent-banner .cm-short{display:none;}' +
       '@media (max-width:600px){' +
-      '#cm-consent-banner{padding:10px 14px;}' +
-      '#cm-consent-banner .cm-inner{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;}' +
-      '#cm-consent-banner p{font-size:0.78rem;}' +
-      '#cm-consent-banner .cm-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;}' +
-      '#cm-consent-banner button{padding:9px 10px;font-size:0.8rem;}}';
+      '#cm-consent-banner{padding:8px 12px;}' +
+      '#cm-consent-banner .cm-inner{flex-wrap:nowrap;gap:10px;}' +
+      '#cm-consent-banner p{font-size:0.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}' +
+      '#cm-consent-banner .cm-long{display:none;}' +
+      '#cm-consent-banner .cm-short{display:inline;}' +
+      '#cm-consent-banner .cm-btns{gap:6px;}' +
+      '#cm-consent-banner button{padding:7px 12px;font-size:0.78rem;}}';
     var style = document.createElement('style');
     style.id = 'cm-consent-style';
     style.textContent = css;
@@ -109,7 +119,8 @@
     el.setAttribute('aria-label', 'Cookie consent');
     el.innerHTML =
       '<div class="cm-inner">' +
-      '<p>' + t.text + ' <a href="/cookies.html">' + t.link + '</a></p>' +
+      '<p><span class="cm-long">' + t.text + ' <a href="/cookies.html">' + t.link + '</a></span>' +
+      '<span class="cm-short">' + t.short + ' <a href="/cookies.html">' + t.shortLink + '</a></span></p>' +
       '<div class="cm-btns">' +
       '<button type="button" class="cm-reject">' + t.reject + '</button>' +
       '<button type="button" class="cm-accept">' + t.accept + '</button>' +

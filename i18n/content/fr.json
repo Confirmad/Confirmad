@@ -2,7 +2,7 @@
   "meta": {
     "index_title": "Visite d'appartement à Madrid avant de payer | ConfirMad",
     "index_description": "Vous louez à Madrid sans pouvoir visiter ? On visite pour vous et on vérifie que le logement existe avant que vous payiez la caution. Visite sous 24 h.",
-    "index_og_description": "Pour les étudiants et les nouveaux arrivants qui ne peuvent pas visiter le logement en personne. Recherche guidée dès 19,99 € · Visite sur place 59,99 €.",
+    "index_og_description": "Pour les étudiants et nouveaux arrivants qui ne peuvent pas visiter le logement. Visite sur place à 39 € (prix de lancement), rapport sous 24 h.",
     "index_twitter_description": "Pour les étudiants et les nouveaux arrivants qui ne peuvent pas visiter le logement en personne.",
     "check_title": "Cette annonce de location est-elle une arnaque ? Test gratuit | ConfirMad",
     "check_description": "Voyez en 2 minutes si l'annonce a les signes classiques d'arnaque : prix irréel, caution sans visite, propriétaire à l'étranger. Gratuit, sans inscription.",
@@ -14,7 +14,7 @@
     "jsonld_offer_pack": "Tout ce qui est inclus dans la visite sur place, plus une révision du bail et un conseil juridique de notre partenaire MEDLA.",
     "business_title": "Vérification de logements à Madrid pour universités et entreprises | ConfirMad",
     "business_description": "Contrôles en ligne d'annonces et visites sur place de logements à Madrid pour les étudiants, salariés ou clients que vous faites venir. Tarif selon le volume.",
-    "index_og_title": "Trouvez votre logement à Madrid depuis chez vous, et faites-le voir par quelqu'un de confiance avant de payer un euro."
+    "index_og_title": "Vous allez payer un logement à Madrid sans l'avoir vu ? Nous le visitons pour vous sous 24 h"
   },
   "plans": {
     "online": {
@@ -56,7 +56,7 @@
       "renewal": "Se renouvelle chaque mois à 24,99 € jusqu'à résiliation."
     },
     "visit_early": {
-      "name": "Visite sur place · Early Bird",
+      "name": "Visite sur place · Prix de lancement",
       "price": "39 €",
       "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire",
       "stripe": "https://buy.stripe.com/eVq9AN5FKdV7gfLfw6aZi0c"
@@ -76,7 +76,7 @@
   },
   "hero": {
     "audience": "Pour qui loue à Madrid depuis l'étranger",
-    "h1": "Trouvez votre logement à Madrid depuis chez vous, et faites-le voir par quelqu'un de confiance avant de payer un euro.",
+    "h1": "Vous allez payer un logement à Madrid sans l'avoir vu ? Nous le visitons pour vous sous 24 h",
     "cta_primary": "Réserver une visite · 59,99 €",
     "sample_link": "Voir un exemple de rapport",
     "proof_name": "Des agents indépendants à Madrid.",
@@ -103,7 +103,11 @@
     "small_online_q": "Vous avez déjà une annonce et voulez juste la faire vérifier ?",
     "small_online_link": "Contrôle en ligne de l'annonce · 21 €",
     "small_check": "Détecteur gratuit de signaux d'alerte",
-    "cta_contact": "Contactez-nous"
+    "cta_contact": "Contactez-nous",
+    "cta_visit": "Réserver une visite",
+    "cta_check": "Essayer la vérification gratuite",
+    "wa_link": "Une question ? Écrivez-nous sur WhatsApp",
+    "guarantee": "Si le propriétaire ne nous laisse pas entrer ou si le rapport n'arrive pas sous 24 h, nous vous remboursons à 100 %"
   },
   "get": {
     "h2": "Ce que vous obtenez",
@@ -152,7 +156,7 @@
     "visit_li1": "Une personne visite le logement sur place et vérifie son état réel",
     "visit_li2": "L'immeuble, la rue et le quartier, vus pour de vrai",
     "visit_li3": "Rapport écrit avec photos datées et comparaison du prix",
-    "visit_cta": "Réserver une visite · 59,99 €",
+    "visit_cta": "Réserver une visite · 39 €",
     "guarantee_access": "Si le propriétaire ne nous laisse pas entrer, nous réessayons gratuitement. Si cela échoue aussi, vous êtes remboursé à 100 %.",
     "payment_methods": "Paiement sécurisé par carte via Stripe.",
     "share_cta": "Envoyez ceci à la personne qui paie",
@@ -189,7 +193,9 @@
     "tailored_eyebrow": "Forfait sur mesure",
     "tailored_title": "Plusieurs logements à visiter ? On vous prépare un forfait sur mesure",
     "tailored_body": "Dites-nous combien de logements vous voulez voir et où, et nous vous préparons un prix forfaitaire, moins cher que de réserver chaque visite séparément.",
-    "tailored_cta": "Demander mon forfait sur WhatsApp"
+    "tailored_cta": "Demander mon forfait sur WhatsApp",
+    "launch_label": "Prix de lancement",
+    "tailored_short": "Plusieurs logements à voir ? Nous vous préparons un prix forfaitaire."
   },
   "about": {
     "h2": "Qui est derrière tout ça",
@@ -225,7 +231,7 @@
   },
   "closing": {
     "h2": "Signez en sachant ce que vous signez.",
-    "cta": "Réserver une visite · 59,99 €",
+    "cta": "Réserver une visite · 39 €",
     "whatsapp_cta": "Des questions ? Écrivez-nous sur WhatsApp",
     "sub": "Vous avez trouvé un appartement qui vous plaît ? Faites-le vérifier avant de payer."
   },
@@ -242,7 +248,7 @@
   },
   "whatsapp": {
     "aria_label": "Écrivez-nous sur WhatsApp",
-    "float_message": "Bonjour, je vous ai trouvés sur votre site. Je cherche un logement à Madrid depuis [pays] pour [date].",
+    "float_message": "Bonjour, je viens de votre site et j'ai une question sur un logement à Madrid.",
     "early_message": "Bonjour, je voudrais réserver une vérification avant d'envoyer la caution",
     "share_message": "J'utilise ConfirMad pour vérifier un logement à Madrid avant de payer quoi que ce soit — je pensais que ça pourrait t'intéresser : https://confirmad.es",
     "share_email_subject": "Une annonce que je vérifie avec ConfirMad",
@@ -376,9 +382,9 @@
     "copied_to_clipboard": "Copié dans le presse-papiers",
     "link_copied": "Lien copié",
     "cta_online": "Contrôle en ligne de l'annonce · 21 €",
-    "cta_visit": "Réservez une visite pour 59,99 €",
+    "cta_visit": "Réserver une visite · 39 €",
     "cta_faq": "Pourquoi une vérification sur place ?",
-    "cta_visit_secondary": "Vous préférez qu'une personne visite l'appartement ? · 59,99 €",
+    "cta_visit_secondary": "Ou réservez une visite sur place · 39 €",
     "cta_online_secondary": "Ou demandez le contrôle en ligne de l'annonce · 21 €"
   },
   "request": {
@@ -411,12 +417,16 @@
     "addon_hint": "Nous nous en occupons séparément par email ou WhatsApp après votre réservation — ce n'est pas ajouté à ce paiement.",
     "pending_whatsapp_text": "Bonjour, je viens d'envoyer une demande (réf. {reference}) pour {plan}. Pouvez-vous m'envoyer le lien de paiement ?",
     "consent_medla": "J'autorise ConfirMad à transmettre à MEDLA Asesores mes coordonnées et mon bail, et MEDLA à me contacter pour me fournir le conseil juridique inclus dans le pack.",
-    "early_hint": "Prix Early Bird pour les 10 premières visites, sans condition.",
+    "early_hint": "",
     "promo_label": "Vous avez le code de réduction de la recherche guidée ?",
     "promo_placeholder": "Votre code",
     "promo_apply": "Appliquer",
     "promo_ok": "Code appliqué : la visite vous coûte 30 €.",
-    "promo_bad": "Ce code n'est pas valide. Si votre recherche guidée est active, demandez-le-nous sur WhatsApp."
+    "promo_bad": "Ce code n'est pas valide. Si votre recherche guidée est active, demandez-le-nous sur WhatsApp.",
+    "step1": "Détails de l'annonce",
+    "step2": "Paiement sécurisé",
+    "trust_stripe": "Paiement sécurisé par carte via Stripe",
+    "trust_founder": "Je relis chaque rapport avant de vous l’envoyer."
   },
   "pilot": {
     "eyebrow": "Nouveau · places limitées",
@@ -574,7 +584,7 @@
     "closing_h2": "Un logement en vue et un doute ?",
     "closing_sub": "On le vérifie avant que vous payiez : en ligne en moins de 8 heures ouvrées, ou sur place à Madrid.",
     "closing_cta_online": "Contrôle en ligne de l'annonce · 21 €",
-    "closing_cta_visit": "Réserver une visite · 59,99 €",
+    "closing_cta_visit": "Réserver une visite · 39 €",
     "hub_title": "Guides pour louer à Madrid sans mauvaises surprises",
     "hub_meta_title": "Guides pour louer à Madrid sans arnaque | ConfirMad",
     "hub_meta_description": "Guides pratiques et gratuits pour louer à Madrid sans tomber dans une arnaque : comment vérifier une annonce, quoi demander avant de payer et que faire si quelque chose cloche.",
@@ -585,7 +595,7 @@
     "cta_online_title": "Contrôle en ligne de l'annonce · 21 €",
     "cta_online_text": "Nous vérifions le registre foncier, les photos et le prix, avec un verdict clair en moins de 8 heures ouvrées. Valable pour tout logement en Espagne.",
     "cta_online_btn": "Demander le contrôle",
-    "cta_visit_title": "Visite sur place (vérification express) à Madrid · 59,99 €",
+    "cta_visit_title": "Visite sur place (vérification express) à Madrid · 39 €",
     "cta_visit_text": "Nous visitons le logement pour vous dans les 24 h après que l'annonceur a confirmé l'horaire et vous envoyons un rapport avec photos datées.",
     "cta_visit_btn": "Réserver une visite",
     "cta_pack_title": "Visite + conseil juridique · 169 €",
@@ -634,7 +644,7 @@
     "spain_cities": "Madrid, Barcelone, Valence, Séville, Malaga, Bilbao, Saragosse, Grenade, Salamanque, Alicante, Palma… ou toute autre commune.",
     "madrid_h": "Le logement est à Madrid ?",
     "madrid_body": "En plus du contrôle en ligne, nous pouvons le visiter avec la visite sur place (vérification express) : nous vérifions l'état réel, l'immeuble et la rue, et vous envoyons un rapport avec photos datées.",
-    "madrid_cta": "Voir la visite sur place · 59,99 € →",
+    "madrid_cta": "Voir la visite sur place · 39 € →",
     "step1_title": "Envoyez-nous le lien de l'annonce",
     "step1_body": "Et, si vous les avez, le nom et le téléphone de l'annonceur. Cela prend deux minutes.",
     "step2_title": "Nous vérifions",
@@ -689,5 +699,8 @@
     "search": "Je cherche de nouvelles annonces chaque jour.",
     "recibido": "Reçu !",
     "saludo_acompa": "Salut ! Je t'accompagne pendant que tu regardes."
+  },
+  "ui": {
+    "sticky_cta": "Réserver une visite · 39 €"
   }
 }

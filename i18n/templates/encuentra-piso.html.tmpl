@@ -98,8 +98,8 @@
   html.has-reveal .faq-list details,
   html.has-reveal .pilot-step,
   html.has-reveal .scam-points li{
-    opacity:0; transform: translateY(16px);
-    transition: opacity .6s ease, transform .6s ease;
+    transform: translateY(12px);
+    transition: transform .45s ease;
   }
   html.has-reveal .section-head.is-visible,
   html.has-reveal .step.is-visible,
@@ -109,7 +109,7 @@
   html.has-reveal .faq-list details.is-visible,
   html.has-reveal .pilot-step.is-visible,
   html.has-reveal .scam-points li.is-visible{
-    opacity:1; transform: translateY(0);
+    transform: none;
   }
   html.has-reveal .step:nth-child(2){ transition-delay:.08s; }
   html.has-reveal .step:nth-child(3){ transition-delay:.16s; }
@@ -808,7 +808,6 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>[[pilot_page.chip3]]</li>
         </ul>
         <a href="[[LANG_PREFIX]]/busqueda.html?plan=pilot15" class="btn btn-primary find-cta find-cta-xl" data-plan="pilot15" data-position="find_hero"><span>[[pilot.cta]]</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <div class="pilot-price-row"><span class="pilot-slots">[[pilot.slots_line]]</span></div>
         <div class="find-proof">
           <span class="find-proof-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M16 11l2 2 4-4"/></svg></span>
           <span><strong>[[pilot_page.proof_name]]</strong> [[pilot_page.proof_text]]</span>
@@ -928,7 +927,7 @@
         </div>
       </div>
       <p class="price-foot">[[pilot.budget_check]]</p>
-      <p class="price-foot">[[pilot.sub_visit]] <a href="[[LANG_PREFIX]]/solicitar.html?plan=visit" class="sub-visit-link" data-plan="visit" data-position="find_pricing">[[pilot.sub_visit_cta]] →</a></p>
+      <p class="price-foot">[[pilot.sub_visit]] <a href="[[LANG_PREFIX]]/solicitar.html?plan=visit_early" class="sub-visit-link" data-plan="visit_early" data-position="find_pricing">[[pilot.sub_visit_cta]] →</a></p>
       <p class="price-foot">[[pilot.cancel_info]]</p>
     </div>
   </section>
@@ -1008,7 +1007,6 @@
     <div class="wrap">
       <div class="section-head">
         <h2>[[pilot_page.closing_h2]]</h2>
-        <p class="closing-sub">[[pilot.slots_line]]</p>
       </div>
       <div class="closing-ctas">
         <a href="[[LANG_PREFIX]]/busqueda.html?plan=pilot15" class="btn btn-primary" data-plan="pilot15" data-position="find_closing">[[pilot.cta]]</a>
@@ -1044,7 +1042,7 @@
           revealObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0, rootMargin: '0px' });
     revealTargets.forEach(function(el){ revealObserver.observe(el); });
   }
 
@@ -1142,5 +1140,6 @@
 })();
 </script>
 [[CONFI_FLOAT]]
+<script src="/sticky-cta.js" defer></script>
 </body>
 </html>
