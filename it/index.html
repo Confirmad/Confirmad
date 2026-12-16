@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="b495806">
+<meta name="confirmad-build" content="469110e">
 <title>Visita dell'appartamento a Madrid prima di pagare | ConfirMad</title>
 <meta name="description" content="Affitti a Madrid senza poter vedere la casa? Andiamo noi e verifichiamo che sia reale prima che paghi la caparra. Visita entro 24 h, report con foto.">
 <link rel="canonical" href="https://confirmad.es/it/">
@@ -178,6 +178,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Hai una chiamata iniziale di 30 minuti con il nostro team e, poi, ti inviamo ogni giorno annunci nuovi già filtrati finché non trovi casa. È un abbonamento che si rinnova da solo — 19,99 € ogni 15 giorni o 24,99 € al mese — e lo disdici con un messaggio, senza vincoli. Non è di per sé un rilevatore di truffe: finché è attivo, ogni visita di persona ti costa 30 € invece di 59,99 €. Scopri la ricerca guidata →"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Potete cercarmi casa dall'inizio alla fine?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sì, con la Ricerca premium. Cerchiamo, contattiamo proprietari e agenzie, visitiamo fino a 5 case e negoziamo il contratto per te. Si parte con una chiamata gratuita di 20 minuti. Vedi la Ricerca premium →"
    }
   },
   {
@@ -928,6 +936,35 @@
 .sec-label strong{ color: var(--stamp); }
 .sec-item p{ margin:0 0 6px; font-size:0.86rem; color: var(--ink-soft); }
 .sec-item a{ font-size:0.86rem; font-weight:700; color: var(--stamp); }
+
+/* Premium search banner: full-width dark band, its own product category */
+.premium-band{ background: var(--ink); color:#fff; border-top:none; padding: 56px 0; }
+.premium-inner{ display:flex; align-items:center; justify-content:space-between; gap:36px; }
+.premium-text{ max-width: 620px; }
+.premium-eyebrow{ display:inline-block; font-family: var(--font-mono); font-size:0.74rem; letter-spacing:0.08em; text-transform:uppercase; color:#9fd3b4; margin-bottom:10px; }
+.premium-band h2{ color:#fff; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height:1.2; margin:0 0 10px; }
+.premium-sub{ color: rgba(255,255,255,0.85); font-size:1.05rem; margin:0 0 14px; max-width:none; }
+.premium-price{ display:inline-block; color:#fff; font-weight:700; font-size:0.92rem; background: rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:999px; padding:6px 14px; margin:0 0 14px; max-width:none; }
+.premium-more{ display:block; width:max-content; color:#9fd3b4; font-weight:700; font-size:0.95rem; text-underline-offset:3px; }
+.premium-more:hover{ color:#fff; }
+.premium-action{ flex:none; width: 320px; display:flex; flex-direction:column; align-items:stretch; gap:10px; }
+.premium-cta{ gap:10px; min-height:52px; background: var(--stamp); color:#fff; border-color: var(--stamp); font-size:1.02rem; padding:14px 24px; box-shadow: 0 14px 30px -14px rgba(0,0,0,0.6); }
+.premium-cta:hover{ background: var(--stamp-dark, #24493a); color:#fff; }
+.premium-cta svg{ width:20px; height:20px; flex:none; }
+.premium-note{ color: rgba(255,255,255,0.72); font-size:0.8rem; line-height:1.45; margin:0; text-align:center; max-width:none; }
+@media (max-width: 860px){
+  .premium-band{ padding: 44px 0; }
+  .premium-inner{ flex-direction:column; align-items:stretch; gap:24px; }
+  .premium-action{ width:auto; }
+}
+
+/* Design pass: steadier rhythm, larger headings, softer cards */
+@media (min-width: 900px){ section{ padding: 84px 0; } #get{ padding: 72px 0; } .premium-band{ padding: 64px 0; } }
+.section-head h2{ font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -0.02em; line-height: 1.2; }
+.section-head p{ font-size: 1.02rem; line-height: 1.6; }
+.price-card{ border-radius: 20px; }
+@media (hover: hover){ .service-grid .price-card{ transition: transform .2s ease, box-shadow .2s ease; } .service-grid .price-card:hover{ transform: translateY(-3px); box-shadow: 0 26px 46px -30px rgba(22,35,59,0.45); } }
+.faq-list{ max-width: 780px; }
 </style>
 </head>
 <body>
@@ -1200,6 +1237,23 @@
     </div>
   </section>
 
+  <!-- PREMIUM SEARCH BANNER: a different product, kept out of the pricing cards -->
+  <section id="premium-banner" class="premium-band">
+    <div class="wrap premium-inner">
+      <div class="premium-text">
+        <span class="premium-eyebrow">Servizio premium</span>
+        <h2>Preferisci che facciamo tutto noi?</h2>
+        <p class="premium-sub">Cerchiamo, visitiamo e negoziamo la tua casa a Madrid. Tu firmi e basta.</p>
+        <p class="premium-price">Ricerca premium · da 749,99 € · IVA inclusa</p>
+        <a class="premium-more" href="/it/encuentra-piso.html#premium">Vedi cosa include →</a>
+      </div>
+      <div class="premium-action">
+        <a class="btn premium-cta" href="https://wa.me/34698994764?text=Ciao%2C%20mi%20interessa%20la%20Ricerca%20premium.%20Cerco%20%5Bstanza/appartamento%5D%20a%20Madrid%20per%20%5Bdata%5D." target="_blank" rel="noopener" data-wa-position="premium_banner" data-premium-cta="home_banner"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.004 3C9.377 3 4 8.377 4 15.004c0 2.313.638 4.474 1.746 6.323L4 29l7.868-1.706A11.94 11.94 0 0 0 16.004 27C22.63 27 28 21.63 28 15.004 28 8.377 22.63 3 16.004 3zm0 21.6c-1.98 0-3.87-.52-5.52-1.5l-.396-.235-4.67 1.013 1.024-4.55-.258-.416A9.55 9.55 0 0 1 6.4 15.004C6.4 9.69 10.69 5.4 16.004 5.4S25.6 9.69 25.6 15.004 21.318 24.6 16.004 24.6z"/></svg><span>Prenota la chiamata gratuita</span></a>
+        <p class="premium-note">Chiamata di 20 minuti, gratuita e senza impegno. Valutiamo il tuo profilo e ti diciamo se possiamo aiutarti.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section id="faq">
     <div class="wrap">
@@ -1239,6 +1293,10 @@
         <details>
           <summary aria-expanded="false">Cos'è la ricerca guidata?<span class="ind"></span></summary>
           <p>Hai una chiamata iniziale di 30 minuti con il nostro team e, poi, ti inviamo ogni giorno annunci nuovi già filtrati finché non trovi casa. È un abbonamento che si rinnova da solo — 19,99 € ogni 15 giorni o 24,99 € al mese — e lo disdici con un messaggio, senza vincoli. Non è di per sé un rilevatore di truffe: finché è attivo, ogni visita di persona ti costa 30 € invece di 59,99 €. <a class="faq-inline-link" href="/it/encuentra-piso.html">Scopri la ricerca guidata →</a></p>
+        </details>
+        <details>
+          <summary aria-expanded="false">Potete cercarmi casa dall'inizio alla fine?<span class="ind"></span></summary>
+          <p>Sì, con la Ricerca premium. Cerchiamo, contattiamo proprietari e agenzie, visitiamo fino a 5 case e negoziamo il contratto per te. Si parte con una chiamata gratuita di 20 minuti. <a class="faq-inline-link" href="/it/encuentra-piso.html#premium">Vedi la Ricerca premium →</a></p>
         </details>
         <details>
           <summary aria-expanded="false">Chi è MEDLA?<span class="ind"></span></summary>
@@ -1440,6 +1498,10 @@
 
   // GA4 event tracking — only fires if gtag is loaded (i.e. cookies accepted)
   var PLANS = {"online": {"name": "Controllo online dell'annuncio", "price": "21 €", "turnaround": "Risultato in meno di 8 ore lavorative", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visita di persona", "price": "59,99 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "visit_sub": {"name": "Visita di persona · abbonati", "price": "30 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": ""}, "pack": {"name": "Visita + consulenza legale", "price": "169 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "pilot15": {"name": "Ricerca guidata · 15 giorni", "price": "19,99 €", "turnaround": "Prima chiamata entro 24 h dalla prenotazione", "stripe": "https://buy.stripe.com/4gM00dgko8AN5B70BcaZi0b", "renewal": "Si rinnova ogni 15 giorni a 19,99 € finché non disdici."}, "pilot30": {"name": "Ricerca guidata · mensile", "price": "24,99 €", "turnaround": "Prima chiamata entro 24 h dalla prenotazione", "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a", "renewal": "Si rinnova ogni mese a 24,99 € finché non disdici."}, "visit_early": {"name": "Visita di persona · Prezzo di lancio", "price": "39 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "https://buy.stripe.com/eVq9AN5FKdV7gfLfw6aZi0c"}};
+  document.addEventListener('click', function(e){
+    var el = e.target.closest && e.target.closest('[data-premium-cta]');
+    if (el) cmTrack('premium_call_click', { position: el.getAttribute('data-premium-cta') });
+  });
   function cmTrack(name, params){
     if (typeof window.gtag === 'function'){
       window.gtag('event', name, params || {});

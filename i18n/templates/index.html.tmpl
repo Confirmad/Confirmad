@@ -756,6 +756,35 @@
 .sec-label strong{ color: var(--stamp); }
 .sec-item p{ margin:0 0 6px; font-size:0.86rem; color: var(--ink-soft); }
 .sec-item a{ font-size:0.86rem; font-weight:700; color: var(--stamp); }
+
+/* Premium search banner: full-width dark band, its own product category */
+.premium-band{ background: var(--ink); color:#fff; border-top:none; padding: 56px 0; }
+.premium-inner{ display:flex; align-items:center; justify-content:space-between; gap:36px; }
+.premium-text{ max-width: 620px; }
+.premium-eyebrow{ display:inline-block; font-family: var(--font-mono); font-size:0.74rem; letter-spacing:0.08em; text-transform:uppercase; color:#9fd3b4; margin-bottom:10px; }
+.premium-band h2{ color:#fff; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height:1.2; margin:0 0 10px; }
+.premium-sub{ color: rgba(255,255,255,0.85); font-size:1.05rem; margin:0 0 14px; max-width:none; }
+.premium-price{ display:inline-block; color:#fff; font-weight:700; font-size:0.92rem; background: rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:999px; padding:6px 14px; margin:0 0 14px; max-width:none; }
+.premium-more{ display:block; width:max-content; color:#9fd3b4; font-weight:700; font-size:0.95rem; text-underline-offset:3px; }
+.premium-more:hover{ color:#fff; }
+.premium-action{ flex:none; width: 320px; display:flex; flex-direction:column; align-items:stretch; gap:10px; }
+.premium-cta{ gap:10px; min-height:52px; background: var(--stamp); color:#fff; border-color: var(--stamp); font-size:1.02rem; padding:14px 24px; box-shadow: 0 14px 30px -14px rgba(0,0,0,0.6); }
+.premium-cta:hover{ background: var(--stamp-dark, #24493a); color:#fff; }
+.premium-cta svg{ width:20px; height:20px; flex:none; }
+.premium-note{ color: rgba(255,255,255,0.72); font-size:0.8rem; line-height:1.45; margin:0; text-align:center; max-width:none; }
+@media (max-width: 860px){
+  .premium-band{ padding: 44px 0; }
+  .premium-inner{ flex-direction:column; align-items:stretch; gap:24px; }
+  .premium-action{ width:auto; }
+}
+
+/* Design pass: steadier rhythm, larger headings, softer cards */
+@media (min-width: 900px){ section{ padding: 84px 0; } #get{ padding: 72px 0; } .premium-band{ padding: 64px 0; } }
+.section-head h2{ font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -0.02em; line-height: 1.2; }
+.section-head p{ font-size: 1.02rem; line-height: 1.6; }
+.price-card{ border-radius: 20px; }
+@media (hover: hover){ .service-grid .price-card{ transition: transform .2s ease, box-shadow .2s ease; } .service-grid .price-card:hover{ transform: translateY(-3px); box-shadow: 0 26px 46px -30px rgba(22,35,59,0.45); } }
+.faq-list{ max-width: 780px; }
 </style>
 </head>
 <body>
@@ -1020,6 +1049,23 @@
 
 [[REVIEWS_SECTION]]
 
+  <!-- PREMIUM SEARCH BANNER: a different product, kept out of the pricing cards -->
+  <section id="premium-banner" class="premium-band">
+    <div class="wrap premium-inner">
+      <div class="premium-text">
+        <span class="premium-eyebrow">[[premium.eyebrow]]</span>
+        <h2>[[premium.banner_h]]</h2>
+        <p class="premium-sub">[[premium.banner_sub]]</p>
+        <p class="premium-price">[[premium.banner_price]]</p>
+        <a class="premium-more" href="[[LANG_PREFIX]]/encuentra-piso.html#premium">[[premium.more]]</a>
+      </div>
+      <div class="premium-action">
+        <a class="btn premium-cta" href="https://wa.me/34698994764?text=[[WA_PREMIUM_TEXT]]" target="_blank" rel="noopener" data-wa-position="premium_banner" data-premium-cta="home_banner"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.004 3C9.377 3 4 8.377 4 15.004c0 2.313.638 4.474 1.746 6.323L4 29l7.868-1.706A11.94 11.94 0 0 0 16.004 27C22.63 27 28 21.63 28 15.004 28 8.377 22.63 3 16.004 3zm0 21.6c-1.98 0-3.87-.52-5.52-1.5l-.396-.235-4.67 1.013 1.024-4.55-.258-.416A9.55 9.55 0 0 1 6.4 15.004C6.4 9.69 10.69 5.4 16.004 5.4S25.6 9.69 25.6 15.004 21.318 24.6 16.004 24.6z"/></svg><span>[[premium.cta]]</span></a>
+        <p class="premium-note">[[premium.cta_note]]</p>
+      </div>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section id="faq">
     <div class="wrap">
@@ -1059,6 +1105,10 @@
         <details>
           <summary aria-expanded="false">[[faq.q7]]<span class="ind"></span></summary>
           <p>[[faq.a7]] <a class="faq-inline-link" href="[[LANG_PREFIX]]/encuentra-piso.html">[[faq.a7_link]]</a></p>
+        </details>
+        <details>
+          <summary aria-expanded="false">[[premium.faq_q]]<span class="ind"></span></summary>
+          <p>[[premium.faq_a]] <a class="faq-inline-link" href="[[LANG_PREFIX]]/encuentra-piso.html#premium">[[premium.faq_link]]</a></p>
         </details>
         <details>
           <summary aria-expanded="false">[[faq.q8]]<span class="ind"></span></summary>
@@ -1260,6 +1310,10 @@
 
   // GA4 event tracking — only fires if gtag is loaded (i.e. cookies accepted)
   var PLANS = [[JSON_I18N_PLANS]];
+  document.addEventListener('click', function(e){
+    var el = e.target.closest && e.target.closest('[data-premium-cta]');
+    if (el) cmTrack('premium_call_click', { position: el.getAttribute('data-premium-cta') });
+  });
   function cmTrack(name, params){
     if (typeof window.gtag === 'function'){
       window.gtag('event', name, params || {});

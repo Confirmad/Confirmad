@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="b495806">
+<meta name="confirmad-build" content="469110e">
 <title>Visite d'appartement à Madrid avant de payer | ConfirMad</title>
 <meta name="description" content="Vous louez à Madrid sans pouvoir visiter ? On visite pour vous et on vérifie que le logement existe avant que vous payiez la caution. Visite sous 24 h.">
 <link rel="canonical" href="https://confirmad.es/fr/">
@@ -178,6 +178,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Vous avez un appel initial de 30 minutes avec notre équipe, puis nous vous envoyons chaque jour de nouvelles annonces triées jusqu'à ce que vous trouviez un logement. C'est un abonnement à renouvellement automatique — 19,99 € tous les 15 jours ou 24,99 € par mois — résiliable par un simple message, sans engagement. Ce n'est pas un détecteur d'arnaques à lui seul : tant qu'il est actif, chaque visite sur place vous coûte 30 € au lieu de 59,99 €. Voir la recherche guidée →"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Pouvez-vous chercher le logement pour moi du début à la fin ?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Oui, avec la Recherche premium. Nous cherchons, contactons propriétaires et agences, visitons jusqu’à 5 logements et négocions le bail pour vous. Tout commence par un appel gratuit de 20 minutes. Voir la Recherche premium →"
    }
   },
   {
@@ -928,6 +936,35 @@
 .sec-label strong{ color: var(--stamp); }
 .sec-item p{ margin:0 0 6px; font-size:0.86rem; color: var(--ink-soft); }
 .sec-item a{ font-size:0.86rem; font-weight:700; color: var(--stamp); }
+
+/* Premium search banner: full-width dark band, its own product category */
+.premium-band{ background: var(--ink); color:#fff; border-top:none; padding: 56px 0; }
+.premium-inner{ display:flex; align-items:center; justify-content:space-between; gap:36px; }
+.premium-text{ max-width: 620px; }
+.premium-eyebrow{ display:inline-block; font-family: var(--font-mono); font-size:0.74rem; letter-spacing:0.08em; text-transform:uppercase; color:#9fd3b4; margin-bottom:10px; }
+.premium-band h2{ color:#fff; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height:1.2; margin:0 0 10px; }
+.premium-sub{ color: rgba(255,255,255,0.85); font-size:1.05rem; margin:0 0 14px; max-width:none; }
+.premium-price{ display:inline-block; color:#fff; font-weight:700; font-size:0.92rem; background: rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:999px; padding:6px 14px; margin:0 0 14px; max-width:none; }
+.premium-more{ display:block; width:max-content; color:#9fd3b4; font-weight:700; font-size:0.95rem; text-underline-offset:3px; }
+.premium-more:hover{ color:#fff; }
+.premium-action{ flex:none; width: 320px; display:flex; flex-direction:column; align-items:stretch; gap:10px; }
+.premium-cta{ gap:10px; min-height:52px; background: var(--stamp); color:#fff; border-color: var(--stamp); font-size:1.02rem; padding:14px 24px; box-shadow: 0 14px 30px -14px rgba(0,0,0,0.6); }
+.premium-cta:hover{ background: var(--stamp-dark, #24493a); color:#fff; }
+.premium-cta svg{ width:20px; height:20px; flex:none; }
+.premium-note{ color: rgba(255,255,255,0.72); font-size:0.8rem; line-height:1.45; margin:0; text-align:center; max-width:none; }
+@media (max-width: 860px){
+  .premium-band{ padding: 44px 0; }
+  .premium-inner{ flex-direction:column; align-items:stretch; gap:24px; }
+  .premium-action{ width:auto; }
+}
+
+/* Design pass: steadier rhythm, larger headings, softer cards */
+@media (min-width: 900px){ section{ padding: 84px 0; } #get{ padding: 72px 0; } .premium-band{ padding: 64px 0; } }
+.section-head h2{ font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -0.02em; line-height: 1.2; }
+.section-head p{ font-size: 1.02rem; line-height: 1.6; }
+.price-card{ border-radius: 20px; }
+@media (hover: hover){ .service-grid .price-card{ transition: transform .2s ease, box-shadow .2s ease; } .service-grid .price-card:hover{ transform: translateY(-3px); box-shadow: 0 26px 46px -30px rgba(22,35,59,0.45); } }
+.faq-list{ max-width: 780px; }
 </style>
 </head>
 <body>
@@ -1200,6 +1237,23 @@
     </div>
   </section>
 
+  <!-- PREMIUM SEARCH BANNER: a different product, kept out of the pricing cards -->
+  <section id="premium-banner" class="premium-band">
+    <div class="wrap premium-inner">
+      <div class="premium-text">
+        <span class="premium-eyebrow">Service premium</span>
+        <h2>Vous préférez qu'on s'occupe de tout ?</h2>
+        <p class="premium-sub">Nous cherchons, visitons et négocions votre logement à Madrid. Vous n'avez qu'à signer.</p>
+        <p class="premium-price">Recherche premium · dès 749,99 € · TVA incluse</p>
+        <a class="premium-more" href="/fr/encuentra-piso.html#premium">Voir ce qui est inclus →</a>
+      </div>
+      <div class="premium-action">
+        <a class="btn premium-cta" href="https://wa.me/34698994764?text=Bonjour%2C%20la%20Recherche%20premium%20m%27int%C3%A9resse.%20Je%20cherche%20%5Bchambre/appartement%5D%20%C3%A0%20Madrid%20pour%20%5Bdate%5D." target="_blank" rel="noopener" data-wa-position="premium_banner" data-premium-cta="home_banner"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.004 3C9.377 3 4 8.377 4 15.004c0 2.313.638 4.474 1.746 6.323L4 29l7.868-1.706A11.94 11.94 0 0 0 16.004 27C22.63 27 28 21.63 28 15.004 28 8.377 22.63 3 16.004 3zm0 21.6c-1.98 0-3.87-.52-5.52-1.5l-.396-.235-4.67 1.013 1.024-4.55-.258-.416A9.55 9.55 0 0 1 6.4 15.004C6.4 9.69 10.69 5.4 16.004 5.4S25.6 9.69 25.6 15.004 21.318 24.6 16.004 24.6z"/></svg><span>Réservez votre appel gratuit</span></a>
+        <p class="premium-note">Appel de 20 minutes, gratuit et sans engagement. Nous étudions votre profil et vous disons si nous pouvons vous aider.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section id="faq">
     <div class="wrap">
@@ -1239,6 +1293,10 @@
         <details>
           <summary aria-expanded="false">Qu'est-ce que la recherche guidée ?<span class="ind"></span></summary>
           <p>Vous avez un appel initial de 30 minutes avec notre équipe, puis nous vous envoyons chaque jour de nouvelles annonces triées jusqu'à ce que vous trouviez un logement. C'est un abonnement à renouvellement automatique — 19,99 € tous les 15 jours ou 24,99 € par mois — résiliable par un simple message, sans engagement. Ce n'est pas un détecteur d'arnaques à lui seul : tant qu'il est actif, chaque visite sur place vous coûte 30 € au lieu de 59,99 €. <a class="faq-inline-link" href="/fr/encuentra-piso.html">Voir la recherche guidée →</a></p>
+        </details>
+        <details>
+          <summary aria-expanded="false">Pouvez-vous chercher le logement pour moi du début à la fin ?<span class="ind"></span></summary>
+          <p>Oui, avec la Recherche premium. Nous cherchons, contactons propriétaires et agences, visitons jusqu’à 5 logements et négocions le bail pour vous. Tout commence par un appel gratuit de 20 minutes. <a class="faq-inline-link" href="/fr/encuentra-piso.html#premium">Voir la Recherche premium →</a></p>
         </details>
         <details>
           <summary aria-expanded="false">Qui est MEDLA ?<span class="ind"></span></summary>
@@ -1440,6 +1498,10 @@
 
   // GA4 event tracking — only fires if gtag is loaded (i.e. cookies accepted)
   var PLANS = {"online": {"name": "Contrôle en ligne de l'annonce", "price": "21 €", "turnaround": "Résultat en moins de 8 heures ouvrées", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visite sur place", "price": "59,99 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "visit_sub": {"name": "Visite sur place · abonnés", "price": "30 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": ""}, "pack": {"name": "Visite + conseil juridique", "price": "169 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "pilot15": {"name": "Recherche guidée · 15 jours", "price": "19,99 €", "turnaround": "Premier appel sous 24 h après la réservation", "stripe": "https://buy.stripe.com/4gM00dgko8AN5B70BcaZi0b", "renewal": "Se renouvelle tous les 15 jours à 19,99 € jusqu'à résiliation."}, "pilot30": {"name": "Recherche guidée · mensuelle", "price": "24,99 €", "turnaround": "Premier appel sous 24 h après la réservation", "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a", "renewal": "Se renouvelle chaque mois à 24,99 € jusqu'à résiliation."}, "visit_early": {"name": "Visite sur place · Prix de lancement", "price": "39 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "https://buy.stripe.com/eVq9AN5FKdV7gfLfw6aZi0c"}};
+  document.addEventListener('click', function(e){
+    var el = e.target.closest && e.target.closest('[data-premium-cta]');
+    if (el) cmTrack('premium_call_click', { position: el.getAttribute('data-premium-cta') });
+  });
   function cmTrack(name, params){
     if (typeof window.gtag === 'function'){
       window.gtag('event', name, params || {});

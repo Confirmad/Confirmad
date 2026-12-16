@@ -457,6 +457,7 @@ def render(page, lang, template_text, lang_data, build_id, urls=None, extra=None
         "WA_SHARE_TEXT": quote(get_path(lang_data, "whatsapp.share_message") or ""),
         "EMAIL_SHARE_SUBJECT": quote(get_path(lang_data, "whatsapp.share_email_subject") or ""),
         "WA_BUSINESS_TEXT": quote(get_path(lang_data, "whatsapp.business_message") or ""),
+        "WA_PREMIUM_TEXT": quote(get_path(lang_data, "premium.wa") or ""),
         "WA_CUSTOM_PACK_TEXT": quote(get_path(lang_data, "whatsapp.custom_pack_message") or ""),
         "JSON_I18N_BUSINESS": json.dumps(
             {
