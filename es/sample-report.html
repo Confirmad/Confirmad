@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="confirmad-build" content="0d8b82d">
+<meta name="confirmad-build" content="49dace9">
 <title>Informe de ejemplo · ConfirMad</title>
 <meta name="description" content="Mira cómo es exactamente un informe de ConfirMad antes de reservar la comprobación de un piso de alquiler en Madrid.">
 <link rel="canonical" href="https://confirmad.es/es/sample-report.html">
@@ -33,22 +33,192 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "ConfirMad",
-  "url": "https://confirmad.es/",
-  "logo": "https://confirmad.es/confirmad-logo-horizontal.png",
-  "image": "https://confirmad.es/confirmad-logo-horizontal.png",
-  "description": "Independent, in-person rental listing checks in Madrid: condition, light, noise, price and terms confirmed before you pay a deposit.",
-  "email": "contacto@confirmad.es",
-  "areaServed": { "@type": "City", "name": "Madrid" },
-  "address": { "@type": "PostalAddress", "addressLocality": "Madrid", "addressCountry": "ES" },
-  "priceRange": "€21–€169",
-  "makesOffer": [
-    { "@type": "Offer", "price": "21", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Online listing check", "description": "Land Registry check against the advertiser, reverse photo search, and a price comparison, with a clear verdict." } },
-    { "@type": "Offer", "price": "59.99", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "In-person visit", "description": "An in-person visit to the listing with a written report, dated photos and a price check." } },
-    { "@type": "Offer", "price": "169", "priceCurrency": "EUR", "itemOffered": { "@type": "Service", "name": "Visit + legal review", "description": "Everything in the in-person visit, plus a rental contract review by our legal partner MEDLA." } }
+ "@context": "https://schema.org",
+ "@type": "LocalBusiness",
+ "@id": "https://confirmad.es/#business",
+ "name": "ConfirMad",
+ "url": "https://confirmad.es/",
+ "logo": "https://confirmad.es/confirmad-logo-horizontal.png",
+ "image": "https://confirmad.es/og-image.png",
+ "description": "Búsqueda guiada de piso en Madrid, visitas presenciales en Madrid y revisión online del anuncio para cualquier piso en España, antes de que pagues.",
+ "email": "contacto@confirmad.es",
+ "telephone": "+34698994764",
+ "address": {
+  "@type": "PostalAddress",
+  "addressLocality": "Madrid",
+  "addressCountry": "ES"
+ },
+ "areaServed": [
+  {
+   "@type": "City",
+   "name": "Madrid"
+  },
+  {
+   "@type": "Country",
+   "name": "España"
+  }
+ ],
+ "knowsLanguage": [
+  "es",
+  "en",
+  "it",
+  "fr"
+ ],
+ "priceRange": "€19.99–€1,499.99",
+ "founder": {
+  "@type": "Person",
+  "name": "Santiago Antonio Platas Rengel",
+  "jobTitle": "Founder",
+  "image": "https://confirmad.es/confirmad-founder-santiago.jpg",
+  "sameAs": [
+   "https://www.linkedin.com/in/santiagoplatas/"
   ]
+ },
+ "sameAs": [
+  "https://www.instagram.com/confirmad.es/",
+  "https://share.google/iVWYb3LArSc0N4lJ0"
+ ],
+ "makesOffer": [
+  {
+   "@type": "Offer",
+   "price": "21",
+   "priceCurrency": "EUR",
+   "url": "https://confirmad.es/",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "Revisión online del anuncio",
+    "areaServed": {
+     "@type": "Country",
+     "name": "España"
+    },
+    "provider": {
+     "@id": "https://confirmad.es/#business"
+    },
+    "description": "Comprobación en el Registro de la Propiedad frente al anunciante, búsqueda inversa de fotos y comparación de precio, con un veredicto claro. Válido para cualquier piso en España."
+   }
+  },
+  {
+   "@type": "Offer",
+   "price": "39",
+   "priceCurrency": "EUR",
+   "url": "https://confirmad.es/",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "Visita presencial · Precio de lanzamiento",
+    "areaServed": {
+     "@type": "City",
+     "name": "Madrid"
+    },
+    "provider": {
+     "@id": "https://confirmad.es/#business"
+    },
+    "description": "Todo lo de la revisión online del anuncio, más una visita presencial con informe escrito, fotos fechadas y análisis de precio."
+   }
+  },
+  {
+   "@type": "Offer",
+   "price": "169",
+   "priceCurrency": "EUR",
+   "url": "https://confirmad.es/",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "Visita + asesoría legal",
+    "areaServed": {
+     "@type": "City",
+     "name": "Madrid"
+    },
+    "provider": {
+     "@id": "https://confirmad.es/#business"
+    },
+    "description": "Todo lo de la visita presencial, más una revisión del contrato de alquiler y asesoramiento legal de nuestro socio MEDLA."
+   }
+  },
+  {
+   "@type": "Offer",
+   "price": "19.99",
+   "priceCurrency": "EUR",
+   "url": "https://confirmad.es/encuentra-piso.html",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "Búsqueda guiada · 15 días",
+    "areaServed": {
+     "@type": "Country",
+     "name": "España"
+    },
+    "provider": {
+     "@id": "https://confirmad.es/#business"
+    }
+   }
+  },
+  {
+   "@type": "Offer",
+   "price": "24.99",
+   "priceCurrency": "EUR",
+   "url": "https://confirmad.es/encuentra-piso.html",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "Búsqueda guiada · mensual",
+    "areaServed": {
+     "@type": "Country",
+     "name": "España"
+    },
+    "provider": {
+     "@id": "https://confirmad.es/#business"
+    }
+   }
+  },
+  {
+   "@type": "Offer",
+   "price": "749.99",
+   "priceCurrency": "EUR",
+   "url": "https://confirmad.es/encuentra-piso.html",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "Búsqueda premium · Habitación",
+    "areaServed": {
+     "@type": "City",
+     "name": "Madrid"
+    },
+    "provider": {
+     "@id": "https://confirmad.es/#business"
+    }
+   }
+  },
+  {
+   "@type": "Offer",
+   "price": "1099.99",
+   "priceCurrency": "EUR",
+   "url": "https://confirmad.es/encuentra-piso.html",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "Búsqueda premium · Piso de hasta 1.800 €/mes de alquiler",
+    "areaServed": {
+     "@type": "City",
+     "name": "Madrid"
+    },
+    "provider": {
+     "@id": "https://confirmad.es/#business"
+    }
+   }
+  },
+  {
+   "@type": "Offer",
+   "price": "1499.99",
+   "priceCurrency": "EUR",
+   "url": "https://confirmad.es/encuentra-piso.html",
+   "itemOffered": {
+    "@type": "Service",
+    "name": "Búsqueda premium · Piso de más de 1.800 €/mes de alquiler",
+    "areaServed": {
+     "@type": "City",
+     "name": "Madrid"
+    },
+    "provider": {
+     "@id": "https://confirmad.es/#business"
+    }
+   }
+  }
+ ]
 }
 </script>
 <link rel="preload" href="/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>

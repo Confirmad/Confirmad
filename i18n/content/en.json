@@ -1,6 +1,6 @@
 {
   "meta": {
-    "index_title": "Madrid apartment viewing service: check before you pay | ConfirMad",
+    "index_title": "Madrid flat viewing: check it before you pay | ConfirMad",
     "index_description": "Renting in Madrid without seeing the flat? We view it for you and check it's real before you pay the deposit. Visit within 24 h, report with dated photos.",
     "index_og_description": "For students and newcomers who can't view the flat in person. In-person visit for €39 (launch price), report within 24 h.",
     "index_twitter_description": "For students and newcomers who can't view the flat in person.",
@@ -107,7 +107,8 @@
     "cta_visit": "Book a visit",
     "cta_check": "Try the free check",
     "wa_link": "Questions? Message us on WhatsApp",
-    "guarantee": "If the landlord won't let us in or the report doesn't arrive within 24 h, you get 100% back"
+    "guarantee": "If the landlord won't let us in or the report doesn't arrive within 24 h, you get 100% back",
+    "what": "ConfirMad is an independent service: we go and see it before you pay and send you a report with dated photos."
   },
   "get": {
     "h2": "What you get",
@@ -195,7 +196,9 @@
     "tailored_body": "Tell us how many flats you want to see and where, and we'll put together a package price, cheaper than booking each visit separately.",
     "tailored_cta": "Get my package on WhatsApp",
     "launch_label": "Launch price",
-    "tailored_short": "Want to see several flats? We'll put together a package price."
+    "tailored_short": "Want to see several flats? We'll put together a package price.",
+    "updated": "Prices and conditions updated on",
+    "updated_date": "17 December 2026"
   },
   "about": {
     "h2": "Who's behind this",
@@ -227,7 +230,9 @@
     "q9": "Can you view the flat for me if I'm not in Madrid?",
     "a9": "Yes, that's exactly what we're for. We go within 24 hours of the advertiser confirming a time, check the flat exists and matches the listing, and send you a report with dated photos so you can decide before you pay.",
     "a7_link": "See the guided search →",
-    "a3_link": "How the online listing check works anywhere in Spain →"
+    "a3_link": "How the online listing check works anywhere in Spain →",
+    "q10": "Isn't a video call with the landlord enough?",
+    "a10": "It helps, but the landlord decides what you see: the angle, the room, the time of day. We go in person, without being guided around, and also check the building, the street and the noise, and confirm the address matches the listing. Every photo in the report is dated."
   },
   "closing": {
     "h2": "Sign knowing exactly what you're signing.",

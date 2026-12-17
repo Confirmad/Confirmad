@@ -1,6 +1,6 @@
 {
   "meta": {
-    "index_title": "Visita dell'appartamento a Madrid prima di pagare | ConfirMad",
+    "index_title": "Visita a una casa a Madrid prima di pagare | ConfirMad",
     "index_description": "Affitti a Madrid senza poter vedere la casa? Andiamo noi e verifichiamo che sia reale prima che paghi la caparra. Visita entro 24 h, report con foto.",
     "index_og_description": "Per studenti e nuovi arrivati che non possono vedere la casa di persona. Visita di persona a 39 € (prezzo di lancio), report entro 24 h.",
     "index_twitter_description": "Per studenti e per chi arriva a Madrid e non può vedere la casa di persona.",
@@ -107,7 +107,8 @@
     "cta_visit": "Prenota la visita",
     "cta_check": "Prova il controllo gratuito",
     "wa_link": "Dubbi? Scrivici su WhatsApp",
-    "guarantee": "Se il proprietario non ci fa entrare o il report non arriva entro 24 h, ti rimborsiamo il 100%"
+    "guarantee": "Se il proprietario non ci fa entrare o il report non arriva entro 24 h, ti rimborsiamo il 100%",
+    "what": "ConfirMad è un servizio indipendente: andiamo a vederla prima che tu paghi e ti inviamo un report con foto datate."
   },
   "get": {
     "h2": "Cosa include",
@@ -195,7 +196,9 @@
     "tailored_body": "Dicci quanti appartamenti vuoi vedere e in quali zone, e ti prepariamo un prezzo a pacchetto, più conveniente che prenotare ogni visita a parte.",
     "tailored_cta": "Chiedi il pacchetto su WhatsApp",
     "launch_label": "Prezzo di lancio",
-    "tailored_short": "Vuoi vedere più case? Ti prepariamo un prezzo a pacchetto."
+    "tailored_short": "Vuoi vedere più case? Ti prepariamo un prezzo a pacchetto.",
+    "updated": "Prezzi e condizioni aggiornati il",
+    "updated_date": "17 dicembre 2026"
   },
   "about": {
     "h2": "Chi c'è dietro",
@@ -227,7 +230,9 @@
     "q9": "Potete visitare l'appartamento al posto mio se non sono a Madrid?",
     "a9": "Sì, è proprio quello che facciamo. Andiamo entro 24 ore da quando l'inserzionista conferma l'orario, verifichiamo che l'appartamento esista e corrisponda all'annuncio e ti mandiamo un report con foto datate per decidere prima di pagare.",
     "a7_link": "Scopri la ricerca guidata →",
-    "a3_link": "Come funziona il controllo online in tutta la Spagna →"
+    "a3_link": "Come funziona il controllo online in tutta la Spagna →",
+    "q10": "Non basta una videochiamata con il proprietario?",
+    "a10": "Aiuta, ma è il proprietario a decidere cosa vedi: l'inquadratura, la stanza, l'ora del giorno. Noi andiamo di persona, senza essere guidati, e controlliamo anche l'edificio, la strada e il rumore, e verifichiamo che l'indirizzo corrisponda all'annuncio. Tutte le foto del report sono datate."
   },
   "closing": {
     "h2": "Firma sapendo cosa stai firmando.",

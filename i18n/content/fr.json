@@ -107,7 +107,8 @@
     "cta_visit": "Réserver une visite",
     "cta_check": "Essayer la vérification gratuite",
     "wa_link": "Une question ? Écrivez-nous sur WhatsApp",
-    "guarantee": "Si le propriétaire ne nous laisse pas entrer ou si le rapport n'arrive pas sous 24 h, nous vous remboursons à 100 %"
+    "guarantee": "Si le propriétaire ne nous laisse pas entrer ou si le rapport n'arrive pas sous 24 h, nous vous remboursons à 100 %",
+    "what": "ConfirMad est un service indépendant : nous allons le voir avant que vous payiez et vous envoyons un rapport avec photos datées."
   },
   "get": {
     "h2": "Ce que vous obtenez",
@@ -195,7 +196,9 @@
     "tailored_body": "Dites-nous combien de logements vous voulez voir et où, et nous vous préparons un prix forfaitaire, moins cher que de réserver chaque visite séparément.",
     "tailored_cta": "Demander mon forfait sur WhatsApp",
     "launch_label": "Prix de lancement",
-    "tailored_short": "Plusieurs logements à voir ? Nous vous préparons un prix forfaitaire."
+    "tailored_short": "Plusieurs logements à voir ? Nous vous préparons un prix forfaitaire.",
+    "updated": "Prix et conditions mis à jour le",
+    "updated_date": "17 décembre 2026"
   },
   "about": {
     "h2": "Qui est derrière tout ça",
@@ -227,7 +230,9 @@
     "q9": "Pouvez-vous visiter le logement à ma place si je ne suis pas à Madrid ?",
     "a9": "Oui, c'est exactement notre rôle. Nous y allons dans les 24 h après que l'annonceur a confirmé l'horaire, nous vérifions que le logement existe et correspond à l'annonce, et vous recevez un rapport avec photos datées pour décider avant de payer.",
     "a7_link": "Voir la recherche guidée →",
-    "a3_link": "Comment fonctionne le contrôle en ligne dans toute l'Espagne →"
+    "a3_link": "Comment fonctionne le contrôle en ligne dans toute l'Espagne →",
+    "q10": "Un appel vidéo avec le propriétaire ne suffit-il pas ?",
+    "a10": "Cela aide, mais c'est le propriétaire qui décide de ce que vous voyez : l'angle, la pièce, l'heure. Nous y allons en personne, sans être guidés, et vérifions aussi l'immeuble, la rue et le bruit, et que l'adresse correspond à l'annonce. Toutes les photos du rapport sont datées."
   },
   "closing": {
     "h2": "Signez en sachant ce que vous signez.",

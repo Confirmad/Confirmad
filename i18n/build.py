@@ -67,6 +67,12 @@ ALL_PLANS_RE = re.compile(
 )
 
 
+ORG_BLOCK_RE = re.compile(
+    r'<script type="application/ld\+json">\s*\{\s*"@context": "https://schema.org",\s*"@type": "LocalBusiness".*?</script>',
+    re.S,
+)
+
+
 def get_build_id():
     try:
         out = subprocess.run(
@@ -101,6 +107,15 @@ def stamp_static_page(path, build_id, content=None):
             + "/*ALL_PLANS_JSON_END*/"
         )
         new_text = ALL_PLANS_RE.sub(lambda m: replacement, new_text, count=1)
+
+    # Keep the LocalBusiness block on hand-maintained pages identical to
+    # the one the templates get, so prices and profiles never drift.
+    if content:
+        rel = path.relative_to(ROOT).as_posix()
+        lang = rel.split("/", 1)[0] if "/" in rel else "en"
+        if lang in content:
+            block = org_jsonld(content[lang])
+            new_text = ORG_BLOCK_RE.sub(lambda m: block, new_text, count=1)
 
     if new_text != text:
         path.write_text(new_text, encoding="utf-8")
@@ -235,11 +250,52 @@ HEAD_FONTS = (
 
 BUSINESS_ID = SITE + "/#business"
 
+# The date shown under the home pricing ("prices updated on ...") and used
+# as the offers' validity anchor. Bump it whenever a price or condition changes.
+PRICES_UPDATED = "2026-12-17"
+
+# Public profiles that are the same entity as ConfirMad (schema.org sameAs).
+SAME_AS = [
+    "https://www.instagram.com/confirmad.es/",
+    "https://share.google/iVWYb3LArSc0N4lJ0",
+]
+
+# (key, price, area, name source, description source). Prices must match
+# what the pages show; the visit uses the launch price while it is on.
+_SPAIN = {"@type": "Country", "name": "España"}
+_MADRID = {"@type": "City", "name": "Madrid"}
+OFFERS = [
+    ("online", "21", _SPAIN, ("plans", "online"), ("meta", "jsonld_offer_online")),
+    ("visit_early", "39", _MADRID, ("plans", "visit_early"), ("meta", "jsonld_offer_visit")),
+    ("pack", "169", _MADRID, ("plans", "pack"), ("meta", "jsonld_offer_pack")),
+    ("pilot15", "19.99", _SPAIN, ("plans", "pilot15"), None),
+    ("pilot30", "24.99", _SPAIN, ("plans", "pilot30"), None),
+    ("premium1", "749.99", _MADRID, ("premium", "p1_name"), None),
+    ("premium2", "1099.99", _MADRID, ("premium", "p2_name"), None),
+    ("premium3", "1499.99", _MADRID, ("premium", "p3_name"), None),
+]
+
+
+def _offer(spec, plans, meta, premium):
+    key, price, area, name_src, desc_src = spec
+    if name_src[0] == "plans":
+        name = plans.get(name_src[1], {}).get("name", "")
+    else:
+        name = premium.get("name", "") + " · " + premium.get(name_src[1], "")
+    service = {"@type": "Service", "name": name, "areaServed": area,
+               "provider": {"@id": BUSINESS_ID}}
+    if desc_src:
+        service["description"] = meta.get(desc_src[1], "")
+    return {"@type": "Offer", "price": price, "priceCurrency": "EUR",
+            "url": SITE + ("/encuentra-piso.html" if key.startswith(("pilot", "premium")) else "/"),
+            "itemOffered": service}
+
 
 def org_jsonld(lang_data):
     """The one LocalBusiness entity every page describes, with a stable @id."""
     meta = lang_data.get("meta", {})
     plans = lang_data.get("plans", {})
+    premium = lang_data.get("premium", {})
     data = {
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
@@ -257,19 +313,16 @@ def org_jsonld(lang_data):
             {"@type": "Country", "name": "España"},
         ],
         "knowsLanguage": ["es", "en", "it", "fr"],
-        "priceRange": "€19.99–€169",
-        "sameAs": ["https://www.instagram.com/confirmad.es/"],
-        "makesOffer": [
-            {"@type": "Offer", "price": "21", "priceCurrency": "EUR",
-             "itemOffered": {"@type": "Service", "name": plans.get("online", {}).get("name", ""),
-                             "description": meta.get("jsonld_offer_online", ""), "areaServed": {"@type": "Country", "name": "España"}}},
-            {"@type": "Offer", "price": "59.99", "priceCurrency": "EUR",
-             "itemOffered": {"@type": "Service", "name": plans.get("visit", {}).get("name", ""),
-                             "description": meta.get("jsonld_offer_visit", ""), "areaServed": {"@type": "City", "name": "Madrid"}}},
-            {"@type": "Offer", "price": "169", "priceCurrency": "EUR",
-             "itemOffered": {"@type": "Service", "name": plans.get("pack", {}).get("name", ""),
-                             "description": meta.get("jsonld_offer_pack", ""), "areaServed": {"@type": "City", "name": "Madrid"}}},
-        ],
+        "priceRange": "€19.99–€1,499.99",
+        "founder": {
+            "@type": "Person",
+            "name": "Santiago Antonio Platas Rengel",
+            "jobTitle": "Founder",
+            "image": SITE + "/confirmad-founder-santiago.jpg",
+            "sameAs": ["https://www.linkedin.com/in/santiagoplatas/"],
+        },
+        "sameAs": SAME_AS,
+        "makesOffer": [_offer(p, plans, meta, premium) for p in OFFERS],
     }
     return ('<script type="application/ld+json">\n'
             + json.dumps(data, ensure_ascii=False, indent=1) + "\n</script>")
@@ -436,6 +489,7 @@ def render(page, lang, template_text, lang_data, build_id, urls=None, extra=None
         "HEAD_ICONS": HEAD_ICONS,
         "HEAD_FONTS": HEAD_FONTS,
         "ORG_JSONLD": org_jsonld(lang_data),
+        "PRICES_UPDATED": PRICES_UPDATED,
         "GUIDES_URL": "/" + GUIDES_DIRS[lang] + "/",
         "HOME_URL": "/" if lang == "en" else "/" + lang + "/",
         "OG_IMAGE": "{0}/og-image-{1}.png".format(SITE, lang),

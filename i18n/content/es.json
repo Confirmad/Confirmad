@@ -1,6 +1,6 @@
 {
   "meta": {
-    "index_title": "Verificar piso de alquiler en Madrid antes de pagar | ConfirMad",
+    "index_title": "Verificar un piso en Madrid antes de pagar | ConfirMad",
     "index_description": "¿Alquilas en Madrid sin poder ver el piso? Vamos por ti y comprobamos que es real antes de que pagues la fianza. Visita en 24 h e informe con fotos.",
     "index_og_description": "Para estudiantes y gente que llega a Madrid y no puede ver el piso en persona. Visita presencial a 39 € (precio de lanzamiento), con informe en 24 h.",
     "index_twitter_description": "Para estudiantes y gente que llega a Madrid y no puede ver el piso en persona.",
@@ -107,7 +107,8 @@
     "cta_visit": "Reservar visita",
     "cta_check": "Probar el check gratis",
     "wa_link": "¿Dudas? Escríbenos por WhatsApp",
-    "guarantee": "Si el casero no nos deja entrar o el informe no llega en 24 h, te devolvemos el 100 %"
+    "guarantee": "Si el casero no nos deja entrar o el informe no llega en 24 h, te devolvemos el 100 %",
+    "what": "ConfirMad es un servicio independiente: vamos a verlo antes de que pagues y te mandamos un informe con fotos fechadas."
   },
   "get": {
     "h2": "Qué incluye",
@@ -195,7 +196,9 @@
     "tailored_body": "Dinos cuántos pisos quieres ver y en qué zonas, y te preparamos un precio por paquete, más barato que reservar cada visita por separado.",
     "tailored_cta": "Pedir mi paquete por WhatsApp",
     "launch_label": "Precio de lanzamiento",
-    "tailored_short": "¿Quieres ver varios pisos? Te preparamos un precio por paquete."
+    "tailored_short": "¿Quieres ver varios pisos? Te preparamos un precio por paquete.",
+    "updated": "Precios y condiciones actualizados el",
+    "updated_date": "17 de diciembre de 2026"
   },
   "about": {
     "h2": "Quién está detrás de esto",
@@ -227,7 +230,9 @@
     "q9": "¿Podéis ir a ver el piso por mí si no estoy en Madrid?",
     "a9": "Sí, para eso existimos. Vamos en las 24 h siguientes a que el anunciante confirme la hora, comprobamos que el piso existe y coincide con el anuncio, y te mandamos un informe con fotos fechadas para que decidas antes de pagar.",
     "a7_link": "Ver la búsqueda guiada →",
-    "a3_link": "Cómo funciona la revisión online en toda España →"
+    "a3_link": "Cómo funciona la revisión online en toda España →",
+    "q10": "¿No basta con una videollamada con el casero?",
+    "a10": "Ayuda, pero el casero decide qué ves: el ángulo, la habitación, la hora del día. Nosotros vamos en persona, sin que nos guíen, y revisamos también el edificio, la calle y el ruido, y comprobamos que la dirección coincide con el anuncio. Todas las fotos del informe van fechadas."
   },
   "closing": {
     "h2": "Firma sabiendo lo que firmas.",
