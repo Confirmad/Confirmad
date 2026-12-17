@@ -257,6 +257,8 @@ PRICES_UPDATED = "2026-12-17"
 # Public profiles that are the same entity as ConfirMad (schema.org sameAs).
 SAME_AS = [
     "https://www.instagram.com/confirmad.es/",
+    "https://www.tiktok.com/@confirmad.es",
+    "https://www.youtube.com/@Confirmad",
     "https://share.google/iVWYb3LArSc0N4lJ0",
 ]
 
