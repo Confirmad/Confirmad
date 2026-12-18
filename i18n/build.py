@@ -273,8 +273,8 @@ OFFERS = [
     ("pilot15", "19.99", _SPAIN, ("plans", "pilot15"), None),
     ("pilot30", "24.99", _SPAIN, ("plans", "pilot30"), None),
     ("premium1", "749.99", _MADRID, ("premium", "p1_name"), None),
-    ("premium2", "1099.99", _MADRID, ("premium", "p2_name"), None),
-    ("premium3", "1499.99", _MADRID, ("premium", "p3_name"), None),
+    ("premium2", "1499", _MADRID, ("premium", "p2_name"), None),
+    ("premium3", "1999", _MADRID, ("premium", "p3_name"), None),
 ]
 
 
@@ -315,7 +315,7 @@ def org_jsonld(lang_data):
             {"@type": "Country", "name": "España"},
         ],
         "knowsLanguage": ["es", "en", "it", "fr"],
-        "priceRange": "€19.99–€1,499.99",
+        "priceRange": "€19.99–€1,999",
         "founder": {
             "@type": "Person",
             "name": "Santiago Antonio Platas Rengel",

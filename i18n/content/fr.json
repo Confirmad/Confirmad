@@ -723,9 +723,9 @@
     "p1_name": "Chambre",
     "p1_price": "749,99 €",
     "p2_name": "Appartement jusqu'à 1 800 €/mois de loyer",
-    "p2_price": "1 099,99 €",
+    "p2_price": "1 499 €",
     "p3_name": "Appartement au-delà de 1 800 €/mois de loyer",
-    "p3_price": "1 499,99 €",
+    "p3_price": "1 999 €",
     "price_note": "Paiement unique par service · TVA incluse",
     "include_h": "Ce qui est inclus",
     "i1": "Étude de votre profil lors d'un premier appel gratuit",
@@ -754,6 +754,7 @@
     "cmp_r4p": "Ceux qui arrivent de l'étranger et ne peuvent ni chercher ni visiter sur place",
     "faq_q": "Pouvez-vous chercher le logement pour moi du début à la fin ?",
     "faq_a": "Oui, avec la Recherche premium. Nous cherchons, contactons propriétaires et agences, visitons jusqu’à 5 logements et négocions le bail pour vous. Tout commence par un appel gratuit de 20 minutes.",
-    "faq_link": "Voir la Recherche premium →"
+    "faq_link": "Voir la Recherche premium →",
+    "star": "★ Formule phare"
   }
 }

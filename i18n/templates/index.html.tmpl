@@ -759,10 +759,11 @@
 .sec-item a{ font-size:0.86rem; font-weight:700; color: var(--stamp); }
 
 /* Premium search banner: full-width dark band, its own product category */
-.premium-band{ background: var(--ink); color:#fff; border-top:none; padding: 56px 0; }
+.premium-band{ background: var(--ink); color:#fff; border-top:none; padding: 56px 0; box-shadow: inset 0 3px 0 #F2C14E; }
 .premium-inner{ display:flex; align-items:center; justify-content:space-between; gap:36px; }
 .premium-text{ max-width: 620px; }
 .premium-eyebrow{ display:inline-block; font-family: var(--font-mono); font-size:0.74rem; letter-spacing:0.08em; text-transform:uppercase; color:#9fd3b4; margin-bottom:10px; }
+.premium-star{ display:inline-block; margin:0 0 12px 10px; padding:4px 12px; border-radius:999px; background:#F2C14E; color:#16233B; font-weight:800; font-size:0.8rem; letter-spacing:0.01em; vertical-align:middle; box-shadow:0 6px 16px -8px rgba(242,193,78,0.8); }
 .premium-band h2{ color:#fff; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height:1.2; margin:0 0 10px; }
 .premium-sub{ color: rgba(255,255,255,0.85); font-size:1.05rem; margin:0 0 14px; max-width:none; }
 .premium-price{ display:inline-block; color:#fff; font-weight:700; font-size:0.92rem; background: rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:999px; padding:6px 14px; margin:0 0 14px; max-width:none; }
@@ -1055,7 +1056,7 @@
   <section id="premium-banner" class="premium-band">
     <div class="wrap premium-inner">
       <div class="premium-text">
-        <span class="premium-eyebrow">[[premium.eyebrow]]</span>
+        <span class="premium-eyebrow">[[premium.eyebrow]]</span><span class="premium-star">[[premium.star]]</span>
         <h2>[[premium.banner_h]]</h2>
         <p class="premium-sub">[[premium.banner_sub]]</p>
         <p class="premium-price">[[premium.banner_price]]</p>

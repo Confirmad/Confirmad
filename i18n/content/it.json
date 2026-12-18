@@ -723,9 +723,9 @@
     "p1_name": "Stanza",
     "p1_price": "749,99 €",
     "p2_name": "Appartamento fino a 1.800 €/mese di affitto",
-    "p2_price": "1.099,99 €",
+    "p2_price": "1.499 €",
     "p3_name": "Appartamento oltre 1.800 €/mese di affitto",
-    "p3_price": "1.499,99 €",
+    "p3_price": "1.999 €",
     "price_note": "Pagamento unico per servizio · IVA inclusa",
     "include_h": "Cosa include",
     "i1": "Valutazione del tuo profilo in una prima chiamata gratuita",
@@ -754,6 +754,7 @@
     "cmp_r4p": "Chi arriva dall'estero e non può cercare né visitare di persona",
     "faq_q": "Potete cercarmi casa dall'inizio alla fine?",
     "faq_a": "Sì, con la Ricerca premium. Cerchiamo, contattiamo proprietari e agenzie, visitiamo fino a 5 case e negoziamo il contratto per te. Si parte con una chiamata gratuita di 20 minuti.",
-    "faq_link": "Vedi la Ricerca premium →"
+    "faq_link": "Vedi la Ricerca premium →",
+    "star": "★ Pacchetto di punta"
   }
 }

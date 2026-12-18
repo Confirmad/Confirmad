@@ -766,6 +766,7 @@
   #premium{ scroll-margin-top: 90px; }
   .premium-section{ background: linear-gradient(180deg, rgba(22,35,59,0.05), rgba(22,35,59,0.01)); }
   .premium-eyebrow{ display:inline-block; font-family: var(--font-mono); font-size:0.74rem; letter-spacing:0.08em; text-transform:uppercase; color: var(--stamp); margin-bottom:10px; }
+  .premium-star{ display:inline-block; margin:0 0 10px 10px; padding:4px 12px; border-radius:999px; background:#F2C14E; color:#16233B; font-weight:800; font-size:0.8rem; letter-spacing:0.01em; vertical-align:middle; box-shadow:0 6px 16px -8px rgba(242,193,78,0.8); }
   .premium-prices{ margin-bottom: 22px; }
   .premium-price-card .amount{ font-size: 1.9rem; }
   .premium-price-card .turnaround{ margin-bottom:0; }
@@ -905,22 +906,22 @@
   <section id="premium" class="premium-section">
     <div class="wrap">
       <div class="section-head">
-        <span class="premium-eyebrow">[[premium.eyebrow]]</span>
+        <span class="premium-eyebrow">[[premium.eyebrow]]</span><span class="premium-star">[[premium.star]]</span>
         <h2>[[premium.h2]]</h2>
         <p>[[premium.lede]]</p>
       </div>
       <div class="price-grid premium-prices">
-        <div class="price-card premium-price-card">
+        <div class="price-card premium-price-card featured">
           <div class="tag">[[premium.p1_name]]</div>
           <div class="amount">[[premium.p1_price]]</div>
           <div class="turnaround">[[premium.price_note]]</div>
         </div>
-        <div class="price-card premium-price-card">
+        <div class="price-card premium-price-card featured">
           <div class="tag">[[premium.p2_name]]</div>
           <div class="amount">[[premium.p2_price]]</div>
           <div class="turnaround">[[premium.price_note]]</div>
         </div>
-        <div class="price-card premium-price-card">
+        <div class="price-card premium-price-card featured">
           <div class="tag">[[premium.p3_name]]</div>
           <div class="amount">[[premium.p3_price]]</div>
           <div class="turnaround">[[premium.price_note]]</div>

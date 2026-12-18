@@ -723,9 +723,9 @@
     "p1_name": "Room",
     "p1_price": "€749.99",
     "p2_name": "Flat up to €1,800/month rent",
-    "p2_price": "€1,099.99",
+    "p2_price": "€1,499",
     "p3_name": "Flat over €1,800/month rent",
-    "p3_price": "€1,499.99",
+    "p3_price": "€1,999",
     "price_note": "One-off payment per service · VAT included",
     "include_h": "What's included",
     "i1": "Profile review in a free first call",
@@ -754,6 +754,7 @@
     "cmp_r4p": "People coming from abroad who can't search or visit in person",
     "faq_q": "Can you find the flat for me from start to finish?",
     "faq_a": "Yes, with the Premium search. We search, contact landlords and agencies, visit up to 5 flats and negotiate the contract for you. It starts with a free 20-minute call.",
-    "faq_link": "See the Premium search →"
+    "faq_link": "See the Premium search →",
+    "star": "★ Star package"
   }
 }

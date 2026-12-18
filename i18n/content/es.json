@@ -723,9 +723,9 @@
     "p1_name": "Habitación",
     "p1_price": "749,99 €",
     "p2_name": "Piso de hasta 1.800 €/mes de alquiler",
-    "p2_price": "1.099,99 €",
+    "p2_price": "1.499 €",
     "p3_name": "Piso de más de 1.800 €/mes de alquiler",
-    "p3_price": "1.499,99 €",
+    "p3_price": "1.999 €",
     "price_note": "Pago único por servicio · IVA incluido",
     "include_h": "Qué incluye",
     "i1": "Valoración de tu perfil en una llamada inicial gratuita",
@@ -754,6 +754,7 @@
     "cmp_r4p": "Quien llega de fuera y no puede buscar ni visitar en persona",
     "faq_q": "¿Podéis buscar el piso por mí de principio a fin?",
     "faq_a": "Sí, con la Búsqueda premium. Buscamos, contactamos con caseros y agencias, visitamos hasta 5 pisos y negociamos el contrato por ti. Empieza con una llamada gratuita de 20 minutos.",
-    "faq_link": "Ver la Búsqueda premium →"
+    "faq_link": "Ver la Búsqueda premium →",
+    "star": "★ Paquete estrella"
   }
 }
