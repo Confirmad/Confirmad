@@ -73,6 +73,19 @@ ORG_BLOCK_RE = re.compile(
 )
 
 
+ACCENT_PATH = ROOT / "i18n" / "accent.css"
+ACCENT_RE = re.compile(r'<style id="cm-accent">.*?</style>\n?', re.S)
+
+
+def inject_accent(html):
+    """Put the shared accent styles right before </head> (after the page's
+    own <style>, so they win), replacing any earlier copy."""
+    css = ACCENT_PATH.read_text(encoding="utf-8").strip()
+    block = '<style id="cm-accent">\n' + css + "\n</style>\n"
+    html = ACCENT_RE.sub("", html)
+    return html.replace("</head>", block + "</head>", 1)
+
+
 def get_build_id():
     try:
         out = subprocess.run(
@@ -107,6 +120,8 @@ def stamp_static_page(path, build_id, content=None):
             + "/*ALL_PLANS_JSON_END*/"
         )
         new_text = ALL_PLANS_RE.sub(lambda m: replacement, new_text, count=1)
+
+    new_text = inject_accent(new_text)
 
     # Keep the LocalBusiness block on hand-maintained pages identical to
     # the one the templates get, so prices and profiles never drift.
@@ -573,6 +588,7 @@ def render(page, lang, template_text, lang_data, build_id, urls=None, extra=None
     out = PLACEHOLDER_RE.sub(replace, template_text)
     if "<!--FAQ_JSONLD-->" in out:
         out = out.replace("<!--FAQ_JSONLD-->", faq_jsonld_from_html(out), 1)
+    out = inject_accent(out)
     if missing:
         raise SystemExit(
             "Missing content keys for page={0} lang={1}: {2}".format(
