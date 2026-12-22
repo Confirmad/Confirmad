@@ -9,7 +9,7 @@ window.CONFIRMAD_CONFIG = {
   // Plazas a 99 € que QUEDAN. La web muestra "Quedan X de 10 plazas".
   // Cuando vendas una, baja el número. Al ponerlo en 0, toda la web pasa
   // sola a 149 € (precio normal) y el formulario cobra con el enlace de 149 €.
-  sprintPlazasLibres: 10,
+  sprintPlazasLibres: 9,
   // Total de plazas early bird (el "de 10" del texto). Normalmente no se toca.
   sprintPlazasTotales: 10,
 
