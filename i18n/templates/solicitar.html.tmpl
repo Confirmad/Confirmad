@@ -192,6 +192,7 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
 .sprint-group{ border:1px solid var(--line); border-radius:14px; background: rgba(255,255,255,0.55); padding: 14px 16px 2px; margin: 0 0 18px; }
 .sprint-group legend{ font-weight:800; font-size:0.95rem; color: var(--ink); padding: 0 6px; }
 .sprint-group .consent-field{ margin-bottom:14px; }
+.sprint-group textarea{ min-height:64px; }
 .check-grid{ display:grid; grid-template-columns:1fr; gap:6px; }
 @media (min-width: 560px){ .check-grid{ grid-template-columns:1fr 1fr; } }
 .check{ display:flex; align-items:center; gap:8px; font-size:0.9rem; color: var(--ink); cursor:pointer; }
@@ -570,25 +571,19 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
 
     if (isSprint){
       var val = function(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; };
-      var ticked = function(name){
-        return Array.prototype.map.call(form.querySelectorAll('input[name="' + name + '"]:checked'), function(b){ return b.value; }).join(', ') || '-';
-      };
       var authContact = document.getElementById('sAuthContact').checked;
       var authAuto = document.getElementById('sAuthAuto').checked;
       message +=
         '\n--- 30-day Sprint sign-up ---\n' +
         'Early-bird price: ' + (sprintEarly ? 'yes' : 'no') + '\n' +
-        '1. City: ' + val('sCity') + ' | Areas: ' + val('sAreas') + ' | Study/work at: ' + val('sPlace') + ' | Max commute: ' + val('sCommute') + '\n' +
-        '2. Max budget per person/month: ' + val('sBudget') + ' EUR | Bills: ' + val('sBills') + '\n' +
-        '3. Move-in: ' + val('sMoveIn') + ' | Months: ' + val('sMonths') + '\n' +
-        '4. Type: ' + val('sType') + ' | People: ' + val('sPeople') + ' | Live together: ' + val('sTogether') + '\n' +
-        '5. Must-haves: ' + ticked('sMust') + ' | Other needs / deal-breakers: ' + val('sDealbreakers') + '\n' +
-        '6. Occupation: ' + val('sOccupation') + ' | Nationality: ' + val('sNationality') + ' | Documents: ' + ticked('sDocs') + ' | Months up front: ' + val('sUpfront') + '\n' +
-        '7. Arrival: ' + val('sArrival') + ' | Can view in person: ' + val('sInPerson') + '\n' +
-        '8. Authorised contacting landlords on their behalf and sharing name, nationality, occupation and dates: ' + authContact + '\n' +
-        '   May contact up to 2 matching listings a day without asking first: ' + authAuto + '\n' +
-        '9. Already searched: ' + val('sSearched') + ' | Discarded listings: ' + val('sDiscarded') + '\n' +
-        '10. Preferred language: ' + val('prefLang');
+        'City and areas: ' + val('sZone') + '\n' +
+        'Max budget per month: ' + val('sBudget') + ' EUR | Type: ' + val('sType') + '\n' +
+        'Move-in: ' + val('sMoveIn') + ' | Months: ' + val('sMonths') + '\n' +
+        'Occupation: ' + val('sOccupation') + ' | Nationality: ' + val('sNationality') + '\n' +
+        'Anything else: ' + val('sNotes') + '\n' +
+        'Authorised contacting landlords on their behalf and sharing name, nationality, occupation and dates: ' + authContact + '\n' +
+        'May contact up to 2 matching listings a day without asking first: ' + authAuto + '\n' +
+        'Preferred language: ' + val('prefLang');
     }
 
     if (addonNotaCheckbox && addonNotaCheckbox.checked){

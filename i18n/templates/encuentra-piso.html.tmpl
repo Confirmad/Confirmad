@@ -823,6 +823,14 @@
   .bubble .feed-thumb{ width:52px; height:52px; }
   .bubble .feed-item h3{ font-size:0.88rem; }
   .bubble .feed-meta{ font-size:0.78rem; margin-bottom:4px; }
+  .mail-preview{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 12px 4px; margin: 0 6px; }
+  .mail-label{ display:flex; align-items:center; gap:6px; margin:0 0 2px; font-family: var(--font-mono); font-size:0.7rem; letter-spacing:0.06em; text-transform:uppercase; color: var(--ink-soft); }
+  .mail-label svg{ width:14px; height:14px; }
+  .mail-preview .feed-item{ padding:8px 0; grid-template-columns: 52px 1fr; gap:10px; }
+  .mail-preview .feed-item:first-of-type{ border-top:0; }
+  .mail-preview .feed-thumb{ width:52px; height:52px; }
+  .mail-preview .feed-item h3{ font-size:0.88rem; }
+  .mail-preview .feed-meta{ font-size:0.78rem; margin-bottom:4px; }
   .chat-facts{ list-style:none; margin:4px 0 6px; padding:0; display:grid; gap:3px; color: var(--stamp); font-weight:700; font-size:0.84rem; }
   .bubble-foot{ margin:0; font-size:0.82rem; color: var(--ink-soft); }
   .chat .feed-foot{ margin:0; padding:8px 14px 12px; border-top:0; text-align:center; }
@@ -894,10 +902,6 @@
         <a href="[[LANG_PREFIX]]/solicitar.html?plan=sprint" class="btn btn-primary find-cta find-cta-xl" data-plan="sprint" data-position="find_hero"><span>[[sprint.cta]] · <span class="eb-only">[[plans.sprint.price_eb]]</span><span class="reg-only">[[plans.sprint.price]]</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <p class="hero-eb eb-only"><s>[[plans.sprint.price]]</s> <strong>[[plans.sprint.price_eb]]</strong> · [[sprint.slots]]</p>
         <p class="hero-guarantee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span>[[sprint.guarantee_title]]</span></p>
-        <div class="find-proof">
-          <span class="find-proof-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M16 11l2 2 4-4"/></svg></span>
-          <span><strong>[[sprint.proof_name]]</strong> [[sprint.proof_text]]</span>
-        </div>
       </div>
 
       <div class="chat" role="img" aria-label="[[sprint.chat_aria]]">
@@ -909,6 +913,9 @@
         <div class="chat-body">
           <div class="bubble in">
             <p class="bubble-head">[[sprint.chat_day]]</p>
+          </div>
+          <div class="mail-preview">
+            <p class="mail-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>[[sprint.mail_label]]</p>
             <div class="feed-item">
               <div class="feed-thumb"><picture><source srcset="/image-dormitorio.webp" type="image/webp"><img src="/image-dormitorio.jpg" alt="" width="128" height="128" decoding="async"></picture></div>
               <div>

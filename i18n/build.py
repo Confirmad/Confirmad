@@ -451,28 +451,19 @@ def sprint_fieldset(lang_data):
 
     row = lambda *xs: '<div class="field-row">' + "".join(xs) + "</div>"
     parts = [
-        group("g1", text("sCity", "city_label", "city_ph", True, "text", ' value="Madrid"') + text("sAreas", "areas_label", "areas_ph")
-              + row(text("sPlace", "place_label", "place_ph"), select("sCommute", "commute_label", "commute_opts"))),
-        group("g2", row(text("sBudget", "budget_label", "budget_ph", True, "number", ' min="0" inputmode="numeric"'),
-                        select("sBills", "bills_label", "bills_opts"))),
-        group("g3", row(text("sMoveIn", "move_in_label", "", True, "date"),
-                        text("sMonths", "months_label", "months_ph", True, "number", ' min="1" max="60" inputmode="numeric"'))),
-        group("g4", select("sType", "type_label", "type_opts", True)
-              + row(text("sPeople", "people_label", "", True, "number", ' min="1" max="10" value="1" inputmode="numeric"'),
-                    select("sTogether", "together_label", "together_opts"))),
-        group("g5", checks("sMust", "must_label", "must_opts") + area("sDealbreakers", "dealbreakers_label", "dealbreakers_ph")),
-        group("g6", row(select("sOccupation", "occupation_label", "occupation_opts", True),
+        group("ga", text("sZone", "zone_label", "zone_ph", True)
+              + row(text("sBudget", "budget_label", "budget_ph", True, "number", ' min="0" inputmode="numeric"'),
+                    select("sType", "type_label", "type_opts", True))
+              + row(text("sMoveIn", "move_in_label", "", True, "date"),
+                    text("sMonths", "months_label", "months_ph", True, "number", ' min="1" max="60" inputmode="numeric"'))),
+        group("gb", row(select("sOccupation", "occupation_label", "occupation_opts", True),
                         text("sNationality", "nationality_label", "nationality_ph", True))
-              + checks("sDocs", "docs_label", "docs_opts") + select("sUpfront", "upfront_label", "upfront_opts")),
-        group("g7", row(text("sArrival", "arrival_label", "", True, "date"),
-                        select("sInPerson", "inperson_label", "inperson_opts", True))),
-        group("g8",
-              '<div class="consent-field"><label><input type="checkbox" id="sAuthContact" data-sprint-required>'
+              + area("sNotes", "notes_label", "notes_ph")
+              + '<div class="consent-field"><label><input type="checkbox" id="sAuthContact" data-sprint-required>'
               '<span>{0}</span></label></div>'.format(esc(t["auth_contact"]))
               + '<div class="consent-field"><label><input type="checkbox" id="sAuthAuto">'
               '<span>{0}</span></label></div>'.format(esc(t["auth_auto"]))),
-        group("g9", text("sSearched", "searched_label", "searched_ph") + area("sDiscarded", "discarded_label", "discarded_ph")),
-        '<fieldset class="sprint-group"><legend>{0}</legend><div id="sprintContactSlot"></div></fieldset>'.format(esc(t["g10"])),
+        '<fieldset class="sprint-group"><legend>{0}</legend><div id="sprintContactSlot"></div></fieldset>'.format(esc(t["gc"])),
     ]
     return '<div id="sprintFields" hidden>\n' + "\n".join(parts) + "\n</div>"
 
