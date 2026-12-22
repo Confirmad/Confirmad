@@ -407,7 +407,7 @@
     "pre_service": "Servicio:",
     "pre_price": "Precio total: {price}, IVA incluido, en un solo pago.",
     "pre_payment": "Pago: con tarjeta, después de enviar este formulario.",
-    "pre_duration": "Duración: 30 días. No se renueva automáticamente.",
+    "pre_duration": "Duración: 30 días desde que nos envías el formulario y haces el pago. No se renueva automáticamente.",
     "pre_withdrawal": "Desistimiento: tienes 14 días naturales desde la contratación. Si nos pides que empecemos dentro de ese plazo y desistes después de empezar, pagas solo la parte ya prestada; si el servicio ya se ha prestado por completo, pierdes este derecho. Puedes usar el <a href=\"/modelo-desistimiento.html\" target=\"_blank\">formulario de desistimiento</a>.",
     "pre_terms": "Condiciones completas en los <a href=\"/terminos.html\" target=\"_blank\">Términos del servicio</a>. Reclamaciones: contacto@confirmad.es; tienes hojas de reclamaciones a tu disposición.",
     "sprint": {
@@ -512,7 +512,8 @@
       "lang_label": "Idioma preferido",
       "choose": "Elige…",
       "step1": "Tu búsqueda"
-    }
+    },
+    "pre_refund": "Garantía: si no te gusta cómo trabajamos, pide el reembolso hasta 15 días después de empezar el Sprint y te devolvemos el 100 %."
   },
   "scam_block": {
     "h2": "¿Algo no te cuadra?",
@@ -707,7 +708,7 @@
     "cmp_r1g": "Nosotros, para confirmar disponibilidad y condiciones (hasta 30 caseros)",
     "cmp_r1p": "Nosotros, en tu nombre",
     "cmp_r2": "Quién visita los pisos",
-    "cmp_r2g": "Tú, o reservas una visita a 49 € con tu código del Sprint",
+    "cmp_r2g": "Tú, o reservas una visita a 49 € con tu código del Sprint (una visita)",
     "cmp_r2p": "Nosotros: hasta 5 visitas incluidas",
     "cmp_r3": "Precio",
     "cmp_r3g": "149 € · pago único<span class=\"eb-only\"> (99 € para los 10 primeros)</span><!--/eb-->",
@@ -775,10 +776,10 @@
     "inc3": "Contactamos al casero en español: disponibilidad, documentos que pide y cuánto pagar por adelantado",
     "inc4": "Hasta 30 caseros contactados en los 30 días",
     "inc5": "Te pasamos el contacto del casero con esa información para que tú negocies y firmes",
-    "inc6": "Visita presencial a 49 € en vez de 59 € con tu código del Sprint",
+    "inc6": "Una visita presencial a 49 € en vez de 59 € con tu código del Sprint",
     "once": "Pago único, sin renovación automática.",
     "limits_h": "Lo que el Sprint no hace",
-    "limits_body": "El Sprint no verifica los anuncios ni garantiza que encuentres piso: confirmamos disponibilidad y condiciones y te pasamos el contacto. Tampoco negociamos ni firmamos por ti. Si quieres que veamos un piso en persona antes de pagar, la visita presencial te sale a 49 € con tu código del Sprint.",
+    "limits_body": "El Sprint no verifica los anuncios ni garantiza que encuentres piso: confirmamos disponibilidad y condiciones y te pasamos el contacto. Tampoco negociamos ni firmamos por ti: negociar solo lo hacemos en la Búsqueda premium. Si quieres que veamos un piso en persona antes de pagar, la visita presencial te sale a 49 € con tu código del Sprint.",
     "limits_cta": "Ver la visita presencial →",
     "faq_h2": "Preguntas sobre el Sprint",
     "fq1": "¿Qué incluye el Sprint de 30 días?",
@@ -786,17 +787,17 @@
     "fq2": "¿Cuánto cuesta?",
     "fa2": "149 € IVA incluido, en un solo pago.<span class=\"eb-only\"> Ahora hay un precio early bird de 99 € para los 10 primeros clientes: quedan {sprint_left} de {sprint_total} plazas.</span><!--/eb-->",
     "fq3": "¿Cómo y cuándo se paga?",
-    "fa3": "Pagas una sola vez, al terminar el formulario de alta. No hay renovación automática ni más cargos: al acabar los 30 días no se te cobra nada más.",
+    "fa3": "Pagas una sola vez, al terminar el formulario de alta. Los 30 días empiezan cuando nos envías el formulario y haces el pago. No hay renovación automática ni más cargos: al acabar los 30 días no se te cobra nada más.",
     "fq4": "¿Y si no encuentro piso?",
     "fa4": "El Sprint no garantiza que encuentres piso: depende del mercado, de tu presupuesto y de tus fechas. Lo que sí incluye son 30 días de anuncios nuevos cada día y hasta 30 caseros contactados. Al terminar no se renueva ni se te cobra nada más.",
     "fq5": "¿Contactáis vosotros a los caseros?",
     "fa5": "Sí. Cuando te gusta un anuncio, contactamos al casero en español para confirmar si sigue disponible, qué documentos pide y cuánto hay que pagar por adelantado. Para eso, en el formulario nos autorizas a contactarle en tu nombre y a compartir tu nombre, nacionalidad, ocupación y fechas. Si quieres, también puedes dejarnos contactar hasta 2 anuncios al día que encajen sin preguntarte antes.",
     "fq6": "¿Tengo que firmar yo?",
-    "fa6": "Sí. Te pasamos el contacto del casero con la información que hemos confirmado, y tú negocias y firmas directamente con él. Nosotros no negociamos ni firmamos por ti, y nunca recibimos tu fianza ni tu alquiler.",
+    "fa6": "Sí. Te pasamos el contacto del casero con la información que hemos confirmado, y tú negocias y firmas directamente con él. En el Sprint no negociamos ni firmamos por ti (negociar solo lo hacemos en la Búsqueda premium), y nunca recibimos tu fianza ni tu alquiler.",
     "fq7": "¿Podéis ir a ver los pisos que me gusten?",
     "fa7": "Sí, con la visita presencial: vamos en las 24 h siguientes a que el anunciante confirme la hora y te mandamos un informe con fotos fechadas antes de que pagues nada. Con el Sprint te sale a 49 € en vez de 59 €.",
     "fq8": "¿Cómo funciona el código de descuento de la visita?",
-    "fa8": "Con el Sprint tienes tu código del Sprint. Cuando reserves una visita presencial, lo introduces en la página de pago y la visita te sale a 49 € en vez de 59 €.",
+    "fa8": "Con el Sprint tienes un código para una visita presencial. Al reservarla, lo introduces en la página de pago y la visita te sale a 49 € en vez de 59 €. Vale para una visita y caduca 15 días después de que termine tu Sprint.",
     "fq9": "¿Puedo desistir?",
     "fa9": "Sí. Tienes 14 días naturales para desistir de un servicio contratado a distancia. En el formulario puedes pedirnos que empecemos dentro de ese plazo: si desistes después de empezar, pagas solo la parte ya prestada, y si el servicio ya se ha prestado por completo, pierdes el derecho de desistimiento. Para desistir, escríbenos a contacto@confirmad.es.",
     "fq10": "¿Cómo empiezo?",
@@ -810,6 +811,11 @@
     "gr_step2": "Te escribimos por WhatsApp para repasar lo que buscas y empezar a mandarte anuncios nuevos cada día.",
     "gr_step3_title": "30 días buscando contigo",
     "gr_step3": "Cuando te guste un anuncio, nos avisas y hablamos con el casero. Es un pago único: no se renueva.",
-    "nav_cta_short": "Empezar"
+    "nav_cta_short": "Empezar",
+    "guarantee_title": "Si no te gusta cómo trabajamos, te devolvemos el 100 %",
+    "guarantee": "Pide el reembolso hasta 15 días después de empezar el Sprint y te devolvemos todo lo que pagaste.",
+    "start_note": "Los 30 días empiezan cuando nos envías el formulario y haces el pago.",
+    "fq13": "¿Y si no me gusta cómo trabajáis?",
+    "fa13": "Pide el reembolso hasta 15 días después de empezar el Sprint, por email a contacto@confirmad.es o por WhatsApp, y te devolvemos el 100 % de lo que pagaste."
   }
 }

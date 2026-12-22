@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="b898a5c">
+<meta name="confirmad-build" content="73b17fd">
 <title>Book a check · ConfirMad</title>
 <meta name="description" content="Book an independent check of a Madrid rental listing. Fill in the listing details, agree to the terms, and pay securely — we start as soon as payment and the details come through.">
 <meta name="robots" content="noindex, follow">
@@ -552,7 +552,8 @@ html.sprint-eb .reg-only{ display:none !important; }
           <li><span>Service:</span> <span id="preService"></span></li>
           <li id="prePrice"></li>
           <li>Payment: by card, after you send this form.</li>
-          <li id="preDuration" hidden>Duration: 30 days. It does not renew automatically.</li>
+          <li id="preDuration" hidden>Duration: 30 days from when you send us the form and pay. It doesn't renew automatically.</li>
+          <li id="preRefund" hidden>Guarantee: if you don't like how we work, ask for a refund up to 15 days after your Sprint starts and we give you back 100%.</li>
           <li>Withdrawal: you have 14 calendar days from the contract. If you ask us to start within that period and withdraw after we've started, you only pay for the part already provided; once the service has been fully provided, you lose this right. You can use the <a href="/modelo-desistimiento.html" target="_blank">withdrawal form</a>.</li>
           <li>Full conditions in the <a href="/terminos.html" target="_blank">Terms of service</a>. Complaints: contacto@confirmad.es; official complaint forms are available to you.</li>
         </ul>
@@ -587,7 +588,7 @@ html.sprint-eb .reg-only{ display:none !important; }
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 <script>
   var PLANS = {"online": {"name": "Online listing check", "price": "€21", "turnaround": "Result in under 8 business hours", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "In-person visit", "price": "€59", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": ""}, "pack": {"name": "Visit + legal review", "price": "€169", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "sprint": {"name": "30-day Sprint", "price": "€149", "price_eb": "€99", "turnaround": "30 days · one payment, no renewal", "stripe": ""}};
-  var REQ = {"submitting_button": "Taking you to payment…", "submit_button": "Continue to payment (order with obligation to pay) →", "error_prefix": "Something went wrong sending your details", "error_fallback": "Please try again, or email us directly at contacto@confirmad.es.", "reference_label": "Your reference", "pending_whatsapp_text": "Hi, I just submitted a request (ref. {reference}) for {plan}. Could you send me the payment link?", "sprint_whatsapp_text": "Hi, I'd like to start the 30-day Sprint (ref. {reference})", "sprint_title": "Sign up for the 30-day Sprint", "sprint_step1": "Your search", "sprint_lede": "Tell us what you're looking for and your profile for the landlord. We use this to filter listings and talk to landlords for you. When you send it, you go on to payment.", "sprint_whatsapp_label": "WhatsApp (with country code)", "sprint_whatsapp_ph": "+34 600 000 000", "pre_price": "Total price: {price}, VAT included, in one payment.", "plan_desc": {"online": "Land Registry check against the advertiser, reverse photo search, and a price comparison, with a clear verdict. Valid for any flat in Spain.", "visit": "Everything in the online listing check, plus an in-person visit with a written report, dated photos and a price check.", "pack": "Everything in the in-person visit, plus a rental contract review and legal advice from our partner MEDLA.", "sprint": "For 30 days, the best new listings every day on WhatsApp, reviewed by a person. We contact landlords in Spanish to confirm availability and conditions (up to 30) and pass you their contact. One payment, no automatic renewal."}, "sprint_old_price": "€149"};
+  var REQ = {"submitting_button": "Taking you to payment…", "submit_button": "Continue to payment (order with obligation to pay) →", "error_prefix": "Something went wrong sending your details", "error_fallback": "Please try again, or email us directly at contacto@confirmad.es.", "reference_label": "Your reference", "pending_whatsapp_text": "Hi, I just submitted a request (ref. {reference}) for {plan}. Could you send me the payment link?", "sprint_whatsapp_text": "Hi, I'd like to start the 30-day Sprint (ref. {reference})", "sprint_title": "Sign up for the 30-day Sprint", "sprint_step1": "Your search", "sprint_guarantee": "Guarantee: if you don't like how we work, ask for a refund up to 15 days after your Sprint starts and we give you back 100%.", "sprint_lede": "Tell us what you're looking for and your profile for the landlord. We use this to filter listings and talk to landlords for you. When you send it, you go on to payment.", "sprint_whatsapp_label": "WhatsApp (with country code)", "sprint_whatsapp_ph": "+34 600 000 000", "pre_price": "Total price: {price}, VAT included, in one payment.", "plan_desc": {"online": "Land Registry check against the advertiser, reverse photo search, and a price comparison, with a clear verdict. Valid for any flat in Spain.", "visit": "Everything in the online listing check, plus an in-person visit with a written report, dated photos and a price check.", "pack": "Everything in the in-person visit, plus a rental contract review and legal advice from our partner MEDLA.", "sprint": "For 30 days, the best new listings every day on WhatsApp, reviewed by a person. We contact landlords in Spanish to confirm availability and conditions (up to 30) and pass you their contact. One payment, no automatic renewal."}, "sprint_old_price": "€149"};
   var STRIPE_LOCALE = "en";
 
   function isValidEmail(value){
@@ -653,6 +654,7 @@ html.sprint-eb .reg-only{ display:none !important; }
   document.getElementById('preService').textContent = plan.name + '. ' + ((REQ.plan_desc || {})[planKey] || '');
   document.getElementById('prePrice').textContent = REQ.pre_price.replace('{price}', plan.price);
   document.getElementById('preDuration').hidden = !isSprint;
+  document.getElementById('preRefund').hidden = !isSprint;
 
   // Sprint: its own sign-up questions instead of the listing fields; the
   // contact details move to the last group, with WhatsApp and language.
@@ -674,8 +676,8 @@ html.sprint-eb .reg-only{ display:none !important; }
     document.getElementById('prefLang').value = langMap[STRIPE_LOCALE] || 'English';
     sprintFields.querySelectorAll('[data-sprint-required]').forEach(function(el){ el.required = true; });
     document.getElementById('step1Label').textContent = REQ.sprint_step1;
-    // The visit's access/report guarantee and the report line don't apply to the Sprint.
-    document.getElementById('trustGuarantee').hidden = true;
+    // The Sprint has its own guarantee; the report line doesn't apply to it.
+    document.querySelector('#trustGuarantee span').textContent = REQ.sprint_guarantee;
     document.getElementById('trustFounder').hidden = true;
   }
 

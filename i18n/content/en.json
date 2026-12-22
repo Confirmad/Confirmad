@@ -407,7 +407,7 @@
     "pre_service": "Service:",
     "pre_price": "Total price: {price}, VAT included, in one payment.",
     "pre_payment": "Payment: by card, after you send this form.",
-    "pre_duration": "Duration: 30 days. It does not renew automatically.",
+    "pre_duration": "Duration: 30 days from when you send us the form and pay. It doesn't renew automatically.",
     "pre_withdrawal": "Withdrawal: you have 14 calendar days from the contract. If you ask us to start within that period and withdraw after we've started, you only pay for the part already provided; once the service has been fully provided, you lose this right. You can use the <a href=\"/modelo-desistimiento.html\" target=\"_blank\">withdrawal form</a>.",
     "pre_terms": "Full conditions in the <a href=\"/terminos.html\" target=\"_blank\">Terms of service</a>. Complaints: contacto@confirmad.es; official complaint forms are available to you.",
     "sprint": {
@@ -512,7 +512,8 @@
       "lang_label": "Preferred language",
       "choose": "Choose…",
       "step1": "Your search"
-    }
+    },
+    "pre_refund": "Guarantee: if you don't like how we work, ask for a refund up to 15 days after your Sprint starts and we give you back 100%."
   },
   "scam_block": {
     "h2": "Something feel off?",
@@ -707,7 +708,7 @@
     "cmp_r1g": "We do, to confirm availability and conditions (up to 30 landlords)",
     "cmp_r1p": "We do, on your behalf",
     "cmp_r2": "Who visits the flats",
-    "cmp_r2g": "You do, or you book a visit for €49 with your Sprint code",
+    "cmp_r2g": "You do, or you book a visit for €49 with your Sprint code (one visit)",
     "cmp_r2p": "We do: up to 5 visits included",
     "cmp_r3": "Price",
     "cmp_r3g": "€149 · one payment<span class=\"eb-only\"> (€99 for the first 10)</span><!--/eb-->",
@@ -775,10 +776,10 @@
     "inc3": "We contact the landlord in Spanish: availability, documents they ask for and how much to pay up front",
     "inc4": "Up to 30 landlords contacted over the 30 days",
     "inc5": "We pass you the landlord's contact with that information, so you negotiate and sign",
-    "inc6": "In-person visit for €49 instead of €59 with your Sprint code",
+    "inc6": "One in-person visit for €49 instead of €59 with your Sprint code",
     "once": "One payment, no automatic renewal.",
     "limits_h": "What the Sprint doesn't do",
-    "limits_body": "The Sprint doesn't verify listings or guarantee you'll find a flat: we confirm availability and conditions and pass you the contact. We don't negotiate or sign for you either. If you'd like us to see a flat in person before you pay, the in-person visit costs €49 with your Sprint code.",
+    "limits_body": "The Sprint doesn't verify listings or guarantee you'll find a flat: we confirm availability and conditions and pass you the contact. We don't negotiate or sign for you either: we only negotiate in the Premium search. If you'd like us to see a flat in person before you pay, the in-person visit costs €49 with your Sprint code.",
     "limits_cta": "See the in-person visit →",
     "faq_h2": "Questions about the Sprint",
     "fq1": "What does the 30-day Sprint include?",
@@ -786,17 +787,17 @@
     "fq2": "How much does it cost?",
     "fa2": "€149 VAT included, as one payment.<span class=\"eb-only\"> Right now there's an early-bird price of €99 for the first 10 customers: {sprint_left} of {sprint_total} places left.</span><!--/eb-->",
     "fq3": "How and when do I pay?",
-    "fa3": "You pay once, when you finish the sign-up form. There's no automatic renewal and no further charges: when the 30 days end, you're not charged anything else.",
+    "fa3": "You pay once, when you finish the sign-up form. The 30 days start when you send us the form and pay. There's no automatic renewal and no further charges: when the 30 days end, you're not charged anything else.",
     "fq4": "What if I don't find a flat?",
     "fa4": "The Sprint doesn't guarantee you'll find a flat: that depends on the market, your budget and your dates. What it does include is 30 days of new listings every day and up to 30 landlords contacted. When it ends, it doesn't renew and you're not charged anything else.",
     "fq5": "Do you contact the landlords?",
     "fa5": "Yes. When you like a listing, we contact the landlord in Spanish to confirm whether it's still available, which documents they ask for and how much you need to pay up front. For that, in the form you authorise us to contact them on your behalf and to share your name, nationality, occupation and dates. If you like, you can also let us contact up to 2 matching listings a day without asking you first.",
     "fq6": "Do I have to sign myself?",
-    "fa6": "Yes. We pass you the landlord's contact with the information we've confirmed, and you negotiate and sign directly with them. We don't negotiate or sign for you, and we never receive your deposit or rent.",
+    "fa6": "Yes. We pass you the landlord's contact with the information we've confirmed, and you negotiate and sign directly with them. In the Sprint we don't negotiate or sign for you (we only negotiate in the Premium search), and we never receive your deposit or rent.",
     "fq7": "Can you go and see the flats I like?",
     "fa7": "Yes, with the in-person visit: we go within 24 hours of the advertiser confirming a time and send you a report with dated photos before you pay anything. With the Sprint it costs €49 instead of €59.",
     "fq8": "How does the visit discount code work?",
-    "fa8": "With the Sprint you get your Sprint code. When you book an in-person visit, you enter it on the payment page and the visit costs €49 instead of €59.",
+    "fa8": "With the Sprint you get a code for one in-person visit. When you book it, you enter the code on the payment page and the visit costs €49 instead of €59. It works for one visit and expires 15 days after your Sprint ends.",
     "fq9": "Can I withdraw?",
     "fa9": "Yes. You have 14 calendar days to withdraw from a service bought at a distance. In the form you can ask us to start within that period: if you withdraw after we've started, you only pay for the part already provided, and once the service has been fully provided you lose the right to withdraw. To withdraw, email contacto@confirmad.es.",
     "fq10": "How do I start?",
@@ -810,6 +811,11 @@
     "gr_step2": "We'll message you on WhatsApp to go over what you're looking for and start sending you new listings every day.",
     "gr_step3_title": "30 days searching with you",
     "gr_step3": "When you like a listing, tell us and we talk to the landlord. It's a single payment: it doesn't renew.",
-    "nav_cta_short": "Start"
+    "nav_cta_short": "Start",
+    "guarantee_title": "If you don't like how we work, you get 100% back",
+    "guarantee": "Ask for a refund up to 15 days after your Sprint starts and we give you back everything you paid.",
+    "start_note": "The 30 days start when you send us the form and pay.",
+    "fq13": "What if I don't like how you work?",
+    "fa13": "Ask for a refund up to 15 days after your Sprint starts, by email to contacto@confirmad.es or on WhatsApp, and we give you back 100% of what you paid."
   }
 }

@@ -407,7 +407,7 @@
     "pre_service": "Servizio:",
     "pre_price": "Prezzo totale: {price}, IVA inclusa, in un unico pagamento.",
     "pre_payment": "Pagamento: con carta, dopo aver inviato questo modulo.",
-    "pre_duration": "Durata: 30 giorni. Non si rinnova automaticamente.",
+    "pre_duration": "Durata: 30 giorni da quando ci invii il modulo ed effettui il pagamento. Non si rinnova automaticamente.",
     "pre_withdrawal": "Recesso: hai 14 giorni di calendario dalla conclusione del contratto. Se ci chiedi di iniziare entro quel periodo e recedi dopo che abbiamo iniziato, paghi solo la parte già prestata; una volta prestato completamente il servizio, perdi questo diritto. Puoi usare il <a href=\"/modelo-desistimiento.html\" target=\"_blank\">modulo di recesso</a>.",
     "pre_terms": "Condizioni complete nei <a href=\"/terminos.html\" target=\"_blank\">Termini del servizio</a>. Reclami: contacto@confirmad.es; i moduli ufficiali di reclamo sono a tua disposizione.",
     "sprint": {
@@ -512,7 +512,8 @@
       "lang_label": "Lingua preferita",
       "choose": "Scegli…",
       "step1": "La tua ricerca"
-    }
+    },
+    "pre_refund": "Garanzia: se non ti piace come lavoriamo, chiedi il rimborso fino a 15 giorni dopo l'inizio dello Sprint e ti restituiamo il 100%."
   },
   "scam_block": {
     "h2": "Qualcosa non ti torna?",
@@ -707,7 +708,7 @@
     "cmp_r1g": "Noi, per confermare disponibilità e condizioni (fino a 30 proprietari)",
     "cmp_r1p": "Noi, a tuo nome",
     "cmp_r2": "Chi visita le case",
-    "cmp_r2g": "Tu, oppure prenoti una visita a 49 € con il tuo codice dello Sprint",
+    "cmp_r2g": "Tu, oppure prenoti una visita a 49 € con il tuo codice dello Sprint (una visita)",
     "cmp_r2p": "Noi: fino a 5 visite incluse",
     "cmp_r3": "Prezzo",
     "cmp_r3g": "149 € · pagamento unico<span class=\"eb-only\"> (99 € per i primi 10)</span><!--/eb-->",
@@ -775,10 +776,10 @@
     "inc3": "Contattiamo il proprietario in spagnolo: disponibilità, documenti richiesti e quanto pagare in anticipo",
     "inc4": "Fino a 30 proprietari contattati nei 30 giorni",
     "inc5": "Ti passiamo il contatto del proprietario con queste informazioni perché sia tu a trattare e firmare",
-    "inc6": "Visita di persona a 49 € invece di 59 € con il tuo codice dello Sprint",
+    "inc6": "Una visita di persona a 49 € invece di 59 € con il tuo codice dello Sprint",
     "once": "Pagamento unico, senza rinnovo automatico.",
     "limits_h": "Cosa non fa lo Sprint",
-    "limits_body": "Lo Sprint non verifica gli annunci né garantisce che troverai casa: confermiamo disponibilità e condizioni e ti passiamo il contatto. Non trattiamo né firmiamo al posto tuo. Se vuoi che vediamo una casa di persona prima di pagare, la visita di persona ti costa 49 € con il tuo codice dello Sprint.",
+    "limits_body": "Lo Sprint non verifica gli annunci né garantisce che troverai casa: confermiamo disponibilità e condizioni e ti passiamo il contatto. Non trattiamo né firmiamo al posto tuo: trattiamo solo nella Ricerca premium. Se vuoi che vediamo una casa di persona prima di pagare, la visita di persona ti costa 49 € con il tuo codice dello Sprint.",
     "limits_cta": "Vedi la visita di persona →",
     "faq_h2": "Domande sullo Sprint",
     "fq1": "Cosa include lo Sprint di 30 giorni?",
@@ -786,17 +787,17 @@
     "fq2": "Quanto costa?",
     "fa2": "149 € IVA inclusa, in un unico pagamento.<span class=\"eb-only\"> Ora c'è un prezzo early bird di 99 € per i primi 10 clienti: restano {sprint_left} posti su {sprint_total}.</span><!--/eb-->",
     "fq3": "Come e quando si paga?",
-    "fa3": "Paghi una sola volta, alla fine del modulo di iscrizione. Non c'è rinnovo automatico né altri addebiti: alla fine dei 30 giorni non ti addebitiamo nient'altro.",
+    "fa3": "Paghi una sola volta, alla fine del modulo di iscrizione. I 30 giorni iniziano quando ci invii il modulo ed effettui il pagamento. Non c'è rinnovo automatico né altri addebiti: alla fine dei 30 giorni non ti addebitiamo nient'altro.",
     "fq4": "E se non trovo casa?",
     "fa4": "Lo Sprint non garantisce che troverai casa: dipende dal mercato, dal tuo budget e dalle tue date. Quello che include sono 30 giorni di annunci nuovi ogni giorno e fino a 30 proprietari contattati. Alla fine non si rinnova e non ti addebitiamo nient'altro.",
     "fq5": "Siete voi a contattare i proprietari?",
     "fa5": "Sì. Quando un annuncio ti piace, contattiamo il proprietario in spagnolo per confermare se è ancora disponibile, quali documenti chiede e quanto bisogna pagare in anticipo. Per questo, nel modulo ci autorizzi a contattarlo a tuo nome e a condividere il tuo nome, nazionalità, occupazione e date. Se vuoi, puoi anche lasciarci contattare fino a 2 annunci al giorno adatti a te senza chiedertelo prima.",
     "fq6": "Devo firmare io?",
-    "fa6": "Sì. Ti passiamo il contatto del proprietario con le informazioni che abbiamo confermato, e tu tratti e firmi direttamente con lui. Noi non trattiamo né firmiamo al posto tuo, e non riceviamo mai la tua cauzione né il tuo affitto.",
+    "fa6": "Sì. Ti passiamo il contatto del proprietario con le informazioni che abbiamo confermato, e tu tratti e firmi direttamente con lui. Nello Sprint non trattiamo né firmiamo al posto tuo (trattiamo solo nella Ricerca premium), e non riceviamo mai la tua cauzione né il tuo affitto.",
     "fq7": "Potete andare a vedere le case che mi piacciono?",
     "fa7": "Sì, con la visita di persona: andiamo entro 24 ore da quando l'inserzionista conferma l'orario e ti mandiamo un report con foto datate prima che tu paghi qualsiasi cosa. Con lo Sprint ti costa 49 € invece di 59 €.",
     "fq8": "Come funziona il codice sconto della visita?",
-    "fa8": "Con lo Sprint hai il tuo codice dello Sprint. Quando prenoti una visita di persona, lo inserisci nella pagina di pagamento e la visita ti costa 49 € invece di 59 €.",
+    "fa8": "Con lo Sprint hai un codice per una visita di persona. Quando la prenoti, inserisci il codice nella pagina di pagamento e la visita ti costa 49 € invece di 59 €. Vale per una visita e scade 15 giorni dopo la fine del tuo Sprint.",
     "fq9": "Posso recedere?",
     "fa9": "Sì. Hai 14 giorni di calendario per recedere da un servizio acquistato a distanza. Nel modulo puoi chiederci di iniziare entro quel periodo: se recedi dopo che abbiamo iniziato, paghi solo la parte già prestata, e una volta prestato completamente il servizio perdi il diritto di recesso. Per recedere, scrivici a contacto@confirmad.es.",
     "fq10": "Come inizio?",
@@ -810,6 +811,11 @@
     "gr_step2": "Ti scriviamo su WhatsApp per rivedere cosa cerchi e iniziare a mandarti annunci nuovi ogni giorno.",
     "gr_step3_title": "30 giorni a cercare con te",
     "gr_step3": "Quando un annuncio ti piace, ce lo dici e parliamo con il proprietario. È un pagamento unico: non si rinnova.",
-    "nav_cta_short": "Inizia"
+    "nav_cta_short": "Inizia",
+    "guarantee_title": "Se non ti piace come lavoriamo, ti restituiamo il 100%",
+    "guarantee": "Chiedi il rimborso fino a 15 giorni dopo l'inizio dello Sprint e ti restituiamo tutto quello che hai pagato.",
+    "start_note": "I 30 giorni iniziano quando ci invii il modulo ed effettui il pagamento.",
+    "fq13": "E se non mi piace come lavorate?",
+    "fa13": "Chiedi il rimborso fino a 15 giorni dopo l'inizio dello Sprint, via email a contacto@confirmad.es o su WhatsApp, e ti restituiamo il 100% di quello che hai pagato."
   }
 }

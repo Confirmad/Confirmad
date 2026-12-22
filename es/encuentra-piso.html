@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="b898a5c">
+<meta name="confirmad-build" content="73b17fd">
 <title>Sprint de 30 días para buscar piso en Madrid | ConfirMad</title>
 <meta name="description" content="30 días de anuncios nuevos por WhatsApp, revisados por una persona. Contactamos a los caseros en español y te pasamos su contacto. Pago único de 149 €.">
 <link rel="canonical" href="https://confirmad.es/es/encuentra-piso.html">
@@ -243,7 +243,7 @@
    "name": "¿Cómo y cuándo se paga?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Pagas una sola vez, al terminar el formulario de alta. No hay renovación automática ni más cargos: al acabar los 30 días no se te cobra nada más."
+    "text": "Pagas una sola vez, al terminar el formulario de alta. Los 30 días empiezan cuando nos envías el formulario y haces el pago. No hay renovación automática ni más cargos: al acabar los 30 días no se te cobra nada más."
    }
   },
   {
@@ -252,6 +252,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "El Sprint no garantiza que encuentres piso: depende del mercado, de tu presupuesto y de tus fechas. Lo que sí incluye son 30 días de anuncios nuevos cada día y hasta 30 caseros contactados. Al terminar no se renueva ni se te cobra nada más."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Y si no me gusta cómo trabajáis?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pide el reembolso hasta 15 días después de empezar el Sprint, por email a contacto@confirmad.es o por WhatsApp, y te devolvemos el 100 % de lo que pagaste."
    }
   },
   {
@@ -267,7 +275,7 @@
    "name": "¿Tengo que firmar yo?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Sí. Te pasamos el contacto del casero con la información que hemos confirmado, y tú negocias y firmas directamente con él. Nosotros no negociamos ni firmamos por ti, y nunca recibimos tu fianza ni tu alquiler."
+    "text": "Sí. Te pasamos el contacto del casero con la información que hemos confirmado, y tú negocias y firmas directamente con él. En el Sprint no negociamos ni firmamos por ti (negociar solo lo hacemos en la Búsqueda premium), y nunca recibimos tu fianza ni tu alquiler."
    }
   },
   {
@@ -283,7 +291,7 @@
    "name": "¿Cómo funciona el código de descuento de la visita?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Con el Sprint tienes tu código del Sprint. Cuando reserves una visita presencial, lo introduces en la página de pago y la visita te sale a 49 € en vez de 59 €."
+    "text": "Con el Sprint tienes un código para una visita presencial. Al reservarla, lo introduces en la página de pago y la visita te sale a 49 € en vez de 59 €. Vale para una visita y caduca 15 días después de que termine tu Sprint."
    }
   },
   {
@@ -1115,6 +1123,8 @@
   .chat-facts{ list-style:none; margin:4px 0 6px; padding:0; display:grid; gap:3px; color: var(--stamp); font-weight:700; font-size:0.84rem; }
   .bubble-foot{ margin:0; font-size:0.82rem; color: var(--ink-soft); }
   .chat .feed-foot{ margin:0; padding:8px 14px 12px; border-top:0; text-align:center; }
+  .hero-guarantee{ display:flex; align-items:center; gap:8px; margin:0 0 6px; color:#fff; font-size:0.92rem; font-weight:600; }
+  .hero-guarantee svg{ width:18px; height:18px; flex:none; color:#F2C14E; }
   .hero-eb{ margin:-4px 0 10px; color:#fff; font-size:0.95rem; }
   .hero-eb s{ color: rgba(255,255,255,0.6); }
   .hero-eb strong{ color:#F2C14E; font-size:1.1rem; }
@@ -1202,6 +1212,7 @@ html.sprint-eb .reg-only{ display:none !important; }
         </ul>
         <a href="/es/solicitar.html?plan=sprint" class="btn btn-primary find-cta find-cta-xl" data-plan="sprint" data-position="find_hero"><span>Empezar el Sprint · <span class="eb-only">99 €</span><span class="reg-only">149 €</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <p class="hero-eb eb-only"><s>149 €</s> <strong>99 €</strong> · Quedan <b data-sprint-left>10</b> de <b data-sprint-total>10</b> plazas a 99 €</p>
+        <p class="hero-guarantee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span>Si no te gusta cómo trabajamos, te devolvemos el 100 %</span></p>
         <div class="find-proof">
           <span class="find-proof-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M16 11l2 2 4-4"/></svg></span>
           <span><strong>Una persona de nuestro equipo</strong> revisa cada anuncio antes de enviártelo.</span>
@@ -1286,7 +1297,14 @@ html.sprint-eb .reg-only{ display:none !important; }
     <div class="wrap">
       <div class="section-head">
         <h2>Un solo pago, 30 días</h2>
-        <p>IVA incluido. Sin renovación automática: al terminar los 30 días no se te cobra nada más.</p>
+        <p>IVA incluido. Sin renovación automática: al terminar los 30 días no se te cobra nada más. Los 30 días empiezan cuando nos envías el formulario y haces el pago.</p>
+      </div>
+      <div class="refund-banner">
+        <div class="refund-badge" aria-hidden="true"><span>100%</span></div>
+        <div>
+          <h3>Si no te gusta cómo trabajamos, te devolvemos el 100 %</h3>
+          <p>Pide el reembolso hasta 15 días después de empezar el Sprint y te devolvemos todo lo que pagaste.</p>
+        </div>
       </div>
       <div class="sprint-price">
         <div class="price-card featured sprint-card">
@@ -1306,7 +1324,7 @@ html.sprint-eb .reg-only{ display:none !important; }
             <li><span class="premium-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span>Contactamos al casero en español: disponibilidad, documentos que pide y cuánto pagar por adelantado</span></li>
             <li><span class="premium-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>Hasta 30 caseros contactados en los 30 días</span></li>
             <li><span class="premium-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span>Te pasamos el contacto del casero con esa información para que tú negocies y firmes</span></li>
-            <li><span class="premium-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><span>Visita presencial a 49 € en vez de 59 € con tu código del Sprint</span></li>
+            <li><span class="premium-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><span>Una visita presencial a 49 € en vez de 59 € con tu código del Sprint</span></li>
           </ul>
         </div>
       </div>
@@ -1318,7 +1336,7 @@ html.sprint-eb .reg-only{ display:none !important; }
     <div class="wrap">
       <div class="cross-card">
         <h3>Lo que el Sprint no hace</h3>
-        <p>El Sprint no verifica los anuncios ni garantiza que encuentres piso: confirmamos disponibilidad y condiciones y te pasamos el contacto. Tampoco negociamos ni firmamos por ti. Si quieres que veamos un piso en persona antes de pagar, la visita presencial te sale a 49 € con tu código del Sprint.</p>
+        <p>El Sprint no verifica los anuncios ni garantiza que encuentres piso: confirmamos disponibilidad y condiciones y te pasamos el contacto. Tampoco negociamos ni firmamos por ti: negociar solo lo hacemos en la Búsqueda premium. Si quieres que veamos un piso en persona antes de pagar, la visita presencial te sale a 49 € con tu código del Sprint.</p>
         <a href="/es/#pricing">Ver la visita presencial →</a>
       </div>
     </div>
@@ -1387,7 +1405,7 @@ html.sprint-eb .reg-only{ display:none !important; }
           <tbody>
           <tr><th scope="row">Quién contacta a los caseros</th><td data-label="Sprint de 30 días">Nosotros, para confirmar disponibilidad y condiciones (hasta 30 caseros)</td><td data-label="Búsqueda premium">Nosotros, en tu nombre</td></tr>
           <tr><th scope="row">Quién negocia y firma</th><td data-label="Sprint de 30 días">Tú, con el contacto y la información que te pasamos</td><td data-label="Búsqueda premium">Nosotros negociamos; tú firmas</td></tr>
-          <tr><th scope="row">Quién visita los pisos</th><td data-label="Sprint de 30 días">Tú, o reservas una visita a 49 € con tu código del Sprint</td><td data-label="Búsqueda premium">Nosotros: hasta 5 visitas incluidas</td></tr>
+          <tr><th scope="row">Quién visita los pisos</th><td data-label="Sprint de 30 días">Tú, o reservas una visita a 49 € con tu código del Sprint (una visita)</td><td data-label="Búsqueda premium">Nosotros: hasta 5 visitas incluidas</td></tr>
           <tr><th scope="row">Precio</th><td data-label="Sprint de 30 días">149 € · pago único<span class="eb-only"> (99 € para los 10 primeros)</span><!--/eb--></td><td data-label="Búsqueda premium">Desde 749,99 €, pago único</td></tr>
           <tr><th scope="row">Para quién es</th><td data-label="Sprint de 30 días">Quien quiere anuncios nuevos cada día y hablar con el casero con la información clara</td><td data-label="Búsqueda premium">Quien llega de fuera y no puede buscar ni visitar en persona</td></tr>
           </tbody>
@@ -1413,11 +1431,15 @@ html.sprint-eb .reg-only{ display:none !important; }
         </details>
         <details>
           <summary aria-expanded="false">¿Cómo y cuándo se paga?<span class="ind"></span></summary>
-          <p>Pagas una sola vez, al terminar el formulario de alta. No hay renovación automática ni más cargos: al acabar los 30 días no se te cobra nada más.</p>
+          <p>Pagas una sola vez, al terminar el formulario de alta. Los 30 días empiezan cuando nos envías el formulario y haces el pago. No hay renovación automática ni más cargos: al acabar los 30 días no se te cobra nada más.</p>
         </details>
         <details>
           <summary aria-expanded="false">¿Y si no encuentro piso?<span class="ind"></span></summary>
           <p>El Sprint no garantiza que encuentres piso: depende del mercado, de tu presupuesto y de tus fechas. Lo que sí incluye son 30 días de anuncios nuevos cada día y hasta 30 caseros contactados. Al terminar no se renueva ni se te cobra nada más.</p>
+        </details>
+        <details>
+          <summary aria-expanded="false">¿Y si no me gusta cómo trabajáis?<span class="ind"></span></summary>
+          <p>Pide el reembolso hasta 15 días después de empezar el Sprint, por email a contacto@confirmad.es o por WhatsApp, y te devolvemos el 100 % de lo que pagaste.</p>
         </details>
         <details>
           <summary aria-expanded="false">¿Contactáis vosotros a los caseros?<span class="ind"></span></summary>
@@ -1425,7 +1447,7 @@ html.sprint-eb .reg-only{ display:none !important; }
         </details>
         <details>
           <summary aria-expanded="false">¿Tengo que firmar yo?<span class="ind"></span></summary>
-          <p>Sí. Te pasamos el contacto del casero con la información que hemos confirmado, y tú negocias y firmas directamente con él. Nosotros no negociamos ni firmamos por ti, y nunca recibimos tu fianza ni tu alquiler.</p>
+          <p>Sí. Te pasamos el contacto del casero con la información que hemos confirmado, y tú negocias y firmas directamente con él. En el Sprint no negociamos ni firmamos por ti (negociar solo lo hacemos en la Búsqueda premium), y nunca recibimos tu fianza ni tu alquiler.</p>
         </details>
         <details>
           <summary aria-expanded="false">¿Podéis ir a ver los pisos que me gusten?<span class="ind"></span></summary>
@@ -1433,7 +1455,7 @@ html.sprint-eb .reg-only{ display:none !important; }
         </details>
         <details>
           <summary aria-expanded="false">¿Cómo funciona el código de descuento de la visita?<span class="ind"></span></summary>
-          <p>Con el Sprint tienes tu código del Sprint. Cuando reserves una visita presencial, lo introduces en la página de pago y la visita te sale a 49 € en vez de 59 €.</p>
+          <p>Con el Sprint tienes un código para una visita presencial. Al reservarla, lo introduces en la página de pago y la visita te sale a 49 € en vez de 59 €. Vale para una visita y caduca 15 días después de que termine tu Sprint.</p>
         </details>
         <details>
           <summary aria-expanded="false">¿Puedo desistir?<span class="ind"></span></summary>

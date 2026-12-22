@@ -335,6 +335,7 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
           <li id="prePrice"></li>
           <li>[[request.pre_payment]]</li>
           <li id="preDuration" hidden>[[request.pre_duration]]</li>
+          <li id="preRefund" hidden>[[request.pre_refund]]</li>
           <li>[[request.pre_withdrawal]]</li>
           <li>[[request.pre_terms]]</li>
         </ul>
@@ -435,6 +436,7 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
   document.getElementById('preService').textContent = plan.name + '. ' + ((REQ.plan_desc || {})[planKey] || '');
   document.getElementById('prePrice').textContent = REQ.pre_price.replace('{price}', plan.price);
   document.getElementById('preDuration').hidden = !isSprint;
+  document.getElementById('preRefund').hidden = !isSprint;
 
   // Sprint: its own sign-up questions instead of the listing fields; the
   // contact details move to the last group, with WhatsApp and language.
@@ -456,8 +458,8 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
     document.getElementById('prefLang').value = langMap[STRIPE_LOCALE] || 'English';
     sprintFields.querySelectorAll('[data-sprint-required]').forEach(function(el){ el.required = true; });
     document.getElementById('step1Label').textContent = REQ.sprint_step1;
-    // The visit's access/report guarantee and the report line don't apply to the Sprint.
-    document.getElementById('trustGuarantee').hidden = true;
+    // The Sprint has its own guarantee; the report line doesn't apply to it.
+    document.querySelector('#trustGuarantee span').textContent = REQ.sprint_guarantee;
     document.getElementById('trustFounder').hidden = true;
   }
 

@@ -637,6 +637,7 @@ def render(page, lang, template_text, lang_data, build_id, urls=None, extra=None
                 "sprint_whatsapp_text": get_path(lang_data, "request.sprint_whatsapp_text"),
                 "sprint_title": get_path(lang_data, "request.sprint.title"),
                 "sprint_step1": get_path(lang_data, "request.sprint.step1"),
+                "sprint_guarantee": get_path(lang_data, "request.pre_refund"),
                 "sprint_lede": get_path(lang_data, "request.sprint.lede"),
                 "sprint_whatsapp_label": get_path(lang_data, "request.sprint.whatsapp_label"),
                 "sprint_whatsapp_ph": get_path(lang_data, "request.sprint.whatsapp_ph"),

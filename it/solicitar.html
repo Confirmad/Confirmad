@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="b898a5c">
+<meta name="confirmad-build" content="73b17fd">
 <title>Prenota una verifica · ConfirMad</title>
 <meta name="description" content="Prenota una verifica indipendente di un annuncio di affitto a Madrid. Compila i dati dell'annuncio, accetta le condizioni e paga in sicurezza — iniziamo appena arrivano il pagamento e i dati.">
 <meta name="robots" content="noindex, follow">
@@ -552,7 +552,8 @@ html.sprint-eb .reg-only{ display:none !important; }
           <li><span>Servizio:</span> <span id="preService"></span></li>
           <li id="prePrice"></li>
           <li>Pagamento: con carta, dopo aver inviato questo modulo.</li>
-          <li id="preDuration" hidden>Durata: 30 giorni. Non si rinnova automaticamente.</li>
+          <li id="preDuration" hidden>Durata: 30 giorni da quando ci invii il modulo ed effettui il pagamento. Non si rinnova automaticamente.</li>
+          <li id="preRefund" hidden>Garanzia: se non ti piace come lavoriamo, chiedi il rimborso fino a 15 giorni dopo l'inizio dello Sprint e ti restituiamo il 100%.</li>
           <li>Recesso: hai 14 giorni di calendario dalla conclusione del contratto. Se ci chiedi di iniziare entro quel periodo e recedi dopo che abbiamo iniziato, paghi solo la parte già prestata; una volta prestato completamente il servizio, perdi questo diritto. Puoi usare il <a href="/modelo-desistimiento.html" target="_blank">modulo di recesso</a>.</li>
           <li>Condizioni complete nei <a href="/terminos.html" target="_blank">Termini del servizio</a>. Reclami: contacto@confirmad.es; i moduli ufficiali di reclamo sono a tua disposizione.</li>
         </ul>
@@ -587,7 +588,7 @@ html.sprint-eb .reg-only{ display:none !important; }
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 <script>
   var PLANS = {"online": {"name": "Controllo online dell'annuncio", "price": "21 €", "turnaround": "Risultato in meno di 8 ore lavorative", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visita di persona", "price": "59 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": ""}, "pack": {"name": "Visita + consulenza legale", "price": "169 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "sprint": {"name": "Sprint di 30 giorni", "price": "149 €", "price_eb": "99 €", "turnaround": "30 giorni · pagamento unico, senza rinnovo", "stripe": ""}};
-  var REQ = {"submitting_button": "Ti portiamo al pagamento…", "submit_button": "Continua al pagamento (ordine con obbligo di pagare) →", "error_prefix": "Qualcosa è andato storto nell'invio dei tuoi dati", "error_fallback": "Riprova, oppure scrivici direttamente a contacto@confirmad.es.", "reference_label": "Il tuo riferimento", "pending_whatsapp_text": "Ciao, ho appena inviato una richiesta (rif. {reference}) per {plan}. Potete inviarmi il link di pagamento?", "sprint_whatsapp_text": "Ciao, voglio iniziare lo Sprint di 30 giorni (rif. {reference})", "sprint_title": "Iscrizione allo Sprint di 30 giorni", "sprint_step1": "La tua ricerca", "sprint_lede": "Raccontaci cosa cerchi e il tuo profilo per il proprietario. Con questo filtriamo gli annunci e parliamo con i proprietari per te. Inviandolo passi al pagamento.", "sprint_whatsapp_label": "WhatsApp (con prefisso internazionale)", "sprint_whatsapp_ph": "+39 300 000 0000", "pre_price": "Prezzo totale: {price}, IVA inclusa, in un unico pagamento.", "plan_desc": {"online": "Controllo al Registro de la Propiedad rispetto all'inserzionista, ricerca inversa delle foto e confronto del prezzo, con un verdetto chiaro. Valido per qualsiasi appartamento in Spagna.", "visit": "Tutto quello del controllo online dell'annuncio, più una visita di persona con report scritto, foto datate e analisi del prezzo.", "pack": "Tutto quello della visita di persona, più una revisione del contratto d'affitto e consulenza legale dal nostro partner MEDLA.", "sprint": "Per 30 giorni, i migliori annunci nuovi ogni giorno su WhatsApp, rivisti da una persona. Contattiamo i proprietari in spagnolo per confermare disponibilità e condizioni (fino a 30) e ti passiamo il loro contatto. Pagamento unico, senza rinnovo automatico."}, "sprint_old_price": "149 €"};
+  var REQ = {"submitting_button": "Ti portiamo al pagamento…", "submit_button": "Continua al pagamento (ordine con obbligo di pagare) →", "error_prefix": "Qualcosa è andato storto nell'invio dei tuoi dati", "error_fallback": "Riprova, oppure scrivici direttamente a contacto@confirmad.es.", "reference_label": "Il tuo riferimento", "pending_whatsapp_text": "Ciao, ho appena inviato una richiesta (rif. {reference}) per {plan}. Potete inviarmi il link di pagamento?", "sprint_whatsapp_text": "Ciao, voglio iniziare lo Sprint di 30 giorni (rif. {reference})", "sprint_title": "Iscrizione allo Sprint di 30 giorni", "sprint_step1": "La tua ricerca", "sprint_guarantee": "Garanzia: se non ti piace come lavoriamo, chiedi il rimborso fino a 15 giorni dopo l'inizio dello Sprint e ti restituiamo il 100%.", "sprint_lede": "Raccontaci cosa cerchi e il tuo profilo per il proprietario. Con questo filtriamo gli annunci e parliamo con i proprietari per te. Inviandolo passi al pagamento.", "sprint_whatsapp_label": "WhatsApp (con prefisso internazionale)", "sprint_whatsapp_ph": "+39 300 000 0000", "pre_price": "Prezzo totale: {price}, IVA inclusa, in un unico pagamento.", "plan_desc": {"online": "Controllo al Registro de la Propiedad rispetto all'inserzionista, ricerca inversa delle foto e confronto del prezzo, con un verdetto chiaro. Valido per qualsiasi appartamento in Spagna.", "visit": "Tutto quello del controllo online dell'annuncio, più una visita di persona con report scritto, foto datate e analisi del prezzo.", "pack": "Tutto quello della visita di persona, più una revisione del contratto d'affitto e consulenza legale dal nostro partner MEDLA.", "sprint": "Per 30 giorni, i migliori annunci nuovi ogni giorno su WhatsApp, rivisti da una persona. Contattiamo i proprietari in spagnolo per confermare disponibilità e condizioni (fino a 30) e ti passiamo il loro contatto. Pagamento unico, senza rinnovo automatico."}, "sprint_old_price": "149 €"};
   var STRIPE_LOCALE = "it";
 
   function isValidEmail(value){
@@ -653,6 +654,7 @@ html.sprint-eb .reg-only{ display:none !important; }
   document.getElementById('preService').textContent = plan.name + '. ' + ((REQ.plan_desc || {})[planKey] || '');
   document.getElementById('prePrice').textContent = REQ.pre_price.replace('{price}', plan.price);
   document.getElementById('preDuration').hidden = !isSprint;
+  document.getElementById('preRefund').hidden = !isSprint;
 
   // Sprint: its own sign-up questions instead of the listing fields; the
   // contact details move to the last group, with WhatsApp and language.
@@ -674,8 +676,8 @@ html.sprint-eb .reg-only{ display:none !important; }
     document.getElementById('prefLang').value = langMap[STRIPE_LOCALE] || 'English';
     sprintFields.querySelectorAll('[data-sprint-required]').forEach(function(el){ el.required = true; });
     document.getElementById('step1Label').textContent = REQ.sprint_step1;
-    // The visit's access/report guarantee and the report line don't apply to the Sprint.
-    document.getElementById('trustGuarantee').hidden = true;
+    // The Sprint has its own guarantee; the report line doesn't apply to it.
+    document.querySelector('#trustGuarantee span').textContent = REQ.sprint_guarantee;
     document.getElementById('trustFounder').hidden = true;
   }
 

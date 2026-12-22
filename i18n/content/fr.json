@@ -407,7 +407,7 @@
     "pre_service": "Service :",
     "pre_price": "Prix total : {price}, TVA incluse, en un seul paiement.",
     "pre_payment": "Paiement : par carte, après l'envoi de ce formulaire.",
-    "pre_duration": "Durée : 30 jours. Pas de renouvellement automatique.",
+    "pre_duration": "Durée : 30 jours à compter de l'envoi du formulaire et du paiement. Pas de renouvellement automatique.",
     "pre_withdrawal": "Rétractation : vous disposez de 14 jours calendaires à compter du contrat. Si vous nous demandez de commencer pendant ce délai et vous rétractez après le début, vous ne payez que la partie déjà fournie ; une fois le service entièrement fourni, vous perdez ce droit. Vous pouvez utiliser le <a href=\"/modelo-desistimiento.html\" target=\"_blank\">formulaire de rétractation</a>.",
     "pre_terms": "Conditions complètes dans les <a href=\"/terminos.html\" target=\"_blank\">Conditions du service</a>. Réclamations : contacto@confirmad.es ; les formulaires officiels de réclamation sont à votre disposition.",
     "sprint": {
@@ -512,7 +512,8 @@
       "lang_label": "Langue préférée",
       "choose": "Choisir…",
       "step1": "Votre recherche"
-    }
+    },
+    "pre_refund": "Garantie : si notre façon de travailler ne vous plaît pas, demandez le remboursement jusqu'à 15 jours après le début du Sprint et nous vous rendons 100 %."
   },
   "scam_block": {
     "h2": "Un doute sur une annonce ?",
@@ -707,7 +708,7 @@
     "cmp_r1g": "Nous, pour confirmer disponibilité et conditions (jusqu'à 30 propriétaires)",
     "cmp_r1p": "Nous, en votre nom",
     "cmp_r2": "Qui visite les logements",
-    "cmp_r2g": "Vous, ou vous réservez une visite à 49 € avec votre code du Sprint",
+    "cmp_r2g": "Vous, ou vous réservez une visite à 49 € avec votre code du Sprint (une visite)",
     "cmp_r2p": "Nous : jusqu'à 5 visites incluses",
     "cmp_r3": "Prix",
     "cmp_r3g": "149 € · paiement unique<span class=\"eb-only\"> (99 € pour les 10 premiers)</span><!--/eb-->",
@@ -775,10 +776,10 @@
     "inc3": "Nous contactons le propriétaire en espagnol : disponibilité, documents demandés et montant à payer d'avance",
     "inc4": "Jusqu'à 30 propriétaires contactés pendant les 30 jours",
     "inc5": "Nous vous transmettons le contact du propriétaire avec ces informations, pour que vous négociiez et signiez",
-    "inc6": "Visite sur place à 49 € au lieu de 59 € avec votre code du Sprint",
+    "inc6": "Une visite sur place à 49 € au lieu de 59 € avec votre code du Sprint",
     "once": "Paiement unique, sans renouvellement automatique.",
     "limits_h": "Ce que le Sprint ne fait pas",
-    "limits_body": "Le Sprint ne vérifie pas les annonces et ne garantit pas que vous trouverez un logement : nous confirmons disponibilité et conditions et vous transmettons le contact. Nous ne négocions pas et ne signons pas à votre place. Si vous voulez que nous voyions un logement en personne avant de payer, la visite sur place vous coûte 49 € avec votre code du Sprint.",
+    "limits_body": "Le Sprint ne vérifie pas les annonces et ne garantit pas que vous trouverez un logement : nous confirmons disponibilité et conditions et vous transmettons le contact. Nous ne négocions pas et ne signons pas à votre place : nous ne négocions que dans la Recherche premium. Si vous voulez que nous voyions un logement en personne avant de payer, la visite sur place vous coûte 49 € avec votre code du Sprint.",
     "limits_cta": "Voir la visite sur place →",
     "faq_h2": "Questions sur le Sprint",
     "fq1": "Que comprend le Sprint de 30 jours ?",
@@ -786,17 +787,17 @@
     "fq2": "Combien ça coûte ?",
     "fa2": "149 € TVA incluse, en un seul paiement.<span class=\"eb-only\"> En ce moment, il y a un prix early bird de 99 € pour les 10 premiers clients : il reste {sprint_left} places sur {sprint_total}.</span><!--/eb-->",
     "fq3": "Comment et quand paie-t-on ?",
-    "fa3": "Vous payez une seule fois, à la fin du formulaire d'inscription. Il n'y a ni renouvellement automatique ni autres frais : à la fin des 30 jours, rien d'autre ne vous est facturé.",
+    "fa3": "Vous payez une seule fois, à la fin du formulaire d'inscription. Les 30 jours commencent quand vous nous envoyez le formulaire et payez. Il n'y a ni renouvellement automatique ni autres frais : à la fin des 30 jours, rien d'autre ne vous est facturé.",
     "fq4": "Et si je ne trouve pas de logement ?",
     "fa4": "Le Sprint ne garantit pas que vous trouverez un logement : cela dépend du marché, de votre budget et de vos dates. Ce qu'il comprend, ce sont 30 jours de nouvelles annonces chaque jour et jusqu'à 30 propriétaires contactés. À la fin, il ne se renouvelle pas et rien d'autre ne vous est facturé.",
     "fq5": "C'est vous qui contactez les propriétaires ?",
     "fa5": "Oui. Quand une annonce vous plaît, nous contactons le propriétaire en espagnol pour confirmer si le logement est toujours disponible, quels documents il demande et combien il faut payer d'avance. Pour cela, dans le formulaire, vous nous autorisez à le contacter en votre nom et à communiquer votre nom, votre nationalité, votre profession et vos dates. Si vous le souhaitez, vous pouvez aussi nous laisser contacter jusqu'à 2 annonces par jour qui vous correspondent sans vous demander avant.",
     "fq6": "Est-ce moi qui signe ?",
-    "fa6": "Oui. Nous vous transmettons le contact du propriétaire avec les informations que nous avons confirmées, et vous négociez et signez directement avec lui. Nous ne négocions pas et ne signons pas à votre place, et nous ne recevons jamais votre caution ni votre loyer.",
+    "fa6": "Oui. Nous vous transmettons le contact du propriétaire avec les informations que nous avons confirmées, et vous négociez et signez directement avec lui. Dans le Sprint, nous ne négocions pas et ne signons pas à votre place (nous ne négocions que dans la Recherche premium), et nous ne recevons jamais votre caution ni votre loyer.",
     "fq7": "Pouvez-vous aller voir les logements qui me plaisent ?",
     "fa7": "Oui, avec la visite sur place : nous y allons dans les 24 h après que l'annonceur a confirmé l'horaire et vous envoyons un rapport avec photos datées avant que vous payiez quoi que ce soit. Avec le Sprint, elle vous coûte 49 € au lieu de 59 €.",
     "fq8": "Comment fonctionne le code de réduction de la visite ?",
-    "fa8": "Avec le Sprint, vous avez votre code du Sprint. Quand vous réservez une visite sur place, vous le saisissez sur la page de paiement et la visite vous coûte 49 € au lieu de 59 €.",
+    "fa8": "Avec le Sprint, vous avez un code pour une visite sur place. En la réservant, vous saisissez le code sur la page de paiement et la visite vous coûte 49 € au lieu de 59 €. Il est valable pour une visite et expire 15 jours après la fin de votre Sprint.",
     "fq9": "Puis-je me rétracter ?",
     "fa9": "Oui. Vous disposez de 14 jours calendaires pour vous rétracter d'un service acheté à distance. Dans le formulaire, vous pouvez nous demander de commencer pendant ce délai : si vous vous rétractez après le début, vous ne payez que la partie déjà fournie, et une fois le service entièrement fourni, vous perdez le droit de rétractation. Pour vous rétracter, écrivez à contacto@confirmad.es.",
     "fq10": "Comment commencer ?",
@@ -810,6 +811,11 @@
     "gr_step2": "Nous vous écrivons sur WhatsApp pour revoir ce que vous cherchez et commencer à vous envoyer de nouvelles annonces chaque jour.",
     "gr_step3_title": "30 jours à chercher avec vous",
     "gr_step3": "Quand une annonce vous plaît, dites-le-nous et nous parlons au propriétaire. C'est un paiement unique : il ne se renouvelle pas.",
-    "nav_cta_short": "Commencer"
+    "nav_cta_short": "Commencer",
+    "guarantee_title": "Si notre façon de travailler ne vous plaît pas, nous vous remboursons à 100 %",
+    "guarantee": "Demandez le remboursement jusqu'à 15 jours après le début du Sprint et nous vous rendons tout ce que vous avez payé.",
+    "start_note": "Les 30 jours commencent quand vous nous envoyez le formulaire et payez.",
+    "fq13": "Et si votre façon de travailler ne me plaît pas ?",
+    "fa13": "Demandez le remboursement jusqu'à 15 jours après le début du Sprint, par email à contacto@confirmad.es ou sur WhatsApp, et nous vous rendons 100 % de ce que vous avez payé."
   }
 }
