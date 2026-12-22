@@ -54,7 +54,8 @@
     "pilot": "30-day Sprint",
     "menu_label": "Open menu",
     "request_cta_short": "Book",
-    "guides": "Guides"
+    "guides": "Guides",
+    "check_short": "Free check"
   },
   "hero": {
     "audience": "For anyone renting in Madrid from abroad",
