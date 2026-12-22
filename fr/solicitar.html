@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="73b17fd">
+<meta name="confirmad-build" content="d364c58">
 <title>Réserver une vérification · ConfirMad</title>
 <meta name="description" content="Réservez une vérification indépendante d'une annonce de location à Madrid. Remplissez les détails de l'annonce, acceptez les conditions et payez en toute sécurité — nous commençons dès réception du paiement et des détails.">
 <meta name="robots" content="noindex, follow">
@@ -99,7 +99,7 @@
   },
   {
    "@type": "Offer",
-   "price": "59",
+   "price": "59.99",
    "priceCurrency": "EUR",
    "url": "https://confirmad.es/",
    "itemOffered": {
@@ -435,7 +435,7 @@ html.sprint-eb .reg-only{ display:none !important; }
     <div class="plan-card">
       <div>
         <div class="tag" id="planTag">Visite sur place (vérification express)</div>
-        <div class="amount" id="planAmount">59 € <span class="vat-note">TVA incluse</span></div>
+        <div class="amount" id="planAmount">59,99 € <span class="vat-note">TVA incluse</span></div>
       </div>
       <div class="turnaround" id="planTurnaround">Visite sous 24 h après confirmation de l'horaire par le propriétaire</div>
     </div>
@@ -587,7 +587,7 @@ html.sprint-eb .reg-only{ display:none !important; }
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 <script>
-  var PLANS = {"online": {"name": "Contrôle en ligne de l'annonce", "price": "21 €", "turnaround": "Résultat en moins de 8 heures ouvrées", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visite sur place", "price": "59 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": ""}, "pack": {"name": "Visite + conseil juridique", "price": "169 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "sprint": {"name": "Sprint de 30 jours", "price": "149 €", "price_eb": "99 €", "turnaround": "30 jours · paiement unique, sans renouvellement", "stripe": ""}};
+  var PLANS = {"online": {"name": "Contrôle en ligne de l'annonce", "price": "21 €", "turnaround": "Résultat en moins de 8 heures ouvrées", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visite sur place", "price": "59,99 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": ""}, "pack": {"name": "Visite + conseil juridique", "price": "169 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "sprint": {"name": "Sprint de 30 jours", "price": "149 €", "price_eb": "99 €", "turnaround": "30 jours · paiement unique, sans renouvellement", "stripe": ""}};
   var REQ = {"submitting_button": "Direction le paiement…", "submit_button": "Continuer vers le paiement (commande avec obligation de paiement) →", "error_prefix": "Un problème est survenu lors de l'envoi de vos informations", "error_fallback": "Veuillez réessayer, ou écrivez-nous directement à contacto@confirmad.es.", "reference_label": "Votre référence", "pending_whatsapp_text": "Bonjour, je viens d'envoyer une demande (réf. {reference}) pour {plan}. Pouvez-vous m'envoyer le lien de paiement ?", "sprint_whatsapp_text": "Bonjour, je veux commencer le Sprint de 30 jours (réf. {reference})", "sprint_title": "Inscription au Sprint de 30 jours", "sprint_step1": "Votre recherche", "sprint_guarantee": "Garantie : si notre façon de travailler ne vous plaît pas, demandez le remboursement jusqu'à 15 jours après le début du Sprint et nous vous rendons 100 %.", "sprint_lede": "Dites-nous ce que vous cherchez et votre profil pour le propriétaire. Cela nous sert à filtrer les annonces et à parler aux propriétaires pour vous. En l'envoyant, vous passez au paiement.", "sprint_whatsapp_label": "WhatsApp (avec indicatif du pays)", "sprint_whatsapp_ph": "+33 6 00 00 00 00", "pre_price": "Prix total : {price}, TVA incluse, en un seul paiement.", "plan_desc": {"online": "Vérification au registre foncier par rapport à l'annonceur, recherche inversée des photos et comparaison du prix, avec un verdict clair. Valable pour n'importe quel logement en Espagne.", "visit": "Tout ce qui est inclus dans le contrôle en ligne de l'annonce, plus une visite sur place avec rapport écrit, photos datées et analyse du prix.", "pack": "Tout ce qui est inclus dans la visite sur place, plus une révision du bail et un conseil juridique de notre partenaire MEDLA.", "sprint": "Pendant 30 jours, les meilleures nouvelles annonces chaque jour sur WhatsApp, revues par une personne. Nous contactons les propriétaires en espagnol pour confirmer disponibilité et conditions (jusqu'à 30) et vous transmettons leur contact. Paiement unique, sans renouvellement automatique."}, "sprint_old_price": "149 €"};
   var STRIPE_LOCALE = "fr";
 

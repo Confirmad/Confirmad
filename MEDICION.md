@@ -61,7 +61,7 @@ vuelta**, que funciona siempre, venga de donde venga el clic final de pago:
 ## Lo que tienes que configurar en Stripe (fuera de este repositorio)
 
 Oferta desde el 22 de diciembre de 2026: online (21 €) / visita presencial
-(59 €; 49 € para clientes del Sprint con código promocional) / pack visita +
+(59,99 €; 49,99 € para clientes del Sprint con código promocional) / pack visita +
 asesoría legal (169 €) / Sprint de 30 días (149 €; early bird 99 € para los
 10 primeros). La búsqueda guiada (suscripción de 19,99 € / 24,99 €), la
 visita de lanzamiento de 39 € y la visita de suscriptor de 30 € ya no existen.
@@ -71,7 +71,7 @@ o un plan nuevo siempre necesita un enlace nuevo:
 | Plan | Dónde va el enlace | URL de redirección a configurar |
 |---|---|---|
 | Online (21 €) | `i18n/content/*.json` → `plans.online.stripe` (`.../aFa3cp3xCbMZ3sZ1FgaZi09`) | `https://confirmad.es/gracias.html?plan=online&session_id={CHECKOUT_SESSION_ID}` |
-| Visita presencial (59 €) | `/config.js` → `stripeVisita` (pendiente: el enlace antiguo cobra 59,99 €) | `https://confirmad.es/gracias.html?plan=visit&session_id={CHECKOUT_SESSION_ID}` |
+| Visita presencial (59,99 €) | `/config.js` → `stripeVisita` (pendiente: el enlace antiguo cobra 59,99 €) | `https://confirmad.es/gracias.html?plan=visit&session_id={CHECKOUT_SESSION_ID}` |
 | Pack visita + asesoría legal (169 €) | `i18n/content/*.json` → `plans.pack.stripe` (`.../8x24gtecgaIVaVr83EaZi08`) | `https://confirmad.es/gracias.html?plan=pack&session_id={CHECKOUT_SESSION_ID}` |
 | Sprint de 30 días · early bird (99 €) | `/config.js` → `stripeSprintEarly` (`.../fZufZbb04eZb5B7es2aZi0f`) | `https://confirmad.es/gracias.html?plan=sprint&session_id={CHECKOUT_SESSION_ID}` |
 | Sprint de 30 días (149 €) | `/config.js` → `stripeSprint` (`.../dRm9ANb04g3f4x35VwaZi0g`) | `https://confirmad.es/gracias.html?plan=sprint&session_id={CHECKOUT_SESSION_ID}` |
@@ -79,8 +79,8 @@ o un plan nuevo siempre necesita un enlace nuevo:
 **El Sprint es un pago único, no una suscripción**: al crear sus precios en
 Stripe elige "One-off" (pago único), nunca recurrente.
 
-**Visita a 49 € para clientes del Sprint:** se hace con un código promocional
-de Stripe, no en la web. En el enlace de pago de la visita de 59 € activa
+**Visita a 49,99 € para clientes del Sprint:** se hace con un código promocional
+de Stripe, no en la web. En el enlace de pago de la visita de 59,99 € activa
 "Allow promotion codes", y en Stripe crea un cupón de 10 € de descuento con
 su código promocional. La web no publica el código.
 
@@ -180,6 +180,6 @@ medición está funcionando de punta a punta, en los 4 idiomas.
 
 ## Barra fija de reserva en móvil
 
-`/sticky-cta.js` muestra en móvil la barra «Reservar visita · 59 €» al pasar
+`/sticky-cta.js` muestra en móvil la barra «Reservar visita · 59,99 €» al pasar
 el hero (en la página del Sprint, «Empezar el Sprint · 99 €/149 €», según
 `/config.js`). El clic envía `begin_checkout` con `position: sticky_bar`.

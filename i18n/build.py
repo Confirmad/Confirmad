@@ -285,7 +285,7 @@ _SPAIN = {"@type": "Country", "name": "España"}
 _MADRID = {"@type": "City", "name": "Madrid"}
 OFFERS = [
     ("online", "21", _SPAIN, ("plans", "online"), ("meta", "jsonld_offer_online")),
-    ("visit", "59", _MADRID, ("plans", "visit"), ("meta", "jsonld_offer_visit")),
+    ("visit", "59.99", _MADRID, ("plans", "visit"), ("meta", "jsonld_offer_visit")),
     ("pack", "169", _MADRID, ("plans", "pack"), ("meta", "jsonld_offer_pack")),
     ("sprint", "149", _MADRID, ("plans", "sprint"), ("meta", "jsonld_offer_sprint")),
     ("premium1", "749.99", _MADRID, ("premium", "p1_name"), None),

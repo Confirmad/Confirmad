@@ -1,4 +1,4 @@
-/* Mobile booking bar, fixed at the bottom of the screen: "Book a visit · €59",
+/* Mobile booking bar, fixed at the bottom of the screen: "Book a visit · €59.99",
    or "Start the Sprint · €99/€149" on the 30-day Sprint page (price follows
    /config.js). Shows on phones once the visitor has scrolled past the hero.
    Not loaded on the booking form or the thank-you page. Sits above the cookie
@@ -9,10 +9,10 @@
   if (/\/(solicitar|busqueda|gracias)\.html$/.test(location.pathname)) return;
 
   var T = {
-    en: { text: 'Book a visit · €59', sprint: 'Start the Sprint · ', prefix: '' },
-    es: { text: 'Reservar visita · 59 €', sprint: 'Empezar el Sprint · ', prefix: '/es' },
-    it: { text: 'Prenota la visita · 59 €', sprint: 'Inizia lo Sprint · ', prefix: '/it' },
-    fr: { text: 'Réserver une visite · 59 €', sprint: 'Commencer le Sprint · ', prefix: '/fr' }
+    en: { text: 'Book a visit · €59.99', sprint: 'Start the Sprint · ', prefix: '' },
+    es: { text: 'Reservar visita · 59,99 €', sprint: 'Empezar el Sprint · ', prefix: '/es' },
+    it: { text: 'Prenota la visita · 59,99 €', sprint: 'Inizia lo Sprint · ', prefix: '/it' },
+    fr: { text: 'Réserver une visite · 59,99 €', sprint: 'Commencer le Sprint · ', prefix: '/fr' }
   };
   var lang = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
   var t = T[lang] || T.en;
@@ -22,7 +22,7 @@
   var sprintPrice = lang === 'en' ? '€' + sprintValue : sprintValue + ' €';
   var plan = isSprint ? 'sprint' : 'visit';
   var label = isSprint ? t.sprint + sprintPrice : t.text;
-  var value = isSprint ? sprintValue : 59;
+  var value = isSprint ? sprintValue : 59.99;
 
   var css = document.createElement('style');
   css.textContent =

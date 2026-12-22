@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="confirmad-build" content="73b17fd">
+<meta name="confirmad-build" content="d364c58">
 <title>Sample report · ConfirMad</title>
 <meta name="description" content="See exactly what a ConfirMad verification report looks like before you book a check on a Madrid rental listing.">
 <link rel="canonical" href="https://confirmad.es/sample-report.html">
@@ -96,7 +96,7 @@
   },
   {
    "@type": "Offer",
-   "price": "59",
+   "price": "59.99",
    "priceCurrency": "EUR",
    "url": "https://confirmad.es/",
    "itemOffered": {
@@ -575,7 +575,7 @@ html.sprint-eb .reg-only{ display:none !important; }
       <li><a href="check.html">Free check</a></li>
       <li><a href="index.html#faq">FAQ</a></li>
     </ul>
-    <a href="/solicitar.html?plan=visit" class="btn btn-primary nav-cta" data-plan="visit" data-position="sample_nav">Book a visit · €59</a>
+    <a href="/solicitar.html?plan=visit" class="btn btn-primary nav-cta" data-plan="visit" data-position="sample_nav">Book a visit · €59.99</a>
   </nav>
 </header>
 
@@ -865,7 +865,7 @@ html.sprint-eb .reg-only{ display:none !important; }
       <h2>Have an address you want checked?</h2>
       <p>One flat fee, paid securely by card when you book, VAT included. Online listing check in under 8 business hours, visits within 24 h.</p>
     </div>
-    <a href="/solicitar.html?plan=visit" class="btn btn-primary" data-plan="visit" data-position="sample_bottom">Book a visit · €59</a>
+    <a href="/solicitar.html?plan=visit" class="btn btn-primary" data-plan="visit" data-position="sample_bottom">Book a visit · €59.99</a>
   </div>
 </main>
 
@@ -892,7 +892,7 @@ html.sprint-eb .reg-only{ display:none !important; }
   document.querySelectorAll('[data-plan]').forEach(function(el){
     el.addEventListener('click', function(){
       var planKey = el.getAttribute('data-plan');
-      var planValues = { online: 21, visit: 59, pack: 169, sprint: 149 };
+      var planValues = { online: 21, visit: 59.99, pack: 169, sprint: 149 };
       var value = planValues[planKey] != null ? planValues[planKey] : 21;
       cmTrack('begin_checkout', {
         plan: planKey, position: el.getAttribute('data-position') || '',
