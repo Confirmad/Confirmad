@@ -21,7 +21,7 @@ window.CONFIRMAD_CONFIG = {
   // de llevar a un pago roto.
   stripeSprintEarly: 'https://buy.stripe.com/fZufZbb04eZb5B7es2aZi0f',   // Sprint de 30 días · early bird · 99 €
   stripeSprint: 'https://buy.stripe.com/dRm9ANb04g3f4x35VwaZi0g',        // Sprint de 30 días · precio normal · 149 €
-  stripeVisita: 'https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01',        // Visita presencial · 59 € (con códigos promocionales activados)
+  stripeVisita: '',        // Visita presencial · 59 € (con códigos promocionales activados). El enlace 6oU9AN6JO3gte7DgAaaZi01 cobra 59,99 €: no usar.
 
   // Reseñas: pon true cuando haya al menos 3 reseñas cargadas en la web.
   showReviews: false

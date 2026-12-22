@@ -71,7 +71,7 @@ o un plan nuevo siempre necesita un enlace nuevo:
 | Plan | Dónde va el enlace | URL de redirección a configurar |
 |---|---|---|
 | Online (21 €) | `i18n/content/*.json` → `plans.online.stripe` (`.../aFa3cp3xCbMZ3sZ1FgaZi09`) | `https://confirmad.es/gracias.html?plan=online&session_id={CHECKOUT_SESSION_ID}` |
-| Visita presencial (59 €) | `/config.js` → `stripeVisita` (`.../6oU9AN6JO3gte7DgAaaZi01`) | `https://confirmad.es/gracias.html?plan=visit&session_id={CHECKOUT_SESSION_ID}` |
+| Visita presencial (59 €) | `/config.js` → `stripeVisita` (pendiente: el enlace antiguo cobra 59,99 €) | `https://confirmad.es/gracias.html?plan=visit&session_id={CHECKOUT_SESSION_ID}` |
 | Pack visita + asesoría legal (169 €) | `i18n/content/*.json` → `plans.pack.stripe` (`.../8x24gtecgaIVaVr83EaZi08`) | `https://confirmad.es/gracias.html?plan=pack&session_id={CHECKOUT_SESSION_ID}` |
 | Sprint de 30 días · early bird (99 €) | `/config.js` → `stripeSprintEarly` (`.../fZufZbb04eZb5B7es2aZi0f`) | `https://confirmad.es/gracias.html?plan=sprint&session_id={CHECKOUT_SESSION_ID}` |
 | Sprint de 30 días (149 €) | `/config.js` → `stripeSprint` (`.../dRm9ANb04g3f4x35VwaZi0g`) | `https://confirmad.es/gracias.html?plan=sprint&session_id={CHECKOUT_SESSION_ID}` |
