@@ -67,8 +67,8 @@
 
   // Hover lines: on a button or link, the companion Confi says what will happen.
   var HOVER = {
-    search:  { es: '¡A un clic de encontrar tu nuevo hogar!', en: 'One click away from finding your new home!', it: 'A un clic dalla tua nuova casa!', fr: 'À un clic de ton nouveau chez-toi !' },
-    find:    { es: 'Te busco piso cada día.', en: "I'll hunt for flats for you every day.", it: 'Ti cerco casa ogni giorno.', fr: 'Je te cherche un logement chaque jour.' },
+    search:  { es: '¡30 días buscando contigo!', en: '30 days searching with you!', it: '30 giorni a cercare con te!', fr: '30 jours à chercher avec toi !' },
+    find:    { es: 'Cada día, anuncios nuevos para ti.', en: 'New listings for you, every day.', it: 'Ogni giorno, annunci nuovi per te.', fr: 'Chaque jour, de nouvelles annonces pour toi.' },
     visit:   { es: '¡Voy al piso por ti!', en: "I'll go and see the flat for you!", it: 'Vado io a vedere la casa!', fr: 'Je vais voir le logement pour toi !' },
     online:  { es: 'Reviso el anuncio a fondo.', en: "I'll check the listing inside out.", it: "Controllo l'annuncio a fondo.", fr: "J'examine l'annonce à fond." },
     pack:    { es: 'Visita y abogado, todo en uno.', en: 'Visit and lawyer, all in one.', it: 'Visita e avvocato, tutto in uno.', fr: 'Visite et avocat, tout en un.' },
@@ -87,9 +87,9 @@
     var h = el.getAttribute('href') || '';
     if (/wa\.me/.test(h)) return 'whatsapp';
     if (/^mailto:/.test(h)) return 'email';
-    if (/busqueda\.html/.test(h)) return 'search';
+    if (/plan=sprint\b/.test(h)) return 'search';
     if (/encuentra-piso\.html/.test(h)) return 'find';
-    if (/plan=(visit|visit_early)\b/.test(h)) return 'visit';
+    if (/plan=visit\b/.test(h)) return 'visit';
     if (/plan=online/.test(h)) return 'online';
     if (/plan=pack/.test(h)) return 'pack';
     if (/check\.html/.test(h)) return 'check';

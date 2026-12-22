@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="438399d">
+<meta name="confirmad-build" content="b898a5c">
 <title>Terms of service · ConfirMad</title>
 <meta name="description" content="Terms of service for ConfirMad's in-person rental listing checks in Madrid: scope, pricing, refunds, and liability.">
 <meta name="robots" content="noindex, follow">
@@ -31,7 +31,7 @@
  "url": "https://confirmad.es/",
  "logo": "https://confirmad.es/confirmad-logo-horizontal.png",
  "image": "https://confirmad.es/og-image.png",
- "description": "Guided flat search in Madrid, in-person visits in Madrid and an online listing check for any flat in Spain, before you pay.",
+ "description": "In-person visits in Madrid, an online listing check for any flat in Spain and a 30-day Sprint to find a flat in Madrid, before you pay.",
  "email": "contacto@confirmad.es",
  "telephone": "+34698994764",
  "address": {
@@ -55,7 +55,7 @@
   "it",
   "fr"
  ],
- "priceRange": "€19.99–€1,999",
+ "priceRange": "€21–€1,999",
  "founder": {
   "@type": "Person",
   "name": "Santiago Antonio Platas Rengel",
@@ -92,12 +92,12 @@
   },
   {
    "@type": "Offer",
-   "price": "39",
+   "price": "59",
    "priceCurrency": "EUR",
    "url": "https://confirmad.es/",
    "itemOffered": {
     "@type": "Service",
-    "name": "In-person visit · Launch price",
+    "name": "In-person visit",
     "areaServed": {
      "@type": "City",
      "name": "Madrid"
@@ -128,36 +128,20 @@
   },
   {
    "@type": "Offer",
-   "price": "19.99",
+   "price": "149",
    "priceCurrency": "EUR",
    "url": "https://confirmad.es/encuentra-piso.html",
    "itemOffered": {
     "@type": "Service",
-    "name": "Guided search · 15 days",
+    "name": "30-day Sprint",
     "areaServed": {
-     "@type": "Country",
-     "name": "España"
+     "@type": "City",
+     "name": "Madrid"
     },
     "provider": {
      "@id": "https://confirmad.es/#business"
-    }
-   }
-  },
-  {
-   "@type": "Offer",
-   "price": "24.99",
-   "priceCurrency": "EUR",
-   "url": "https://confirmad.es/encuentra-piso.html",
-   "itemOffered": {
-    "@type": "Service",
-    "name": "Guided search · monthly",
-    "areaServed": {
-     "@type": "Country",
-     "name": "España"
     },
-    "provider": {
-     "@id": "https://confirmad.es/#business"
-    }
+    "description": "For 30 days, the best new listings every day on WhatsApp, reviewed by a person. We contact landlords in Spanish to confirm availability and conditions (up to 30) and pass you their contact. One payment, no automatic renewal."
    }
   },
   {
@@ -310,6 +294,7 @@ footer a:hover{ text-decoration:underline; }
 @media (prefers-reduced-motion: reduce){ .whatsapp-float{ animation:none; } }
 @media (max-width:480px){ .whatsapp-float{ right:14px; bottom:14px; width:50px; height:50px; } .whatsapp-float svg{ width:24px; height:24px; } }
 </style>
+<script src="/config.js"></script>
 <style id="cm-accent">
 /* Star yellow: one accent for buy/CTA buttons and highlights, on every page.
    Injected by i18n/build.py before </head>, after each page's own styles. */
@@ -325,7 +310,11 @@ footer a:hover{ text-decoration:underline; }
 .price-card.featured{ border-color: var(--accent); border-width: 2px; box-shadow: 0 22px 44px -28px rgba(229,174,42,0.7); }
 .price-card.featured:hover{ box-shadow: 0 28px 48px -22px rgba(229,174,42,0.8); }
 .refund-badge{ background: var(--accent); color: var(--accent-ink); }
-.steps-indicator li.is-current span{ background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.steps-indicator li.is-current span:not(.step-label){ background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+/* Sprint early bird: /config.js puts .sprint-eb or .sprint-reg on <html>.
+   Without it (config not loaded) the regular price shows. */
+html:not(.sprint-eb) .eb-only{ display:none !important; }
+html.sprint-eb .reg-only{ display:none !important; }
 </style>
 </head>
 <body>
@@ -346,21 +335,21 @@ footer a:hover{ text-decoration:underline; }
 <main>
   <div class="wrap legal-content">
     <h1>Terms of service</h1>
-    <div class="updated">Last updated: 16 December 2026</div>
+    <div class="updated">Last updated: 22 December 2026</div>
 
     <h2>1. What you're agreeing to</h2>
-    <p>These terms cover your use of confirmad.es and any check you book through it. By booking a check, you agree to them.</p>
+    <p>These terms cover your use of confirmad.es and any service you book through it: the listing checks and the 30-day Sprint. By booking a service, you agree to them.</p>
 
     <h2>2. What ConfirMad does</h2>
-    <p>ConfirMad verifies a rental listing before you pay a deposit, and gives you a written result based on the plan you booked. All prices include VAT:</p>
+    <p>ConfirMad verifies a rental listing before you pay a deposit, and gives you a written result based on the plan you booked. With the 30-day Sprint, we also help you search (see section 12). All prices include VAT:</p>
     <ul>
       <li><strong>Online listing check (€21)</strong>: we check the Land Registry (nota simple) and the Catastro, reverse-search the photos, check the advertiser or agency where public information allows it, compare the price with others in the area, and review the terms and payment method against known scam patterns. Delivered in under 8 business hours (Monday to Friday, 9:00–18:00, excluding Madrid public holidays; requests made over the weekend are delivered on Monday). Nobody visits the flat for this plan, and it's available for listings anywhere in Spain, not only Madrid.</li>
-      <li><strong>In-person visit, also called the express check (€59.99)</strong> — someone visits the address in person within 24 hours of the advertiser confirming a time: the condition of the flat and its appliances, the building and the area, and whether the promised terms hold up — with a written report, dated photos and a price analysis. This plan does not include the Land Registry (nota simple) check; it can be added for an extra €14.99 (VAT included), arranged separately after booking.</li>
+      <li><strong>In-person visit, also called the express check (€59)</strong> — someone visits the address in person within 24 hours of the advertiser confirming a time: the condition of the flat and its appliances, the building and the area, and whether the promised terms hold up — with a written report, dated photos and a price analysis. This plan does not include the Land Registry (nota simple) check; it can be added for an extra €14.99 (VAT included), arranged separately after booking.</li>
       <li><strong>Visit + legal review (€169)</strong> — everything in the In-person visit, plus a review of your rental contract and legal advice from our external legal partner, MEDLA — see section 7 below.</li>
+      <li><strong>30-day Sprint (€149)</strong> — for 30 days, new listings that fit your search every day on WhatsApp, and up to 30 landlords contacted to confirm availability and conditions. See section 12 for its specific terms, including the early-bird price.</li>
     </ul>
-    <p><strong>Other prices for the In-person visit.</strong> While your Guided search subscription is active, each In-person visit costs €30 instead of €59.99: when your subscription starts we send you a discount code to enter on the visit booking form. The code is only for customers with an active Guided search subscription; we may check this before the visit. The first 10 In-person visits booked at the Early Bird price cost €39, with no other condition: nothing is asked of you in return. The number of Early Bird places left is shown on the website, and once they're gone the standard price applies. Everything else about the visit, including its guarantees, is the same at any of these prices.</p>
+    <p><strong>In-person visit for 30-day Sprint customers.</strong> 30-day Sprint customers can book the In-person visit for €49 instead of €59, using the Sprint discount code we give them, entered on the payment page. The code is only for 30-day Sprint customers; we may check this before the visit. Everything else about the visit, including its guarantees, is the same at either price.</p>
     <p>Prices are in euros, include VAT, and may change; the price shown when you book is the one that applies to your booking.</p>
-    <p>We also offer a separate <strong>Guided search</strong> service, sold as a subscription that renews automatically (€19.99 every 15 days, or €24.99 every month, until you cancel) — see section 12 below for its specific terms.</p>
 
     <h2>3. An obligation of means, not of result</h2>
     <p>ConfirMad provides a best-efforts verification service. We describe what we were able to check online, or what our visitor observed during an in-person visit, on a specific date and against the specific points listed below. We do not and cannot guarantee that the advertiser or landlord is legitimate, that they are the lawful owner of the property, or that any contract they later offer you is valid.</p>
@@ -380,7 +369,7 @@ footer a:hover{ text-decoration:underline; }
 
     <h2>8. Not a law firm, not a rental agent</h2>
     <p>ConfirMad is not a law firm and doesn't give legal advice. Outside the Visit + legal review plan (where legal advice is provided by our partner MEDLA, as described in section 7 above), we don't review tenancy contracts or leases for legal validity, and our report is not a substitute for legal counsel.</p>
-    <p>We're not a party to your tenancy and we don't act as a rental agent. We don't negotiate the rental on your behalf, and we don't guarantee the landlord will rent to you or that the terms won't change after our check.</p>
+    <p>We're not a party to your tenancy and we don't act as a rental agent. We don't negotiate the rental on your behalf, and we don't guarantee the landlord will rent to you or that the terms won't change after our check. In the 30-day Sprint we contact landlords on your behalf only to confirm availability and conditions and pass you their contact, as described in section 12; you negotiate and sign with the landlord yourself.</p>
 
     <h2>9. We never touch your rental money</h2>
     <p>ConfirMad never receives, holds, or transfers your deposit or rent. Those payments happen directly between you and the landlord, entirely outside this site. The only payment you make to ConfirMad is the fee for the check itself, charged through Stripe when you book.</p>
@@ -390,22 +379,23 @@ footer a:hover{ text-decoration:underline; }
       <li>If we're unable to carry out any part of your check because of something on our end, you get a full refund.</li>
       <li>Once the check has been completed and the result or report delivered, the fee is non-refundable — the service was performed, whatever it finds. A result telling you not to send the deposit is still a successful check.</li>
       <li>If the advertiser refuses access or is a no-show for an In-person visit or the Visit + legal review plan for reasons outside our control, we'll offer one free rescheduled visit; if a second attempt also fails for the same reason, you'll get a full refund.</li>
-      <li>For an In-person visit (at any of its prices), you get the report within 24 hours of the agreed visit time. If the visit takes place and you don't receive the report within those 24 hours, you get a full refund.</li>
+      <li>For an In-person visit (at either of its prices), you get the report within 24 hours of the agreed visit time. If the visit takes place and you don't receive the report within those 24 hours, you get a full refund.</li>
     </ul>
     <p>If something feels wrong about a check you booked, email us first at <a href="mailto:contacto@confirmad.es">contacto@confirmad.es</a> before opening a dispute with your bank or card provider — we'd rather sort it out directly.</p>
-    <p>The Guided search plan has its own, separate refund terms — see section 12 below.</p>
+    <p>The 30-day Sprint has its own terms — see section 12 below.</p>
 
     <h2 id="withdrawal">11. Your right of withdrawal</h2>
     <p>Under Spanish and EU consumer law, you normally have 14 days to withdraw from a service bought at a distance — like this one — without giving a reason, and get a full refund.</p>
     <p>Because we start the check quickly, often within hours of booking, we ask you to expressly request that we begin before that 14-day period ends. Spanish law (article 103.a of the Consumer Protection Act, Real Decreto Legislativo 1/2007) allows this: once you've asked for immediate performance and the service has been fully carried out, you lose the right to withdraw and claim a refund for it. If you withdraw after we've started but before the check is complete, you pay only for the part of the service already provided, proportional to what's been done, not the full fee. You confirm all of this yourself, separately from agreeing to these terms, by checking the boxes when you book.</p>
     <p>If we haven't started your check yet, you can still cancel and get a full refund by writing to <a href="mailto:contacto@confirmad.es">contacto@confirmad.es</a>. The standard EU/Spanish withdrawal form model is available here: <a href="modelo-desistimiento.html">modelo-desistimiento.html</a>.</p>
 
-    <h2>12. Guided search: additional terms</h2>
-    <p>The Guided search plan is a search-assistance service, not a listing verification check: you tell us what you're looking for through a short form, then we send you curated listing matches daily, as described on the plan's own page. We only send you links to the original listings on their original platform — we never copy, republish or re-host a landlord's or agency's listing. Software helps us scan listings faster, but a person reviews every match before it's sent to you. This plan does not replace an in-person or online scam check of a specific listing; if you want one, while your subscription is active each In-person visit costs €30 instead of €59.99, using the discount code we give you.</p>
-    <p><strong>It is a subscription that renews automatically.</strong> You choose one of two billing periods when you book: €19.99 every 15 days, or €24.99 every month (VAT included). Your card is charged through Stripe when you book and then at the start of each new period, until you cancel. There is no minimum commitment.</p>
-    <p><strong>Cancelling.</strong> You can cancel at any time by emailing <a href="mailto:contacto@confirmad.es">contacto@confirmad.es</a> or messaging us on WhatsApp. Cancelling stops all future charges: the service continues until the end of the period you have already paid for, and you won't be charged again. If we ever change the price, we'll tell you in advance, and the new price will only apply from a period that starts after that notice, so you can cancel before it does.</p>
-    <p><strong>Budget check.</strong> Before we start, we check that your budget works for the area you've chosen. If it doesn't, we tell you and refund your payment in full.</p>
-    <p><strong>Our 15-day money-back guarantee and your right of withdrawal.</strong> If you're not happy with the Guided search in your first 15 days, we refund 100% of what you've paid, no questions asked. Separately, you keep the standard 14-day legal right of withdrawal from the date you subscribe, described in section 11 above: because you ask us to start straight away, if you withdraw within that time we refund your payment minus the part of the service already provided, in proportion to the days used. Spots are limited and offered on a quarterly basis.</p>
+    <h2 id="sprint">12. 30-day Sprint: additional terms</h2>
+    <p><strong>What it is.</strong> The 30-day Sprint is a search-assistance service, not a listing verification check. You tell us what you're looking for in a sign-up form (area, budget, dates, type of room or flat, and your profile for the landlord). For 30 days, we send you on WhatsApp, every day, the best new listings that fit those criteria, reviewed by a person. When you like one, you tell us, and we contact the landlord in Spanish to confirm whether it's still available, which documents they ask for and how much has to be paid up front (deposit, months). We then pass you the landlord's contact with that information so that you negotiate and sign. We contact up to 30 landlords during the 30 days. We only send you links to listings on their original platform; we never copy, republish or re-host a landlord's or agency's listing.</p>
+    <p><strong>What it isn't.</strong> The Sprint doesn't verify listings and doesn't guarantee that you'll find a flat: we confirm availability and conditions and pass you the contact. We don't negotiate or sign on your behalf, we're not a party to your tenancy, and we never receive, hold or transfer your deposit or rent. If you'd like a specific flat seen in person before you pay, you can book the In-person visit (section 2).</p>
+    <p><strong>Your authorisation.</strong> To provide the Sprint, you authorise us in the sign-up form to contact landlords on your behalf and to share your name, nationality, occupation and dates with them. Optionally, you can also allow us to contact up to 2 matching listings a day without asking you first. See our <a href="privacidad.html">Privacy Policy</a> for how we handle this data.</p>
+    <p><strong>Price and payment.</strong> The Sprint costs €149, VAT included, paid once when you sign up. The first 10 customers get an early-bird price of €99; the number of early-bird places left is shown on the website, and once they're gone the standard price applies. The price shown when you sign up is the one that applies to you. <strong>There is no subscription and no automatic renewal:</strong> when the 30 days end, you're not charged anything else.</p>
+    <p><strong>In-person visit discount.</strong> While you're a Sprint customer, the In-person visit costs €49 instead of €59 with your Sprint discount code (see section 2).</p>
+    <p><strong>Right of withdrawal.</strong> Section 11 applies to the Sprint. In the sign-up form you can expressly ask us to start within the 14-day withdrawal period: if you then withdraw after we've started, you pay only for the part of the service already provided, in proportion to what's been done; once the service has been fully provided, you lose the right to withdraw.</p>
 
     <h2>13. Complaint forms</h2>
     <p>As a business serving consumers in Spain, official complaint forms (hojas de reclamaciones) are available on request — email <a href="mailto:contacto@confirmad.es">contacto@confirmad.es</a> and we'll send them to you.</p>

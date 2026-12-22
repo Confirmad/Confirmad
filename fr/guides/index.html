@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="438399d">
+<meta name="confirmad-build" content="b898a5c">
 <title>Guides pour louer à Madrid sans arnaque | ConfirMad</title>
 <meta name="description" content="Guides pratiques et gratuits pour louer à Madrid sans tomber dans une arnaque : comment vérifier une annonce, quoi demander avant de payer et que faire si quelque chose cloche.">
 <link rel="canonical" href="https://confirmad.es/fr/guides/">
@@ -38,7 +38,7 @@
  "url": "https://confirmad.es/",
  "logo": "https://confirmad.es/confirmad-logo-horizontal.png",
  "image": "https://confirmad.es/og-image.png",
- "description": "Recherche guidée de logement à Madrid, visites sur place à Madrid et contrôle en ligne de l'annonce pour tout logement en Espagne, avant que vous payiez.",
+ "description": "Visites sur place à Madrid, contrôle en ligne de l'annonce pour tout logement en Espagne et Sprint de 30 jours pour chercher un logement à Madrid, avant que vous payiez.",
  "email": "contacto@confirmad.es",
  "telephone": "+34698994764",
  "address": {
@@ -62,7 +62,7 @@
   "it",
   "fr"
  ],
- "priceRange": "€19.99–€1,999",
+ "priceRange": "€21–€1,999",
  "founder": {
   "@type": "Person",
   "name": "Santiago Antonio Platas Rengel",
@@ -99,12 +99,12 @@
   },
   {
    "@type": "Offer",
-   "price": "39",
+   "price": "59",
    "priceCurrency": "EUR",
    "url": "https://confirmad.es/",
    "itemOffered": {
     "@type": "Service",
-    "name": "Visite sur place · Prix de lancement",
+    "name": "Visite sur place",
     "areaServed": {
      "@type": "City",
      "name": "Madrid"
@@ -135,36 +135,20 @@
   },
   {
    "@type": "Offer",
-   "price": "19.99",
+   "price": "149",
    "priceCurrency": "EUR",
    "url": "https://confirmad.es/encuentra-piso.html",
    "itemOffered": {
     "@type": "Service",
-    "name": "Recherche guidée · 15 jours",
+    "name": "Sprint de 30 jours",
     "areaServed": {
-     "@type": "Country",
-     "name": "España"
+     "@type": "City",
+     "name": "Madrid"
     },
     "provider": {
      "@id": "https://confirmad.es/#business"
-    }
-   }
-  },
-  {
-   "@type": "Offer",
-   "price": "24.99",
-   "priceCurrency": "EUR",
-   "url": "https://confirmad.es/encuentra-piso.html",
-   "itemOffered": {
-    "@type": "Service",
-    "name": "Recherche guidée · mensuelle",
-    "areaServed": {
-     "@type": "Country",
-     "name": "España"
     },
-    "provider": {
-     "@id": "https://confirmad.es/#business"
-    }
+    "description": "Pendant 30 jours, les meilleures nouvelles annonces chaque jour sur WhatsApp, revues par une personne. Nous contactons les propriétaires en espagnol pour confirmer disponibilité et conditions (jusqu'à 30) et vous transmettons leur contact. Paiement unique, sans renouvellement automatique."
    }
   },
   {
@@ -595,6 +579,7 @@
   .guide-card-more{ margin-top:auto; padding-top:6px; color: var(--stamp); font-weight:700; font-size:0.9rem; }
   .hub-tool{ margin-top: 28px; }
 </style>
+<script src="/config.js"></script>
 <style id="cm-accent">
 /* Star yellow: one accent for buy/CTA buttons and highlights, on every page.
    Injected by i18n/build.py before </head>, after each page's own styles. */
@@ -610,7 +595,11 @@
 .price-card.featured{ border-color: var(--accent); border-width: 2px; box-shadow: 0 22px 44px -28px rgba(229,174,42,0.7); }
 .price-card.featured:hover{ box-shadow: 0 28px 48px -22px rgba(229,174,42,0.8); }
 .refund-badge{ background: var(--accent); color: var(--accent-ink); }
-.steps-indicator li.is-current span{ background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.steps-indicator li.is-current span:not(.step-label){ background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+/* Sprint early bird: /config.js puts .sprint-eb or .sprint-reg on <html>.
+   Without it (config not loaded) the regular price shows. */
+html:not(.sprint-eb) .eb-only{ display:none !important; }
+html.sprint-eb .reg-only{ display:none !important; }
 </style>
 </head>
 <body>
@@ -620,13 +609,13 @@
     <a href="/fr/" class="brand"><img src="/confirmad-logo-horizontal.png" alt="ConfirMad" class="brand-logo"></a>
     <ul class="nav-links" id="navLinks">
       <li><a href="/fr/">Louez en sécurité</a></li>
-      <li><a href="/fr/encuentra-piso.html">Recherche guidée</a></li>
+      <li><a href="/fr/encuentra-piso.html">Sprint de 30 jours</a></li>
       <li><a href="/fr/check.html">Un doute ?</a></li>
       <li><a href="/fr/guides/" aria-current="page">Guides</a></li>
     </ul>
     <div class="nav-right">
       <div class="lang-switch"><a href="https://confirmad.es/guides/">EN</a> · <a href="https://confirmad.es/es/guias/">ES</a> · <a href="https://confirmad.es/it/guide/">IT</a> · <a href="https://confirmad.es/fr/guides/" class="lang-current">FR</a></div>
-      <a href="/fr/solicitar.html?plan=visit_early" class="btn btn-primary nav-cta" data-plan="visit_early" data-position="nav"><span class="cta-long">Réserver une visite</span><span class="cta-short">Réserver</span></a>
+      <a href="/fr/solicitar.html?plan=visit" class="btn btn-primary nav-cta" data-plan="visit" data-position="nav"><span class="cta-long">Réserver une visite</span><span class="cta-short">Réserver</span></a>
     </div>
     <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Ouvrir le menu">
       <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -666,7 +655,7 @@
   <div class="wrap">
     <div>ConfirMad · Madrid, Spain</div>
     <div><a href="mailto:contacto@confirmad.es">contacto@confirmad.es</a> · <a href="https://wa.me/34698994764" data-wa-position="footer">WhatsApp: +34 698 994 764</a> · <a href="https://www.instagram.com/confirmad.es/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@confirmad.es" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.youtube.com/@Confirmad" target="_blank" rel="noopener">YouTube</a></div>
-    <div><a href="/fr/guides/">Guides</a> · <a href="/fr/check.html">Détecteur gratuit</a> · <a href="/fr/verifier-logement-en-ligne.html">Contrôle en ligne de l'annonce</a> · <a href="/fr/encuentra-piso.html">Recherche guidée</a></div>
+    <div><a href="/fr/guides/">Guides</a> · <a href="/fr/check.html">Détecteur gratuit</a> · <a href="/fr/verifier-logement-en-ligne.html">Contrôle en ligne de l'annonce</a> · <a href="/fr/encuentra-piso.html">Sprint de 30 jours</a></div>
     <div><a href="/aviso-legal.html">Mentions légales</a> · <a href="/privacidad.html">Confidentialité</a> · <a href="/cookies.html">Cookies</a> · <a href="/terminos.html">Conditions</a> · <a href="/fr/empresas.html">Pour les agences, universités et entreprises</a></div>
     <div class="lang-switch"><a href="https://confirmad.es/guides/">EN</a> · <a href="https://confirmad.es/es/guias/">ES</a> · <a href="https://confirmad.es/it/guide/">IT</a> · <a href="https://confirmad.es/fr/guides/" class="lang-current">FR</a></div>
   </div>
@@ -703,7 +692,7 @@
   }
 
   // GA4 event tracking — only fires if gtag is loaded (i.e. cookies accepted)
-  var PLANS = {"online": {"name": "Contrôle en ligne de l'annonce", "price": "21 €", "turnaround": "Résultat en moins de 8 heures ouvrées", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visite sur place", "price": "59,99 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "visit_sub": {"name": "Visite sur place · abonnés", "price": "30 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": ""}, "pack": {"name": "Visite + conseil juridique", "price": "169 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "pilot15": {"name": "Recherche guidée · 15 jours", "price": "19,99 €", "turnaround": "Nous commençons sous 24 h après la réservation", "stripe": "https://buy.stripe.com/4gM00dgko8AN5B70BcaZi0b", "renewal": "Se renouvelle tous les 15 jours à 19,99 € jusqu'à résiliation."}, "pilot30": {"name": "Recherche guidée · mensuelle", "price": "24,99 €", "turnaround": "Nous commençons sous 24 h après la réservation", "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a", "renewal": "Se renouvelle chaque mois à 24,99 € jusqu'à résiliation."}, "visit_early": {"name": "Visite sur place · Prix de lancement", "price": "39 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "https://buy.stripe.com/eVq9AN5FKdV7gfLfw6aZi0c"}};
+  var PLANS = {"online": {"name": "Contrôle en ligne de l'annonce", "price": "21 €", "turnaround": "Résultat en moins de 8 heures ouvrées", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visite sur place", "price": "59 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": ""}, "pack": {"name": "Visite + conseil juridique", "price": "169 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "sprint": {"name": "Sprint de 30 jours", "price": "149 €", "price_eb": "99 €", "turnaround": "30 jours · paiement unique, sans renouvellement", "stripe": ""}};
   function cmTrack(name, params){
     if (typeof window.gtag === 'function'){
       window.gtag('event', name, params || {});

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="confirmad-build" content="438399d">
+<meta name="confirmad-build" content="b898a5c">
 <title>Rapport d’exemple · ConfirMad</title>
 <meta name="description" content="Découvrez à quoi ressemble exactement un rapport ConfirMad avant de réserver la vérification d’un logement à louer à Madrid.">
 <link rel="canonical" href="https://confirmad.es/fr/sample-report.html">
@@ -40,7 +40,7 @@
  "url": "https://confirmad.es/",
  "logo": "https://confirmad.es/confirmad-logo-horizontal.png",
  "image": "https://confirmad.es/og-image.png",
- "description": "Recherche guidée de logement à Madrid, visites sur place à Madrid et contrôle en ligne de l'annonce pour tout logement en Espagne, avant que vous payiez.",
+ "description": "Visites sur place à Madrid, contrôle en ligne de l'annonce pour tout logement en Espagne et Sprint de 30 jours pour chercher un logement à Madrid, avant que vous payiez.",
  "email": "contacto@confirmad.es",
  "telephone": "+34698994764",
  "address": {
@@ -64,7 +64,7 @@
   "it",
   "fr"
  ],
- "priceRange": "€19.99–€1,999",
+ "priceRange": "€21–€1,999",
  "founder": {
   "@type": "Person",
   "name": "Santiago Antonio Platas Rengel",
@@ -101,12 +101,12 @@
   },
   {
    "@type": "Offer",
-   "price": "39",
+   "price": "59",
    "priceCurrency": "EUR",
    "url": "https://confirmad.es/",
    "itemOffered": {
     "@type": "Service",
-    "name": "Visite sur place · Prix de lancement",
+    "name": "Visite sur place",
     "areaServed": {
      "@type": "City",
      "name": "Madrid"
@@ -137,36 +137,20 @@
   },
   {
    "@type": "Offer",
-   "price": "19.99",
+   "price": "149",
    "priceCurrency": "EUR",
    "url": "https://confirmad.es/encuentra-piso.html",
    "itemOffered": {
     "@type": "Service",
-    "name": "Recherche guidée · 15 jours",
+    "name": "Sprint de 30 jours",
     "areaServed": {
-     "@type": "Country",
-     "name": "España"
+     "@type": "City",
+     "name": "Madrid"
     },
     "provider": {
      "@id": "https://confirmad.es/#business"
-    }
-   }
-  },
-  {
-   "@type": "Offer",
-   "price": "24.99",
-   "priceCurrency": "EUR",
-   "url": "https://confirmad.es/encuentra-piso.html",
-   "itemOffered": {
-    "@type": "Service",
-    "name": "Recherche guidée · mensuelle",
-    "areaServed": {
-     "@type": "Country",
-     "name": "España"
     },
-    "provider": {
-     "@id": "https://confirmad.es/#business"
-    }
+    "description": "Pendant 30 jours, les meilleures nouvelles annonces chaque jour sur WhatsApp, revues par une personne. Nous contactons les propriétaires en espagnol pour confirmer disponibilité et conditions (jusqu'à 30) et vous transmettons leur contact. Paiement unique, sans renouvellement automatique."
    }
   },
   {
@@ -562,6 +546,7 @@ footer.site a:hover{ text-decoration:underline; }
   .block, .verdict, .sheet-head{ break-inside: avoid; }
 }
 </style>
+<script src="/config.js"></script>
 <style id="cm-accent">
 /* Star yellow: one accent for buy/CTA buttons and highlights, on every page.
    Injected by i18n/build.py before </head>, after each page's own styles. */
@@ -577,7 +562,11 @@ footer.site a:hover{ text-decoration:underline; }
 .price-card.featured{ border-color: var(--accent); border-width: 2px; box-shadow: 0 22px 44px -28px rgba(229,174,42,0.7); }
 .price-card.featured:hover{ box-shadow: 0 28px 48px -22px rgba(229,174,42,0.8); }
 .refund-badge{ background: var(--accent); color: var(--accent-ink); }
-.steps-indicator li.is-current span{ background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.steps-indicator li.is-current span:not(.step-label){ background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+/* Sprint early bird: /config.js puts .sprint-eb or .sprint-reg on <html>.
+   Without it (config not loaded) the regular price shows. */
+html:not(.sprint-eb) .eb-only{ display:none !important; }
+html.sprint-eb .reg-only{ display:none !important; }
 </style>
 </head>
 <body>
@@ -591,7 +580,7 @@ footer.site a:hover{ text-decoration:underline; }
       <li><a href="check.html">Vérification gratuite</a></li>
       <li><a href="index.html#faq">Questions</a></li>
     </ul>
-    <a href="/solicitar.html?plan=visit_early" class="btn btn-primary nav-cta" data-plan="visit_early" data-position="sample_nav">Réserver une visite · 39 €</a>
+    <a href="/fr/solicitar.html?plan=visit" class="btn btn-primary nav-cta" data-plan="visit" data-position="sample_nav">Réserver une visite · 59 €</a>
   </nav>
 </header>
 
@@ -881,7 +870,7 @@ footer.site a:hover{ text-decoration:underline; }
       <h2>Un logement à faire vérifier ?</h2>
       <p>Prix fixe, paiement sécurisé par carte à la réservation, TVA incluse. Contrôle en ligne en moins de 8 heures ouvrées, visites sous 24 h.</p>
     </div>
-    <a href="/solicitar.html?plan=visit_early" class="btn btn-primary" data-plan="visit_early" data-position="sample_bottom">Réserver une visite · 39 €</a>
+    <a href="/fr/solicitar.html?plan=visit" class="btn btn-primary" data-plan="visit" data-position="sample_bottom">Réserver une visite · 59 €</a>
   </div>
 </main>
 
@@ -908,7 +897,7 @@ footer.site a:hover{ text-decoration:underline; }
   document.querySelectorAll('[data-plan]').forEach(function(el){
     el.addEventListener('click', function(){
       var planKey = el.getAttribute('data-plan');
-      var planValues = { online: 21, visit: 59.99, visit_early: 39, pack: 169, pilot15: 19.99, pilot30: 24.99 };
+      var planValues = { online: 21, visit: 59, pack: 169, sprint: 149 };
       var value = planValues[planKey] != null ? planValues[planKey] : 21;
       cmTrack('begin_checkout', {
         plan: planKey, position: el.getAttribute('data-position') || '',

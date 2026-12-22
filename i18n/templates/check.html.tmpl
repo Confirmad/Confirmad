@@ -286,7 +286,7 @@ footer .lang-switch a.lang-current{ color:#fff; }
     </ul>
     <div class="nav-right">
       [[LANG_SELECTOR]]
-      <a href="[[LANG_PREFIX]]/solicitar.html?plan=visit_early" class="btn btn-primary nav-cta" data-plan="visit_early" data-position="nav">[[nav.request_cta]]</a>
+      <a href="[[LANG_PREFIX]]/solicitar.html?plan=visit" class="btn btn-primary nav-cta" data-plan="visit" data-position="nav">[[nav.request_cta]]</a>
     </div>
   </nav>
 </header>
@@ -624,15 +624,15 @@ footer .lang-switch a.lang-current{ color:#fff; }
     }
 
     // Route the result CTAs by risk level: red and amber lead with the
-    // online listing check and offer the in-person visit (launch price) as
+    // online listing check and offer the in-person visit as
     // the secondary option; green keeps the online check with the FAQ link.
     if (result.level === 'red' || result.level === 'amber') {
       ctaPrimary.href = '[[LANG_PREFIX]]/solicitar.html?plan=online';
       ctaPrimary.textContent = I18N.cta_online;
       ctaPrimary.setAttribute('data-plan', 'online');
-      ctaSecondary.href = '[[LANG_PREFIX]]/solicitar.html?plan=visit_early';
+      ctaSecondary.href = '[[LANG_PREFIX]]/solicitar.html?plan=visit';
       ctaSecondary.textContent = I18N.cta_visit_secondary;
-      ctaSecondary.setAttribute('data-plan', 'visit_early');
+      ctaSecondary.setAttribute('data-plan', 'visit');
     } else {
       ctaPrimary.href = '[[LANG_PREFIX]]/solicitar.html?plan=online';
       ctaPrimary.textContent = I18N.cta_online;

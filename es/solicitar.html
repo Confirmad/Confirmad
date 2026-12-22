@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="438399d">
+<meta name="confirmad-build" content="b898a5c">
 <title>Reservar una comprobación · ConfirMad</title>
 <meta name="description" content="Reserva una comprobación independiente de un piso en alquiler en Madrid. Rellena los datos del anuncio, acepta las condiciones y paga de forma segura — empezamos en cuanto llegan el pago y los datos.">
 <meta name="robots" content="noindex, follow">
@@ -38,7 +38,7 @@
  "url": "https://confirmad.es/",
  "logo": "https://confirmad.es/confirmad-logo-horizontal.png",
  "image": "https://confirmad.es/og-image.png",
- "description": "Búsqueda guiada de piso en Madrid, visitas presenciales en Madrid y revisión online del anuncio para cualquier piso en España, antes de que pagues.",
+ "description": "Visitas presenciales en Madrid, revisión online del anuncio para cualquier piso en España y Sprint de 30 días para buscar piso en Madrid, antes de que pagues.",
  "email": "contacto@confirmad.es",
  "telephone": "+34698994764",
  "address": {
@@ -62,7 +62,7 @@
   "it",
   "fr"
  ],
- "priceRange": "€19.99–€1,999",
+ "priceRange": "€21–€1,999",
  "founder": {
   "@type": "Person",
   "name": "Santiago Antonio Platas Rengel",
@@ -99,12 +99,12 @@
   },
   {
    "@type": "Offer",
-   "price": "39",
+   "price": "59",
    "priceCurrency": "EUR",
    "url": "https://confirmad.es/",
    "itemOffered": {
     "@type": "Service",
-    "name": "Visita presencial · Precio de lanzamiento",
+    "name": "Visita presencial",
     "areaServed": {
      "@type": "City",
      "name": "Madrid"
@@ -135,36 +135,20 @@
   },
   {
    "@type": "Offer",
-   "price": "19.99",
+   "price": "149",
    "priceCurrency": "EUR",
    "url": "https://confirmad.es/encuentra-piso.html",
    "itemOffered": {
     "@type": "Service",
-    "name": "Búsqueda guiada · 15 días",
+    "name": "Sprint de 30 días",
     "areaServed": {
-     "@type": "Country",
-     "name": "España"
+     "@type": "City",
+     "name": "Madrid"
     },
     "provider": {
      "@id": "https://confirmad.es/#business"
-    }
-   }
-  },
-  {
-   "@type": "Offer",
-   "price": "24.99",
-   "priceCurrency": "EUR",
-   "url": "https://confirmad.es/encuentra-piso.html",
-   "itemOffered": {
-    "@type": "Service",
-    "name": "Búsqueda guiada · mensual",
-    "areaServed": {
-     "@type": "Country",
-     "name": "España"
     },
-    "provider": {
-     "@id": "https://confirmad.es/#business"
-    }
+    "description": "Durante 30 días, los mejores anuncios nuevos cada día por WhatsApp, revisados por una persona. Contactamos a los caseros en español para confirmar disponibilidad y condiciones (hasta 30) y te pasamos su contacto. Pago único, sin renovación automática."
    }
   },
   {
@@ -244,6 +228,7 @@
   --max: 640px;
 }
 *{ box-sizing: border-box; }
+[hidden]{ display:none !important; }
 html{ scroll-behavior: smooth; }
 body{
   margin:0; background: var(--paper); color: var(--ink);
@@ -310,24 +295,6 @@ p.lede{ font-size: 0.98rem; margin-bottom: 28px; max-width: 52ch; }
 .addon-field span{ font-size: 0.88rem; color: var(--ink); }
 .plan-hint{ font-size:0.86rem; color: var(--ink); background: rgba(47,93,69,0.08); border-radius:10px; padding:10px 12px; margin: -8px 0 18px; }
 .plan-hint[hidden]{ display:none; }
-.promo-field{ margin: -8px 0 22px; }
-.promo-field[hidden]{ display:none; }
-.promo-field label{ display:block; font-size:0.86rem; font-weight:600; color: var(--ink); margin-bottom:6px; }
-.promo-row{ display:flex; gap:8px; }
-.promo-row input{
-  flex:1; min-width:0; background:#fff; border:1px solid var(--line); color: var(--ink);
-  padding: 12px 13px; border-radius:10px; font-family: var(--font); font-size: 0.95rem;
-  text-transform:uppercase; letter-spacing:0.04em;
-}
-.promo-row input:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rgba(47,93,69,0.18); }
-.promo-row input:disabled{ background: rgba(47,93,69,0.06); color: var(--ink); }
-.promo-row input::placeholder{ text-transform:none; letter-spacing:0; }
-.promo-row .promo-btn{ flex:none; width:auto; padding: 11px 20px; border-radius:10px; background:#fff; color: var(--stamp); border-color: var(--stamp); font-size:0.92rem; }
-.promo-row .promo-btn:hover{ transform:none; background: rgba(47,93,69,0.06); }
-.promo-row .promo-btn:disabled{ opacity:0.45; }
-.promo-msg{ font-size:0.84rem; margin:6px 0 0; min-height:1px; }
-.promo-msg.ok{ color: var(--green, #2f5d45); font-weight:600; }
-.promo-msg.bad{ color:#a33a2b; }
 .old-price{ font-size:0.62em; color: var(--ink-soft); text-decoration: line-through; font-weight:400; margin-right:6px; }
 .addon-field .addon-hint{ font-size: 0.78rem; color: var(--ink-faint); margin: 6px 0 0 27px; }
 
@@ -398,10 +365,27 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
 
 .steps-indicator{ list-style:none; display:flex; align-items:center; gap:10px; margin:0 0 18px; padding:0; font-size:0.86rem; font-weight:600; color: var(--ink-soft); flex-wrap:wrap; }
 .steps-indicator li{ display:flex; align-items:center; gap:8px; }
-.steps-indicator li span{ width:24px; height:24px; border-radius:50%; border:1.5px solid var(--line); display:inline-flex; align-items:center; justify-content:center; font-size:0.78rem; color: var(--ink-soft); background:#fff; }
+.steps-indicator li span.step-label{ width:auto; height:auto; border:0; background:none; border-radius:0; display:inline; font-size:inherit; color:inherit; }
+.steps-indicator li span:not(.step-label){ width:24px; height:24px; border-radius:50%; border:1.5px solid var(--line); display:inline-flex; align-items:center; justify-content:center; font-size:0.78rem; color: var(--ink-soft); background:#fff; }
 .steps-indicator li.is-current{ color: var(--ink); }
-.steps-indicator li.is-current span{ background: var(--stamp); border-color: var(--stamp); color:#fff; }
+.steps-indicator li.is-current span:not(.step-label){ background: var(--stamp); border-color: var(--stamp); color:#fff; }
 .steps-indicator .steps-arrow{ color: var(--ink-soft); }
+select{ background:#fff; border:1px solid var(--line); color: var(--ink); padding: 12px 13px; border-radius:10px; font-family: var(--font); font-size:0.95rem; width:100%; }
+select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rgba(47,93,69,0.18); }
+.field-label{ font-size: 0.85rem; font-weight:600; color: var(--ink); }
+.field-row{ display:grid; grid-template-columns:1fr; gap:0 14px; }
+@media (min-width: 560px){ .field-row{ grid-template-columns:1fr 1fr; } }
+.sprint-group{ border:1px solid var(--line); border-radius:14px; background: rgba(255,255,255,0.55); padding: 14px 16px 2px; margin: 0 0 18px; }
+.sprint-group legend{ font-weight:800; font-size:0.95rem; color: var(--ink); padding: 0 6px; }
+.sprint-group .consent-field{ margin-bottom:14px; }
+.check-grid{ display:grid; grid-template-columns:1fr; gap:6px; }
+@media (min-width: 560px){ .check-grid{ grid-template-columns:1fr 1fr; } }
+.check{ display:flex; align-items:center; gap:8px; font-size:0.9rem; color: var(--ink); cursor:pointer; }
+.check input{ width:17px; height:17px; accent-color: var(--stamp); flex:none; }
+.precontract{ border:1px solid var(--line); border-radius:12px; background:#fff; padding: 12px 16px; margin: 0 0 18px; font-size:0.84rem; }
+.precontract summary{ cursor:pointer; font-weight:700; color: var(--ink); }
+.precontract ul{ margin: 10px 0 4px; padding-left: 18px; color: var(--ink-soft); display:grid; gap:6px; }
+.precontract a{ color: var(--stamp); font-weight:600; }
 .pay-trust{ margin-top:14px; border:1px solid var(--line); border-radius:14px; background:#fff; padding:14px 16px; display:grid; gap:10px; }
 .pay-trust-line{ display:flex; align-items:flex-start; gap:8px; margin:0; font-size:0.86rem; color: var(--ink); line-height:1.45; }
 .pay-trust-line svg{ flex:none; width:17px; height:17px; color: var(--stamp); margin-top:1px; }
@@ -424,7 +408,11 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
 .price-card.featured{ border-color: var(--accent); border-width: 2px; box-shadow: 0 22px 44px -28px rgba(229,174,42,0.7); }
 .price-card.featured:hover{ box-shadow: 0 28px 48px -22px rgba(229,174,42,0.8); }
 .refund-badge{ background: var(--accent); color: var(--accent-ink); }
-.steps-indicator li.is-current span{ background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.steps-indicator li.is-current span:not(.step-label){ background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+/* Sprint early bird: /config.js puts .sprint-eb or .sprint-reg on <html>.
+   Without it (config not loaded) the regular price shows. */
+html:not(.sprint-eb) .eb-only{ display:none !important; }
+html.sprint-eb .reg-only{ display:none !important; }
 </style>
 </head>
 <body>
@@ -440,29 +428,21 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
   <div class="wrap">
 
     <ol class="steps-indicator" aria-label="Datos del anuncio → Pago seguro">
-      <li class="is-current"><span>1</span>Datos del anuncio</li>
+      <li class="is-current"><span>1</span><span class="step-label" id="step1Label">Datos del anuncio</span></li>
       <li class="steps-arrow" aria-hidden="true">→</li>
       <li><span>2</span>Pago seguro</li>
     </ol>
     <div class="plan-card">
       <div>
-        <div class="tag" id="planTag">Visita presencial · Precio de lanzamiento</div>
-        <div class="amount" id="planAmount"><span class="old-price">59,99 €</span>39 € <span class="vat-note">IVA incluido</span></div>
+        <div class="tag" id="planTag">Visita presencial (verificación exprés)</div>
+        <div class="amount" id="planAmount">59 € <span class="vat-note">IVA incluido</span></div>
       </div>
       <div class="turnaround" id="planTurnaround">Visita en las 24 h siguientes a que el anunciante confirme la hora</div>
     </div>
     <p class="plan-hint" id="planHint" hidden></p>
-    <div class="promo-field" id="promoField" hidden>
-      <label for="promoCode">¿Tienes el código de descuento de la búsqueda guiada?</label>
-      <div class="promo-row">
-        <input id="promoCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Tu código">
-        <button type="button" class="btn promo-btn" id="promoApply">Aplicar</button>
-      </div>
-      <p class="promo-msg" id="promoMsg" role="status" aria-live="polite"></p>
-    </div>
 
-    <h1 class="title">Cuéntanos sobre el anuncio</h1>
-    <p class="lede">Rellena esto y pasarás directamente al pago seguro. Empezamos en cuanto llegan el pago y los datos del anuncio.</p>
+    <h1 class="title" id="formTitle">Cuéntanos sobre el anuncio</h1>
+    <p class="lede" id="formLede">Rellena esto y pasarás directamente al pago seguro. Empezamos en cuanto llegan el pago y los datos del anuncio.</p>
 
     <form id="detailsForm">
       <input type="hidden" id="utm_source" name="utm_source">
@@ -470,6 +450,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
       <input type="hidden" id="utm_campaign" name="utm_campaign">
       <input type="hidden" id="utm_term" name="utm_term">
       <input type="hidden" id="utm_content" name="utm_content">
+      <div id="contactFields">
       <div class="field">
         <label for="name">Tu nombre</label>
         <input id="name" type="text" placeholder="Jane Smith" required autocomplete="name">
@@ -482,6 +463,17 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
         <label for="phone">Teléfono o WhatsApp (opcional)</label>
         <input id="phone" type="tel" placeholder="+34 600 000 000" autocomplete="tel">
       </div>
+      <div class="field" id="langField" hidden>
+        <label for="prefLang">Idioma preferido</label>
+        <select id="prefLang">
+          <option value="Español">Español</option>
+          <option value="English">English</option>
+          <option value="Italiano">Italiano</option>
+          <option value="Français">Français</option>
+        </select>
+      </div>
+      </div>
+      <div id="listingFields">
       <div class="field">
         <label for="listing">Enlace del anuncio o dirección</label>
         <input id="listing" type="text" placeholder="Enlace de Idealista, o la dirección" required>
@@ -494,6 +486,20 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
         <label for="notes">Algo más que debamos saber (opcional)</label>
         <textarea id="notes" placeholder="Fecha de entrada, preguntas..."></textarea>
       </div>
+      </div>
+
+<div id="sprintFields" hidden>
+<fieldset class="sprint-group"><legend>1. Dónde</legend><div class="field"><label for="sCity">Ciudad</label><input id="sCity" type="text" placeholder="Madrid" data-sprint-required value="Madrid"></div><div class="field"><label for="sAreas">Barrios o zonas que te interesan</label><input id="sAreas" type="text" placeholder="ej. Chamberí, Argüelles, Moncloa"></div><div class="field-row"><div class="field"><label for="sPlace">Dónde vas a estudiar o trabajar</label><input id="sPlace" type="text" placeholder="ej. Ciudad Universitaria"></div><div class="field"><label for="sCommute">Tiempo máximo de trayecto</label><select id="sCommute"><option value="">Elige…</option><option value="15 min">15 min</option><option value="30 min">30 min</option><option value="45 min">45 min</option><option value="1 hora">1 hora</option><option value="Me da igual">Me da igual</option></select></div></div></fieldset>
+<fieldset class="sprint-group"><legend>2. Presupuesto</legend><div class="field-row"><div class="field"><label for="sBudget">Presupuesto máximo al mes, por persona (€)</label><input id="sBudget" type="number" placeholder="700" data-sprint-required min="0" inputmode="numeric"></div><div class="field"><label for="sBills">¿Con gastos incluidos?</label><select id="sBills"><option value="">Elige…</option><option value="Sí, con gastos incluidos">Sí, con gastos incluidos</option><option value="No, sin gastos">No, sin gastos</option><option value="Me da igual">Me da igual</option></select></div></div></fieldset>
+<fieldset class="sprint-group"><legend>3. Fechas</legend><div class="field-row"><div class="field"><label for="sMoveIn">Fecha de entrada</label><input id="sMoveIn" type="date" placeholder="" data-sprint-required></div><div class="field"><label for="sMonths">Número de meses</label><input id="sMonths" type="number" placeholder="ej. 10" data-sprint-required min="1" max="60" inputmode="numeric"></div></div></fieldset>
+<fieldset class="sprint-group"><legend>4. Tipo de alojamiento</legend><div class="field"><label for="sType">Qué buscas</label><select id="sType" data-sprint-required><option value="">Elige…</option><option value="Habitación">Habitación</option><option value="Estudio">Estudio</option><option value="Piso entero">Piso entero</option></select></div><div class="field-row"><div class="field"><label for="sPeople">Número de personas</label><input id="sPeople" type="number" placeholder="" data-sprint-required min="1" max="10" value="1" inputmode="numeric"></div><div class="field"><label for="sTogether">¿Queréis vivir juntas?</label><select id="sTogether"><option value="">Elige…</option><option value="Solo soy yo">Solo soy yo</option><option value="Sí, juntas">Sí, juntas</option><option value="No, cada una por su cuenta">No, cada una por su cuenta</option></select></div></div></fieldset>
+<fieldset class="sprint-group"><legend>5. Imprescindibles y descartes</legend><div class="field"><span class="field-label">Imprescindibles</span><div class="check-grid"><label class="check"><input type="checkbox" name="sMust" value="Ventana exterior"><span>Ventana exterior</span></label><label class="check"><input type="checkbox" name="sMust" value="Baño propio"><span>Baño propio</span></label><label class="check"><input type="checkbox" name="sMust" value="Ascensor"><span>Ascensor</span></label><label class="check"><input type="checkbox" name="sMust" value="Que admitan mascotas"><span>Que admitan mascotas</span></label><label class="check"><input type="checkbox" name="sMust" value="Que se pueda fumar"><span>Que se pueda fumar</span></label><label class="check"><input type="checkbox" name="sMust" value="Que se pueda empadronar"><span>Que se pueda empadronar</span></label></div></div><div class="field"><label for="sDealbreakers">Algo más que necesites o que descartes</label><textarea id="sDealbreakers" placeholder="ej. nada de bajos interiores, a menos de 10 min del metro"></textarea></div></fieldset>
+<fieldset class="sprint-group"><legend>6. Tu perfil para el casero</legend><div class="field-row"><div class="field"><label for="sOccupation">Eres…</label><select id="sOccupation" data-sprint-required><option value="">Elige…</option><option value="Estudiante">Estudiante</option><option value="Trabajador/a">Trabajador/a</option><option value="Otro">Otro</option></select></div><div class="field"><label for="sNationality">Nacionalidad</label><input id="sNationality" type="text" placeholder="ej. mexicana" data-sprint-required></div></div><div class="field"><span class="field-label">Documentos que tienes</span><div class="check-grid"><label class="check"><input type="checkbox" name="sDocs" value="Pasaporte o NIE"><span>Pasaporte o NIE</span></label><label class="check"><input type="checkbox" name="sDocs" value="Matrícula o contrato de trabajo"><span>Matrícula o contrato de trabajo</span></label><label class="check"><input type="checkbox" name="sDocs" value="Prueba de ingresos"><span>Prueba de ingresos</span></label><label class="check"><input type="checkbox" name="sDocs" value="Aval"><span>Aval</span></label></div></div><div class="field"><label for="sUpfront">¿Cuántos meses puedes pagar por adelantado?</label><select id="sUpfront"><option value="">Elige…</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4 o más">4 o más</option></select></div></fieldset>
+<fieldset class="sprint-group"><legend>7. Tu llegada</legend><div class="field-row"><div class="field"><label for="sArrival">Fecha de llegada a la ciudad</label><input id="sArrival" type="date" placeholder="" data-sprint-required></div><div class="field"><label for="sInPerson">¿Podrás ver los pisos en persona?</label><select id="sInPerson" data-sprint-required><option value="">Elige…</option><option value="Sí">Sí</option><option value="No, estaré fuera">No, estaré fuera</option><option value="Algunos">Algunos</option></select></div></div></fieldset>
+<fieldset class="sprint-group"><legend>8. Autorización</legend><div class="consent-field"><label><input type="checkbox" id="sAuthContact" data-sprint-required><span>Autorizo a ConfirMad a contactar caseros en mi nombre y a compartir con ellos mi nombre, nacionalidad, ocupación y fechas.</span></label></div><div class="consent-field"><label><input type="checkbox" id="sAuthAuto"><span>Podéis contactar hasta 2 anuncios al día que encajen sin preguntarme antes. (Opcional)</span></label></div></fieldset>
+<fieldset class="sprint-group"><legend>9. Lo que ya has buscado (opcional)</legend><div class="field"><label for="sSearched">Dónde has buscado ya</label><input id="sSearched" type="text" placeholder="ej. Idealista, Badi, grupos de Facebook"></div><div class="field"><label for="sDiscarded">Anuncios que ya has descartado</label><textarea id="sDiscarded" placeholder="Pega los enlaces o cuéntanos por qué los descartaste"></textarea></div></fieldset>
+<fieldset class="sprint-group"><legend>10. Tus datos</legend><div id="sprintContactSlot"></div></fieldset>
+</div>
 
       <div class="addon-field" id="addonNotaField">
         <label>
@@ -539,13 +545,26 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
         </label>
       </div>
 
+      <details class="precontract" id="precontract">
+        <summary>Información precontractual</summary>
+        <ul>
+          <li>Prestador: Santiago Antonio Platas Rengel (ConfirMad), NIF 16859788E, Calle Molino de Viento 29, Madrid · contacto@confirmad.es · +34 698 994 764.</li>
+          <li><span>Servicio:</span> <span id="preService"></span></li>
+          <li id="prePrice"></li>
+          <li>Pago: con tarjeta, después de enviar este formulario.</li>
+          <li id="preDuration" hidden>Duración: 30 días. No se renueva automáticamente.</li>
+          <li>Desistimiento: tienes 14 días naturales desde la contratación. Si nos pides que empecemos dentro de ese plazo y desistes después de empezar, pagas solo la parte ya prestada; si el servicio ya se ha prestado por completo, pierdes este derecho. Puedes usar el <a href="/modelo-desistimiento.html" target="_blank">formulario de desistimiento</a>.</li>
+          <li>Condiciones completas en los <a href="/terminos.html" target="_blank">Términos del servicio</a>. Reclamaciones: contacto@confirmad.es; tienes hojas de reclamaciones a tu disposición.</li>
+        </ul>
+      </details>
+
       <div class="form-error" id="formError"></div>
 
       <button type="submit" class="btn btn-primary" id="sendBtn">Continuar al pago (pedido con obligación de pago) →</button>
       <div class="pay-trust">
-        <p class="pay-trust-line"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span>Si el casero no nos deja entrar o el informe no llega en 24 h, te devolvemos el 100 %</span></p>
+        <p class="pay-trust-line" id="trustGuarantee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span>Si el casero no nos deja entrar o el informe no llega en 24 h, te devolvemos el 100 %</span></p>
         <p class="pay-trust-line"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Pago seguro con tarjeta a través de Stripe</span></p>
-        <div class="pay-trust-founder">
+        <div class="pay-trust-founder" id="trustFounder">
           <img src="/confirmad-founder-santiago.jpg" alt="Santiago" width="44" height="44" loading="lazy" decoding="async">
           <p><strong>Santiago</strong> · Reviso cada informe antes de enviártelo.</p>
         </div>
@@ -567,8 +586,8 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 <script>
-  var PLANS = {"online": {"name": "Revisión online del anuncio", "price": "21 €", "turnaround": "Resultado en menos de 8 horas hábiles", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visita presencial", "price": "59,99 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "visit_sub": {"name": "Visita presencial · suscriptores", "price": "30 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": ""}, "pack": {"name": "Visita + asesoría legal", "price": "169 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "pilot15": {"name": "Búsqueda guiada · 15 días", "price": "19,99 €", "turnaround": "Empezamos en menos de 24 h desde la reserva", "stripe": "https://buy.stripe.com/4gM00dgko8AN5B70BcaZi0b", "renewal": "Se renueva cada 15 días por 19,99 € hasta que canceles."}, "pilot30": {"name": "Búsqueda guiada · mensual", "price": "24,99 €", "turnaround": "Empezamos en menos de 24 h desde la reserva", "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a", "renewal": "Se renueva cada mes por 24,99 € hasta que canceles."}, "visit_early": {"name": "Visita presencial · Precio de lanzamiento", "price": "39 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": "https://buy.stripe.com/eVq9AN5FKdV7gfLfw6aZi0c"}};
-  var REQ = {"submitting_button": "Te llevamos al pago…", "submit_button": "Continuar al pago (pedido con obligación de pago) →", "error_prefix": "Algo ha fallado al enviar tus datos", "error_fallback": "Inténtalo de nuevo, o escríbenos directamente a contacto@confirmad.es.", "reference_label": "Tu referencia", "pending_whatsapp_text": "Hola, acabo de enviar una solicitud (ref. {reference}) para {plan}. ¿Podéis enviarme el enlace de pago?", "promo_ok": "Código aplicado: la visita te sale a 30 €.", "promo_bad": "Ese código no es válido. Si tienes la búsqueda guiada activa, pídenoslo por WhatsApp."};
+  var PLANS = {"online": {"name": "Revisión online del anuncio", "price": "21 €", "turnaround": "Resultado en menos de 8 horas hábiles", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visita presencial", "price": "59 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": ""}, "pack": {"name": "Visita + asesoría legal", "price": "169 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "sprint": {"name": "Sprint de 30 días", "price": "149 €", "price_eb": "99 €", "turnaround": "30 días · pago único, sin renovación", "stripe": ""}};
+  var REQ = {"submitting_button": "Te llevamos al pago…", "submit_button": "Continuar al pago (pedido con obligación de pago) →", "error_prefix": "Algo ha fallado al enviar tus datos", "error_fallback": "Inténtalo de nuevo, o escríbenos directamente a contacto@confirmad.es.", "reference_label": "Tu referencia", "pending_whatsapp_text": "Hola, acabo de enviar una solicitud (ref. {reference}) para {plan}. ¿Podéis enviarme el enlace de pago?", "sprint_whatsapp_text": "Hola, quiero empezar el Sprint de 30 días (ref. {reference})", "sprint_title": "Alta en el Sprint de 30 días", "sprint_step1": "Tu búsqueda", "sprint_lede": "Cuéntanos qué buscas y tu perfil para el casero. Con esto filtramos los anuncios y hablamos con los caseros por ti. Al enviarlo pasas al pago.", "sprint_whatsapp_label": "WhatsApp (con prefijo del país)", "sprint_whatsapp_ph": "+34 600 000 000", "pre_price": "Precio total: {price}, IVA incluido, en un solo pago.", "plan_desc": {"online": "Comprobación en el Registro de la Propiedad frente al anunciante, búsqueda inversa de fotos y comparación de precio, con un veredicto claro. Válido para cualquier piso en España.", "visit": "Todo lo de la revisión online del anuncio, más una visita presencial con informe escrito, fotos fechadas y análisis de precio.", "pack": "Todo lo de la visita presencial, más una revisión del contrato de alquiler y asesoramiento legal de nuestro socio MEDLA.", "sprint": "Durante 30 días, los mejores anuncios nuevos cada día por WhatsApp, revisados por una persona. Contactamos a los caseros en español para confirmar disponibilidad y condiciones (hasta 30) y te pasamos su contacto. Pago único, sin renovación automática."}, "sprint_old_price": "149 €"};
   var STRIPE_LOCALE = "es";
 
   function isValidEmail(value){
@@ -604,78 +623,60 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
   }
 
   var params = new URLSearchParams(window.location.search);
-  var planKey = PLANS[params.get('plan')] ? params.get('plan') : 'visit';
-  // Launch price switch (see /config.js).
   var CFG = window.CONFIRMAD_CONFIG || {};
-  // Launch price: every in-person visit is booked at 39 € while /config.js
-  // has launchPrice on (the default). Set it to false to go back to 59,99 €.
-  if (CFG.launchPrice !== false && planKey === 'visit'){ planKey = 'visit_early'; }
-  if (CFG.launchPrice === false && planKey === 'visit_early'){ planKey = 'visit'; }
-  // The subscriber price (30 €) is only reachable with the discount code below.
-  if (planKey === 'visit_sub'){ planKey = 'visit'; }
-  var isVisitPlan = planKey === 'visit' || planKey === 'visit_early';
-  var plan = PLANS[planKey];
+  var requested = params.get('plan');
+  // Old links (launch price, subscriber price, guided search) land on today's plans.
+  if (requested === 'visit_early' || requested === 'visit_sub'){ requested = 'visit'; }
+  if (requested === 'pilot15' || requested === 'pilot30'){ requested = 'sprint'; }
+  var planKey = PLANS[requested] ? requested : 'visit';
+  var isVisitPlan = planKey === 'visit';
+  var isSprint = planKey === 'sprint';
+  var plan = Object.assign({}, PLANS[planKey]);
 
-  document.getElementById('planTag').textContent = isVisitPlan ? plan.name + ' (verificación exprés)' : plan.name;
-  document.getElementById('planAmount').innerHTML = (planKey === 'visit_early' ? '<span class="old-price">' + PLANS.visit.price + '</span>' : '') + plan.price + ' <span class="vat-note">IVA incluido</span>';
-  document.getElementById('planTurnaround').textContent = plan.turnaround;
-  var PLAN_HINTS = { visit_early: "" };
-  if (PLAN_HINTS[planKey]){
-    var planHint = document.getElementById('planHint');
-    planHint.textContent = PLAN_HINTS[planKey];
-    planHint.hidden = false;
+  // Payment links that live in /config.js (one line each, filled in by hand).
+  // Sprint: early-bird link while places are left, regular link after that.
+  var sprintEarly = !!CFG.sprintEarlyBird;
+  if (isSprint){
+    plan.stripe = sprintEarly ? (CFG.stripeSprintEarly || '') : (CFG.stripeSprint || '');
+    plan.price = sprintEarly ? plan.price_eb : plan.price;
+  } else if (isVisitPlan){
+    plan.stripe = CFG.stripeVisita || '';
   }
 
-  // Guided search discount code (visit plans only). The 30 € payment link is
-  // stored encrypted with the code (see i18n/set_promo.py), so neither the
-  // code nor the link can be read from the page without the right code.
-  var PROMO = {"salt": "f73318120a177b92", "blob": "c5703a1f01973a5753b0dbab1ea4af47d64f970dde0fbf0ee219847ea8e69bf44f2d184ce4eb452fe83b5838783d8e0e43bc6c7e1a431db0"};
-  var promoApplied = false;
-  var promoField = document.getElementById('promoField');
-  if (isVisitPlan && PROMO.blob && window.crypto && crypto.subtle && window.TextEncoder && window.TextDecoder){
-    promoField.hidden = false;
-    var promoInput = document.getElementById('promoCode');
-    var promoBtn = document.getElementById('promoApply');
-    var promoMsg = document.getElementById('promoMsg');
-    var tryPromo = function(showError){
-      if (promoApplied) return;
-      var code = promoInput.value.replace(/\s+/g, '').toUpperCase();
-      if (!code){ if (showError){ promoMsg.textContent = ''; } return; }
-      var ct = new Uint8Array(PROMO.blob.length / 2);
-      for (var i = 0; i < ct.length; i++){ ct[i] = parseInt(PROMO.blob.substr(i * 2, 2), 16); }
-      var blocks = [];
-      for (var j = 0; j * 32 < ct.length; j++){
-        blocks.push(crypto.subtle.digest('SHA-256', new TextEncoder().encode(PROMO.salt + '|' + code + '|' + j)));
-      }
-      Promise.all(blocks).then(function(bufs){
-        var out = new Uint8Array(ct.length);
-        for (var k = 0; k < ct.length; k++){ out[k] = ct[k] ^ new Uint8Array(bufs[k >> 5])[k & 31]; }
-        var text = '';
-        try { text = new TextDecoder('utf-8', { fatal: true }).decode(out); } catch (err) {}
-        if (promoApplied) return;
-        if (text.indexOf('CONFIRMAD|') !== 0){
-          if (showError){ promoMsg.textContent = REQ.promo_bad; promoMsg.className = 'promo-msg bad'; }
-          return;
-        }
-        promoApplied = true;
-        var oldPrice = plan.price;
-        planKey = 'visit_sub';
-        plan = PLANS.visit_sub;
-        plan.stripe = text.slice('CONFIRMAD|'.length);
-        document.getElementById('planTag').textContent = plan.name + ' (verificación exprés)';
-        document.getElementById('planAmount').innerHTML = '<span class="old-price">' + oldPrice + '</span>' + plan.price + ' <span class="vat-note">IVA incluido</span>';
-        var hintEl = document.getElementById('planHint'); if (hintEl){ hintEl.hidden = true; }
-        promoMsg.textContent = '✓ ' + REQ.promo_ok;
-        promoMsg.className = 'promo-msg ok';
-        promoInput.disabled = true;
-        promoBtn.disabled = true;
-        cmTrack('promo_code_applied', { plan: 'visit_sub' });
-      });
-    };
-    promoBtn.addEventListener('click', function(){ tryPromo(true); });
-    promoInput.addEventListener('input', function(){ promoMsg.textContent = ''; promoMsg.className = 'promo-msg'; tryPromo(false); });
-    promoInput.addEventListener('blur', function(){ tryPromo(true); });
-    promoInput.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); tryPromo(true); } });
+  document.getElementById('planTag').textContent = isVisitPlan ? plan.name + ' (verificación exprés)' : plan.name;
+  document.getElementById('planAmount').innerHTML =
+    (isSprint && sprintEarly ? '<span class="old-price">' + PLANS.sprint.price + '</span>' : '')
+    + plan.price + ' <span class="vat-note">IVA incluido</span>';
+  document.getElementById('planTurnaround').textContent = plan.turnaround;
+
+  // Pre-contract information for whichever plan is being booked.
+  document.getElementById('preService').textContent = plan.name + '. ' + ((REQ.plan_desc || {})[planKey] || '');
+  document.getElementById('prePrice').textContent = REQ.pre_price.replace('{price}', plan.price);
+  document.getElementById('preDuration').hidden = !isSprint;
+
+  // Sprint: its own sign-up questions instead of the listing fields; the
+  // contact details move to the last group, with WhatsApp and language.
+  var sprintFields = document.getElementById('sprintFields');
+  var listingFields = document.getElementById('listingFields');
+  if (isSprint){
+    document.getElementById('formTitle').textContent = REQ.sprint_title;
+    document.getElementById('formLede').textContent = REQ.sprint_lede;
+    sprintFields.hidden = false;
+    listingFields.hidden = true;
+    document.getElementById('listing').required = false;
+    document.getElementById('sprintContactSlot').appendChild(document.getElementById('contactFields'));
+    var phoneInput = document.getElementById('phone');
+    phoneInput.required = true;
+    phoneInput.placeholder = REQ.sprint_whatsapp_ph;
+    document.querySelector('label[for=phone]').textContent = REQ.sprint_whatsapp_label;
+    document.getElementById('langField').hidden = false;
+    var langMap = { es: 'Español', en: 'English', it: 'Italiano', fr: 'Français' };
+    document.getElementById('prefLang').value = langMap[STRIPE_LOCALE] || 'English';
+    sprintFields.querySelectorAll('[data-sprint-required]').forEach(function(el){ el.required = true; });
+    document.getElementById('step1Label').textContent = REQ.sprint_step1;
+    // The visit's access/report guarantee and the report line don't apply to the Sprint.
+    document.getElementById('trustGuarantee').hidden = true;
+    document.getElementById('trustFounder').hidden = true;
   }
 
   var addonNotaField = document.getElementById('addonNotaField');
@@ -740,7 +741,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
     var name = document.getElementById('name').value;
     var email = document.getElementById('email').value;
     var phone = document.getElementById('phone').value;
-    var listing = document.getElementById('listing').value;
+    var listing = isSprint ? '' : document.getElementById('listing').value;
     var landlord = document.getElementById('landlord').value;
     var notes = document.getElementById('notes').value;
     var consentStart = document.getElementById('consentStart').checked;
@@ -783,8 +784,27 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
       message += '\nAuthorised sharing contact details and rental contract with MEDLA, and being contacted by MEDLA: ' + consentMedla;
     }
 
-    if (promoApplied){
-      message += '\nGuided search discount code applied (subscriber price)';
+    if (isSprint){
+      var val = function(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+      var ticked = function(name){
+        return Array.prototype.map.call(form.querySelectorAll('input[name="' + name + '"]:checked'), function(b){ return b.value; }).join(', ') || '-';
+      };
+      var authContact = document.getElementById('sAuthContact').checked;
+      var authAuto = document.getElementById('sAuthAuto').checked;
+      message +=
+        '\n--- 30-day Sprint sign-up ---\n' +
+        'Early-bird price: ' + (sprintEarly ? 'yes' : 'no') + '\n' +
+        '1. City: ' + val('sCity') + ' | Areas: ' + val('sAreas') + ' | Study/work at: ' + val('sPlace') + ' | Max commute: ' + val('sCommute') + '\n' +
+        '2. Max budget per person/month: ' + val('sBudget') + ' EUR | Bills: ' + val('sBills') + '\n' +
+        '3. Move-in: ' + val('sMoveIn') + ' | Months: ' + val('sMonths') + '\n' +
+        '4. Type: ' + val('sType') + ' | People: ' + val('sPeople') + ' | Live together: ' + val('sTogether') + '\n' +
+        '5. Must-haves: ' + ticked('sMust') + ' | Other needs / deal-breakers: ' + val('sDealbreakers') + '\n' +
+        '6. Occupation: ' + val('sOccupation') + ' | Nationality: ' + val('sNationality') + ' | Documents: ' + ticked('sDocs') + ' | Months up front: ' + val('sUpfront') + '\n' +
+        '7. Arrival: ' + val('sArrival') + ' | Can view in person: ' + val('sInPerson') + '\n' +
+        '8. Authorised contacting landlords on their behalf and sharing name, nationality, occupation and dates: ' + authContact + '\n' +
+        '   May contact up to 2 matching listings a day without asking first: ' + authAuto + '\n' +
+        '9. Already searched: ' + val('sSearched') + ' | Discarded listings: ' + val('sDiscarded') + '\n' +
+        '10. Preferred language: ' + val('prefLang');
     }
 
     if (addonNotaCheckbox && addonNotaCheckbox.checked){
@@ -827,7 +847,9 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
           + '&locale=' + encodeURIComponent(STRIPE_LOCALE);
         window.location.href = stripeUrl;
       } else {
-        var waText = REQ.pending_whatsapp_text
+        // No payment link yet: hand over to the company WhatsApp with the
+        // message already written, never to a broken payment page.
+        var waText = (isSprint ? REQ.sprint_whatsapp_text : REQ.pending_whatsapp_text)
           .replace('{reference}', reference)
           .replace('{plan}', plan.name);
         window.location.href = 'https://wa.me/34698994764?text=' + encodeURIComponent(waText);

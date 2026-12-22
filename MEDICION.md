@@ -10,7 +10,7 @@ positivos). Todo lo de abajo asume que el visitante ha aceptado.
 
 | Evento | Cuándo se dispara | Dónde | Parámetros |
 |---|---|---|---|
-| `begin_checkout` | Al hacer **clic** en cualquier botón de reservar un plan (hero, tarjetas de precio, banner del pilot, cierre de página, página de ejemplo, botón del resultado del chequeo gratuito) — no al cargar la página de checkout | `index.html`, `check.html`, `sample-report.html` | `plan` (`online`/`visit`/`visit_sub`/`visit_early`/`pack`/`pilot15`/`pilot30`), `value` (precio numérico, con IVA), `currency` (`EUR`), `items` |
+| `begin_checkout` | Al hacer **clic** en cualquier botón de reservar un plan (hero, tarjetas de precio, página del Sprint, cierre de página, página de ejemplo, botón del resultado del chequeo gratuito) — no al cargar la página de checkout | `index.html`, `check.html`, `sample-report.html` | `plan` (`online`/`visit`/`pack`/`sprint`), `value` (precio numérico, con IVA), `currency` (`EUR`), `items` |
 | `purchase` | Al llegar a `gracias.html` después de pagar, con `?session_id=...` en la URL | `gracias.html` | `transaction_id` (el `session_id` de Stripe), `value` (con IVA), `currency` (`EUR`), `items` con el plan |
 | `free_check` | Al lanzar la comprobación gratuita de un anuncio en `check.html` (al enviar el formulario, o al abrir un enlace compartido que la ejecuta automáticamente) | `check.html` | `risk_level` (`green`/`amber`/`red`), `score` (puntuación interna) |
 | `whatsapp_click` | Al hacer clic en **cualquier** enlace de WhatsApp del sitio (botón flotante, pie de página, cierre de página, compartir, fotos del pedido, contacto en el aviso legal) | todas las páginas | `position` (`float`, `footer`, `closing`, `pricing_share`, `gracias_photos`, `gracias_share`, `contact_body`) |
@@ -25,8 +25,8 @@ no está de más saber que existe si lo ves en DebugView.)*
 
 *(Guías: los botones de pago dentro de las guías (`/es/guias/…`, `/guides/…`,
 etc.) disparan el mismo `begin_checkout` con `position=guide` o
-`guide_closing`. Los recuadros que llevan al detector gratuito o a la búsqueda
-guiada disparan `guide_cta_click` con `target` (`check`/`pilot`) y `page` (la
+`guide_closing`. Los recuadros que llevan al detector gratuito o al Sprint de
+30 días disparan `guide_cta_click` con `target` (`check`/`pilot`) y `page` (la
 ruta de la guía). Así puedes ver en GA4 qué guía trae reservas.)*
 
 *(Ayuda legal: en la tarjeta "¿Necesitas asesoría de extranjería, fiscal o
@@ -60,41 +60,36 @@ vuelta**, que funciona siempre, venga de donde venga el clic final de pago:
 
 ## Lo que tienes que configurar en Stripe (fuera de este repositorio)
 
-La oferta ahora es online (21 €) / visita (59,99 €) / pack visita + asesoría
-legal (169 €) / búsqueda guiada o "pilot", que a su vez tiene dos duraciones
-a elegir: 15 días (19,99 €) o 1 mes (24,99 €) — igual que hace Rentbird. Los
-enlaces de pago de Stripe son de precio fijo, así que un cambio de precio o
-un plan nuevo siempre necesita un enlace nuevo — no se puede reutilizar uno
-ya creado:
+Oferta desde el 22 de diciembre de 2026: online (21 €) / visita presencial
+(59 €; 49 € para clientes del Sprint con código promocional) / pack visita +
+asesoría legal (169 €) / Sprint de 30 días (149 €; early bird 99 € para los
+10 primeros). La búsqueda guiada (suscripción de 19,99 € / 24,99 €), la
+visita de lanzamiento de 39 € y la visita de suscriptor de 30 € ya no existen.
+Los enlaces de pago de Stripe son de precio fijo, así que un cambio de precio
+o un plan nuevo siempre necesita un enlace nuevo:
 
-| Plan | Enlace de pago | URL de redirección a configurar |
+| Plan | Dónde va el enlace | URL de redirección a configurar |
 |---|---|---|
-| Online (21 €) | `.../aFa3cp3xCbMZ3sZ1FgaZi09` | `https://confirmad.es/gracias.html?plan=online&session_id={CHECKOUT_SESSION_ID}` |
-| Visita presencial (59,99 €, sin cambios) | `.../6oU9AN6JO3gte7DgAaaZi01` | `https://confirmad.es/gracias.html?plan=visit&session_id={CHECKOUT_SESSION_ID}` |
-| Pack visita + asesoría legal (169 €) | `.../8x24gtecgaIVaVr83EaZi08` | `https://confirmad.es/gracias.html?plan=pack&session_id={CHECKOUT_SESSION_ID}` |
-| Búsqueda guiada · cada 15 días (19,99 €, suscripción) | `.../4gM00dgko8AN5B70BcaZi0b` | `https://confirmad.es/gracias.html?plan=pilot15&session_id={CHECKOUT_SESSION_ID}` |
-| Búsqueda guiada · mensual (24,99 €, suscripción) | `.../00w14h6JObMZ8NjabMaZi0a` | `https://confirmad.es/gracias.html?plan=pilot30&session_id={CHECKOUT_SESSION_ID}` |
+| Online (21 €) | `i18n/content/*.json` → `plans.online.stripe` (`.../aFa3cp3xCbMZ3sZ1FgaZi09`) | `https://confirmad.es/gracias.html?plan=online&session_id={CHECKOUT_SESSION_ID}` |
+| Visita presencial (59 €) | `/config.js` → `stripeVisita` (pendiente) | `https://confirmad.es/gracias.html?plan=visit&session_id={CHECKOUT_SESSION_ID}` |
+| Pack visita + asesoría legal (169 €) | `i18n/content/*.json` → `plans.pack.stripe` (`.../8x24gtecgaIVaVr83EaZi08`) | `https://confirmad.es/gracias.html?plan=pack&session_id={CHECKOUT_SESSION_ID}` |
+| Sprint de 30 días · early bird (99 €) | `/config.js` → `stripeSprintEarly` (pendiente) | `https://confirmad.es/gracias.html?plan=sprint&session_id={CHECKOUT_SESSION_ID}` |
+| Sprint de 30 días (149 €) | `/config.js` → `stripeSprint` (pendiente) | `https://confirmad.es/gracias.html?plan=sprint&session_id={CHECKOUT_SESSION_ID}` |
 
-**La búsqueda guiada es una suscripción que se renueva sola.** Al crear sus
-dos enlaces en Stripe, el precio tiene que ser **recurrente**, no de pago
-único: para el de 19,99 € elige facturación cada 15 días (intervalo "día",
-cada 15), y para el de 24,99 €, mensual. La web ya avisa en el banner, en el
-checkout, en las preguntas frecuentes y en los términos de que se renueva
-sola, del precio de cada periodo y de cómo cancelar (por email o WhatsApp).
-Cuando alguien te pida cancelar, cancélale la suscripción en Stripe para que
-no vuelva a cobrarse. Recomendado: activar en Stripe los correos automáticos
-a clientes (recibos y avisos de pago) y, si quieres que cada cliente pueda
-cancelar solo, el portal de cliente de Stripe; pásame su enlace y lo pongo
-en la web.
+**El Sprint es un pago único, no una suscripción**: al crear sus precios en
+Stripe elige "One-off" (pago único), nunca recurrente.
 
-El plan "Visita en directo" (99 €) se ha eliminado de la web — no hace falta
-mantener ni redirigir su enlace de pago antiguo.
+**Visita a 49 € para clientes del Sprint:** se hace con un código promocional
+de Stripe, no en la web. En el enlace de pago de la visita de 59 € activa
+"Allow promotion codes", y en Stripe crea un cupón de 10 € de descuento con
+su código promocional. La web no publica el código.
 
-Los 5 enlaces ya están en la web. Si en algún momento un plan no tuviera un
-enlace de Stripe válido, `solicitar.html` y `busqueda.html` llevan al cliente
-a WhatsApp con un mensaje pidiendo el enlace de pago, en vez de romperse.
+Mientras un enlace de `/config.js` esté vacío, `solicitar.html` envía el
+formulario y lleva al cliente a WhatsApp con un mensaje ya escrito, en vez de
+a un pago roto. Los enlaces antiguos de la búsqueda guiada y de la visita de
+39 € / 30 € ya no se usan: desactívalos en Stripe cuando quieras.
 
-Pasos en el panel de Stripe, para cada uno de los 5 enlaces (comprueba que todos tienen la redirección):
+Pasos en el panel de Stripe, para cada uno de los enlaces (comprueba que todos tienen la redirección):
 
 1. Entra en **Payment Links** → abre el enlace → **Edit**.
 2. Baja hasta **After payment**.
@@ -172,34 +167,19 @@ medición está funcionando de punta a punta, en los 4 idiomas.
 - **`purchase` no se repite al recargar:** es intencional.
 
 
-## Precios añadidos en diciembre de 2026
+## Sprint de 30 días: plazas early bird y enlaces (`/config.js`)
 
-- `visit_early`: visita presencial a precio de lanzamiento, 39 €. Todas las
-  reservas de visita van a este plan mientras `launchPrice` sea `true` en
-  `/config.js` (también los enlaces antiguos con `plan=visit`). URL de éxito en
-  Stripe: `https://confirmad.es/gracias.html?plan=visit_early&session_id={CHECKOUT_SESSION_ID}`.
-- `visit_sub`: visita presencial para suscriptores de la búsqueda guiada, 30 €.
-  No tiene botón propio: en el formulario de la visita el cliente escribe el
-  código que le diste en la llamada inicial, el precio cambia a 30 € y se le
-  manda al enlace de pago de 30 €. URL de éxito en Stripe:
-  `https://confirmad.es/gracias.html?plan=visit_sub&session_id={CHECKOUT_SESSION_ID}`.
-  Al aplicar el código se envía el evento `promo_code_applied`.
-
-### Cambiar el código o el enlace de 30 €
-
-El enlace de 30 € se guarda cifrado con el código en `i18n/promo.json`, así
-que ni el código ni el enlace se pueden leer en la web sin saber el código.
-Para cambiar cualquiera de los dos:
-
-```
-python3 i18n/set_promo.py CODIGO https://buy.stripe.com/...
-python3 i18n/build.py
-```
-
-Sin enlace (`python3 i18n/set_promo.py CODIGO`), el código funciona pero el
-cliente acaba en WhatsApp pidiendo el enlace de pago.
+- `sprintPlazasLibres`: plazas a 99 € que quedan. La web muestra «Quedan X de
+  10 plazas». Al ponerlo en 0, toda la web pasa a 149 € y el formulario usa
+  `stripeSprint` en vez de `stripeSprintEarly`.
+- `sprintPlazasTotales`: el «de 10».
+- `stripeSprintEarly`, `stripeSprint`, `stripeVisita`: pega el enlace entre
+  las comillas. Vacío = el formulario lleva a WhatsApp.
+- Los datos estructurados (schema.org) solo anuncian el precio normal de 149 €,
+  para que no queden desactualizados cuando acabe el early bird.
 
 ## Barra fija de reserva en móvil
 
-`/sticky-cta.js` muestra en móvil la barra «Reservar visita · 39 €» al pasar
-el hero. El clic envía `begin_checkout` con `position: sticky_bar`.
+`/sticky-cta.js` muestra en móvil la barra «Reservar visita · 59 €» al pasar
+el hero (en la página del Sprint, «Empezar el Sprint · 99 €/149 €», según
+`/config.js`). El clic envía `begin_checkout` con `position: sticky_bar`.

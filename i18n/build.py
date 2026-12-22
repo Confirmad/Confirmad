@@ -83,6 +83,8 @@ def inject_accent(html):
     css = ACCENT_PATH.read_text(encoding="utf-8").strip()
     block = '<style id="cm-accent">\n' + css + "\n</style>\n"
     html = ACCENT_RE.sub("", html)
+    if 'src="/config.js"' not in html:
+        block = '<script src="/config.js"></script>\n' + block
     return html.replace("</head>", block + "</head>", 1)
 
 
@@ -267,7 +269,7 @@ BUSINESS_ID = SITE + "/#business"
 
 # The date shown under the home pricing ("prices updated on ...") and used
 # as the offers' validity anchor. Bump it whenever a price or condition changes.
-PRICES_UPDATED = "2026-12-17"
+PRICES_UPDATED = "2026-12-22"
 
 # Public profiles that are the same entity as ConfirMad (schema.org sameAs).
 SAME_AS = [
@@ -283,10 +285,9 @@ _SPAIN = {"@type": "Country", "name": "España"}
 _MADRID = {"@type": "City", "name": "Madrid"}
 OFFERS = [
     ("online", "21", _SPAIN, ("plans", "online"), ("meta", "jsonld_offer_online")),
-    ("visit_early", "39", _MADRID, ("plans", "visit_early"), ("meta", "jsonld_offer_visit")),
+    ("visit", "59", _MADRID, ("plans", "visit"), ("meta", "jsonld_offer_visit")),
     ("pack", "169", _MADRID, ("plans", "pack"), ("meta", "jsonld_offer_pack")),
-    ("pilot15", "19.99", _SPAIN, ("plans", "pilot15"), None),
-    ("pilot30", "24.99", _SPAIN, ("plans", "pilot30"), None),
+    ("sprint", "149", _MADRID, ("plans", "sprint"), ("meta", "jsonld_offer_sprint")),
     ("premium1", "749.99", _MADRID, ("premium", "p1_name"), None),
     ("premium2", "1499", _MADRID, ("premium", "p2_name"), None),
     ("premium3", "1999", _MADRID, ("premium", "p3_name"), None),
@@ -304,7 +305,7 @@ def _offer(spec, plans, meta, premium):
     if desc_src:
         service["description"] = meta.get(desc_src[1], "")
     return {"@type": "Offer", "price": price, "priceCurrency": "EUR",
-            "url": SITE + ("/encuentra-piso.html" if key.startswith(("pilot", "premium")) else "/"),
+            "url": SITE + ("/encuentra-piso.html" if key.startswith(("sprint", "premium")) else "/"),
             "itemOffered": service}
 
 
@@ -330,7 +331,7 @@ def org_jsonld(lang_data):
             {"@type": "Country", "name": "España"},
         ],
         "knowsLanguage": ["es", "en", "it", "fr"],
-        "priceRange": "€19.99–€1,999",
+        "priceRange": "€21–€1,999",
         "founder": {
             "@type": "Person",
             "name": "Santiago Antonio Platas Rengel",
@@ -346,7 +347,21 @@ def org_jsonld(lang_data):
 
 
 REVIEWS_PATH = ROOT / "i18n" / "reviews.json"
-PROMO_PATH = ROOT / "i18n" / "promo.json"
+CONFIG_JS_PATH = ROOT / "config.js"
+
+
+def read_sprint_config():
+    """Early-bird places from /config.js, so the HTML ships with the right
+    numbers even before the page's own script runs."""
+    text = CONFIG_JS_PATH.read_text(encoding="utf-8") if CONFIG_JS_PATH.exists() else ""
+
+    def num(name, default):
+        m = re.search(name + r"\s*:\s*(\d+)", text)
+        return int(m.group(1)) if m else default
+    return {"left": num("sprintPlazasLibres", 10), "total": num("sprintPlazasTotales", 10)}
+
+
+SPRINT_CFG = read_sprint_config()
 
 
 def reviews_section(lang, lang_data):
@@ -402,6 +417,71 @@ FAQ_ITEM_RE = re.compile(
 )
 
 
+def sprint_fieldset(lang_data):
+    """Sprint sign-up questions for solicitar.html (shown only for
+    ?plan=sprint). Built here because the options are lists."""
+    t = get_path(lang_data, "request.sprint") or {}
+    esc = htmllib.escape
+
+    def text(fid, label, ph="", req=False, kind="text", extra=""):
+        return ('<div class="field"><label for="{0}">{1}</label>'
+                '<input id="{0}" type="{2}" placeholder="{3}"{4}{5}></div>').format(
+            fid, esc(t[label]), kind, esc(t.get(ph, "")) if ph else "",
+            ' data-sprint-required' if req else "", extra)
+
+    def area(fid, label, ph):
+        return ('<div class="field"><label for="{0}">{1}</label>'
+                '<textarea id="{0}" placeholder="{2}"></textarea></div>').format(fid, esc(t[label]), esc(t[ph]))
+
+    def select(fid, label, opts, req=False):
+        o = '<option value="">{0}</option>'.format(esc(t["choose"])) + "".join(
+            '<option value="{0}">{0}</option>'.format(esc(x)) for x in t[opts])
+        return ('<div class="field"><label for="{0}">{1}</label>'
+                '<select id="{0}"{3}>{2}</select></div>').format(
+            fid, esc(t[label]), o, ' data-sprint-required' if req else "")
+
+    def checks(name, label, opts):
+        boxes = "".join(
+            '<label class="check"><input type="checkbox" name="{0}" value="{1}"><span>{1}</span></label>'.format(name, esc(x))
+            for x in t[opts])
+        return '<div class="field"><span class="field-label">{0}</span><div class="check-grid">{1}</div></div>'.format(esc(t[label]), boxes)
+
+    def group(title, inner):
+        return '<fieldset class="sprint-group"><legend>{0}</legend>{1}</fieldset>'.format(esc(t[title]), inner)
+
+    row = lambda *xs: '<div class="field-row">' + "".join(xs) + "</div>"
+    parts = [
+        group("g1", text("sCity", "city_label", "city_ph", True, "text", ' value="Madrid"') + text("sAreas", "areas_label", "areas_ph")
+              + row(text("sPlace", "place_label", "place_ph"), select("sCommute", "commute_label", "commute_opts"))),
+        group("g2", row(text("sBudget", "budget_label", "budget_ph", True, "number", ' min="0" inputmode="numeric"'),
+                        select("sBills", "bills_label", "bills_opts"))),
+        group("g3", row(text("sMoveIn", "move_in_label", "", True, "date"),
+                        text("sMonths", "months_label", "months_ph", True, "number", ' min="1" max="60" inputmode="numeric"'))),
+        group("g4", select("sType", "type_label", "type_opts", True)
+              + row(text("sPeople", "people_label", "", True, "number", ' min="1" max="10" value="1" inputmode="numeric"'),
+                    select("sTogether", "together_label", "together_opts"))),
+        group("g5", checks("sMust", "must_label", "must_opts") + area("sDealbreakers", "dealbreakers_label", "dealbreakers_ph")),
+        group("g6", row(select("sOccupation", "occupation_label", "occupation_opts", True),
+                        text("sNationality", "nationality_label", "nationality_ph", True))
+              + checks("sDocs", "docs_label", "docs_opts") + select("sUpfront", "upfront_label", "upfront_opts")),
+        group("g7", row(text("sArrival", "arrival_label", "", True, "date"),
+                        select("sInPerson", "inperson_label", "inperson_opts", True))),
+        group("g8",
+              '<div class="consent-field"><label><input type="checkbox" id="sAuthContact" data-sprint-required>'
+              '<span>{0}</span></label></div>'.format(esc(t["auth_contact"]))
+              + '<div class="consent-field"><label><input type="checkbox" id="sAuthAuto">'
+              '<span>{0}</span></label></div>'.format(esc(t["auth_auto"]))),
+        group("g9", text("sSearched", "searched_label", "searched_ph") + area("sDiscarded", "discarded_label", "discarded_ph")),
+        '<fieldset class="sprint-group"><legend>{0}</legend><div id="sprintContactSlot"></div></fieldset>'.format(esc(t["g10"])),
+    ]
+    return '<div id="sprintFields" hidden>\n' + "\n".join(parts) + "\n</div>"
+
+
+# Early-bird text is shown or hidden in the browser from /config.js, so it is
+# kept out of machine-readable data that would go stale when it ends.
+EB_ONLY_RE = re.compile(r'<span class="eb-only">.*?</span><!--/eb-->', re.S)
+
+
 def faq_jsonld_from_html(page_html):
     """FAQPage markup built from the visible FAQ, so the two never drift."""
     blocks = re.findall(r'<div class="faq-list">(.*?)</div>\s*</div>\s*</section>', page_html, re.S)
@@ -409,6 +489,7 @@ def faq_jsonld_from_html(page_html):
         blocks = re.findall(r'<section class="guide-faq"[^>]*>(.*?)</section>', page_html, re.S)
     items = []
     for block in blocks:
+        block = EB_ONLY_RE.sub("", block)
         for q, a in FAQ_ITEM_RE.findall(block):
             q_text = plain_text(re.sub(r'<span class="ind"></span>', "", q))
             a_text = plain_text(a)
@@ -553,18 +634,33 @@ def render(page, lang, template_text, lang_data, build_id, urls=None, extra=None
                 "error_fallback": get_path(lang_data, "request.error_fallback"),
                 "reference_label": get_path(lang_data, "request.reference_label"),
                 "pending_whatsapp_text": get_path(lang_data, "request.pending_whatsapp_text"),
-                "promo_ok": get_path(lang_data, "request.promo_ok"),
-                "promo_bad": get_path(lang_data, "request.promo_bad"),
+                "sprint_whatsapp_text": get_path(lang_data, "request.sprint_whatsapp_text"),
+                "sprint_title": get_path(lang_data, "request.sprint.title"),
+                "sprint_step1": get_path(lang_data, "request.sprint.step1"),
+                "sprint_lede": get_path(lang_data, "request.sprint.lede"),
+                "sprint_whatsapp_label": get_path(lang_data, "request.sprint.whatsapp_label"),
+                "sprint_whatsapp_ph": get_path(lang_data, "request.sprint.whatsapp_ph"),
+                "pre_price": get_path(lang_data, "request.pre_price"),
+                "plan_desc": {
+                    "online": get_path(lang_data, "meta.jsonld_offer_online"),
+                    "visit": get_path(lang_data, "meta.jsonld_offer_visit"),
+                    "pack": get_path(lang_data, "meta.jsonld_offer_pack"),
+                    "sprint": get_path(lang_data, "meta.jsonld_offer_sprint"),
+                },
+                "sprint_old_price": get_path(lang_data, "plans.sprint.price"),
             },
             ensure_ascii=False,
         ),
         "STRIPE_LOCALE": lang,
         "SAMPLE_REPORT_URL": "/sample-report.html" if lang == "en" else "/{0}/sample-report.html".format(lang),
-        "PROMO_JSON": json.dumps({k: v for k, v in json.loads(PROMO_PATH.read_text(encoding="utf-8")).items() if k in ("salt", "blob")} if PROMO_PATH.exists() else {}),
+        "SPRINT_FIELDSET": sprint_fieldset(lang_data),
+        "SPRINT_LEFT": str(SPRINT_CFG["left"]),
+        "SPRINT_TOTAL": str(SPRINT_CFG["total"]),
+        "WA_SPRINT_TEXT": quote(get_path(lang_data, "whatsapp.sprint_message") or ""),
+        "WA_SPRINT_Q_TEXT": quote(get_path(lang_data, "whatsapp.sprint_question") or ""),
         "CONFI_FLOAT": '<confi-mascota modo="acompanante" lado="izquierda" lang="{0}" saludo="{1}"></confi-mascota>\n<script src="/confi-loader.js" defer></script>'.format(get_path(lang_data, "confi.lang"), htmllib.escape(get_path(lang_data, "confi.saludo_acompa"))),
         "JSON_CONFI_RECIBIDO": json.dumps(get_path(lang_data, "confi.recibido"), ensure_ascii=False),
         "CONFI_INLINE": '<confi-mascota modo="inline" scroll="no" lang="{0}" saludo="{1}"></confi-mascota>'.format(get_path(lang_data, "confi.lang"), htmllib.escape(get_path(lang_data, "confi.saludo"))),
-        "JSON_EARLY_HINT": json.dumps(get_path(lang_data, "request.early_hint") or "", ensure_ascii=False),
     }
     for gid, gpath in GUIDE_PATHS.get(lang, {}).items():
         special["guideurl." + gid] = gpath
@@ -588,6 +684,8 @@ def render(page, lang, template_text, lang_data, build_id, urls=None, extra=None
     out = PLACEHOLDER_RE.sub(replace, template_text)
     if "<!--FAQ_JSONLD-->" in out:
         out = out.replace("<!--FAQ_JSONLD-->", faq_jsonld_from_html(out), 1)
+    out = out.replace("{sprint_left}", '<b data-sprint-left>{0}</b>'.format(SPRINT_CFG["left"]))
+    out = out.replace("{sprint_total}", '<b data-sprint-total>{0}</b>'.format(SPRINT_CFG["total"]))
     out = inject_accent(out)
     if missing:
         raise SystemExit(
@@ -673,7 +771,7 @@ def cta_box(kind, lang, lang_data):
     hrefs = {
         "check": prefix + "/check.html",
         "online": prefix + "/solicitar.html?plan=online",
-        "visit": prefix + "/solicitar.html?plan=visit_early",
+        "visit": prefix + "/solicitar.html?plan=visit",
         "pack": prefix + "/solicitar.html?plan=pack",
         "pilot": prefix + "/encuentra-piso.html",
     }
@@ -681,7 +779,7 @@ def cta_box(kind, lang, lang_data):
         raise SystemExit("Unknown CTA kind: " + kind)
     attrs = ' data-position="guide"'
     if kind in ("online", "visit", "pack"):
-        attrs = ' data-plan="{0}" data-position="guide"'.format("visit_early" if kind == "visit" else kind)
+        attrs = ' data-plan="{0}" data-position="guide"'.format(kind)
     else:
         attrs = ' data-guide-cta="{0}"'.format(kind)
     return (

@@ -1,20 +1,28 @@
-/* Mobile booking bar: "Book a visit · €39", fixed at the bottom of the screen.
-   Shows on phones once the visitor has scrolled past the hero. Not loaded on
-   the booking form, the guided-search form or the thank-you page. Sits above
-   the cookie banner while that is open and lifts the WhatsApp button above it. */
+/* Mobile booking bar, fixed at the bottom of the screen: "Book a visit · €59",
+   or "Start the Sprint · €99/€149" on the 30-day Sprint page (price follows
+   /config.js). Shows on phones once the visitor has scrolled past the hero.
+   Not loaded on the booking form or the thank-you page. Sits above the cookie
+   banner while that is open and lifts the WhatsApp button above it. */
 (function () {
   var MQ = window.matchMedia ? window.matchMedia('(max-width: 640px)') : null;
   if (!MQ) return;
   if (/\/(solicitar|busqueda|gracias)\.html$/.test(location.pathname)) return;
 
   var T = {
-    en: { text: 'Book a visit · €39', prefix: '' },
-    es: { text: 'Reservar visita · 39 €', prefix: '/es' },
-    it: { text: 'Prenota la visita · 39 €', prefix: '/it' },
-    fr: { text: 'Réserver une visite · 39 €', prefix: '/fr' }
+    en: { text: 'Book a visit · €59', sprint: 'Start the Sprint · ', prefix: '' },
+    es: { text: 'Reservar visita · 59 €', sprint: 'Empezar el Sprint · ', prefix: '/es' },
+    it: { text: 'Prenota la visita · 59 €', sprint: 'Inizia lo Sprint · ', prefix: '/it' },
+    fr: { text: 'Réserver une visite · 59 €', sprint: 'Commencer le Sprint · ', prefix: '/fr' }
   };
   var lang = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
   var t = T[lang] || T.en;
+  var isSprint = /\/encuentra-piso\.html$/.test(location.pathname);
+  var cfg = window.CONFIRMAD_CONFIG || {};
+  var sprintValue = cfg.sprintEarlyBird ? 99 : 149;
+  var sprintPrice = lang === 'en' ? '€' + sprintValue : sprintValue + ' €';
+  var plan = isSprint ? 'sprint' : 'visit';
+  var label = isSprint ? t.sprint + sprintPrice : t.text;
+  var value = isSprint ? sprintValue : 59;
 
   var css = document.createElement('style');
   css.textContent =
@@ -32,13 +40,13 @@
   bar.className = 'cm-sticky';
   bar.setAttribute('aria-hidden', 'true');
   var a = document.createElement('a');
-  a.href = t.prefix + '/solicitar.html?plan=visit_early';
-  a.textContent = t.text;
+  a.href = t.prefix + '/solicitar.html?plan=' + plan;
+  a.textContent = label;
   a.setAttribute('data-position', 'sticky_bar');
   a.tabIndex = -1;
   a.addEventListener('click', function () {
     if (typeof window.gtag === 'function') {
-      window.gtag('event', 'begin_checkout', { plan: 'visit_early', position: 'sticky_bar', currency: 'EUR', value: 39 });
+      window.gtag('event', 'begin_checkout', { plan: plan, position: 'sticky_bar', currency: 'EUR', value: value });
     }
   });
   bar.appendChild(a);

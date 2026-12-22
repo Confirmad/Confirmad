@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="438399d">
+<meta name="confirmad-build" content="b898a5c">
 <title>Thank you · ConfirMad</title>
 <meta name="description" content="Your ConfirMad request is confirmed.">
 <meta name="robots" content="noindex, nofollow">
@@ -143,6 +143,7 @@ footer a:hover{ color: var(--ink); }
 @media (prefers-reduced-motion: reduce){ .whatsapp-float{ animation:none; } }
 @media (max-width:480px){ .whatsapp-float{ right:14px; bottom:14px; width:50px; height:50px; } .whatsapp-float svg{ width:24px; height:24px; } }
 </style>
+<script src="/config.js"></script>
 <style id="cm-accent">
 /* Star yellow: one accent for buy/CTA buttons and highlights, on every page.
    Injected by i18n/build.py before </head>, after each page's own styles. */
@@ -158,7 +159,11 @@ footer a:hover{ color: var(--ink); }
 .price-card.featured{ border-color: var(--accent); border-width: 2px; box-shadow: 0 22px 44px -28px rgba(229,174,42,0.7); }
 .price-card.featured:hover{ box-shadow: 0 28px 48px -22px rgba(229,174,42,0.8); }
 .refund-badge{ background: var(--accent); color: var(--accent-ink); }
-.steps-indicator li.is-current span{ background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.steps-indicator li.is-current span:not(.step-label){ background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+/* Sprint early bird: /config.js puts .sprint-eb or .sprint-reg on <html>.
+   Without it (config not loaded) the regular price shows. */
+html:not(.sprint-eb) .eb-only{ display:none !important; }
+html.sprint-eb .reg-only{ display:none !important; }
 </style>
 </head>
 <body>
@@ -243,9 +248,9 @@ footer a:hover{ color: var(--ink); }
       title: 'Payment received', lede: "Thanks — we've got your details. We'll email you as soon as your report is ready.",
       refLabel: 'Your reference', step1Title: 'Payment confirmed', step1Body: "We've received your payment and your listing details.",
       step2Title: 'We check it', step2Online: 'Result in under 8 business hours.', step2Visit: 'Visit within 24 h of the landlord confirming a time.', step2Pack: 'Visit within 24 h of the landlord confirming a time.',
-      step2TitlePilot: "We start your search", step2Pilot: "Within 24 hours we start sending you listings that fit what you told us, along with your discount code for visits (€30 instead of €59.99).",
+      ledeSprint: "Thanks — we've got your details. We'll message you on WhatsApp to start your Sprint.", step2TitleSprint: "We start your Sprint", step2Sprint: "We'll message you on WhatsApp to go over what you're looking for and start sending you new listings every day.",
       step3Title: 'You get your report', step3Body: 'A written report with dated photos, sent to your email.',
-      step3TitlePilot: 'Your search begins', step3BodyPilot: "From there, you'll get hand-picked listings as they come up, matched to what you're looking for. Your subscription renews automatically; to cancel, just email contacto@confirmad.es or message us on WhatsApp.",
+      step3TitleSprint: "30 days searching with you", step3BodySprint: "When you like a listing, tell us and we talk to the landlord. It's a single payment: it doesn't renew.",
       medlaDisclosure: 'Legal advice is provided by MEDLA, an external partner of ConfirMad. ConfirMad receives compensation for this partnership.',
       photoTitle: 'Send us the listing photos', photoBody: "If you haven't already, send us the photos from the listing on WhatsApp — it helps us compare them against what we find.",
       photoBtn: 'Send photos on WhatsApp →', photoMsg: 'Hi, here are the listing photos for my request {ref}:',
@@ -259,9 +264,9 @@ footer a:hover{ color: var(--ink); }
       title: 'Pago recibido', lede: 'Gracias — ya tenemos tus datos. Te escribiremos por correo en cuanto el informe esté listo.',
       refLabel: 'Tu referencia', step1Title: 'Pago confirmado', step1Body: 'Hemos recibido tu pago y los datos del anuncio.',
       step2Title: 'Lo comprobamos', step2Online: 'Resultado en menos de 8 horas hábiles.', step2Visit: 'Visita en las 24 h siguientes a que el anunciante confirme la hora.', step2Pack: 'Visita en las 24 h siguientes a que el anunciante confirme la hora.',
-      step2TitlePilot: 'Empezamos tu búsqueda', step2Pilot: 'En menos de 24 horas empezamos a mandarte anuncios que encajan con lo que nos dijiste, junto con tu código de descuento para las visitas (30 € en vez de 59,99 €).',
+      ledeSprint: "Gracias — ya tenemos tus datos. Te escribiremos por WhatsApp para empezar tu Sprint.", step2TitleSprint: "Empezamos tu Sprint", step2Sprint: "Te escribimos por WhatsApp para repasar lo que buscas y empezar a mandarte anuncios nuevos cada día.",
       step3Title: 'Recibes tu informe', step3Body: 'Un informe escrito con fotos fechadas, enviado a tu correo.',
-      step3TitlePilot: 'Empieza tu búsqueda', step3BodyPilot: 'A partir de ahí recibirás anuncios seleccionados a mano, según lo que buscas. Tu suscripción se renueva sola; para cancelarla, escríbenos a contacto@confirmad.es o por WhatsApp.',
+      step3TitleSprint: "30 días buscando contigo", step3BodySprint: "Cuando te guste un anuncio, nos avisas y hablamos con el casero. Es un pago único: no se renueva.",
       medlaDisclosure: 'El asesoramiento jurídico lo presta MEDLA, socio externo de ConfirMad. ConfirMad recibe una compensación por esta colaboración.',
       photoTitle: 'Envíanos las fotos del anuncio', photoBody: 'Si no lo has hecho ya, envíanos las fotos del anuncio por WhatsApp — nos ayuda a compararlas con lo que encontremos.',
       photoBtn: 'Enviar fotos por WhatsApp →', photoMsg: 'Hola, aquí tenéis las fotos del anuncio de mi solicitud {ref}:',
@@ -275,9 +280,9 @@ footer a:hover{ color: var(--ink); }
       title: 'Pagamento ricevuto', lede: 'Grazie — abbiamo i tuoi dati. Ti scriveremo via email non appena il report sarà pronto.',
       refLabel: 'Il tuo riferimento', step1Title: 'Pagamento confermato', step1Body: "Abbiamo ricevuto il tuo pagamento e i dati dell'annuncio.",
       step2Title: 'Lo verifichiamo', step2Online: 'Risultato in meno di 8 ore lavorative.', step2Visit: "Visita entro 24 h da quando l'inserzionista conferma un orario.", step2Pack: "Visita entro 24 h da quando l'inserzionista conferma un orario.",
-      step2TitlePilot: 'Iniziamo la tua ricerca', step2Pilot: 'Entro 24 ore iniziamo a mandarti annunci adatti a quello che ci hai detto, insieme al tuo codice sconto per le visite (30 € invece di 59,99 €).',
+      ledeSprint: "Grazie — abbiamo i tuoi dati. Ti scriveremo su WhatsApp per iniziare il tuo Sprint.", step2TitleSprint: "Iniziamo il tuo Sprint", step2Sprint: "Ti scriviamo su WhatsApp per rivedere cosa cerchi e iniziare a mandarti annunci nuovi ogni giorno.",
       step3Title: 'Ricevi il tuo report', step3Body: 'Un report scritto con foto datate, inviato alla tua email.',
-      step3TitlePilot: 'La tua ricerca inizia', step3BodyPilot: 'Da quel momento riceverai annunci selezionati a mano, in base a quello che cerchi. Il tuo abbonamento si rinnova da solo; per disdirlo, scrivici a contacto@confirmad.es o su WhatsApp.',
+      step3TitleSprint: "30 giorni a cercare con te", step3BodySprint: "Quando un annuncio ti piace, ce lo dici e parliamo con il proprietario. È un pagamento unico: non si rinnova.",
       medlaDisclosure: 'La consulenza legale è fornita da MEDLA, partner esterno di ConfirMad. ConfirMad riceve un compenso per questa collaborazione.',
       photoTitle: "Inviaci le foto dell'annuncio", photoBody: "Se non l'hai già fatto, inviaci le foto dell'annuncio su WhatsApp — ci aiuta a confrontarle con quello che troviamo.",
       photoBtn: 'Invia foto su WhatsApp →', photoMsg: 'Ciao, ecco le foto dell\'annuncio per la mia richiesta {ref}:',
@@ -291,9 +296,9 @@ footer a:hover{ color: var(--ink); }
       title: 'Paiement reçu', lede: "Merci — nous avons vos informations. Nous vous écrirons par email dès que votre rapport sera prêt.",
       refLabel: 'Votre référence', step1Title: 'Paiement confirmé', step1Body: "Nous avons bien reçu votre paiement et les détails de l'annonce.",
       step2Title: 'Nous vérifions', step2Online: 'Résultat en moins de 8 heures ouvrées.', step2Visit: "Visite sous 24 h après confirmation d'un horaire par l'annonceur.", step2Pack: "Visite sous 24 h après confirmation d'un horaire par l'annonceur.",
-      step2TitlePilot: 'Nous lançons votre recherche', step2Pilot: "Sous 24 heures, nous commençons à vous envoyer des annonces qui correspondent à ce que vous nous avez dit, avec votre code de réduction pour les visites (30 € au lieu de 59,99 €).",
+      ledeSprint: "Merci — nous avons vos informations. Nous vous écrirons sur WhatsApp pour lancer votre Sprint.", step2TitleSprint: "Nous lançons votre Sprint", step2Sprint: "Nous vous écrivons sur WhatsApp pour revoir ce que vous cherchez et commencer à vous envoyer de nouvelles annonces chaque jour.",
       step3Title: 'Vous recevez votre rapport', step3Body: 'Un rapport écrit avec photos datées, envoyé par email.',
-      step3TitlePilot: 'Votre recherche commence', step3BodyPilot: "Vous recevrez ensuite des annonces triées à la main, selon ce que vous recherchez. Votre abonnement se renouvelle automatiquement ; pour le résilier, écrivez à contacto@confirmad.es ou sur WhatsApp.",
+      step3TitleSprint: "30 jours à chercher avec vous", step3BodySprint: "Quand une annonce vous plaît, dites-le-nous et nous parlons au propriétaire. C'est un paiement unique : il ne se renouvelle pas.",
       medlaDisclosure: 'Le conseil juridique est fourni par MEDLA, partenaire externe de ConfirMad. ConfirMad reçoit une compensation pour ce partenariat.',
       photoTitle: "Envoyez-nous les photos de l'annonce", photoBody: "Si ce n'est pas déjà fait, envoyez-nous les photos de l'annonce sur WhatsApp — cela nous aide à les comparer avec ce que nous constatons.",
       photoBtn: 'Envoyer les photos sur WhatsApp →', photoMsg: 'Bonjour, voici les photos de l\'annonce pour ma demande {ref} :',
@@ -305,7 +310,7 @@ footer a:hover{ color: var(--ink); }
     }
   };
 
-  var ALL_PLANS = /*ALL_PLANS_JSON_START*/{"en": {"online": {"name": "Online listing check", "price": "€21", "turnaround": "Result in under 8 business hours", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "In-person visit", "price": "€59.99", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "visit_sub": {"name": "In-person visit · subscribers", "price": "€30", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": ""}, "pack": {"name": "Visit + legal review", "price": "€169", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "pilot15": {"name": "Guided search · 15 days", "price": "€19.99", "turnaround": "We start within 24 h of booking", "stripe": "https://buy.stripe.com/4gM00dgko8AN5B70BcaZi0b", "renewal": "Renews every 15 days at €19.99 until you cancel."}, "pilot30": {"name": "Guided search · monthly", "price": "€24.99", "turnaround": "We start within 24 h of booking", "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a", "renewal": "Renews every month at €24.99 until you cancel."}, "visit_early": {"name": "In-person visit · Launch price", "price": "€39", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "https://buy.stripe.com/eVq9AN5FKdV7gfLfw6aZi0c"}}, "es": {"online": {"name": "Revisión online del anuncio", "price": "21 €", "turnaround": "Resultado en menos de 8 horas hábiles", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visita presencial", "price": "59,99 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "visit_sub": {"name": "Visita presencial · suscriptores", "price": "30 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": ""}, "pack": {"name": "Visita + asesoría legal", "price": "169 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "pilot15": {"name": "Búsqueda guiada · 15 días", "price": "19,99 €", "turnaround": "Empezamos en menos de 24 h desde la reserva", "stripe": "https://buy.stripe.com/4gM00dgko8AN5B70BcaZi0b", "renewal": "Se renueva cada 15 días por 19,99 € hasta que canceles."}, "pilot30": {"name": "Búsqueda guiada · mensual", "price": "24,99 €", "turnaround": "Empezamos en menos de 24 h desde la reserva", "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a", "renewal": "Se renueva cada mes por 24,99 € hasta que canceles."}, "visit_early": {"name": "Visita presencial · Precio de lanzamiento", "price": "39 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": "https://buy.stripe.com/eVq9AN5FKdV7gfLfw6aZi0c"}}, "it": {"online": {"name": "Controllo online dell'annuncio", "price": "21 €", "turnaround": "Risultato in meno di 8 ore lavorative", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visita di persona", "price": "59,99 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "visit_sub": {"name": "Visita di persona · abbonati", "price": "30 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": ""}, "pack": {"name": "Visita + consulenza legale", "price": "169 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "pilot15": {"name": "Ricerca guidata · 15 giorni", "price": "19,99 €", "turnaround": "Iniziamo entro 24 h dalla prenotazione", "stripe": "https://buy.stripe.com/4gM00dgko8AN5B70BcaZi0b", "renewal": "Si rinnova ogni 15 giorni a 19,99 € finché non disdici."}, "pilot30": {"name": "Ricerca guidata · mensile", "price": "24,99 €", "turnaround": "Iniziamo entro 24 h dalla prenotazione", "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a", "renewal": "Si rinnova ogni mese a 24,99 € finché non disdici."}, "visit_early": {"name": "Visita di persona · Prezzo di lancio", "price": "39 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "https://buy.stripe.com/eVq9AN5FKdV7gfLfw6aZi0c"}}, "fr": {"online": {"name": "Contrôle en ligne de l'annonce", "price": "21 €", "turnaround": "Résultat en moins de 8 heures ouvrées", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visite sur place", "price": "59,99 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "visit_sub": {"name": "Visite sur place · abonnés", "price": "30 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": ""}, "pack": {"name": "Visite + conseil juridique", "price": "169 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "pilot15": {"name": "Recherche guidée · 15 jours", "price": "19,99 €", "turnaround": "Nous commençons sous 24 h après la réservation", "stripe": "https://buy.stripe.com/4gM00dgko8AN5B70BcaZi0b", "renewal": "Se renouvelle tous les 15 jours à 19,99 € jusqu'à résiliation."}, "pilot30": {"name": "Recherche guidée · mensuelle", "price": "24,99 €", "turnaround": "Nous commençons sous 24 h après la réservation", "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a", "renewal": "Se renouvelle chaque mois à 24,99 € jusqu'à résiliation."}, "visit_early": {"name": "Visite sur place · Prix de lancement", "price": "39 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "https://buy.stripe.com/eVq9AN5FKdV7gfLfw6aZi0c"}}}/*ALL_PLANS_JSON_END*/;
+  var ALL_PLANS = /*ALL_PLANS_JSON_START*/{"en": {"online": {"name": "Online listing check", "price": "€21", "turnaround": "Result in under 8 business hours", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "In-person visit", "price": "€59", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": ""}, "pack": {"name": "Visit + legal review", "price": "€169", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "sprint": {"name": "30-day Sprint", "price": "€149", "price_eb": "€99", "turnaround": "30 days · one payment, no renewal", "stripe": ""}}, "es": {"online": {"name": "Revisión online del anuncio", "price": "21 €", "turnaround": "Resultado en menos de 8 horas hábiles", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visita presencial", "price": "59 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": ""}, "pack": {"name": "Visita + asesoría legal", "price": "169 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "sprint": {"name": "Sprint de 30 días", "price": "149 €", "price_eb": "99 €", "turnaround": "30 días · pago único, sin renovación", "stripe": ""}}, "it": {"online": {"name": "Controllo online dell'annuncio", "price": "21 €", "turnaround": "Risultato in meno di 8 ore lavorative", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visita di persona", "price": "59 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": ""}, "pack": {"name": "Visita + consulenza legale", "price": "169 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "sprint": {"name": "Sprint di 30 giorni", "price": "149 €", "price_eb": "99 €", "turnaround": "30 giorni · pagamento unico, senza rinnovo", "stripe": ""}}, "fr": {"online": {"name": "Contrôle en ligne de l'annonce", "price": "21 €", "turnaround": "Résultat en moins de 8 heures ouvrées", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visite sur place", "price": "59 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": ""}, "pack": {"name": "Visite + conseil juridique", "price": "169 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "sprint": {"name": "Sprint de 30 jours", "price": "149 €", "price_eb": "99 €", "turnaround": "30 jours · paiement unique, sans renouvellement", "stripe": ""}}}/*ALL_PLANS_JSON_END*/;
 
   var params = new URLSearchParams(window.location.search);
   var order = null;
@@ -346,12 +351,12 @@ footer a:hover{ color: var(--ink); }
   var planName = (order && order.planName) || (planData && planData.name) || '';
   var planAmount = (order && order.amount) || (planData && planData.price) || '';
 
-  var isPilot = planKey === 'pilot15' || planKey === 'pilot30';
+  var isSprint = planKey === 'sprint';
 
   var step2Title = t.step2Title, step2Body, step3Title = t.step3Title, step3Body = t.step3Body;
   if (planKey === 'online'){ step2Body = t.step2Online; }
   else if (planKey === 'pack'){ step2Body = t.step2Pack; }
-  else if (isPilot){ step2Title = t.step2TitlePilot; step2Body = t.step2Pilot; step3Title = t.step3TitlePilot; step3Body = t.step3BodyPilot; }
+  else if (isSprint){ step2Title = t.step2TitleSprint; step2Body = t.step2Sprint; step3Title = t.step3TitleSprint; step3Body = t.step3BodySprint; }
   else { step2Body = t.step2Visit; }
   setText('step2Title', step2Title);
   setText('step2Body', step2Body);
@@ -362,7 +367,7 @@ footer a:hover{ color: var(--ink); }
     setText('medlaText', t.medlaDisclosure);
     document.getElementById('medlaBox').classList.add('show');
   }
-  if (isPilot){
+  if (isSprint){
     document.getElementById('photoBox').style.display = 'none';
   }
 
@@ -376,7 +381,7 @@ footer a:hover{ color: var(--ink); }
   var hasConfirmation = !!(order || sessionId);
 
   if (hasConfirmation) {
-    setText('lede', t.lede);
+    setText('lede', isSprint ? t.ledeSprint : t.lede);
     document.getElementById('refCard').style.display = 'block';
     if (reference) {
       setText('refValue', reference);

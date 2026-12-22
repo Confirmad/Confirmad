@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="438399d">
+<meta name="confirmad-build" content="b898a5c">
 <title>Privacy policy · ConfirMad</title>
 <meta name="description" content="How ConfirMad collects, uses, and protects your personal data when you request a rental listing check in Madrid.">
 <meta name="robots" content="noindex, follow">
@@ -31,7 +31,7 @@
  "url": "https://confirmad.es/",
  "logo": "https://confirmad.es/confirmad-logo-horizontal.png",
  "image": "https://confirmad.es/og-image.png",
- "description": "Guided flat search in Madrid, in-person visits in Madrid and an online listing check for any flat in Spain, before you pay.",
+ "description": "In-person visits in Madrid, an online listing check for any flat in Spain and a 30-day Sprint to find a flat in Madrid, before you pay.",
  "email": "contacto@confirmad.es",
  "telephone": "+34698994764",
  "address": {
@@ -55,7 +55,7 @@
   "it",
   "fr"
  ],
- "priceRange": "€19.99–€1,999",
+ "priceRange": "€21–€1,999",
  "founder": {
   "@type": "Person",
   "name": "Santiago Antonio Platas Rengel",
@@ -92,12 +92,12 @@
   },
   {
    "@type": "Offer",
-   "price": "39",
+   "price": "59",
    "priceCurrency": "EUR",
    "url": "https://confirmad.es/",
    "itemOffered": {
     "@type": "Service",
-    "name": "In-person visit · Launch price",
+    "name": "In-person visit",
     "areaServed": {
      "@type": "City",
      "name": "Madrid"
@@ -128,36 +128,20 @@
   },
   {
    "@type": "Offer",
-   "price": "19.99",
+   "price": "149",
    "priceCurrency": "EUR",
    "url": "https://confirmad.es/encuentra-piso.html",
    "itemOffered": {
     "@type": "Service",
-    "name": "Guided search · 15 days",
+    "name": "30-day Sprint",
     "areaServed": {
-     "@type": "Country",
-     "name": "España"
+     "@type": "City",
+     "name": "Madrid"
     },
     "provider": {
      "@id": "https://confirmad.es/#business"
-    }
-   }
-  },
-  {
-   "@type": "Offer",
-   "price": "24.99",
-   "priceCurrency": "EUR",
-   "url": "https://confirmad.es/encuentra-piso.html",
-   "itemOffered": {
-    "@type": "Service",
-    "name": "Guided search · monthly",
-    "areaServed": {
-     "@type": "Country",
-     "name": "España"
     },
-    "provider": {
-     "@id": "https://confirmad.es/#business"
-    }
+    "description": "For 30 days, the best new listings every day on WhatsApp, reviewed by a person. We contact landlords in Spanish to confirm availability and conditions (up to 30) and pass you their contact. One payment, no automatic renewal."
    }
   },
   {
@@ -311,6 +295,7 @@ footer a:hover{ text-decoration:underline; }
 @media (prefers-reduced-motion: reduce){ .whatsapp-float{ animation:none; } }
 @media (max-width:480px){ .whatsapp-float{ right:14px; bottom:14px; width:50px; height:50px; } .whatsapp-float svg{ width:24px; height:24px; } }
 </style>
+<script src="/config.js"></script>
 <style id="cm-accent">
 /* Star yellow: one accent for buy/CTA buttons and highlights, on every page.
    Injected by i18n/build.py before </head>, after each page's own styles. */
@@ -326,7 +311,11 @@ footer a:hover{ text-decoration:underline; }
 .price-card.featured{ border-color: var(--accent); border-width: 2px; box-shadow: 0 22px 44px -28px rgba(229,174,42,0.7); }
 .price-card.featured:hover{ box-shadow: 0 28px 48px -22px rgba(229,174,42,0.8); }
 .refund-badge{ background: var(--accent); color: var(--accent-ink); }
-.steps-indicator li.is-current span{ background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.steps-indicator li.is-current span:not(.step-label){ background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+/* Sprint early bird: /config.js puts .sprint-eb or .sprint-reg on <html>.
+   Without it (config not loaded) the regular price shows. */
+html:not(.sprint-eb) .eb-only{ display:none !important; }
+html.sprint-eb .reg-only{ display:none !important; }
 </style>
 </head>
 <body>
@@ -347,13 +336,14 @@ footer a:hover{ text-decoration:underline; }
 <main>
   <div class="wrap legal-content">
     <h1>Privacy policy</h1>
-    <div class="updated">Last updated: 7 December 2026</div>
+    <div class="updated">Last updated: 22 December 2026</div>
 
     <h2>1. Who is responsible for your data</h2>
     <p>Santiago Antonio Platas Rengel, NIF 16859788E, Calle Molino de Viento 29, Madrid, is the data controller for the personal data described in this policy. Contact: <a href="mailto:contacto@confirmad.es">contacto@confirmad.es</a>.</p>
 
     <h2>2. What we collect</h2>
     <p>When you use the contact form or book a check, we collect what you type in: your name, email, phone/WhatsApp (optional), the listing link or address, any contact details you give us for the landlord, and whatever you write in the free-text fields.</p>
+    <p>If you sign up for the 30-day Sprint, we also collect what you tell us in the sign-up form: what you're looking for (city, areas, budget, dates, type of room or flat, number of people), your nationality and occupation, which documents you have available (we don't ask for copies), how many months you can pay up front, your arrival date, your preferred language and where you've already searched.</p>
     <p>We don't ask for or collect your government ID. If you accept the cookie banner, Google Analytics also collects standard browsing data (pages visited, approximate location, device/browser type) — it's off by default and never combined with the name or email you give us. See our <a href="cookies.html">Cookie Policy</a> for details and how to change your choice.</p>
 
     <h2>3. About the landlord's information</h2>
@@ -363,6 +353,7 @@ footer a:hover{ text-decoration:underline; }
     <ul>
       <li><strong>To deliver the service you asked for</strong> (arranging and carrying out the visit, writing the report) — necessary to perform our contract with you.</li>
       <li><strong>To answer questions sent through the contact form</strong> — based on your consent to be contacted.</li>
+      <li><strong>To provide the 30-day Sprint</strong> (sending you listings on WhatsApp, and contacting landlords on your behalf to confirm availability and conditions, sharing your name, nationality, occupation and dates with them, as you authorise in the sign-up form) — necessary to perform our contract with you.</li>
       <li><strong>To take payment</strong> — necessary to perform the contract, processed by Stripe (see below).</li>
       <li><strong>To understand how visitors use the site</strong> (Google Analytics) — based on your consent via the cookie banner, which you can withdraw at any time. See our <a href="cookies.html">Cookie Policy</a>.</li>
     </ul>
@@ -375,6 +366,8 @@ footer a:hover{ text-decoration:underline; }
       <li><strong>Stripe</strong> — processes card payments; we never see or store your card details ourselves. See <a href="https://stripe.com/privacy" target="_blank" rel="noopener">Stripe's privacy policy</a>.</li>
       <li><strong>GitHub Pages</strong> — hosts this website.</li>
       <li><strong>Google Analytics</strong> — only if you accept the cookie banner; tells us which pages are visited and roughly how, never tied to the name or email you might give us elsewhere. See <a href="cookies.html">Cookie Policy</a>.</li>
+      <li><strong>Landlords and advertisers</strong> — only for the 30-day Sprint, and only with your authorisation: your name, nationality, occupation and dates, so we can confirm the availability and conditions of the listings you're interested in.</li>
+      <li><strong>WhatsApp (Meta)</strong> — the channel we use to send you Sprint listings and to talk with you when you write to us there.</li>
       <li><strong>MEDLA</strong> — only if you book the Visit + legal review plan and authorise it at checkout: our external legal partner, who receives your rental contract and relevant contact details and contacts you to provide the legal advice included in that plan. ConfirMad receives compensation from MEDLA for this partnership.</li>
     </ul>
     <p>Some of these providers may process data outside the EU/EEA, under their own safeguards (such as the EU Standard Contractual Clauses). We don't sell your data to anyone, ever.</p>

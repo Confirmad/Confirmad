@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="438399d">
+<meta name="confirmad-build" content="b898a5c">
 <title>Madrid flat viewing: check it before you pay | ConfirMad</title>
 <meta name="description" content="Renting in Madrid without seeing the flat? We view it for you and check it's real before you pay the deposit. Visit within 24 h, report with dated photos.">
 <link rel="canonical" href="https://confirmad.es/">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ConfirMad">
 <meta property="og:title" content="Paying for a Madrid flat you haven't seen? We'll see it for you within 24 h">
-<meta property="og:description" content="For students and newcomers who can't view the flat in person. In-person visit for €39 (launch price), report within 24 h.">
+<meta property="og:description" content="For students and newcomers who can't view the flat in person. In-person visit for €59, report within 24 h.">
 <meta property="og:url" content="https://confirmad.es/">
 <meta property="og:image" content="https://confirmad.es/og-image-en.png">
 <meta property="og:image:width" content="1200">
@@ -37,7 +37,7 @@
  "url": "https://confirmad.es/",
  "logo": "https://confirmad.es/confirmad-logo-horizontal.png",
  "image": "https://confirmad.es/og-image.png",
- "description": "Guided flat search in Madrid, in-person visits in Madrid and an online listing check for any flat in Spain, before you pay.",
+ "description": "In-person visits in Madrid, an online listing check for any flat in Spain and a 30-day Sprint to find a flat in Madrid, before you pay.",
  "email": "contacto@confirmad.es",
  "telephone": "+34698994764",
  "address": {
@@ -61,7 +61,7 @@
   "it",
   "fr"
  ],
- "priceRange": "€19.99–€1,999",
+ "priceRange": "€21–€1,999",
  "founder": {
   "@type": "Person",
   "name": "Santiago Antonio Platas Rengel",
@@ -98,12 +98,12 @@
   },
   {
    "@type": "Offer",
-   "price": "39",
+   "price": "59",
    "priceCurrency": "EUR",
    "url": "https://confirmad.es/",
    "itemOffered": {
     "@type": "Service",
-    "name": "In-person visit · Launch price",
+    "name": "In-person visit",
     "areaServed": {
      "@type": "City",
      "name": "Madrid"
@@ -134,36 +134,20 @@
   },
   {
    "@type": "Offer",
-   "price": "19.99",
+   "price": "149",
    "priceCurrency": "EUR",
    "url": "https://confirmad.es/encuentra-piso.html",
    "itemOffered": {
     "@type": "Service",
-    "name": "Guided search · 15 days",
+    "name": "30-day Sprint",
     "areaServed": {
-     "@type": "Country",
-     "name": "España"
+     "@type": "City",
+     "name": "Madrid"
     },
     "provider": {
      "@id": "https://confirmad.es/#business"
-    }
-   }
-  },
-  {
-   "@type": "Offer",
-   "price": "24.99",
-   "priceCurrency": "EUR",
-   "url": "https://confirmad.es/encuentra-piso.html",
-   "itemOffered": {
-    "@type": "Service",
-    "name": "Guided search · monthly",
-    "areaServed": {
-     "@type": "Country",
-     "name": "España"
     },
-    "provider": {
-     "@id": "https://confirmad.es/#business"
-    }
+    "description": "For 30 days, the best new listings every day on WhatsApp, reviewed by a person. We contact landlords in Spanish to confirm availability and conditions (up to 30) and pass you their contact. One payment, no automatic renewal."
    }
   },
   {
@@ -291,10 +275,10 @@
   },
   {
    "@type": "Question",
-   "name": "What's the guided search?",
+   "name": "What's the 30-day Sprint?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "You tell us what you're after (area, budget and dates) and we send you hand-picked new listings daily until you find a flat. It's a subscription that renews automatically — €19.99 every 15 days or €24.99 a month — and you cancel with one message, no commitment. It's not a scam check on its own: while it's active, every in-person visit costs €30 instead of €59.99. See the guided search →"
+    "text": "It's our flat-search service: for 30 days we send you the best new listings that fit what you're looking for every day on WhatsApp, reviewed by a person. When you like one, we contact the landlord in Spanish, confirm availability and conditions, and pass you their contact so you can negotiate and sign. It costs €149 VAT included, as one payment with no automatic renewal. See the 30-day Sprint →"
    }
   },
   {
@@ -790,7 +774,7 @@
   .medla-partner img{ height: 26px; width:auto; flex:none; display:block; }
   .medla-partner p{ margin:0; font-size:0.72rem; color: var(--ink-soft); line-height:1.35; }
   .custom-pack-line{ font-size: 0.86rem; color: var(--ink-soft); margin-top: 4px; }
-  /* main offers (guided search + in-person visit) and the smaller ones below */
+  /* main offers and the smaller ones below */
   @media (min-width: 900px){ .price-grid.main-offers{ grid-template-columns: 1fr 1fr; align-items:start; } }
   .visit-col{ display:flex; flex-direction:column; gap:12px; }
   .price-card .amount-alt{ font-size:0.92rem; color: var(--ink-soft); margin: 4px 0 6px; }
@@ -1043,8 +1027,7 @@
 .hero-guarantee svg{ flex:none; width:18px; height:18px; color: var(--stamp); margin-top:2px; }
 .hero-wa{ margin:10px 0 0; font-size:0.9rem; }
 .hero-wa a{ color: var(--stamp); font-weight:700; text-underline-offset:3px; }
-/* Launch price in the visit card */
-.launch-label{ display:inline-block; align-self:flex-start; background: var(--stamp); color:#fff; font-size:0.72rem; font-weight:700; letter-spacing:0.03em; border-radius:999px; padding:4px 10px; margin-bottom:6px; }
+/* Old-price styling */
 .amount .old-price{ font-size:0.55em; color: var(--ink-soft); font-weight:400; margin-right:4px; }
 /* Secondary row under the three cards */
 .secondary-row{ display:grid; grid-template-columns:1fr; gap:12px; margin-top:22px; }
@@ -1100,7 +1083,11 @@
 .price-card.featured{ border-color: var(--accent); border-width: 2px; box-shadow: 0 22px 44px -28px rgba(229,174,42,0.7); }
 .price-card.featured:hover{ box-shadow: 0 28px 48px -22px rgba(229,174,42,0.8); }
 .refund-badge{ background: var(--accent); color: var(--accent-ink); }
-.steps-indicator li.is-current span{ background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.steps-indicator li.is-current span:not(.step-label){ background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+/* Sprint early bird: /config.js puts .sprint-eb or .sprint-reg on <html>.
+   Without it (config not loaded) the regular price shows. */
+html:not(.sprint-eb) .eb-only{ display:none !important; }
+html.sprint-eb .reg-only{ display:none !important; }
 </style>
 </head>
 <body>
@@ -1117,7 +1104,7 @@
     </ul>
     <div class="nav-right">
       <div class="lang-switch"><a href="https://confirmad.es/" class="lang-current">EN</a> · <a href="https://confirmad.es/es/">ES</a> · <a href="https://confirmad.es/it/">IT</a> · <a href="https://confirmad.es/fr/">FR</a></div>
-      <a href="/solicitar.html?plan=visit_early" class="btn btn-primary nav-cta" data-plan="visit_early" data-position="nav"><span class="cta-long">Book a visit</span><span class="cta-short">Book</span></a>
+      <a href="/solicitar.html?plan=visit" class="btn btn-primary nav-cta" data-plan="visit" data-position="nav"><span class="cta-long">Book a visit</span><span class="cta-short">Book</span></a>
     </div>
     <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
       <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -1132,7 +1119,7 @@
     <div class="wrap">
       <div class="svc-tabs">
         <a href="/" class="svc-tab" aria-current="page"><span class="svc-title">Rent safely</span></a>
-        <a href="/encuentra-piso.html" class="svc-tab"><span class="svc-title">Guided search</span></a>
+        <a href="/encuentra-piso.html" class="svc-tab"><span class="svc-title">30-day Sprint</span></a>
       </div>
     </div>
   </nav>
@@ -1144,7 +1131,7 @@
         <h1>Paying for a Madrid flat you haven't seen? We'll see it for you within 24 h</h1>
         <p class="hero-desc">For students and newcomers who can't view the flat in person. ConfirMad is an independent service: we go and see it before you pay and send you a report with dated photos.</p>
         <div class="hero-actions">
-          <a href="/solicitar.html?plan=visit_early" class="btn btn-primary hero-cta hero-main" data-plan="visit_early" data-position="hero">Book a visit</a>
+          <a href="/solicitar.html?plan=visit" class="btn btn-primary hero-cta hero-main" data-plan="visit" data-position="hero">Book a visit</a>
           <a href="/check.html" class="btn btn-ghost hero-cta hero-cta-2" data-position="hero">Try the free check</a>
         </div>
         <p class="hero-guarantee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span>If the landlord won't let us in or the report doesn't arrive within 24 h, you get 100% back</span></p>
@@ -1288,7 +1275,7 @@
     </div>
   </section>
 
-  <!-- PRICING: guided search and in-person visit first, the rest below -->
+  <!-- PRICING: online check, in-person visit and pack; the smaller ones below -->
   <section id="pricing" data-confi="porconfirmar" data-confi-dice="I'll visit the flat for you.">
     <div class="wrap">
       <div class="section-head">
@@ -1312,8 +1299,7 @@
         <div class="price-card featured svc-visit">
           <span class="ribbon">Recommended</span>
           <div class="tag">In-person visit (express check)</div>
-          <span class="launch-label">Launch price</span>
-          <div class="amount"><s class="old-price">€59.99</s> €39 <span class="vat-note">VAT included</span></div>
+          <div class="amount">€59 <span class="vat-note">VAT included</span></div>
           <div class="turnaround">Visit within 24 h of the landlord confirming a time</div>
           <ul>
             <li>Someone visits the flat in person and checks its real condition</li>
@@ -1322,7 +1308,7 @@
           </ul>
           <div class="card-guarantee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><p>If the landlord won't let us in, we try again for free. If that fails too, you get a full refund.</p></div>
           <div class="card-guarantee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p>You get the report within 24 h of the agreed visit time. If not, you get a full refund.</p></div>
-          <a href="/solicitar.html?plan=visit_early" class="btn btn-primary" data-plan="visit_early" data-position="pricing_card">Book a visit · €39</a>
+          <a href="/solicitar.html?plan=visit" class="btn btn-primary" data-plan="visit" data-position="pricing_card">Book a visit · €59</a>
         </div>
         <div class="price-card svc-pack">
           <div class="tag">Visit + legal review</div>
@@ -1343,7 +1329,7 @@
 
       <div class="pricing-extras">
         <div class="payment-methods">Secure card payment via Stripe.</div>
-        <p class="prices-updated">Prices and conditions updated on <time datetime="2026-12-17">17 December 2026</time></p>
+        <p class="prices-updated">Prices and conditions updated on <time datetime="2026-12-22">22 December 2026</time></p>
       </div>
       <div class="secondary-row">
         <div class="sec-item">
@@ -1432,8 +1418,8 @@
           <p>Yes — use the share buttons in the pricing section to send them the link, or they can book directly using your details.</p>
         </details>
         <details>
-          <summary aria-expanded="false">What's the guided search?<span class="ind"></span></summary>
-          <p>You tell us what you're after (area, budget and dates) and we send you hand-picked new listings daily until you find a flat. It's a subscription that renews automatically — €19.99 every 15 days or €24.99 a month — and you cancel with one message, no commitment. It's not a scam check on its own: while it's active, every in-person visit costs €30 instead of €59.99. <a class="faq-inline-link" href="/encuentra-piso.html">See the guided search →</a></p>
+          <summary aria-expanded="false">What's the 30-day Sprint?<span class="ind"></span></summary>
+          <p>It's our flat-search service: for 30 days we send you the best new listings that fit what you're looking for every day on WhatsApp, reviewed by a person. When you like one, we contact the landlord in Spanish, confirm availability and conditions, and pass you their contact so you can negotiate and sign. It costs €149 VAT included, as one payment with no automatic renewal.<span class="eb-only"> Right now the first 10 customers get it for €99.</span><!--/eb--> <a class="faq-inline-link" href="/encuentra-piso.html">See the 30-day Sprint →</a></p>
         </details>
         <details>
           <summary aria-expanded="false">Can you find the flat for me from start to finish?<span class="ind"></span></summary>
@@ -1528,7 +1514,7 @@
         <p class="closing-sub">Found a flat you like? Get it checked before you pay.</p>
       </div>
       <div class="closing-ctas">
-        <a href="/solicitar.html?plan=visit_early" class="btn btn-primary" data-plan="visit_early" data-position="closing">Book a visit · €39</a>
+        <a href="/solicitar.html?plan=visit" class="btn btn-primary" data-plan="visit" data-position="closing">Book a visit · €59</a>
         <a href="https://wa.me/34698994764?text=Hi%2C%20I%27d%20like%20to%20book%20a%20check%20before%20I%20send%20a%20deposit" class="btn btn-outline-invert" data-wa-position="closing">Questions? WhatsApp us</a>
       </div>
     </div>
@@ -1548,7 +1534,7 @@
   <div class="wrap">
     <div>ConfirMad · Madrid, Spain</div>
     <div><a href="mailto:contacto@confirmad.es">contacto@confirmad.es</a> · <a href="https://wa.me/34698994764" data-wa-position="footer">WhatsApp: +34 698 994 764</a> · <a href="https://www.instagram.com/confirmad.es/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@confirmad.es" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.youtube.com/@Confirmad" target="_blank" rel="noopener">YouTube</a></div>
-    <div><a href="/guides/">Guides</a> · <a href="/check.html">Free scam check</a> · <a href="/verify-a-rental-online.html">Online listing check</a> · <a href="/encuentra-piso.html">Guided search</a></div>
+    <div><a href="/guides/">Guides</a> · <a href="/check.html">Free scam check</a> · <a href="/verify-a-rental-online.html">Online listing check</a> · <a href="/encuentra-piso.html">30-day Sprint</a></div>
     <div><a href="/aviso-legal.html">Legal notice</a> · <a href="/privacidad.html">Privacy</a> · <a href="/cookies.html">Cookies</a> · <a href="/terminos.html">Terms</a> · <a href="/empresas.html">For agencies, universities and companies</a></div>
     <div class="lang-switch"><a href="https://confirmad.es/" class="lang-current">EN</a> · <a href="https://confirmad.es/es/">ES</a> · <a href="https://confirmad.es/it/">IT</a> · <a href="https://confirmad.es/fr/">FR</a></div>
   </div>
@@ -1638,7 +1624,7 @@
   })();
 
   // GA4 event tracking — only fires if gtag is loaded (i.e. cookies accepted)
-  var PLANS = {"online": {"name": "Online listing check", "price": "€21", "turnaround": "Result in under 8 business hours", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "In-person visit", "price": "€59.99", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01"}, "visit_sub": {"name": "In-person visit · subscribers", "price": "€30", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": ""}, "pack": {"name": "Visit + legal review", "price": "€169", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "pilot15": {"name": "Guided search · 15 days", "price": "€19.99", "turnaround": "We start within 24 h of booking", "stripe": "https://buy.stripe.com/4gM00dgko8AN5B70BcaZi0b", "renewal": "Renews every 15 days at €19.99 until you cancel."}, "pilot30": {"name": "Guided search · monthly", "price": "€24.99", "turnaround": "We start within 24 h of booking", "stripe": "https://buy.stripe.com/00w14h6JObMZ8NjabMaZi0a", "renewal": "Renews every month at €24.99 until you cancel."}, "visit_early": {"name": "In-person visit · Launch price", "price": "€39", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "https://buy.stripe.com/eVq9AN5FKdV7gfLfw6aZi0c"}};
+  var PLANS = {"online": {"name": "Online listing check", "price": "€21", "turnaround": "Result in under 8 business hours", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "In-person visit", "price": "€59", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": ""}, "pack": {"name": "Visit + legal review", "price": "€169", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "sprint": {"name": "30-day Sprint", "price": "€149", "price_eb": "€99", "turnaround": "30 days · one payment, no renewal", "stripe": ""}};
   document.addEventListener('click', function(e){
     var el = e.target.closest && e.target.closest('[data-premium-cta]');
     if (el) cmTrack('premium_call_click', { position: el.getAttribute('data-premium-cta') });
