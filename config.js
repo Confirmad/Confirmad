@@ -9,7 +9,7 @@ window.CONFIRMAD_CONFIG = {
   // Plazas a 99 € que QUEDAN. La web muestra "Quedan X de 10 plazas".
   // Cuando vendas una, baja el número. Al ponerlo en 0, toda la web pasa
   // sola a 149 € (precio normal) y el formulario cobra con el enlace de 149 €.
-  sprintPlazasLibres: 9,
+  sprintPlazasLibres: 8,
   // Total de plazas early bird (el "de 10" del texto). Normalmente no se toca.
   sprintPlazasTotales: 10,
 
@@ -33,7 +33,13 @@ window.CONFIRMAD_CONFIG = {
   var c = window.CONFIRMAD_CONFIG;
   var n = parseInt(c.sprintPlazasLibres, 10);
   c.sprintEarlyBird = n > 0;
-  try { document.documentElement.classList.add(c.sprintEarlyBird ? 'sprint-eb' : 'sprint-reg'); } catch (e) {}
+  // The page is built with the early-bird state of that moment (so it also
+  // shows without JavaScript); this corrects it to the value above right away.
+  try {
+    var h = document.documentElement.classList;
+    h.remove('sprint-eb'); h.remove('sprint-reg');
+    h.add(c.sprintEarlyBird ? 'sprint-eb' : 'sprint-reg');
+  } catch (e) {}
 })();
 
 // No tocar: escribe en la página el número de plazas que quedan.

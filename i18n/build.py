@@ -668,6 +668,10 @@ def render(page, lang, template_text, lang_data, build_id, urls=None, extra=None
     out = PLACEHOLDER_RE.sub(replace, template_text)
     if "<!--FAQ_JSONLD-->" in out:
         out = out.replace("<!--FAQ_JSONLD-->", faq_jsonld_from_html(out), 1)
+    # Early-bird state at build time, so the right price and places also show
+    # with JavaScript off; /config.js corrects it at load if the value changed.
+    if SPRINT_CFG["left"] > 0:
+        out = re.sub(r'<html lang="([^"]*)">', r'<html lang="\1" class="sprint-eb">', out, count=1)
     out = out.replace("{sprint_left}", '<b data-sprint-left>{0}</b>'.format(SPRINT_CFG["left"]))
     out = out.replace("{sprint_total}", '<b data-sprint-total>{0}</b>'.format(SPRINT_CFG["total"]))
     out = inject_accent(out)

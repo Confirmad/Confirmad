@@ -173,6 +173,10 @@ medición está funcionando de punta a punta, en los 4 idiomas.
   10 plazas». Al ponerlo en 0, toda la web pasa a 149 € y el formulario usa
   `stripeSprint` en vez de `stripeSprintEarly`.
 - `sprintPlazasTotales`: el «de 10».
+- El HTML se genera con el número de plazas del momento (para que se vea
+  también sin JavaScript). Si cambias `config.js` a mano en GitHub, la web lo
+  corrige al cargar; ejecuta `python3 i18n/build.py` cuando puedas para que el
+  HTML sin JavaScript también quede al día.
 - `stripeSprintEarly`, `stripeSprint`, `stripeVisita`: pega el enlace entre
   las comillas. Vacío = el formulario lleva a WhatsApp.
 - Los datos estructurados (schema.org) solo anuncian el precio normal de 149 €,
