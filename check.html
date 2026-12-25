@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="45f4d32">
+<meta name="confirmad-build" content="3c3b9af">
 <title>Is this rental listing a scam? Check it for free | ConfirMad</title>
 <meta name="description" content="Answer a few questions about the listing and see straight away if it shows the classic scam signs: unrealistic price, deposit before viewing, landlord abroad.">
 <link rel="canonical" href="https://confirmad.es/check.html">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ConfirMad">
 <meta property="og:title" content="Is this rental listing a scam? Check it for free | ConfirMad">
-<meta property="og:description" content="Free, instant check for common Madrid rental scam warning signs. No sign-up, nothing sent anywhere — runs entirely in your browser.">
+<meta property="og:description" content="Free, instant check for common Madrid rental scam warning signs. No sign-up: it runs entirely in your browser and nothing is sent to us unless you choose to.">
 <meta property="og:url" content="https://confirmad.es/check.html">
 <meta property="og:image" content="https://confirmad.es/og-image-en.png">
 <meta property="og:image:width" content="1200">
@@ -421,6 +421,12 @@ legend{
   font-size:0.82rem; color: var(--ink-faint); border-top:1px solid var(--line);
   padding-top:14px; margin-bottom:18px;
 }
+.human-box{ background: rgba(47,93,69,0.08); border-radius:16px; padding:20px 20px 16px; margin: 0 0 18px; display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
+.human-box h3{ font-size:1.1rem; margin:0; line-height:1.25; }
+.human-box p{ margin:0 0 6px; font-size:0.95rem; color: var(--ink-soft); }
+.human-wa{ gap:9px; min-height:50px; width:100%; }
+.human-wa svg{ width:19px; height:19px; flex:none; }
+.human-mail{ align-self:center; font-size:0.9rem; font-weight:600; color: var(--stamp); text-underline-offset:3px; padding:6px 0; }
 .result-ctas{ display:flex; flex-wrap:wrap; gap:10px; }
 .result-ctas .btn{ flex:1 1 auto; }
 
@@ -506,7 +512,7 @@ html.sprint-eb .reg-only{ display:none !important; }
         <p>Answer a few quick questions about a listing you're looking at and get an instant read on common Madrid rental-scam warning signs — unrealistic price for the area, payment requested before a viewing, no video call, and more.</p>
         <div class="privacy-note">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-          <span>This runs entirely in your browser. Nothing you type here is sent to us or stored anywhere.</span>
+          <span>This runs entirely in your browser. Nothing you type is sent to us, unless you decide to send it to us on WhatsApp or by email.</span>
         </div>
       </div>
     </div>
@@ -600,8 +606,15 @@ html.sprint-eb .reg-only{ display:none !important; }
 
         <p class="disclaimer">This is a quick self-check based on common scam patterns — it looks at what you told it, nothing more. It isn't proof of anything, and it can't replace someone actually standing in the apartment and confirming it's real.</p>
 
+        <div class="human-box">
+          <h3>Want a person to take a look?</h3>
+          <p>Send me the listing on WhatsApp and I'll tell you, for free, what I'd look at before paying. Santiago, ConfirMad.</p>
+          <a class="btn btn-primary human-wa" id="humanWa" href="https://wa.me/34698994764" target="_blank" rel="noopener" data-wa-position="check_result"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Send on WhatsApp</span></a>
+          <a class="human-mail" id="humanMail" href="mailto:contacto@confirmad.es">I'd rather email</a>
+        </div>
+
         <div class="result-ctas">
-          <a href="/solicitar.html?plan=online" class="btn btn-primary" id="ctaPrimary" data-plan="online" data-position="check_result">Online listing check · €21</a>
+          <a href="/solicitar.html?plan=online" class="btn btn-outline" id="ctaPrimary" data-plan="online" data-position="check_result">Online listing check · €21</a>
           <a href="/#faq" class="btn btn-outline" id="ctaSecondary">Why an in-person visit (express check)?</a>
         </div>
       </div>
@@ -650,7 +663,7 @@ html.sprint-eb .reg-only{ display:none !important; }
 (function(){
   'use strict';
 
-  var I18N = {"district_labels": {"centro": "Centro", "salamanca": "Salamanca", "chamberi": "Chamberí", "chamartin": "Chamartín", "retiro": "Retiro", "arganzuela": "Arganzuela", "moncloa-aravaca": "Moncloa-Aravaca", "tetuan": "Tetuán", "ciudad-lineal": "Ciudad Lineal", "hortaleza": "Hortaleza", "fuencarral-el-pardo": "Fuencarral-El Pardo", "san-blas-canillejas": "San Blas-Canillejas", "barajas": "Barajas", "latina": "Latina", "carabanchel": "Carabanchel", "usera": "Usera", "puente-de-vallecas": "Puente de Vallecas", "villa-de-vallecas": "Villa de Vallecas", "vicalvaro": "Vicálvaro", "villaverde": "Villaverde"}, "price_severe_title": "Price looks unusually low for {district}", "price_severe_detail": "That works out to about €{perM2}/m², well under the typical €{low}–€{high}/m² for this area. Unrealistically cheap listings are one of the most common lures in rental scams.", "price_moderate_title": "Price is a bit low for {district}", "price_moderate_detail": "About €{perM2}/m², somewhat below the typical €{low}–€{high}/m² for this area. Not alarming on its own, but worth a second look together with anything else here.", "price_ok_title": "Price looks realistic for {district}", "price_ok_detail": "About €{perM2}/m², in line with the typical €{low}–€{high}/m² for this area.", "abroad_title": "Landlord says they're abroad", "abroad_detail": "Can't show the apartment in person because they say they're currently out of the country. Legitimate landlords with a local contact or agency can usually still arrange a visit.", "transfer_title": "Payment requested before a viewing", "transfer_detail": "Being asked to transfer a deposit or rent before you've actually seen the apartment is one of the clearest signs of a rental scam.", "wu_title": "Asked to pay via Western Union, crypto, or gift cards", "wu_detail": "No legitimate landlord in Spain asks for these. They exist because they are close to impossible to trace or reverse.", "novideo_title": "Refused a video call", "novideo_detail": "A real landlord showing a real, currently-empty or currently-let apartment usually has no problem doing a quick video call to prove it.", "rush_title": "Pressured you to decide fast", "rush_detail": "\"Someone else is interested\" urgency is a classic tactic to stop you from checking things properly before paying.", "lang_title": "Odd spelling or grammar in the listing", "lang_detail": "Sometimes a sign of a copy-pasted or auto-translated scam listing — though plenty of genuine listings have typos too, so this alone proves nothing.", "platform_title": "Shared outside a verified listing platform", "platform_detail_direct": "Sent directly with no public listing to check against.", "platform_detail_facebook": "Facebook groups and Marketplace have little to no listing verification.", "platform_detail_suffix": "Easier to fake than a listing on a platform like Idealista or Fotocasa.", "no_flags": "No details entered yet that match common warning signs.", "badge_green": "Low risk", "head_green": "No major red flags found", "sub_green": "Nothing here matches the usual scam patterns. That's a good sign — it doesn't guarantee the listing is genuine, but there's nothing obvious to worry about yet.", "badge_amber": "Some concerns", "head_amber": "A few things worth double-checking", "sub_amber": "Nothing here is definitive on its own, but a couple of details are worth confirming before you send any money.", "badge_red": "High risk", "head_red": "Several common scam warning signs", "sub_red": "This combination of details matches patterns we see in rental scams often. We'd strongly recommend not sending any money until someone has actually verified this in person.", "copy_text_title": "ConfirMad free listing check —", "copy_text_checked_at": "Checked at", "copied_to_clipboard": "Copied to clipboard", "link_copied": "Link copied", "cta_online": "Online listing check · €21", "cta_visit": "Book a visit · €59.99", "cta_faq": "Why an in-person check?", "cta_visit_secondary": "Or book an in-person visit · €59.99", "cta_online_secondary": "Or get the online listing check · €21"};
+  var I18N = {"district_labels": {"centro": "Centro", "salamanca": "Salamanca", "chamberi": "Chamberí", "chamartin": "Chamartín", "retiro": "Retiro", "arganzuela": "Arganzuela", "moncloa-aravaca": "Moncloa-Aravaca", "tetuan": "Tetuán", "ciudad-lineal": "Ciudad Lineal", "hortaleza": "Hortaleza", "fuencarral-el-pardo": "Fuencarral-El Pardo", "san-blas-canillejas": "San Blas-Canillejas", "barajas": "Barajas", "latina": "Latina", "carabanchel": "Carabanchel", "usera": "Usera", "puente-de-vallecas": "Puente de Vallecas", "villa-de-vallecas": "Villa de Vallecas", "vicalvaro": "Vicálvaro", "villaverde": "Villaverde"}, "price_severe_title": "Price looks unusually low for {district}", "price_severe_detail": "That works out to about €{perM2}/m², well under the typical €{low}–€{high}/m² for this area. Unrealistically cheap listings are one of the most common lures in rental scams.", "price_moderate_title": "Price is a bit low for {district}", "price_moderate_detail": "About €{perM2}/m², somewhat below the typical €{low}–€{high}/m² for this area. Not alarming on its own, but worth a second look together with anything else here.", "price_ok_title": "Price looks realistic for {district}", "price_ok_detail": "About €{perM2}/m², in line with the typical €{low}–€{high}/m² for this area.", "abroad_title": "Landlord says they're abroad", "abroad_detail": "Can't show the apartment in person because they say they're currently out of the country. Legitimate landlords with a local contact or agency can usually still arrange a visit.", "transfer_title": "Payment requested before a viewing", "transfer_detail": "Being asked to transfer a deposit or rent before you've actually seen the apartment is one of the clearest signs of a rental scam.", "wu_title": "Asked to pay via Western Union, crypto, or gift cards", "wu_detail": "No legitimate landlord in Spain asks for these. They exist because they are close to impossible to trace or reverse.", "novideo_title": "Refused a video call", "novideo_detail": "A real landlord showing a real, currently-empty or currently-let apartment usually has no problem doing a quick video call to prove it.", "rush_title": "Pressured you to decide fast", "rush_detail": "\"Someone else is interested\" urgency is a classic tactic to stop you from checking things properly before paying.", "lang_title": "Odd spelling or grammar in the listing", "lang_detail": "Sometimes a sign of a copy-pasted or auto-translated scam listing — though plenty of genuine listings have typos too, so this alone proves nothing.", "platform_title": "Shared outside a verified listing platform", "platform_detail_direct": "Sent directly with no public listing to check against.", "platform_detail_facebook": "Facebook groups and Marketplace have little to no listing verification.", "platform_detail_suffix": "Easier to fake than a listing on a platform like Idealista or Fotocasa.", "no_flags": "No details entered yet that match common warning signs.", "badge_green": "Low risk", "head_green": "No major red flags found", "sub_green": "Nothing here matches the usual scam patterns. That's a good sign — it doesn't guarantee the listing is genuine, but there's nothing obvious to worry about yet.", "badge_amber": "Some concerns", "head_amber": "A few things worth double-checking", "sub_amber": "Nothing here is definitive on its own, but a couple of details are worth confirming before you send any money.", "badge_red": "High risk", "head_red": "Several common scam warning signs", "sub_red": "This combination of details matches patterns we see in rental scams often. We'd strongly recommend not sending any money until someone has actually verified this in person.", "copy_text_title": "ConfirMad free listing check —", "copy_text_checked_at": "Checked at", "copied_to_clipboard": "Copied to clipboard", "link_copied": "Link copied", "cta_online": "Online listing check · €21", "cta_visit": "Book a visit · €59.99", "cta_faq": "Why an in-person check?", "cta_visit_secondary": "Or book an in-person visit · €59.99", "cta_online_secondary": "Or get the online listing check · €21", "msg_intro": "Hi Santiago, I've run a listing through the ConfirMad checker. Could you take a look?", "msg_result": "Result:", "msg_rent": "Rent:", "msg_rent_unit": "€/month", "msg_size": "Size:", "msg_district": "District:", "msg_platform": "Listed on:", "msg_flags": "Signs ticked:", "msg_none": "none", "msg_blank": "not given", "msg_link": "Listing link:", "msg_date": "Date I need to move in:", "msg_subject": "A listing for you to take a look at"};
 
   function t(str, vars){
     return str.replace(/\{(\w+)\}/g, function(_, k){ return (vars && (k in vars)) ? vars[k] : ''; });
@@ -845,8 +858,38 @@ html.sprint-eb .reg-only{ display:none !important; }
       ctaSecondary.removeAttribute('data-plan');
     }
 
+    setHumanLinks(result);
     resultSection.classList.add('show');
     cmTrack('free_check', { risk_level: result.level, score: result.score });
+  }
+
+  // "Want a person to take a look?": the message is written in the browser
+  // and only leaves it if the visitor presses WhatsApp or email themselves.
+  var SIGNAL_TITLES = { f_abroad: I18N.abroad_title, f_transfer: I18N.transfer_title, f_wu: I18N.wu_title,
+                        f_novideo: I18N.novideo_title, f_rush: I18N.rush_title, f_lang: I18N.lang_title };
+  function humanMessage(result){
+    var data = getFormData();
+    var picked = function(sel){ var o = sel.options[sel.selectedIndex]; return o && sel.value ? o.text : I18N.msg_blank; };
+    var signals = Object.keys(SIGNAL_TITLES).filter(function(k){ return data[k]; }).map(function(k){ return SIGNAL_TITLES[k]; });
+    return [
+      I18N.msg_intro,
+      '',
+      I18N.msg_result + ' ' + COPY[result.level].badge,
+      I18N.msg_rent + ' ' + (data.price ? data.price + ' ' + I18N.msg_rent_unit : I18N.msg_blank),
+      I18N.msg_size + ' ' + (data.size ? data.size + ' m²' : I18N.msg_blank),
+      I18N.msg_district + ' ' + picked(form.district),
+      I18N.msg_platform + ' ' + picked(form.platform),
+      I18N.msg_flags + ' ' + (signals.length ? signals.join('; ') : I18N.msg_none),
+      '',
+      I18N.msg_link + ' ',
+      I18N.msg_date + ' '
+    ];
+  }
+  function setHumanLinks(result){
+    var lines = humanMessage(result);
+    document.getElementById('humanWa').href = 'https://wa.me/34698994764?text=' + encodeURIComponent(lines.join('\n'));
+    document.getElementById('humanMail').href = 'mailto:contacto@confirmad.es?subject=' + encodeURIComponent(I18N.msg_subject)
+      + '&body=' + encodeURIComponent(lines.join('\r\n'));
   }
 
   function getFormData(){
@@ -974,6 +1017,10 @@ html.sprint-eb .reg-only{ display:none !important; }
         items: [{ item_id: planKey, item_name: (PLANS[planKey] && PLANS[planKey].name) || planKey, price: value, quantity: 1 }]
       });
     });
+  });
+  // No listing details go to GA4: only that the button was pressed, and where.
+  document.getElementById('humanMail').addEventListener('click', function(){
+    cmTrack('email_click', { position: 'check_result' });
   });
   document.querySelectorAll('a[href*="wa.me"]').forEach(function(el){
     el.addEventListener('click', function(){

@@ -6,7 +6,7 @@
     "index_twitter_description": "Para estudiantes y gente que llega a Madrid y no puede ver el piso en persona.",
     "check_title": "¿Es estafa este anuncio de alquiler? Compruébalo gratis | ConfirMad",
     "check_description": "Responde unas preguntas sobre el anuncio y mira al momento si tiene las señales típicas de estafa: precio irreal, fianza sin visita, casero en el extranjero.",
-    "check_og_description": "Comprobación gratuita e instantánea de las señales de alarma más comunes en alquileres en Madrid. Sin registro, nada se envía a ningún sitio — funciona entero en tu navegador.",
+    "check_og_description": "Comprobación gratuita e instantánea de las señales de alarma más comunes en alquileres en Madrid. Sin registro: funciona entero en tu navegador y nada se nos envía salvo que tú lo decidas.",
     "check_twitter_description": "Comprobación gratuita e instantánea de las señales de alarma más comunes en alquileres en Madrid.",
     "jsonld_description": "Visitas presenciales en Madrid, revisión online del anuncio para cualquier piso en España y Sprint de 30 días para buscar piso en Madrid, antes de que pagues.",
     "jsonld_offer_online": "Comprobación en el Registro de la Propiedad frente al anunciante, búsqueda inversa de fotos y comparación de precio, con un veredicto claro. Válido para cualquier piso en España.",
@@ -265,7 +265,7 @@
     "eyebrow": "Herramienta gratuita",
     "h1": "¿Es una estafa ese anuncio de alquiler?",
     "lede": "Responde unas preguntas rápidas sobre un anuncio que estás mirando y obtén al instante una valoración de las señales de alarma más comunes en alquileres en Madrid: precio poco realista para la zona, pago exigido antes de una visita, sin videollamada, y más.",
-    "privacy_note": "Esto funciona entero en tu navegador. Nada de lo que escribas aquí se nos envía ni se guarda en ningún sitio.",
+    "privacy_note": "Esto funciona entero en tu navegador. Nada de lo que escribas se nos envía, salvo que tú decidas mandárnoslo por WhatsApp o email.",
     "legend_listing": "El anuncio",
     "price_label": "Alquiler mensual",
     "price_placeholder": "650",
@@ -304,7 +304,11 @@
     "sign6": "Evita la videollamada en directo desde dentro del piso.",
     "sign7": "Te mete prisa: «hay otras personas interesadas, decide hoy».",
     "sign8": "Las fotos aparecen en otros anuncios, con otra dirección u otro precio.",
-    "signs_guide": "Lee la guía completa: cómo saber si un piso es una estafa →"
+    "signs_guide": "Lee la guía completa: cómo saber si un piso es una estafa →",
+    "human_h": "¿Quieres que le eche un vistazo una persona?",
+    "human_p": "Mándame el anuncio por WhatsApp y te digo gratis qué miraría yo antes de pagar. Santiago, ConfirMad.",
+    "human_wa": "Enviar por WhatsApp",
+    "human_mail": "Prefiero por email"
   },
   "check_js": {
     "district_labels": {
@@ -369,7 +373,20 @@
     "cta_visit": "Reservar visita · 59,99 €",
     "cta_faq": "¿Por qué una comprobación presencial?",
     "cta_visit_secondary": "O reserva una visita presencial · 59,99 €",
-    "cta_online_secondary": "O pide la revisión online del anuncio · 21 €"
+    "cta_online_secondary": "O pide la revisión online del anuncio · 21 €",
+    "msg_intro": "Hola Santiago, he pasado un anuncio por el detector de ConfirMad. ¿Le echas un vistazo?",
+    "msg_result": "Resultado:",
+    "msg_rent": "Alquiler:",
+    "msg_rent_unit": "€/mes",
+    "msg_size": "Metros:",
+    "msg_district": "Distrito:",
+    "msg_platform": "Publicado en:",
+    "msg_flags": "Señales marcadas:",
+    "msg_none": "ninguna",
+    "msg_blank": "sin indicar",
+    "msg_link": "Enlace del anuncio:",
+    "msg_date": "Fecha en la que necesito entrar:",
+    "msg_subject": "Un anuncio para que le eches un vistazo"
   },
   "request": {
     "meta_title": "Reservar una comprobación · ConfirMad",
@@ -478,7 +495,7 @@
     "hub_meta_description": "Guías prácticas y gratuitas para alquilar en Madrid sin caer en estafas: cómo comprobar un anuncio, qué pedir antes de pagar y qué hacer si algo no cuadra.",
     "hub_intro": "Lo que aprendemos comprobando pisos en Madrid, explicado para que puedas hacerlo tú. Gratis y sin registro.",
     "cta_check_title": "¿Tienes un anuncio delante?",
-    "cta_check_text": "Pásalo por el detector gratuito: dos minutos, sin registro y sin enviarnos nada.",
+    "cta_check_text": "Pásalo por el detector gratuito: dos minutos, sin registro y sin enviarnos nada si no quieres.",
     "cta_check_btn": "Probar el detector",
     "cta_online_title": "Revisión online del anuncio · 21 €",
     "cta_online_text": "Comprobamos el Registro de la Propiedad, las fotos y el precio, con un veredicto claro en menos de 8 horas hábiles. Vale para cualquier piso en España.",

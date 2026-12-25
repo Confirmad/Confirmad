@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="45f4d32">
+<meta name="confirmad-build" content="3c3b9af">
 <title>Questo annuncio d'affitto è una truffa? Verificalo gratis | ConfirMad</title>
 <meta name="description" content="Rispondi a poche domande sull'annuncio e scopri subito se ha i segnali tipici di truffa: prezzo irreale, caparra senza visita, proprietario all'estero.">
 <link rel="canonical" href="https://confirmad.es/it/check.html">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ConfirMad">
 <meta property="og:title" content="Questo annuncio d'affitto è una truffa? Verificalo gratis | ConfirMad">
-<meta property="og:description" content="Verifica gratuita e immediata dei segnali d'allarme più comuni negli affitti a Madrid. Nessuna registrazione, niente viene inviato da nessuna parte — funziona interamente nel tuo browser.">
+<meta property="og:description" content="Verifica gratuita e immediata dei segnali d'allarme più comuni negli affitti a Madrid. Nessuna registrazione: funziona interamente nel tuo browser e niente ci viene inviato se non lo decidi tu.">
 <meta property="og:url" content="https://confirmad.es/it/check.html">
 <meta property="og:image" content="https://confirmad.es/og-image-it.png">
 <meta property="og:image:width" content="1200">
@@ -421,6 +421,12 @@ legend{
   font-size:0.82rem; color: var(--ink-faint); border-top:1px solid var(--line);
   padding-top:14px; margin-bottom:18px;
 }
+.human-box{ background: rgba(47,93,69,0.08); border-radius:16px; padding:20px 20px 16px; margin: 0 0 18px; display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
+.human-box h3{ font-size:1.1rem; margin:0; line-height:1.25; }
+.human-box p{ margin:0 0 6px; font-size:0.95rem; color: var(--ink-soft); }
+.human-wa{ gap:9px; min-height:50px; width:100%; }
+.human-wa svg{ width:19px; height:19px; flex:none; }
+.human-mail{ align-self:center; font-size:0.9rem; font-weight:600; color: var(--stamp); text-underline-offset:3px; padding:6px 0; }
 .result-ctas{ display:flex; flex-wrap:wrap; gap:10px; }
 .result-ctas .btn{ flex:1 1 auto; }
 
@@ -506,7 +512,7 @@ html.sprint-eb .reg-only{ display:none !important; }
         <p>Rispondi a qualche domanda veloce su un annuncio che stai guardando e ottieni subito una valutazione dei segnali d'allarme più comuni negli affitti-truffa a Madrid: prezzo poco realistico per la zona, pagamento richiesto prima di una visita, niente videochiamata, e altro.</p>
         <div class="privacy-note">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-          <span>Questo funziona interamente nel tuo browser. Niente di quello che scrivi qui viene inviato a noi o conservato da qualche parte.</span>
+          <span>Questo funziona interamente nel tuo browser. Niente di quello che scrivi ci viene inviato, a meno che tu non decida di mandarcelo su WhatsApp o via email.</span>
         </div>
       </div>
     </div>
@@ -600,8 +606,15 @@ html.sprint-eb .reg-only{ display:none !important; }
 
         <p class="disclaimer">Questa è una verifica rapida basata su schemi di truffa comuni — considera solo quello che hai indicato, niente di più. Non è prova di nulla, e non può sostituire qualcuno che verifichi di persona che l'appartamento è reale.</p>
 
+        <div class="human-box">
+          <h3>Vuoi che ci dia un'occhiata una persona?</h3>
+          <p>Mandami l'annuncio su WhatsApp e ti dico gratis cosa guarderei io prima di pagare. Santiago, ConfirMad.</p>
+          <a class="btn btn-primary human-wa" id="humanWa" href="https://wa.me/34698994764" target="_blank" rel="noopener" data-wa-position="check_result"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Invia su WhatsApp</span></a>
+          <a class="human-mail" id="humanMail" href="mailto:contacto@confirmad.es">Preferisco via email</a>
+        </div>
+
         <div class="result-ctas">
-          <a href="/it/solicitar.html?plan=online" class="btn btn-primary" id="ctaPrimary" data-plan="online" data-position="check_result">Controllo online dell'annuncio · 21 €</a>
+          <a href="/it/solicitar.html?plan=online" class="btn btn-outline" id="ctaPrimary" data-plan="online" data-position="check_result">Controllo online dell'annuncio · 21 €</a>
           <a href="/it/#faq" class="btn btn-outline" id="ctaSecondary">Perché una visita di persona (verifica express)?</a>
         </div>
       </div>
@@ -650,7 +663,7 @@ html.sprint-eb .reg-only{ display:none !important; }
 (function(){
   'use strict';
 
-  var I18N = {"district_labels": {"centro": "Centro", "salamanca": "Salamanca", "chamberi": "Chamberí", "chamartin": "Chamartín", "retiro": "Retiro", "arganzuela": "Arganzuela", "moncloa-aravaca": "Moncloa-Aravaca", "tetuan": "Tetuán", "ciudad-lineal": "Ciudad Lineal", "hortaleza": "Hortaleza", "fuencarral-el-pardo": "Fuencarral-El Pardo", "san-blas-canillejas": "San Blas-Canillejas", "barajas": "Barajas", "latina": "Latina", "carabanchel": "Carabanchel", "usera": "Usera", "puente-de-vallecas": "Puente de Vallecas", "villa-de-vallecas": "Villa de Vallecas", "vicalvaro": "Vicálvaro", "villaverde": "Villaverde"}, "price_severe_title": "Il prezzo sembra insolitamente basso per {district}", "price_severe_detail": "Corrisponde a circa {perM2} €/m², ben al di sotto del range tipico di {low}–{high} €/m² per questa zona. Gli annunci con prezzi irrealisticamente bassi sono una delle esche più comuni nelle truffe sugli affitti.", "price_moderate_title": "Il prezzo è un po' basso per {district}", "price_moderate_detail": "Circa {perM2} €/m², leggermente sotto il range tipico di {low}–{high} €/m² per questa zona. Non allarmante da solo, ma vale la pena riconsiderarlo insieme al resto.", "price_ok_title": "Il prezzo sembra realistico per {district}", "price_ok_detail": "Circa {perM2} €/m², in linea con il range tipico di {low}–{high} €/m² per questa zona.", "abroad_title": "Il padrone di casa dice di essere all'estero", "abroad_detail": "Non può mostrare l'appartamento di persona perché dice di essere attualmente fuori dal paese. I padroni di casa legittimi con un contatto locale o un'agenzia di solito possono comunque organizzare una visita.", "transfer_title": "Pagamento richiesto prima di una visita", "transfer_detail": "Ti viene chiesto di trasferire una caparra o l'affitto prima di aver effettivamente visto l'appartamento: è uno dei segnali più chiari di una truffa sugli affitti.", "wu_title": "Chiede di pagare tramite Western Union, cripto o carte regalo", "wu_detail": "Nessun padrone di casa legittimo in Spagna chiede questo. Esistono perché sono quasi impossibili da tracciare o recuperare.", "novideo_title": "Ha rifiutato una videochiamata", "novideo_detail": "Un vero padrone di casa che mostra un appartamento reale, vuoto o attualmente affittato, di solito non ha problemi a fare una breve videochiamata per dimostrarlo.", "rush_title": "Ti ha spinto a decidere in fretta", "rush_detail": "L'urgenza del \"c'è un altro interessato\" è una tattica classica per impedirti di controllare bene le cose prima di pagare.", "lang_title": "Errori strani di ortografia o grammatica nell'annuncio", "lang_detail": "A volte è il segno di un annuncio-truffa copiato e incollato o tradotto automaticamente — anche se molti annunci genuini hanno comunque refusi, quindi da solo questo non dimostra nulla.", "platform_title": "Condiviso al di fuori di una piattaforma di annunci verificata", "platform_detail_direct": "Inviato direttamente, senza alcun annuncio pubblico con cui confrontarlo.", "platform_detail_facebook": "I gruppi Facebook e Marketplace hanno poca o nessuna verifica degli annunci.", "platform_detail_suffix": "Più facile da falsificare rispetto a un annuncio su una piattaforma come Idealista o Fotocasa.", "no_flags": "Non è ancora stato inserito nessun dettaglio che corrisponda a segnali d'allarme comuni.", "badge_green": "Rischio basso", "head_green": "Nessun segnale d'allarme importante rilevato", "sub_green": "Niente qui corrisponde ai soliti schemi di truffa. È un buon segno — non garantisce che l'annuncio sia genuino, ma non c'è nulla di evidente di cui preoccuparsi per ora.", "badge_amber": "Alcuni dubbi", "head_amber": "Alcune cose da ricontrollare", "sub_amber": "Niente qui è definitivo da solo, ma un paio di dettagli meritano conferma prima di inviare soldi.", "badge_red": "Rischio alto", "head_red": "Diversi segnali d'allarme comuni nelle truffe", "sub_red": "Questa combinazione di dettagli corrisponde a schemi che vediamo spesso nelle truffe sugli affitti. Ti consigliamo vivamente di non inviare soldi finché qualcuno non l'abbia verificato di persona.", "copy_text_title": "Verifica gratuita ConfirMad —", "copy_text_checked_at": "Verificato il", "copied_to_clipboard": "Copiato negli appunti", "link_copied": "Link copiato", "cta_online": "Controllo online dell'annuncio · 21 €", "cta_visit": "Prenota la visita · 59,99 €", "cta_faq": "Perché una verifica di persona?", "cta_visit_secondary": "Oppure prenota una visita di persona · 59,99 €", "cta_online_secondary": "Oppure richiedi il controllo online dell'annuncio · 21 €"};
+  var I18N = {"district_labels": {"centro": "Centro", "salamanca": "Salamanca", "chamberi": "Chamberí", "chamartin": "Chamartín", "retiro": "Retiro", "arganzuela": "Arganzuela", "moncloa-aravaca": "Moncloa-Aravaca", "tetuan": "Tetuán", "ciudad-lineal": "Ciudad Lineal", "hortaleza": "Hortaleza", "fuencarral-el-pardo": "Fuencarral-El Pardo", "san-blas-canillejas": "San Blas-Canillejas", "barajas": "Barajas", "latina": "Latina", "carabanchel": "Carabanchel", "usera": "Usera", "puente-de-vallecas": "Puente de Vallecas", "villa-de-vallecas": "Villa de Vallecas", "vicalvaro": "Vicálvaro", "villaverde": "Villaverde"}, "price_severe_title": "Il prezzo sembra insolitamente basso per {district}", "price_severe_detail": "Corrisponde a circa {perM2} €/m², ben al di sotto del range tipico di {low}–{high} €/m² per questa zona. Gli annunci con prezzi irrealisticamente bassi sono una delle esche più comuni nelle truffe sugli affitti.", "price_moderate_title": "Il prezzo è un po' basso per {district}", "price_moderate_detail": "Circa {perM2} €/m², leggermente sotto il range tipico di {low}–{high} €/m² per questa zona. Non allarmante da solo, ma vale la pena riconsiderarlo insieme al resto.", "price_ok_title": "Il prezzo sembra realistico per {district}", "price_ok_detail": "Circa {perM2} €/m², in linea con il range tipico di {low}–{high} €/m² per questa zona.", "abroad_title": "Il padrone di casa dice di essere all'estero", "abroad_detail": "Non può mostrare l'appartamento di persona perché dice di essere attualmente fuori dal paese. I padroni di casa legittimi con un contatto locale o un'agenzia di solito possono comunque organizzare una visita.", "transfer_title": "Pagamento richiesto prima di una visita", "transfer_detail": "Ti viene chiesto di trasferire una caparra o l'affitto prima di aver effettivamente visto l'appartamento: è uno dei segnali più chiari di una truffa sugli affitti.", "wu_title": "Chiede di pagare tramite Western Union, cripto o carte regalo", "wu_detail": "Nessun padrone di casa legittimo in Spagna chiede questo. Esistono perché sono quasi impossibili da tracciare o recuperare.", "novideo_title": "Ha rifiutato una videochiamata", "novideo_detail": "Un vero padrone di casa che mostra un appartamento reale, vuoto o attualmente affittato, di solito non ha problemi a fare una breve videochiamata per dimostrarlo.", "rush_title": "Ti ha spinto a decidere in fretta", "rush_detail": "L'urgenza del \"c'è un altro interessato\" è una tattica classica per impedirti di controllare bene le cose prima di pagare.", "lang_title": "Errori strani di ortografia o grammatica nell'annuncio", "lang_detail": "A volte è il segno di un annuncio-truffa copiato e incollato o tradotto automaticamente — anche se molti annunci genuini hanno comunque refusi, quindi da solo questo non dimostra nulla.", "platform_title": "Condiviso al di fuori di una piattaforma di annunci verificata", "platform_detail_direct": "Inviato direttamente, senza alcun annuncio pubblico con cui confrontarlo.", "platform_detail_facebook": "I gruppi Facebook e Marketplace hanno poca o nessuna verifica degli annunci.", "platform_detail_suffix": "Più facile da falsificare rispetto a un annuncio su una piattaforma come Idealista o Fotocasa.", "no_flags": "Non è ancora stato inserito nessun dettaglio che corrisponda a segnali d'allarme comuni.", "badge_green": "Rischio basso", "head_green": "Nessun segnale d'allarme importante rilevato", "sub_green": "Niente qui corrisponde ai soliti schemi di truffa. È un buon segno — non garantisce che l'annuncio sia genuino, ma non c'è nulla di evidente di cui preoccuparsi per ora.", "badge_amber": "Alcuni dubbi", "head_amber": "Alcune cose da ricontrollare", "sub_amber": "Niente qui è definitivo da solo, ma un paio di dettagli meritano conferma prima di inviare soldi.", "badge_red": "Rischio alto", "head_red": "Diversi segnali d'allarme comuni nelle truffe", "sub_red": "Questa combinazione di dettagli corrisponde a schemi che vediamo spesso nelle truffe sugli affitti. Ti consigliamo vivamente di non inviare soldi finché qualcuno non l'abbia verificato di persona.", "copy_text_title": "Verifica gratuita ConfirMad —", "copy_text_checked_at": "Verificato il", "copied_to_clipboard": "Copiato negli appunti", "link_copied": "Link copiato", "cta_online": "Controllo online dell'annuncio · 21 €", "cta_visit": "Prenota la visita · 59,99 €", "cta_faq": "Perché una verifica di persona?", "cta_visit_secondary": "Oppure prenota una visita di persona · 59,99 €", "cta_online_secondary": "Oppure richiedi il controllo online dell'annuncio · 21 €", "msg_intro": "Ciao Santiago, ho passato un annuncio nel test di ConfirMad. Gli dai un'occhiata?", "msg_result": "Risultato:", "msg_rent": "Affitto:", "msg_rent_unit": "€/mese", "msg_size": "Metri quadri:", "msg_district": "Quartiere:", "msg_platform": "Pubblicato su:", "msg_flags": "Segnali spuntati:", "msg_none": "nessuno", "msg_blank": "non indicato", "msg_link": "Link dell'annuncio:", "msg_date": "Data in cui devo entrare:", "msg_subject": "Un annuncio a cui dare un'occhiata"};
 
   function t(str, vars){
     return str.replace(/\{(\w+)\}/g, function(_, k){ return (vars && (k in vars)) ? vars[k] : ''; });
@@ -845,8 +858,38 @@ html.sprint-eb .reg-only{ display:none !important; }
       ctaSecondary.removeAttribute('data-plan');
     }
 
+    setHumanLinks(result);
     resultSection.classList.add('show');
     cmTrack('free_check', { risk_level: result.level, score: result.score });
+  }
+
+  // "Want a person to take a look?": the message is written in the browser
+  // and only leaves it if the visitor presses WhatsApp or email themselves.
+  var SIGNAL_TITLES = { f_abroad: I18N.abroad_title, f_transfer: I18N.transfer_title, f_wu: I18N.wu_title,
+                        f_novideo: I18N.novideo_title, f_rush: I18N.rush_title, f_lang: I18N.lang_title };
+  function humanMessage(result){
+    var data = getFormData();
+    var picked = function(sel){ var o = sel.options[sel.selectedIndex]; return o && sel.value ? o.text : I18N.msg_blank; };
+    var signals = Object.keys(SIGNAL_TITLES).filter(function(k){ return data[k]; }).map(function(k){ return SIGNAL_TITLES[k]; });
+    return [
+      I18N.msg_intro,
+      '',
+      I18N.msg_result + ' ' + COPY[result.level].badge,
+      I18N.msg_rent + ' ' + (data.price ? data.price + ' ' + I18N.msg_rent_unit : I18N.msg_blank),
+      I18N.msg_size + ' ' + (data.size ? data.size + ' m²' : I18N.msg_blank),
+      I18N.msg_district + ' ' + picked(form.district),
+      I18N.msg_platform + ' ' + picked(form.platform),
+      I18N.msg_flags + ' ' + (signals.length ? signals.join('; ') : I18N.msg_none),
+      '',
+      I18N.msg_link + ' ',
+      I18N.msg_date + ' '
+    ];
+  }
+  function setHumanLinks(result){
+    var lines = humanMessage(result);
+    document.getElementById('humanWa').href = 'https://wa.me/34698994764?text=' + encodeURIComponent(lines.join('\n'));
+    document.getElementById('humanMail').href = 'mailto:contacto@confirmad.es?subject=' + encodeURIComponent(I18N.msg_subject)
+      + '&body=' + encodeURIComponent(lines.join('\r\n'));
   }
 
   function getFormData(){
@@ -974,6 +1017,10 @@ html.sprint-eb .reg-only{ display:none !important; }
         items: [{ item_id: planKey, item_name: (PLANS[planKey] && PLANS[planKey].name) || planKey, price: value, quantity: 1 }]
       });
     });
+  });
+  // No listing details go to GA4: only that the button was pressed, and where.
+  document.getElementById('humanMail').addEventListener('click', function(){
+    cmTrack('email_click', { position: 'check_result' });
   });
   document.querySelectorAll('a[href*="wa.me"]').forEach(function(el){
     el.addEventListener('click', function(){

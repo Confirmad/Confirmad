@@ -15,6 +15,22 @@ positivos). Todo lo de abajo asume que el visitante ha aceptado.
 | `free_check` | Al lanzar la comprobación gratuita de un anuncio en `check.html` (al enviar el formulario, o al abrir un enlace compartido que la ejecuta automáticamente) | `check.html` | `risk_level` (`green`/`amber`/`red`), `score` (puntuación interna) |
 | `whatsapp_click` | Al hacer clic en **cualquier** enlace de WhatsApp del sitio (botón flotante, pie de página, cierre de página, compartir, fotos del pedido, contacto en el aviso legal) | todas las páginas | `position` (`float`, `footer`, `closing`, `pricing_share`, `gracias_photos`, `gracias_share`, `contact_body`) |
 
+### Contacto desde el detector gratuito (`check.html`)
+
+Debajo del resultado hay un bloque «¿Quieres que le eche un vistazo una
+persona?» con dos enlaces. El mensaje se escribe en el navegador con lo que la
+persona ha rellenado y solo sale de él si pulsa uno de los dos:
+
+| Evento | Cuándo se dispara | Parámetros |
+|---|---|---|
+| `whatsapp_click` | Clic en «Enviar por WhatsApp» | `position: 'check_result'` |
+| `email_click` | Clic en «Prefiero por email» | `position: 'check_result'` |
+
+A GA4 **no** se manda ningún dato del anuncio (ni alquiler, ni metros, ni
+distrito, ni señales): solo que se pulsó el botón y dónde. En la página de
+gracias del Sprint, el botón «Completar mi perfil por WhatsApp» manda
+`whatsapp_click` con `position: 'gracias_profile'`.
+
 Todo funciona igual en los 4 idiomas (EN, ES, IT, FR): cada versión del sitio
 dispara los mismos eventos, con el plan y el precio ya traducidos/convertidos
 a número desde el mismo origen de datos que usan los precios visibles.

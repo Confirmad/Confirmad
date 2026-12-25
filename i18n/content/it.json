@@ -6,7 +6,7 @@
     "index_twitter_description": "Per studenti e per chi arriva a Madrid e non può vedere la casa di persona.",
     "check_title": "Questo annuncio d'affitto è una truffa? Verificalo gratis | ConfirMad",
     "check_description": "Rispondi a poche domande sull'annuncio e scopri subito se ha i segnali tipici di truffa: prezzo irreale, caparra senza visita, proprietario all'estero.",
-    "check_og_description": "Verifica gratuita e immediata dei segnali d'allarme più comuni negli affitti a Madrid. Nessuna registrazione, niente viene inviato da nessuna parte — funziona interamente nel tuo browser.",
+    "check_og_description": "Verifica gratuita e immediata dei segnali d'allarme più comuni negli affitti a Madrid. Nessuna registrazione: funziona interamente nel tuo browser e niente ci viene inviato se non lo decidi tu.",
     "check_twitter_description": "Verifica gratuita e immediata dei segnali d'allarme più comuni negli affitti a Madrid.",
     "jsonld_description": "Visite di persona a Madrid, controllo online dell'annuncio per qualsiasi casa in Spagna e Sprint di 30 giorni per cercare casa a Madrid, prima che tu paghi.",
     "jsonld_offer_online": "Controllo al Registro de la Propiedad rispetto all'inserzionista, ricerca inversa delle foto e confronto del prezzo, con un verdetto chiaro. Valido per qualsiasi appartamento in Spagna.",
@@ -265,7 +265,7 @@
     "eyebrow": "Strumento gratuito",
     "h1": "Quell'annuncio d'affitto è una truffa?",
     "lede": "Rispondi a qualche domanda veloce su un annuncio che stai guardando e ottieni subito una valutazione dei segnali d'allarme più comuni negli affitti-truffa a Madrid: prezzo poco realistico per la zona, pagamento richiesto prima di una visita, niente videochiamata, e altro.",
-    "privacy_note": "Questo funziona interamente nel tuo browser. Niente di quello che scrivi qui viene inviato a noi o conservato da qualche parte.",
+    "privacy_note": "Questo funziona interamente nel tuo browser. Niente di quello che scrivi ci viene inviato, a meno che tu non decida di mandarcelo su WhatsApp o via email.",
     "legend_listing": "L'annuncio",
     "price_label": "Affitto mensile",
     "price_placeholder": "650",
@@ -304,7 +304,11 @@
     "sign6": "Evita una videochiamata in diretta dall'interno della casa.",
     "sign7": "Ti mette fretta: «ci sono altre persone interessate, decidi oggi».",
     "sign8": "Le foto compaiono in altri annunci, con un altro indirizzo o prezzo.",
-    "signs_guide": "Leggi la guida completa: come capire se un affitto è una truffa →"
+    "signs_guide": "Leggi la guida completa: come capire se un affitto è una truffa →",
+    "human_h": "Vuoi che ci dia un'occhiata una persona?",
+    "human_p": "Mandami l'annuncio su WhatsApp e ti dico gratis cosa guarderei io prima di pagare. Santiago, ConfirMad.",
+    "human_wa": "Invia su WhatsApp",
+    "human_mail": "Preferisco via email"
   },
   "check_js": {
     "district_labels": {
@@ -369,7 +373,20 @@
     "cta_visit": "Prenota la visita · 59,99 €",
     "cta_faq": "Perché una verifica di persona?",
     "cta_visit_secondary": "Oppure prenota una visita di persona · 59,99 €",
-    "cta_online_secondary": "Oppure richiedi il controllo online dell'annuncio · 21 €"
+    "cta_online_secondary": "Oppure richiedi il controllo online dell'annuncio · 21 €",
+    "msg_intro": "Ciao Santiago, ho passato un annuncio nel test di ConfirMad. Gli dai un'occhiata?",
+    "msg_result": "Risultato:",
+    "msg_rent": "Affitto:",
+    "msg_rent_unit": "€/mese",
+    "msg_size": "Metri quadri:",
+    "msg_district": "Quartiere:",
+    "msg_platform": "Pubblicato su:",
+    "msg_flags": "Segnali spuntati:",
+    "msg_none": "nessuno",
+    "msg_blank": "non indicato",
+    "msg_link": "Link dell'annuncio:",
+    "msg_date": "Data in cui devo entrare:",
+    "msg_subject": "Un annuncio a cui dare un'occhiata"
   },
   "request": {
     "meta_title": "Prenota una verifica · ConfirMad",
@@ -478,7 +495,7 @@
     "hub_meta_description": "Guide pratiche e gratuite per affittare a Madrid senza cadere in una truffa: come verificare un annuncio, cosa chiedere prima di pagare e cosa fare se qualcosa non torna.",
     "hub_intro": "Quello che impariamo verificando case a Madrid, spiegato perché tu possa farlo da solo. Gratis e senza registrazione.",
     "cta_check_title": "Hai un annuncio davanti?",
-    "cta_check_text": "Passalo nel test gratuito: due minuti, senza registrazione e senza inviarci nulla.",
+    "cta_check_text": "Passalo nel test gratuito: due minuti, senza registrazione e senza inviarci nulla se non vuoi.",
     "cta_check_btn": "Prova il test",
     "cta_online_title": "Controllo online dell'annuncio · 21 €",
     "cta_online_text": "Controlliamo il Registro immobiliare, le foto e il prezzo, con un verdetto chiaro in meno di 8 ore lavorative. Vale per qualsiasi appartamento in Spagna.",

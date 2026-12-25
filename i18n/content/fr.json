@@ -6,7 +6,7 @@
     "index_twitter_description": "Pour les étudiants et les nouveaux arrivants qui ne peuvent pas visiter le logement en personne.",
     "check_title": "Cette annonce de location est-elle une arnaque ? Test gratuit | ConfirMad",
     "check_description": "Voyez en 2 minutes si l'annonce a les signes classiques d'arnaque : prix irréel, caution sans visite, propriétaire à l'étranger. Gratuit, sans inscription.",
-    "check_og_description": "Vérification gratuite et instantanée des signaux d'alerte les plus courants dans les locations à Madrid. Pas d'inscription, rien n'est envoyé nulle part — tout fonctionne dans votre navigateur.",
+    "check_og_description": "Vérification gratuite et instantanée des signaux d'alerte les plus courants dans les locations à Madrid. Pas d'inscription : tout fonctionne dans votre navigateur et rien ne nous est envoyé sauf si vous le décidez.",
     "check_twitter_description": "Vérification gratuite et instantanée des signaux d'alerte les plus courants dans les locations à Madrid.",
     "jsonld_description": "Visites sur place à Madrid, contrôle en ligne de l'annonce pour tout logement en Espagne et Sprint de 30 jours pour chercher un logement à Madrid, avant que vous payiez.",
     "jsonld_offer_online": "Vérification au registre foncier par rapport à l'annonceur, recherche inversée des photos et comparaison du prix, avec un verdict clair. Valable pour n'importe quel logement en Espagne.",
@@ -265,7 +265,7 @@
     "eyebrow": "Outil gratuit",
     "h1": "Cette annonce de location est-elle une arnaque ?",
     "lede": "Répondez à quelques questions rapides sur une annonce que vous consultez et obtenez instantanément une évaluation des signaux d'alerte les plus courants dans les arnaques locatives à Madrid : prix irréaliste pour le quartier, paiement demandé avant une visite, pas d'appel vidéo, et plus.",
-    "privacy_note": "Tout fonctionne entièrement dans votre navigateur. Rien de ce que vous saisissez ici ne nous est envoyé ni conservé nulle part.",
+    "privacy_note": "Tout fonctionne entièrement dans votre navigateur. Rien de ce que vous saisissez ne nous est envoyé, sauf si vous décidez de nous l'envoyer par WhatsApp ou par email.",
     "legend_listing": "L'annonce",
     "price_label": "Loyer mensuel",
     "price_placeholder": "650",
@@ -304,7 +304,11 @@
     "sign6": "Il évite un appel vidéo en direct depuis l'intérieur du logement.",
     "sign7": "Il vous presse : « d'autres personnes sont intéressées, décidez aujourd'hui ».",
     "sign8": "Les photos apparaissent dans d'autres annonces, avec une autre adresse ou un autre prix.",
-    "signs_guide": "Lire le guide complet : comment savoir si une location est une arnaque →"
+    "signs_guide": "Lire le guide complet : comment savoir si une location est une arnaque →",
+    "human_h": "Vous voulez qu'une personne y jette un œil ?",
+    "human_p": "Envoyez-moi l'annonce sur WhatsApp et je vous dis gratuitement ce que je regarderais avant de payer. Santiago, ConfirMad.",
+    "human_wa": "Envoyer sur WhatsApp",
+    "human_mail": "Je préfère par email"
   },
   "check_js": {
     "district_labels": {
@@ -369,7 +373,20 @@
     "cta_visit": "Réserver une visite · 59,99 €",
     "cta_faq": "Pourquoi une vérification sur place ?",
     "cta_visit_secondary": "Ou réservez une visite sur place · 59,99 €",
-    "cta_online_secondary": "Ou demandez le contrôle en ligne de l'annonce · 21 €"
+    "cta_online_secondary": "Ou demandez le contrôle en ligne de l'annonce · 21 €",
+    "msg_intro": "Bonjour Santiago, j'ai passé une annonce au détecteur de ConfirMad. Pouvez-vous y jeter un œil ?",
+    "msg_result": "Résultat :",
+    "msg_rent": "Loyer :",
+    "msg_rent_unit": "€/mois",
+    "msg_size": "Surface :",
+    "msg_district": "Quartier :",
+    "msg_platform": "Publiée sur :",
+    "msg_flags": "Signaux cochés :",
+    "msg_none": "aucun",
+    "msg_blank": "non indiqué",
+    "msg_link": "Lien de l'annonce :",
+    "msg_date": "Date à laquelle je dois emménager :",
+    "msg_subject": "Une annonce à regarder"
   },
   "request": {
     "meta_title": "Réserver une vérification · ConfirMad",
@@ -478,7 +495,7 @@
     "hub_meta_description": "Guides pratiques et gratuits pour louer à Madrid sans tomber dans une arnaque : comment vérifier une annonce, quoi demander avant de payer et que faire si quelque chose cloche.",
     "hub_intro": "Ce que nous apprenons en vérifiant des logements à Madrid, expliqué pour que vous puissiez le faire vous-même. Gratuit, sans inscription.",
     "cta_check_title": "Une annonce sous les yeux ?",
-    "cta_check_text": "Passez-la au détecteur gratuit : deux minutes, sans inscription, et rien ne nous est envoyé.",
+    "cta_check_text": "Passez-la au détecteur gratuit : deux minutes, sans inscription, et rien ne nous est envoyé si vous ne le voulez pas.",
     "cta_check_btn": "Essayer le détecteur",
     "cta_online_title": "Contrôle en ligne de l'annonce · 21 €",
     "cta_online_text": "Nous vérifions le registre foncier, les photos et le prix, avec un verdict clair en moins de 8 heures ouvrées. Valable pour tout logement en Espagne.",

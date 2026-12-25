@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="45f4d32">
+<meta name="confirmad-build" content="3c3b9af">
 <title>¿Es estafa este anuncio de alquiler? Compruébalo gratis | ConfirMad</title>
 <meta name="description" content="Responde unas preguntas sobre el anuncio y mira al momento si tiene las señales típicas de estafa: precio irreal, fianza sin visita, casero en el extranjero.">
 <link rel="canonical" href="https://confirmad.es/es/check.html">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ConfirMad">
 <meta property="og:title" content="¿Es estafa este anuncio de alquiler? Compruébalo gratis | ConfirMad">
-<meta property="og:description" content="Comprobación gratuita e instantánea de las señales de alarma más comunes en alquileres en Madrid. Sin registro, nada se envía a ningún sitio — funciona entero en tu navegador.">
+<meta property="og:description" content="Comprobación gratuita e instantánea de las señales de alarma más comunes en alquileres en Madrid. Sin registro: funciona entero en tu navegador y nada se nos envía salvo que tú lo decidas.">
 <meta property="og:url" content="https://confirmad.es/es/check.html">
 <meta property="og:image" content="https://confirmad.es/og-image-es.png">
 <meta property="og:image:width" content="1200">
@@ -421,6 +421,12 @@ legend{
   font-size:0.82rem; color: var(--ink-faint); border-top:1px solid var(--line);
   padding-top:14px; margin-bottom:18px;
 }
+.human-box{ background: rgba(47,93,69,0.08); border-radius:16px; padding:20px 20px 16px; margin: 0 0 18px; display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
+.human-box h3{ font-size:1.1rem; margin:0; line-height:1.25; }
+.human-box p{ margin:0 0 6px; font-size:0.95rem; color: var(--ink-soft); }
+.human-wa{ gap:9px; min-height:50px; width:100%; }
+.human-wa svg{ width:19px; height:19px; flex:none; }
+.human-mail{ align-self:center; font-size:0.9rem; font-weight:600; color: var(--stamp); text-underline-offset:3px; padding:6px 0; }
 .result-ctas{ display:flex; flex-wrap:wrap; gap:10px; }
 .result-ctas .btn{ flex:1 1 auto; }
 
@@ -506,7 +512,7 @@ html.sprint-eb .reg-only{ display:none !important; }
         <p>Responde unas preguntas rápidas sobre un anuncio que estás mirando y obtén al instante una valoración de las señales de alarma más comunes en alquileres en Madrid: precio poco realista para la zona, pago exigido antes de una visita, sin videollamada, y más.</p>
         <div class="privacy-note">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-          <span>Esto funciona entero en tu navegador. Nada de lo que escribas aquí se nos envía ni se guarda en ningún sitio.</span>
+          <span>Esto funciona entero en tu navegador. Nada de lo que escribas se nos envía, salvo que tú decidas mandárnoslo por WhatsApp o email.</span>
         </div>
       </div>
     </div>
@@ -600,8 +606,15 @@ html.sprint-eb .reg-only{ display:none !important; }
 
         <p class="disclaimer">Esto es una autocomprobación rápida basada en patrones habituales de estafa — solo tiene en cuenta lo que le has contado, nada más. No es prueba de nada, y no puede sustituir a alguien que compruebe en persona que el piso es real.</p>
 
+        <div class="human-box">
+          <h3>¿Quieres que le eche un vistazo una persona?</h3>
+          <p>Mándame el anuncio por WhatsApp y te digo gratis qué miraría yo antes de pagar. Santiago, ConfirMad.</p>
+          <a class="btn btn-primary human-wa" id="humanWa" href="https://wa.me/34698994764" target="_blank" rel="noopener" data-wa-position="check_result"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Enviar por WhatsApp</span></a>
+          <a class="human-mail" id="humanMail" href="mailto:contacto@confirmad.es">Prefiero por email</a>
+        </div>
+
         <div class="result-ctas">
-          <a href="/es/solicitar.html?plan=online" class="btn btn-primary" id="ctaPrimary" data-plan="online" data-position="check_result">Revisión online del anuncio · 21 €</a>
+          <a href="/es/solicitar.html?plan=online" class="btn btn-outline" id="ctaPrimary" data-plan="online" data-position="check_result">Revisión online del anuncio · 21 €</a>
           <a href="/es/#faq" class="btn btn-outline" id="ctaSecondary">¿Por qué una visita presencial (verificación exprés)?</a>
         </div>
       </div>
@@ -650,7 +663,7 @@ html.sprint-eb .reg-only{ display:none !important; }
 (function(){
   'use strict';
 
-  var I18N = {"district_labels": {"centro": "Centro", "salamanca": "Salamanca", "chamberi": "Chamberí", "chamartin": "Chamartín", "retiro": "Retiro", "arganzuela": "Arganzuela", "moncloa-aravaca": "Moncloa-Aravaca", "tetuan": "Tetuán", "ciudad-lineal": "Ciudad Lineal", "hortaleza": "Hortaleza", "fuencarral-el-pardo": "Fuencarral-El Pardo", "san-blas-canillejas": "San Blas-Canillejas", "barajas": "Barajas", "latina": "Latina", "carabanchel": "Carabanchel", "usera": "Usera", "puente-de-vallecas": "Puente de Vallecas", "villa-de-vallecas": "Villa de Vallecas", "vicalvaro": "Vicálvaro", "villaverde": "Villaverde"}, "price_severe_title": "El precio parece inusualmente bajo para {district}", "price_severe_detail": "Eso equivale a unos {perM2} €/m², muy por debajo del rango habitual de {low}–{high} €/m² en esta zona. Los anuncios con precios poco realistas son uno de los cebos más comunes en las estafas de alquiler.", "price_moderate_title": "El precio es algo bajo para {district}", "price_moderate_detail": "Unos {perM2} €/m², algo por debajo del rango habitual de {low}–{high} €/m² en esta zona. No es alarmante por sí solo, pero merece un segundo vistazo junto con el resto de datos.", "price_ok_title": "El precio parece realista para {district}", "price_ok_detail": "Unos {perM2} €/m², en línea con el rango habitual de {low}–{high} €/m² en esta zona.", "abroad_title": "El casero dice que está en el extranjero", "abroad_detail": "No puede enseñar el piso en persona porque dice estar fuera del país. Los caseros legítimos con un contacto local o una agencia normalmente pueden organizar una visita igualmente.", "transfer_title": "Pago exigido antes de una visita", "transfer_detail": "Que te pidan transferir una fianza o el alquiler antes de haber visto realmente el piso es una de las señales más claras de una estafa de alquiler.", "wu_title": "Piden pagar por Western Union, cripto o tarjetas regalo", "wu_detail": "Ningún casero legítimo en España pide esto. Existen porque son casi imposibles de rastrear o de recuperar.", "novideo_title": "Se negó a hacer una videollamada", "novideo_detail": "Un casero real que enseña un piso real, esté vacío o alquilado en ese momento, normalmente no tiene problema en hacer una videollamada rápida para demostrarlo.", "rush_title": "Te presionó para decidir rápido", "rush_detail": "La urgencia de \"hay otra persona interesada\" es una táctica clásica para evitar que compruebes las cosas con calma antes de pagar.", "lang_title": "Errores raros de ortografía o gramática en el anuncio", "lang_detail": "A veces es señal de un anuncio de estafa copiado y pegado o traducido automáticamente — aunque muchos anuncios genuinos también tienen erratas, así que esto por sí solo no demuestra nada.", "platform_title": "Compartido fuera de una plataforma de anuncios verificada", "platform_detail_direct": "Te lo enviaron directamente, sin ningún anuncio público con el que contrastarlo.", "platform_detail_facebook": "Los grupos de Facebook y Marketplace apenas tienen verificación de anuncios.", "platform_detail_suffix": "Más fácil de falsear que un anuncio en una plataforma como Idealista o Fotocasa.", "no_flags": "Todavía no se ha introducido ningún dato que coincida con señales de alarma habituales.", "badge_green": "Riesgo bajo", "head_green": "No se han encontrado señales de alarma importantes", "sub_green": "Nada de esto coincide con los patrones habituales de estafa. Es una buena señal — no garantiza que el anuncio sea genuino, pero no hay nada evidente de qué preocuparse por ahora.", "badge_amber": "Algunas dudas", "head_amber": "Algunas cosas merecen una segunda comprobación", "sub_amber": "Nada de esto es determinante por sí solo, pero conviene confirmar un par de detalles antes de enviar dinero.", "badge_red": "Riesgo alto", "head_red": "Varias señales de alarma habituales en estafas", "sub_red": "Esta combinación de detalles coincide con patrones que vemos a menudo en estafas de alquiler. Te recomendamos encarecidamente no enviar dinero hasta que alguien lo haya comprobado en persona.", "copy_text_title": "Comprobación gratuita de ConfirMad —", "copy_text_checked_at": "Comprobado en", "copied_to_clipboard": "Copiado al portapapeles", "link_copied": "Enlace copiado", "cta_online": "Check online del anuncio · 21 €", "cta_visit": "Reservar visita · 59,99 €", "cta_faq": "¿Por qué una comprobación presencial?", "cta_visit_secondary": "O reserva una visita presencial · 59,99 €", "cta_online_secondary": "O pide la revisión online del anuncio · 21 €"};
+  var I18N = {"district_labels": {"centro": "Centro", "salamanca": "Salamanca", "chamberi": "Chamberí", "chamartin": "Chamartín", "retiro": "Retiro", "arganzuela": "Arganzuela", "moncloa-aravaca": "Moncloa-Aravaca", "tetuan": "Tetuán", "ciudad-lineal": "Ciudad Lineal", "hortaleza": "Hortaleza", "fuencarral-el-pardo": "Fuencarral-El Pardo", "san-blas-canillejas": "San Blas-Canillejas", "barajas": "Barajas", "latina": "Latina", "carabanchel": "Carabanchel", "usera": "Usera", "puente-de-vallecas": "Puente de Vallecas", "villa-de-vallecas": "Villa de Vallecas", "vicalvaro": "Vicálvaro", "villaverde": "Villaverde"}, "price_severe_title": "El precio parece inusualmente bajo para {district}", "price_severe_detail": "Eso equivale a unos {perM2} €/m², muy por debajo del rango habitual de {low}–{high} €/m² en esta zona. Los anuncios con precios poco realistas son uno de los cebos más comunes en las estafas de alquiler.", "price_moderate_title": "El precio es algo bajo para {district}", "price_moderate_detail": "Unos {perM2} €/m², algo por debajo del rango habitual de {low}–{high} €/m² en esta zona. No es alarmante por sí solo, pero merece un segundo vistazo junto con el resto de datos.", "price_ok_title": "El precio parece realista para {district}", "price_ok_detail": "Unos {perM2} €/m², en línea con el rango habitual de {low}–{high} €/m² en esta zona.", "abroad_title": "El casero dice que está en el extranjero", "abroad_detail": "No puede enseñar el piso en persona porque dice estar fuera del país. Los caseros legítimos con un contacto local o una agencia normalmente pueden organizar una visita igualmente.", "transfer_title": "Pago exigido antes de una visita", "transfer_detail": "Que te pidan transferir una fianza o el alquiler antes de haber visto realmente el piso es una de las señales más claras de una estafa de alquiler.", "wu_title": "Piden pagar por Western Union, cripto o tarjetas regalo", "wu_detail": "Ningún casero legítimo en España pide esto. Existen porque son casi imposibles de rastrear o de recuperar.", "novideo_title": "Se negó a hacer una videollamada", "novideo_detail": "Un casero real que enseña un piso real, esté vacío o alquilado en ese momento, normalmente no tiene problema en hacer una videollamada rápida para demostrarlo.", "rush_title": "Te presionó para decidir rápido", "rush_detail": "La urgencia de \"hay otra persona interesada\" es una táctica clásica para evitar que compruebes las cosas con calma antes de pagar.", "lang_title": "Errores raros de ortografía o gramática en el anuncio", "lang_detail": "A veces es señal de un anuncio de estafa copiado y pegado o traducido automáticamente — aunque muchos anuncios genuinos también tienen erratas, así que esto por sí solo no demuestra nada.", "platform_title": "Compartido fuera de una plataforma de anuncios verificada", "platform_detail_direct": "Te lo enviaron directamente, sin ningún anuncio público con el que contrastarlo.", "platform_detail_facebook": "Los grupos de Facebook y Marketplace apenas tienen verificación de anuncios.", "platform_detail_suffix": "Más fácil de falsear que un anuncio en una plataforma como Idealista o Fotocasa.", "no_flags": "Todavía no se ha introducido ningún dato que coincida con señales de alarma habituales.", "badge_green": "Riesgo bajo", "head_green": "No se han encontrado señales de alarma importantes", "sub_green": "Nada de esto coincide con los patrones habituales de estafa. Es una buena señal — no garantiza que el anuncio sea genuino, pero no hay nada evidente de qué preocuparse por ahora.", "badge_amber": "Algunas dudas", "head_amber": "Algunas cosas merecen una segunda comprobación", "sub_amber": "Nada de esto es determinante por sí solo, pero conviene confirmar un par de detalles antes de enviar dinero.", "badge_red": "Riesgo alto", "head_red": "Varias señales de alarma habituales en estafas", "sub_red": "Esta combinación de detalles coincide con patrones que vemos a menudo en estafas de alquiler. Te recomendamos encarecidamente no enviar dinero hasta que alguien lo haya comprobado en persona.", "copy_text_title": "Comprobación gratuita de ConfirMad —", "copy_text_checked_at": "Comprobado en", "copied_to_clipboard": "Copiado al portapapeles", "link_copied": "Enlace copiado", "cta_online": "Check online del anuncio · 21 €", "cta_visit": "Reservar visita · 59,99 €", "cta_faq": "¿Por qué una comprobación presencial?", "cta_visit_secondary": "O reserva una visita presencial · 59,99 €", "cta_online_secondary": "O pide la revisión online del anuncio · 21 €", "msg_intro": "Hola Santiago, he pasado un anuncio por el detector de ConfirMad. ¿Le echas un vistazo?", "msg_result": "Resultado:", "msg_rent": "Alquiler:", "msg_rent_unit": "€/mes", "msg_size": "Metros:", "msg_district": "Distrito:", "msg_platform": "Publicado en:", "msg_flags": "Señales marcadas:", "msg_none": "ninguna", "msg_blank": "sin indicar", "msg_link": "Enlace del anuncio:", "msg_date": "Fecha en la que necesito entrar:", "msg_subject": "Un anuncio para que le eches un vistazo"};
 
   function t(str, vars){
     return str.replace(/\{(\w+)\}/g, function(_, k){ return (vars && (k in vars)) ? vars[k] : ''; });
@@ -845,8 +858,38 @@ html.sprint-eb .reg-only{ display:none !important; }
       ctaSecondary.removeAttribute('data-plan');
     }
 
+    setHumanLinks(result);
     resultSection.classList.add('show');
     cmTrack('free_check', { risk_level: result.level, score: result.score });
+  }
+
+  // "Want a person to take a look?": the message is written in the browser
+  // and only leaves it if the visitor presses WhatsApp or email themselves.
+  var SIGNAL_TITLES = { f_abroad: I18N.abroad_title, f_transfer: I18N.transfer_title, f_wu: I18N.wu_title,
+                        f_novideo: I18N.novideo_title, f_rush: I18N.rush_title, f_lang: I18N.lang_title };
+  function humanMessage(result){
+    var data = getFormData();
+    var picked = function(sel){ var o = sel.options[sel.selectedIndex]; return o && sel.value ? o.text : I18N.msg_blank; };
+    var signals = Object.keys(SIGNAL_TITLES).filter(function(k){ return data[k]; }).map(function(k){ return SIGNAL_TITLES[k]; });
+    return [
+      I18N.msg_intro,
+      '',
+      I18N.msg_result + ' ' + COPY[result.level].badge,
+      I18N.msg_rent + ' ' + (data.price ? data.price + ' ' + I18N.msg_rent_unit : I18N.msg_blank),
+      I18N.msg_size + ' ' + (data.size ? data.size + ' m²' : I18N.msg_blank),
+      I18N.msg_district + ' ' + picked(form.district),
+      I18N.msg_platform + ' ' + picked(form.platform),
+      I18N.msg_flags + ' ' + (signals.length ? signals.join('; ') : I18N.msg_none),
+      '',
+      I18N.msg_link + ' ',
+      I18N.msg_date + ' '
+    ];
+  }
+  function setHumanLinks(result){
+    var lines = humanMessage(result);
+    document.getElementById('humanWa').href = 'https://wa.me/34698994764?text=' + encodeURIComponent(lines.join('\n'));
+    document.getElementById('humanMail').href = 'mailto:contacto@confirmad.es?subject=' + encodeURIComponent(I18N.msg_subject)
+      + '&body=' + encodeURIComponent(lines.join('\r\n'));
   }
 
   function getFormData(){
@@ -974,6 +1017,10 @@ html.sprint-eb .reg-only{ display:none !important; }
         items: [{ item_id: planKey, item_name: (PLANS[planKey] && PLANS[planKey].name) || planKey, price: value, quantity: 1 }]
       });
     });
+  });
+  // No listing details go to GA4: only that the button was pressed, and where.
+  document.getElementById('humanMail').addEventListener('click', function(){
+    cmTrack('email_click', { position: 'check_result' });
   });
   document.querySelectorAll('a[href*="wa.me"]').forEach(function(el){
     el.addEventListener('click', function(){

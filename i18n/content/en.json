@@ -6,7 +6,7 @@
     "index_twitter_description": "For students and newcomers who can't view the flat in person.",
     "check_title": "Is this rental listing a scam? Check it for free | ConfirMad",
     "check_description": "Answer a few questions about the listing and see straight away if it shows the classic scam signs: unrealistic price, deposit before viewing, landlord abroad.",
-    "check_og_description": "Free, instant check for common Madrid rental scam warning signs. No sign-up, nothing sent anywhere — runs entirely in your browser.",
+    "check_og_description": "Free, instant check for common Madrid rental scam warning signs. No sign-up: it runs entirely in your browser and nothing is sent to us unless you choose to.",
     "check_twitter_description": "Free, instant check for common Madrid rental scam warning signs.",
     "jsonld_description": "In-person visits in Madrid, an online listing check for any flat in Spain and a 30-day Sprint to find a flat in Madrid, before you pay.",
     "jsonld_offer_online": "Land Registry check against the advertiser, reverse photo search, and a price comparison, with a clear verdict. Valid for any flat in Spain.",
@@ -265,7 +265,7 @@
     "eyebrow": "Free tool",
     "h1": "Is that rental listing a scam?",
     "lede": "Answer a few quick questions about a listing you're looking at and get an instant read on common Madrid rental-scam warning signs — unrealistic price for the area, payment requested before a viewing, no video call, and more.",
-    "privacy_note": "This runs entirely in your browser. Nothing you type here is sent to us or stored anywhere.",
+    "privacy_note": "This runs entirely in your browser. Nothing you type is sent to us, unless you decide to send it to us on WhatsApp or by email.",
     "legend_listing": "The listing",
     "price_label": "Monthly rent",
     "price_placeholder": "650",
@@ -304,7 +304,11 @@
     "sign6": "They avoid a live video call from inside the flat.",
     "sign7": "They rush you: “other people are interested, decide today”.",
     "sign8": "The photos turn up in other listings, with another address or price.",
-    "signs_guide": "Read the full guide: how to tell if a rental is a scam →"
+    "signs_guide": "Read the full guide: how to tell if a rental is a scam →",
+    "human_h": "Want a person to take a look?",
+    "human_p": "Send me the listing on WhatsApp and I'll tell you, for free, what I'd look at before paying. Santiago, ConfirMad.",
+    "human_wa": "Send on WhatsApp",
+    "human_mail": "I'd rather email"
   },
   "check_js": {
     "district_labels": {
@@ -369,7 +373,20 @@
     "cta_visit": "Book a visit · €59.99",
     "cta_faq": "Why an in-person check?",
     "cta_visit_secondary": "Or book an in-person visit · €59.99",
-    "cta_online_secondary": "Or get the online listing check · €21"
+    "cta_online_secondary": "Or get the online listing check · €21",
+    "msg_intro": "Hi Santiago, I've run a listing through the ConfirMad checker. Could you take a look?",
+    "msg_result": "Result:",
+    "msg_rent": "Rent:",
+    "msg_rent_unit": "€/month",
+    "msg_size": "Size:",
+    "msg_district": "District:",
+    "msg_platform": "Listed on:",
+    "msg_flags": "Signs ticked:",
+    "msg_none": "none",
+    "msg_blank": "not given",
+    "msg_link": "Listing link:",
+    "msg_date": "Date I need to move in:",
+    "msg_subject": "A listing for you to take a look at"
   },
   "request": {
     "meta_title": "Book a check · ConfirMad",
@@ -478,7 +495,7 @@
     "hub_meta_description": "Free, practical guides to renting in Madrid without getting scammed: how to check a listing, what to ask before you pay and what to do if something's off.",
     "hub_intro": "What we learn checking flats in Madrid, explained so you can do it yourself. Free, no sign-up.",
     "cta_check_title": "Looking at a listing right now?",
-    "cta_check_text": "Run it through the free checker: two minutes, no sign-up, and nothing is sent to us.",
+    "cta_check_text": "Run it through the free checker: two minutes, no sign-up, and nothing is sent to us unless you want to.",
     "cta_check_btn": "Try the checker",
     "cta_online_title": "Online listing check · €21",
     "cta_online_text": "We check the Land Registry, the photos and the price, with a clear verdict in under 8 business hours. Works for any flat in Spain.",

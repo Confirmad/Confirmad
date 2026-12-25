@@ -235,6 +235,12 @@ legend{
   font-size:0.82rem; color: var(--ink-faint); border-top:1px solid var(--line);
   padding-top:14px; margin-bottom:18px;
 }
+.human-box{ background: rgba(47,93,69,0.08); border-radius:16px; padding:20px 20px 16px; margin: 0 0 18px; display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
+.human-box h3{ font-size:1.1rem; margin:0; line-height:1.25; }
+.human-box p{ margin:0 0 6px; font-size:0.95rem; color: var(--ink-soft); }
+.human-wa{ gap:9px; min-height:50px; width:100%; }
+.human-wa svg{ width:19px; height:19px; flex:none; }
+.human-mail{ align-self:center; font-size:0.9rem; font-weight:600; color: var(--stamp); text-underline-offset:3px; padding:6px 0; }
 .result-ctas{ display:flex; flex-wrap:wrap; gap:10px; }
 .result-ctas .btn{ flex:1 1 auto; }
 
@@ -397,8 +403,15 @@ footer .lang-switch a.lang-current{ color:#fff; }
 
         <p class="disclaimer">[[check_tool.disclaimer]]</p>
 
+        <div class="human-box">
+          <h3>[[check_tool.human_h]]</h3>
+          <p>[[check_tool.human_p]]</p>
+          <a class="btn btn-primary human-wa" id="humanWa" href="https://wa.me/34698994764" target="_blank" rel="noopener" data-wa-position="check_result"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>[[check_tool.human_wa]]</span></a>
+          <a class="human-mail" id="humanMail" href="mailto:contacto@confirmad.es">[[check_tool.human_mail]]</a>
+        </div>
+
         <div class="result-ctas">
-          <a href="[[LANG_PREFIX]]/solicitar.html?plan=online" class="btn btn-primary" id="ctaPrimary" data-plan="online" data-position="check_result">[[check_tool.cta_primary]]</a>
+          <a href="[[LANG_PREFIX]]/solicitar.html?plan=online" class="btn btn-outline" id="ctaPrimary" data-plan="online" data-position="check_result">[[check_tool.cta_primary]]</a>
           <a href="[[HOME_URL]]#faq" class="btn btn-outline" id="ctaSecondary">[[check_tool.cta_secondary]]</a>
         </div>
       </div>
@@ -642,8 +655,38 @@ footer .lang-switch a.lang-current{ color:#fff; }
       ctaSecondary.removeAttribute('data-plan');
     }
 
+    setHumanLinks(result);
     resultSection.classList.add('show');
     cmTrack('free_check', { risk_level: result.level, score: result.score });
+  }
+
+  // "Want a person to take a look?": the message is written in the browser
+  // and only leaves it if the visitor presses WhatsApp or email themselves.
+  var SIGNAL_TITLES = { f_abroad: I18N.abroad_title, f_transfer: I18N.transfer_title, f_wu: I18N.wu_title,
+                        f_novideo: I18N.novideo_title, f_rush: I18N.rush_title, f_lang: I18N.lang_title };
+  function humanMessage(result){
+    var data = getFormData();
+    var picked = function(sel){ var o = sel.options[sel.selectedIndex]; return o && sel.value ? o.text : I18N.msg_blank; };
+    var signals = Object.keys(SIGNAL_TITLES).filter(function(k){ return data[k]; }).map(function(k){ return SIGNAL_TITLES[k]; });
+    return [
+      I18N.msg_intro,
+      '',
+      I18N.msg_result + ' ' + COPY[result.level].badge,
+      I18N.msg_rent + ' ' + (data.price ? data.price + ' ' + I18N.msg_rent_unit : I18N.msg_blank),
+      I18N.msg_size + ' ' + (data.size ? data.size + ' m²' : I18N.msg_blank),
+      I18N.msg_district + ' ' + picked(form.district),
+      I18N.msg_platform + ' ' + picked(form.platform),
+      I18N.msg_flags + ' ' + (signals.length ? signals.join('; ') : I18N.msg_none),
+      '',
+      I18N.msg_link + ' ',
+      I18N.msg_date + ' '
+    ];
+  }
+  function setHumanLinks(result){
+    var lines = humanMessage(result);
+    document.getElementById('humanWa').href = 'https://wa.me/34698994764?text=' + encodeURIComponent(lines.join('\n'));
+    document.getElementById('humanMail').href = 'mailto:contacto@confirmad.es?subject=' + encodeURIComponent(I18N.msg_subject)
+      + '&body=' + encodeURIComponent(lines.join('\r\n'));
   }
 
   function getFormData(){
@@ -771,6 +814,10 @@ footer .lang-switch a.lang-current{ color:#fff; }
         items: [{ item_id: planKey, item_name: (PLANS[planKey] && PLANS[planKey].name) || planKey, price: value, quantity: 1 }]
       });
     });
+  });
+  // No listing details go to GA4: only that the button was pressed, and where.
+  document.getElementById('humanMail').addEventListener('click', function(){
+    cmTrack('email_click', { position: 'check_result' });
   });
   document.querySelectorAll('a[href*="wa.me"]').forEach(function(el){
     el.addEventListener('click', function(){
