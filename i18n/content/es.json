@@ -1,8 +1,8 @@
 {
   "meta": {
     "index_title": "Verificar un piso en Madrid antes de pagar | ConfirMad",
-    "index_description": "¿Alquilas en Madrid sin poder ver el piso? Vamos por ti y comprobamos que es real antes de que pagues la fianza. Visita en 24 h e informe con fotos.",
-    "index_og_description": "Para estudiantes y gente que llega a Madrid y no puede ver el piso en persona. Visita presencial por 59,99 €, con informe en 24 h.",
+    "index_description": "¿Alquilas en Madrid sin poder ver el piso? Lo vemos por ti antes de que pagues: comprobamos que existe y te mandamos un informe con fotos fechadas.",
+    "index_og_description": "Para estudiantes y gente que llega a Madrid y no puede ver el piso en persona. Visita presencial por 59,99 €, con informe y fotos fechadas antes de que pagues.",
     "index_twitter_description": "Para estudiantes y gente que llega a Madrid y no puede ver el piso en persona.",
     "check_title": "¿Es estafa este anuncio de alquiler? Compruébalo gratis | ConfirMad",
     "check_description": "Responde unas preguntas sobre el anuncio y mira al momento si tiene las señales típicas de estafa: precio irreal, fianza sin visita, casero en el extranjero.",
@@ -14,7 +14,7 @@
     "jsonld_offer_pack": "Todo lo de la visita presencial, más una revisión del contrato de alquiler y asesoramiento legal de nuestro socio MEDLA.",
     "business_title": "Verificación de pisos en Madrid para universidades y empresas | ConfirMad",
     "business_description": "Revisiones online de anuncios y visitas presenciales de pisos en Madrid para los estudiantes, empleados o clientes que traes de fuera. Precio según volumen.",
-    "index_og_title": "¿Vas a pagar un piso en Madrid que no has visto? Lo vemos por ti en 24 h",
+    "index_og_title": "¿Un piso en Madrid que no has visto? Lo vemos por ti antes de que pagues",
     "jsonld_offer_sprint": "Durante 30 días, los mejores anuncios nuevos cada día en tu email, con aviso por WhatsApp. Contactamos a los caseros en español para confirmar disponibilidad y condiciones (hasta 30) y te pasamos su contacto. Pago único, sin renovación automática."
   },
   "plans": {
@@ -59,7 +59,7 @@
   },
   "hero": {
     "audience": "Para quien alquila en Madrid desde fuera",
-    "h1": "¿Vas a pagar un piso en Madrid que no has visto? Lo vemos por ti en 24 h",
+    "h1": "¿Un piso en Madrid que no has visto? Lo vemos por ti antes de que pagues",
     "cta_primary": "Reservar una visita · 59,99 €",
     "sample_link": "Ver un informe de ejemplo",
     "proof_name": "Agentes independientes en Madrid.",
@@ -89,7 +89,7 @@
     "cta_visit": "Reservar visita",
     "cta_check": "Probar el check gratis",
     "wa_link": "¿Dudas? Escríbenos por WhatsApp",
-    "guarantee": "Si el casero no nos deja entrar o el informe no llega en 24 h, te devolvemos el 100 %",
+    "guarantee": "Si el casero no nos deja entrar, o el informe no llega en las 24 h siguientes a la visita acordada, te devolvemos el 100 %",
     "what": "ConfirMad es un servicio independiente: vamos a verlo antes de que pagues y te mandamos un informe con fotos fechadas."
   },
   "get": {

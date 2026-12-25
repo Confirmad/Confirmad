@@ -1,8 +1,8 @@
 {
   "meta": {
     "index_title": "Visita a una casa a Madrid prima di pagare | ConfirMad",
-    "index_description": "Affitti a Madrid senza poter vedere la casa? Andiamo noi e verifichiamo che sia reale prima che paghi la caparra. Visita entro 24 h, report con foto.",
-    "index_og_description": "Per studenti e per chi arriva a Madrid e non può vedere la casa di persona. Visita di persona a 59,99 €, report entro 24 ore.",
+    "index_description": "Affitti a Madrid senza poter vedere la casa? La vediamo noi per te prima che paghi: verifichiamo che esista e ti mandiamo un report con foto datate.",
+    "index_og_description": "Per studenti e per chi arriva a Madrid e non può vedere la casa di persona. Visita di persona a 59,99 €, con report e foto datate prima che paghi.",
     "index_twitter_description": "Per studenti e per chi arriva a Madrid e non può vedere la casa di persona.",
     "check_title": "Questo annuncio d'affitto è una truffa? Verificalo gratis | ConfirMad",
     "check_description": "Rispondi a poche domande sull'annuncio e scopri subito se ha i segnali tipici di truffa: prezzo irreale, caparra senza visita, proprietario all'estero.",
@@ -14,7 +14,7 @@
     "jsonld_offer_pack": "Tutto quello della visita di persona, più una revisione del contratto d'affitto e consulenza legale dal nostro partner MEDLA.",
     "business_title": "Verifica di appartamenti a Madrid per università e aziende | ConfirMad",
     "business_description": "Controlli online degli annunci e visite di persona a Madrid per gli studenti, i dipendenti o i clienti che arrivano da fuori. Prezzo in base al volume.",
-    "index_og_title": "Stai per pagare una casa a Madrid che non hai visto? La vediamo noi per te in 24 h",
+    "index_og_title": "Una casa a Madrid che non hai visto? La vediamo noi per te prima che paghi",
     "jsonld_offer_sprint": "Per 30 giorni, i migliori annunci nuovi ogni giorno nella tua email, con un avviso su WhatsApp. Contattiamo i proprietari in spagnolo per confermare disponibilità e condizioni (fino a 30) e ti passiamo il loro contatto. Pagamento unico, senza rinnovo automatico."
   },
   "plans": {
@@ -59,7 +59,7 @@
   },
   "hero": {
     "audience": "Per chi affitta a Madrid dall'estero",
-    "h1": "Stai per pagare una casa a Madrid che non hai visto? La vediamo noi per te in 24 h",
+    "h1": "Una casa a Madrid che non hai visto? La vediamo noi per te prima che paghi",
     "cta_primary": "Prenota una visita · 59,99 €",
     "sample_link": "Guarda un report di esempio",
     "proof_name": "Agenti indipendenti a Madrid.",
@@ -89,7 +89,7 @@
     "cta_visit": "Prenota la visita",
     "cta_check": "Prova il controllo gratuito",
     "wa_link": "Dubbi? Scrivici su WhatsApp",
-    "guarantee": "Se il proprietario non ci fa entrare o il report non arriva entro 24 h, ti rimborsiamo il 100%",
+    "guarantee": "Se il proprietario non ci fa entrare, o il report non arriva entro 24 ore dalla visita concordata, ti rimborsiamo il 100%",
     "what": "ConfirMad è un servizio indipendente: andiamo a vederla prima che tu paghi e ti inviamo un report con foto datate."
   },
   "get": {

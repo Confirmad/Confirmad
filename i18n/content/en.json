@@ -1,8 +1,8 @@
 {
   "meta": {
     "index_title": "Madrid flat viewing: check it before you pay | ConfirMad",
-    "index_description": "Renting in Madrid without seeing the flat? We view it for you and check it's real before you pay the deposit. Visit within 24 h, report with dated photos.",
-    "index_og_description": "For students and newcomers who can't view the flat in person. In-person visit for €59.99, report within 24 h.",
+    "index_description": "Renting in Madrid without seeing the flat? We see it for you before you pay: we check it exists and send you a report with dated photos.",
+    "index_og_description": "For students and newcomers who can't view the flat in person. In-person visit for €59.99, with a report and dated photos before you pay.",
     "index_twitter_description": "For students and newcomers who can't view the flat in person.",
     "check_title": "Is this rental listing a scam? Check it for free | ConfirMad",
     "check_description": "Answer a few questions about the listing and see straight away if it shows the classic scam signs: unrealistic price, deposit before viewing, landlord abroad.",
@@ -14,7 +14,7 @@
     "jsonld_offer_pack": "Everything in the in-person visit, plus a rental contract review and legal advice from our partner MEDLA.",
     "business_title": "Apartment checks in Madrid for universities and companies | ConfirMad",
     "business_description": "Online listing checks and in-person visits in Madrid for the students, staff or clients you bring from abroad. Priced by volume.",
-    "index_og_title": "Paying for a Madrid flat you haven't seen? We'll see it for you within 24 h",
+    "index_og_title": "A Madrid flat you haven't seen? We'll see it for you before you pay",
     "jsonld_offer_sprint": "For 30 days, the best new listings every day in your email, with a WhatsApp alert. We contact landlords in Spanish to confirm availability and conditions (up to 30) and pass you their contact. One payment, no automatic renewal."
   },
   "plans": {
@@ -59,7 +59,7 @@
   },
   "hero": {
     "audience": "For anyone renting in Madrid from abroad",
-    "h1": "Paying for a Madrid flat you haven't seen? We'll see it for you within 24 h",
+    "h1": "A Madrid flat you haven't seen? We'll see it for you before you pay",
     "cta_primary": "Book a visit · €59.99",
     "sample_link": "See a sample report",
     "proof_name": "Independent agents in Madrid.",
@@ -89,7 +89,7 @@
     "cta_visit": "Book a visit",
     "cta_check": "Try the free check",
     "wa_link": "Questions? Message us on WhatsApp",
-    "guarantee": "If the landlord won't let us in or the report doesn't arrive within 24 h, you get 100% back",
+    "guarantee": "If the landlord won't let us in, or the report doesn't arrive within 24 hours of the agreed visit, you get 100% back",
     "what": "ConfirMad is an independent service: we go and see it before you pay and send you a report with dated photos."
   },
   "get": {

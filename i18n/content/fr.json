@@ -1,8 +1,8 @@
 {
   "meta": {
     "index_title": "Visite d'appartement à Madrid avant de payer | ConfirMad",
-    "index_description": "Vous louez à Madrid sans pouvoir visiter ? On visite pour vous et on vérifie que le logement existe avant que vous payiez la caution. Visite sous 24 h.",
-    "index_og_description": "Pour les étudiants et les nouveaux arrivants qui ne peuvent pas visiter le logement en personne. Visite sur place à 59,99 €, rapport sous 24 h.",
+    "index_description": "Vous louez à Madrid sans pouvoir visiter ? Nous visitons le logement pour vous avant que vous payiez et vous envoyons un rapport avec photos datées.",
+    "index_og_description": "Pour les étudiants et les nouveaux arrivants qui ne peuvent pas visiter le logement en personne. Visite sur place à 59,99 €, avec rapport et photos datées avant que vous payiez.",
     "index_twitter_description": "Pour les étudiants et les nouveaux arrivants qui ne peuvent pas visiter le logement en personne.",
     "check_title": "Cette annonce de location est-elle une arnaque ? Test gratuit | ConfirMad",
     "check_description": "Voyez en 2 minutes si l'annonce a les signes classiques d'arnaque : prix irréel, caution sans visite, propriétaire à l'étranger. Gratuit, sans inscription.",
@@ -14,7 +14,7 @@
     "jsonld_offer_pack": "Tout ce qui est inclus dans la visite sur place, plus une révision du bail et un conseil juridique de notre partenaire MEDLA.",
     "business_title": "Vérification de logements à Madrid pour universités et entreprises | ConfirMad",
     "business_description": "Contrôles en ligne d'annonces et visites sur place de logements à Madrid pour les étudiants, salariés ou clients que vous faites venir. Tarif selon le volume.",
-    "index_og_title": "Vous allez payer un logement à Madrid sans l'avoir vu ? Nous le visitons pour vous sous 24 h",
+    "index_og_title": "Un logement à Madrid que vous n'avez pas vu ? Nous le visitons pour vous avant que vous payiez",
     "jsonld_offer_sprint": "Pendant 30 jours, les meilleures nouvelles annonces chaque jour dans votre boîte mail, avec une alerte WhatsApp. Nous contactons les propriétaires en espagnol pour confirmer disponibilité et conditions (jusqu'à 30) et vous transmettons leur contact. Paiement unique, sans renouvellement automatique."
   },
   "plans": {
@@ -59,7 +59,7 @@
   },
   "hero": {
     "audience": "Pour qui loue à Madrid depuis l'étranger",
-    "h1": "Vous allez payer un logement à Madrid sans l'avoir vu ? Nous le visitons pour vous sous 24 h",
+    "h1": "Un logement à Madrid que vous n'avez pas vu ? Nous le visitons pour vous avant que vous payiez",
     "cta_primary": "Réserver une visite · 59,99 €",
     "sample_link": "Voir un exemple de rapport",
     "proof_name": "Des agents indépendants à Madrid.",
@@ -89,7 +89,7 @@
     "cta_visit": "Réserver une visite",
     "cta_check": "Essayer la vérification gratuite",
     "wa_link": "Une question ? Écrivez-nous sur WhatsApp",
-    "guarantee": "Si le propriétaire ne nous laisse pas entrer ou si le rapport n'arrive pas sous 24 h, nous vous remboursons à 100 %",
+    "guarantee": "Si le propriétaire ne nous laisse pas entrer, ou si le rapport n'arrive pas dans les 24 h suivant la visite convenue, nous vous remboursons à 100 %",
     "what": "ConfirMad est un service indépendant : nous allons le voir avant que vous payiez et vous envoyons un rapport avec photos datées."
   },
   "get": {
