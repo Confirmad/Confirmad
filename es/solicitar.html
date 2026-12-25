@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="3530985">
+<meta name="confirmad-build" content="7c05cd0">
 <title>Reservar una comprobación · ConfirMad</title>
 <meta name="description" content="Reserva una comprobación independiente de un piso en alquiler en Madrid. Rellena los datos del anuncio, acepta las condiciones y paga de forma segura — empezamos en cuanto llegan el pago y los datos.">
 <meta name="robots" content="noindex, follow">
@@ -383,6 +383,9 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
 @media (min-width: 560px){ .check-grid{ grid-template-columns:1fr 1fr; } }
 .check{ display:flex; align-items:center; gap:8px; font-size:0.9rem; color: var(--ink); cursor:pointer; }
 .check input{ width:17px; height:17px; accent-color: var(--stamp); flex:none; }
+.promo-code input{ text-transform:uppercase; letter-spacing:0.04em; }
+.promo-code input::placeholder{ text-transform:none; letter-spacing:0; }
+.promo-note{ margin:0; font-size:0.78rem; color: var(--ink-faint); }
 .order-summary{ border:1px solid var(--line); border-radius:14px; background:#fff; padding:16px 18px; margin: 0 0 18px; }
 .order-summary h2{ font-size:0.8rem; font-family: var(--font-mono); font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color: var(--ink-faint); margin:0 0 10px; }
 .sum-line{ display:flex; justify-content:space-between; gap:14px; font-size:0.92rem; color: var(--ink-soft); padding:4px 0; }
@@ -499,6 +502,12 @@ html.sprint-eb .reg-only{ display:none !important; }
         <p class="addon-hint" id="addonHint">Lo gestionamos aparte por email o WhatsApp después de que reserves — no se añade a este pago.</p>
       </div>
 
+      <div class="field promo-code" id="promoField" hidden>
+        <label for="promoCode">¿Tienes un código de descuento?</label>
+        <input id="promoCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Tu código">
+        <p class="promo-note">El descuento se aplica en la página de pago, antes de pagar.</p>
+      </div>
+
       <div class="medla-box" id="medlaBox">
         <img src="/medla-logo.png" alt="MEDLA Asesores" loading="lazy" decoding="async" width="90" height="25">
         <p>El asesoramiento jurídico lo presta MEDLA, socio externo de ConfirMad. ConfirMad recibe una compensación por esta colaboración.</p>
@@ -539,6 +548,7 @@ html.sprint-eb .reg-only{ display:none !important; }
         <h2>Resumen</h2>
         <div class="sum-line"><span id="sumPlanName"></span><span id="sumPlanPrice"></span></div>
         <div class="sum-line" id="sumNotaLine" hidden><span>Nota simple del Registro</span><span id="sumNotaPrice"></span></div>
+        <div class="sum-line" id="sumPromoLine" hidden><span>Código de descuento <strong id="sumPromoCode"></strong></span><span>se aplica al pagar</span></div>
         <div class="sum-line sum-total"><span>Total a pagar</span><span id="sumTotal"></span></div>
       </aside>
 
@@ -711,6 +721,19 @@ html.sprint-eb .reg-only{ display:none !important; }
   addonNotaCheckbox.addEventListener('change', updateSummary);
   updateSummary();
 
+  // Discount code (visit only). The code is never written on the site: the
+  // visitor types it and Stripe checks it and applies the discount at payment.
+  var promoInput = document.getElementById('promoCode');
+  function promoCode(){ return isVisitPlan ? promoInput.value.replace(/\s+/g, '').toUpperCase() : ''; }
+  if (isVisitPlan && /^https:\/\/buy\.stripe\.com\//.test(baseStripe)){
+    document.getElementById('promoField').hidden = false;
+    promoInput.addEventListener('input', function(){
+      var code = promoCode();
+      document.getElementById('sumPromoLine').hidden = !code;
+      document.getElementById('sumPromoCode').textContent = code;
+    });
+  }
+
   var medlaBox = document.getElementById('medlaBox');
   var consentMedlaField = document.getElementById('consentMedlaField');
   var consentMedlaCheckbox = document.getElementById('consentMedla');
@@ -828,6 +851,7 @@ html.sprint-eb .reg-only{ display:none !important; }
     if (planKey === 'pack'){
       lines.push('Authorised sharing contact details and rental contract with MEDLA, and being contacted by MEDLA: ' + consentMedla);
     }
+    if (promoCode()) lines.push('Discount code typed (checked by Stripe at payment): ' + promoCode());
     var message = lines.join('\n');
 
     if (addonNotaCheckbox && addonNotaCheckbox.checked){
@@ -870,6 +894,7 @@ html.sprint-eb .reg-only{ display:none !important; }
           + '?prefilled_email=' + encodeURIComponent(email)
           + '&client_reference_id=' + encodeURIComponent(reference)
           + '&locale=' + encodeURIComponent(STRIPE_LOCALE);
+        if (promoCode()) stripeUrl += '&prefilled_promo_code=' + encodeURIComponent(promoCode());
         window.location.href = stripeUrl;
       } else {
         // No payment link yet: hand over to the company WhatsApp with the

@@ -449,7 +449,12 @@
     "sum_nota": "Extrait du registre foncier (nota simple)",
     "sum_total": "Total à payer",
     "addon_hint_total": "Il s'ajoute au total de ce paiement.",
-    "sum_separate": "facturé séparément"
+    "sum_separate": "facturé séparément",
+    "promo_label": "Vous avez un code de réduction ?",
+    "promo_placeholder": "Votre code",
+    "promo_note": "La réduction est appliquée sur la page de paiement, avant de payer.",
+    "sum_promo": "Code de réduction",
+    "sum_promo_note": "appliqué au paiement"
   },
   "scam_block": {
     "h2": "Un doute sur une annonce ?",

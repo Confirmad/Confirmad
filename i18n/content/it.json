@@ -449,7 +449,12 @@
     "sum_nota": "Visura del Registro (nota simple)",
     "sum_total": "Totale da pagare",
     "addon_hint_total": "Si aggiunge al totale di questo pagamento.",
-    "sum_separate": "si paga a parte"
+    "sum_separate": "si paga a parte",
+    "promo_label": "Hai un codice sconto?",
+    "promo_placeholder": "Il tuo codice",
+    "promo_note": "Lo sconto si applica nella pagina di pagamento, prima di pagare.",
+    "sum_promo": "Codice sconto",
+    "sum_promo_note": "applicato al pagamento"
   },
   "scam_block": {
     "h2": "Qualcosa non ti torna?",

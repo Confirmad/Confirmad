@@ -197,6 +197,9 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
 @media (min-width: 560px){ .check-grid{ grid-template-columns:1fr 1fr; } }
 .check{ display:flex; align-items:center; gap:8px; font-size:0.9rem; color: var(--ink); cursor:pointer; }
 .check input{ width:17px; height:17px; accent-color: var(--stamp); flex:none; }
+.promo-code input{ text-transform:uppercase; letter-spacing:0.04em; }
+.promo-code input::placeholder{ text-transform:none; letter-spacing:0; }
+.promo-note{ margin:0; font-size:0.78rem; color: var(--ink-faint); }
 .order-summary{ border:1px solid var(--line); border-radius:14px; background:#fff; padding:16px 18px; margin: 0 0 18px; }
 .order-summary h2{ font-size:0.8rem; font-family: var(--font-mono); font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color: var(--ink-faint); margin:0 0 10px; }
 .sum-line{ display:flex; justify-content:space-between; gap:14px; font-size:0.92rem; color: var(--ink-soft); padding:4px 0; }
@@ -293,6 +296,12 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
         <p class="addon-hint" id="addonHint">[[request.addon_hint]]</p>
       </div>
 
+      <div class="field promo-code" id="promoField" hidden>
+        <label for="promoCode">[[request.promo_label]]</label>
+        <input id="promoCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="[[request.promo_placeholder]]">
+        <p class="promo-note">[[request.promo_note]]</p>
+      </div>
+
       <div class="medla-box" id="medlaBox">
         <img src="/medla-logo.png" alt="MEDLA Asesores" loading="lazy" decoding="async" width="90" height="25">
         <p>[[pricing.pack_disclosure]]</p>
@@ -333,6 +342,7 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
         <h2>[[request.sum_title]]</h2>
         <div class="sum-line"><span id="sumPlanName"></span><span id="sumPlanPrice"></span></div>
         <div class="sum-line" id="sumNotaLine" hidden><span>[[request.sum_nota]]</span><span id="sumNotaPrice"></span></div>
+        <div class="sum-line" id="sumPromoLine" hidden><span>[[request.sum_promo]] <strong id="sumPromoCode"></strong></span><span>[[request.sum_promo_note]]</span></div>
         <div class="sum-line sum-total"><span>[[request.sum_total]]</span><span id="sumTotal"></span></div>
       </aside>
 
@@ -505,6 +515,19 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
   addonNotaCheckbox.addEventListener('change', updateSummary);
   updateSummary();
 
+  // Discount code (visit only). The code is never written on the site: the
+  // visitor types it and Stripe checks it and applies the discount at payment.
+  var promoInput = document.getElementById('promoCode');
+  function promoCode(){ return isVisitPlan ? promoInput.value.replace(/\s+/g, '').toUpperCase() : ''; }
+  if (isVisitPlan && /^https:\/\/buy\.stripe\.com\//.test(baseStripe)){
+    document.getElementById('promoField').hidden = false;
+    promoInput.addEventListener('input', function(){
+      var code = promoCode();
+      document.getElementById('sumPromoLine').hidden = !code;
+      document.getElementById('sumPromoCode').textContent = code;
+    });
+  }
+
   var medlaBox = document.getElementById('medlaBox');
   var consentMedlaField = document.getElementById('consentMedlaField');
   var consentMedlaCheckbox = document.getElementById('consentMedla');
@@ -622,6 +645,7 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
     if (planKey === 'pack'){
       lines.push('Authorised sharing contact details and rental contract with MEDLA, and being contacted by MEDLA: ' + consentMedla);
     }
+    if (promoCode()) lines.push('Discount code typed (checked by Stripe at payment): ' + promoCode());
     var message = lines.join('\n');
 
     if (addonNotaCheckbox && addonNotaCheckbox.checked){
@@ -664,6 +688,7 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
           + '?prefilled_email=' + encodeURIComponent(email)
           + '&client_reference_id=' + encodeURIComponent(reference)
           + '&locale=' + encodeURIComponent(STRIPE_LOCALE);
+        if (promoCode()) stripeUrl += '&prefilled_promo_code=' + encodeURIComponent(promoCode());
         window.location.href = stripeUrl;
       } else {
         // No payment link yet: hand over to the company WhatsApp with the

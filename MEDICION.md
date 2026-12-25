@@ -88,6 +88,7 @@ o un plan nuevo siempre necesita un enlace nuevo:
 |---|---|---|
 | Online (21 €) | `i18n/content/*.json` → `plans.online.stripe` (`.../aFa3cp3xCbMZ3sZ1FgaZi09`) | `https://confirmad.es/gracias.html?plan=online&session_id={CHECKOUT_SESSION_ID}` |
 | Visita presencial (59,99 €) | `/config.js` → `stripeVisita` (pendiente: el enlace antiguo cobra 59,99 €) | `https://confirmad.es/gracias.html?plan=visit&session_id={CHECKOUT_SESSION_ID}` |
+| Visita presencial + nota simple (74,98 €) | `/config.js` → `stripeVisitaNota` (`.../3cI9AN0lq9ERd3zgAaaZi0h`) | `https://confirmad.es/gracias.html?plan=visit&session_id={CHECKOUT_SESSION_ID}` |
 | Pack visita + asesoría legal (169 €) | `i18n/content/*.json` → `plans.pack.stripe` (`.../8x24gtecgaIVaVr83EaZi08`) | `https://confirmad.es/gracias.html?plan=pack&session_id={CHECKOUT_SESSION_ID}` |
 | Sprint de 30 días · early bird (99 €) | `/config.js` → `stripeSprintEarly` (`.../fZufZbb04eZb5B7es2aZi0f`) | `https://confirmad.es/gracias.html?plan=sprint&session_id={CHECKOUT_SESSION_ID}` |
 | Sprint de 30 días (149 €) | `/config.js` → `stripeSprint` (`.../dRm9ANb04g3f4x35VwaZi0g`) | `https://confirmad.es/gracias.html?plan=sprint&session_id={CHECKOUT_SESSION_ID}` |
@@ -98,7 +99,11 @@ Stripe elige "One-off" (pago único), nunca recurrente.
 **Visita a 49,99 € para clientes del Sprint:** se hace con un código promocional
 de Stripe, no en la web. En el enlace de pago de la visita de 59,99 € activa
 "Allow promotion codes", y en Stripe crea un cupón de 10 € de descuento con
-su código promocional. La web no publica el código.
+su código promocional. La web no publica el código. En el formulario de la visita hay un campo
+«¿Tienes un código de descuento?»: lo que la persona escribe se pasa a Stripe
+(`prefilled_promo_code`) y es Stripe quien lo valida y descuenta. Para que
+funcione, el enlace debe tener «Allow promotion codes» y el cupón debe valer
+para el producto de ese enlace.
 
 Mientras un enlace de `/config.js` esté vacío, `solicitar.html` envía el
 formulario y lleva al cliente a WhatsApp con un mensaje ya escrito, en vez de

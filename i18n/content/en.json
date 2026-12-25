@@ -449,7 +449,12 @@
     "sum_nota": "Land Registry extract (nota simple)",
     "sum_total": "Total to pay",
     "addon_hint_total": "It's added to the total of this payment.",
-    "sum_separate": "charged separately"
+    "sum_separate": "charged separately",
+    "promo_label": "Have a discount code?",
+    "promo_placeholder": "Your code",
+    "promo_note": "The discount is applied on the payment page, before you pay.",
+    "sum_promo": "Discount code",
+    "sum_promo_note": "applied at payment"
   },
   "scam_block": {
     "h2": "Something feel off?",

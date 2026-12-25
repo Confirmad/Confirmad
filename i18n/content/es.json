@@ -449,7 +449,12 @@
     "sum_nota": "Nota simple del Registro",
     "sum_total": "Total a pagar",
     "addon_hint_total": "Se suma al total de este pago.",
-    "sum_separate": "se cobra aparte"
+    "sum_separate": "se cobra aparte",
+    "promo_label": "¿Tienes un código de descuento?",
+    "promo_placeholder": "Tu código",
+    "promo_note": "El descuento se aplica en la página de pago, antes de pagar.",
+    "sum_promo": "Código de descuento",
+    "sum_promo_note": "se aplica al pagar"
   },
   "scam_block": {
     "h2": "¿Algo no te cuadra?",

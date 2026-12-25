@@ -26,7 +26,7 @@ window.CONFIRMAD_CONFIG = {
   // Con el enlace puesto, al marcar la casilla de la nota simple el total
   // sube a 74,98 € y se cobra con este enlace. Vacío = la nota simple se
   // gestiona aparte, como hasta ahora, y solo se cobran 59,99 €.
-  stripeVisitaNota: '',
+  stripeVisitaNota: 'https://buy.stripe.com/3cI9AN0lq9ERd3zgAaaZi0h',
 
   // Reseñas: pon true cuando haya al menos 3 reseñas cargadas en la web.
   showReviews: false
