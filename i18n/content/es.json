@@ -472,7 +472,9 @@
   "switcher": {
     "aria": "Elige un servicio",
     "safe_title": "Alquila seguro",
-    "find_title": "Sprint de 30 días"
+    "find_title": "Sprint de 30 días",
+    "tab_safe": "Ya encontré un piso",
+    "tab_find": "Todavía busco"
   },
   "guides_ui": {
     "kicker": "Guía",

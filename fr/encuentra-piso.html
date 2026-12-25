@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="88942ed">
+<meta name="confirmad-build" content="2fd89b6">
 <title>Sprint de 30 jours : logement à Madrid | ConfirMad</title>
 <meta name="description" content="30 jours de nouvelles annonces par email, avec alerte WhatsApp. Nous contactons les propriétaires en espagnol et vous transmettons leur contact. 149 €.">
 <link rel="canonical" href="https://confirmad.es/fr/encuentra-piso.html">
@@ -533,6 +533,7 @@
   .svc-tab:hover{ background: rgba(47,93,69,0.07); color: var(--ink); }
   .svc-tab[aria-current="page"]{ background: var(--ink); color:#fff; }
   .svc-title{ font-weight:800; font-size:0.98rem; letter-spacing:-0.01em; line-height:1.2; }
+  @media (max-width: 420px){ .svc-tab{ padding:8px 4px; } .svc-title{ font-size:0.82rem; letter-spacing:-0.02em; } }
 
   /* ---------- HERO: listing vs. report comparison ---------- */
   .hero{ padding: 22px 0 40px; position:relative; }
@@ -1067,6 +1068,8 @@
   .premium-price-card .amount{ font-size: 1.9rem; }
   .premium-price-card .turnaround{ margin-bottom:0; }
   .premium-grid{ display:grid; grid-template-columns:1fr; gap:20px; }
+  .premium-grid > *{ min-width:0; }
+  @media (max-width: 420px){ .premium-conds a{ white-space:normal; } }
   @media (min-width: 900px){ .premium-grid{ grid-template-columns: 1.2fr 1fr; } }
   .premium-box{ background: var(--card); border:1px solid var(--line); border-radius:20px; padding:24px; }
   .premium-box h3{ font-size:1.1rem; margin:0 0 14px; }
@@ -1196,8 +1199,8 @@ html.sprint-eb .reg-only{ display:none !important; }
   <nav class="svc-switch" aria-label="Choisissez un service">
     <div class="wrap">
       <div class="svc-tabs">
-        <a href="/fr/" class="svc-tab"><span class="svc-title">Louez en sécurité</span></a>
-        <a href="/fr/encuentra-piso.html" class="svc-tab" aria-current="page"><span class="svc-title">Sprint de 30 jours</span></a>
+        <a href="/fr/" class="svc-tab"><span class="svc-title">J'ai trouvé un logement</span></a>
+        <a href="/fr/encuentra-piso.html" class="svc-tab" aria-current="page"><span class="svc-title">Je cherche encore</span></a>
       </div>
     </div>
   </nav>

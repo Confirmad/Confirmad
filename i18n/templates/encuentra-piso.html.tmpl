@@ -236,6 +236,7 @@
   .svc-tab:hover{ background: rgba(47,93,69,0.07); color: var(--ink); }
   .svc-tab[aria-current="page"]{ background: var(--ink); color:#fff; }
   .svc-title{ font-weight:800; font-size:0.98rem; letter-spacing:-0.01em; line-height:1.2; }
+  @media (max-width: 420px){ .svc-tab{ padding:8px 4px; } .svc-title{ font-size:0.82rem; letter-spacing:-0.02em; } }
 
   /* ---------- HERO: listing vs. report comparison ---------- */
   .hero{ padding: 22px 0 40px; position:relative; }
@@ -770,6 +771,8 @@
   .premium-price-card .amount{ font-size: 1.9rem; }
   .premium-price-card .turnaround{ margin-bottom:0; }
   .premium-grid{ display:grid; grid-template-columns:1fr; gap:20px; }
+  .premium-grid > *{ min-width:0; }
+  @media (max-width: 420px){ .premium-conds a{ white-space:normal; } }
   @media (min-width: 900px){ .premium-grid{ grid-template-columns: 1.2fr 1fr; } }
   .premium-box{ background: var(--card); border:1px solid var(--line); border-radius:20px; padding:24px; }
   .premium-box h3{ font-size:1.1rem; margin:0 0 14px; }
@@ -882,8 +885,8 @@
   <nav class="svc-switch" aria-label="[[switcher.aria]]">
     <div class="wrap">
       <div class="svc-tabs">
-        <a href="[[LANG_PREFIX]]/" class="svc-tab"><span class="svc-title">[[switcher.safe_title]]</span></a>
-        <a href="[[LANG_PREFIX]]/encuentra-piso.html" class="svc-tab" aria-current="page"><span class="svc-title">[[switcher.find_title]]</span></a>
+        <a href="[[LANG_PREFIX]]/" class="svc-tab"><span class="svc-title">[[switcher.tab_safe]]</span></a>
+        <a href="[[LANG_PREFIX]]/encuentra-piso.html" class="svc-tab" aria-current="page"><span class="svc-title">[[switcher.tab_find]]</span></a>
       </div>
     </div>
   </nav>

@@ -224,6 +224,7 @@
   .svc-tab:hover{ background: rgba(47,93,69,0.07); color: var(--ink); }
   .svc-tab[aria-current="page"]{ background: var(--ink); color:#fff; }
   .svc-title{ font-weight:800; font-size:0.98rem; letter-spacing:-0.01em; line-height:1.2; }
+  @media (max-width: 420px){ .svc-tab{ padding:8px 4px; } .svc-title{ font-size:0.82rem; letter-spacing:-0.02em; } }
 
   /* ---------- HERO: listing vs. report comparison ---------- */
   .hero{ padding: 22px 0 40px; position:relative; }
@@ -892,8 +893,8 @@ section{ border-top:none; padding: 72px 0; }
   <nav class="svc-switch" aria-label="[[switcher.aria]]">
     <div class="wrap">
       <div class="svc-tabs">
-        <a href="[[LANG_PREFIX]]/" class="svc-tab" aria-current="page"><span class="svc-title">[[switcher.safe_title]]</span></a>
-        <a href="[[LANG_PREFIX]]/encuentra-piso.html" class="svc-tab"><span class="svc-title">[[switcher.find_title]]</span></a>
+        <a href="[[LANG_PREFIX]]/" class="svc-tab" aria-current="page"><span class="svc-title">[[switcher.tab_safe]]</span></a>
+        <a href="[[LANG_PREFIX]]/encuentra-piso.html" class="svc-tab"><span class="svc-title">[[switcher.tab_find]]</span></a>
       </div>
     </div>
   </nav>

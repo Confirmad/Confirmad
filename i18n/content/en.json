@@ -472,7 +472,9 @@
   "switcher": {
     "aria": "Choose a service",
     "safe_title": "Rent safely",
-    "find_title": "30-day Sprint"
+    "find_title": "30-day Sprint",
+    "tab_safe": "I've found a flat",
+    "tab_find": "I'm still looking"
   },
   "guides_ui": {
     "kicker": "Guide",
