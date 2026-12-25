@@ -444,7 +444,12 @@
       "whatsapp_ph": "+34 600 000 000",
       "auth_contact": "Autorizo a ConfirMad a contactar caseros en mi nombre y a compartir con ellos los datos de mi búsqueda."
     },
-    "pre_refund": "Garantía: si no te gusta cómo trabajamos, pide el reembolso hasta 15 días después de empezar el Sprint y te devolvemos el 100 %."
+    "pre_refund": "Garantía: si no te gusta cómo trabajamos, pide el reembolso hasta 15 días después de empezar el Sprint y te devolvemos el 100 %.",
+    "sum_title": "Resumen",
+    "sum_nota": "Nota simple del Registro",
+    "sum_total": "Total a pagar",
+    "addon_hint_total": "Se suma al total de este pago.",
+    "sum_separate": "se cobra aparte"
   },
   "scam_block": {
     "h2": "¿Algo no te cuadra?",

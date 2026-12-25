@@ -444,7 +444,12 @@
       "whatsapp_ph": "+34 600 000 000",
       "auth_contact": "I authorise ConfirMad to contact landlords on my behalf and to share the details of my search with them."
     },
-    "pre_refund": "Guarantee: if you don't like how we work, ask for a refund up to 15 days after your Sprint starts and we give you back 100%."
+    "pre_refund": "Guarantee: if you don't like how we work, ask for a refund up to 15 days after your Sprint starts and we give you back 100%.",
+    "sum_title": "Summary",
+    "sum_nota": "Land Registry extract (nota simple)",
+    "sum_total": "Total to pay",
+    "addon_hint_total": "It's added to the total of this payment.",
+    "sum_separate": "charged separately"
   },
   "scam_block": {
     "h2": "Something feel off?",

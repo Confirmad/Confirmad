@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="3c3b9af">
+<meta name="confirmad-build" content="3530985">
 <title>Reservar una comprobación · ConfirMad</title>
 <meta name="description" content="Reserva una comprobación independiente de un piso en alquiler en Madrid. Rellena los datos del anuncio, acepta las condiciones y paga de forma segura — empezamos en cuanto llegan el pago y los datos.">
 <meta name="robots" content="noindex, follow">
@@ -383,6 +383,16 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
 @media (min-width: 560px){ .check-grid{ grid-template-columns:1fr 1fr; } }
 .check{ display:flex; align-items:center; gap:8px; font-size:0.9rem; color: var(--ink); cursor:pointer; }
 .check input{ width:17px; height:17px; accent-color: var(--stamp); flex:none; }
+.order-summary{ border:1px solid var(--line); border-radius:14px; background:#fff; padding:16px 18px; margin: 0 0 18px; }
+.order-summary h2{ font-size:0.8rem; font-family: var(--font-mono); font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color: var(--ink-faint); margin:0 0 10px; }
+.sum-line{ display:flex; justify-content:space-between; gap:14px; font-size:0.92rem; color: var(--ink-soft); padding:4px 0; }
+.sum-line span:last-child{ white-space:nowrap; color: var(--ink); text-align:right; }
+.sum-total{ border-top:1px solid var(--line); margin-top:8px; padding-top:10px; font-weight:800; font-size:1.05rem; color: var(--ink); }
+.sum-total span:last-child{ font-size:1.3rem; }
+/* On wide screens the summary stays in view at the right of the form */
+@media (min-width: 1180px){
+  .order-summary{ position:fixed; top:110px; left: calc(50% + 344px); width:270px; margin:0; box-shadow: 0 18px 36px -26px rgba(22,35,59,0.4); }
+}
 .precontract{ border:1px solid var(--line); border-radius:12px; background:#fff; padding: 12px 16px; margin: 0 0 18px; font-size:0.84rem; }
 .precontract summary{ cursor:pointer; font-weight:700; color: var(--ink); }
 .precontract ul{ margin: 10px 0 4px; padding-left: 18px; color: var(--ink-soft); display:grid; gap:6px; }
@@ -486,7 +496,7 @@ html.sprint-eb .reg-only{ display:none !important; }
           <input type="checkbox" id="addonNota">
           <span>Quiero saber quién es el dueño: tramitad la nota simple del Registro · +14,99 € (IVA incluido)</span>
         </label>
-        <p class="addon-hint">Lo gestionamos aparte por email o WhatsApp después de que reserves — no se añade a este pago.</p>
+        <p class="addon-hint" id="addonHint">Lo gestionamos aparte por email o WhatsApp después de que reserves — no se añade a este pago.</p>
       </div>
 
       <div class="medla-box" id="medlaBox">
@@ -524,6 +534,13 @@ html.sprint-eb .reg-only{ display:none !important; }
           <span>También quiero recibir correos ocasionales sobre ConfirMad (opcional).</span>
         </label>
       </div>
+
+      <aside class="order-summary" id="orderSummary" aria-live="polite">
+        <h2>Resumen</h2>
+        <div class="sum-line"><span id="sumPlanName"></span><span id="sumPlanPrice"></span></div>
+        <div class="sum-line" id="sumNotaLine" hidden><span>Nota simple del Registro</span><span id="sumNotaPrice"></span></div>
+        <div class="sum-line sum-total"><span>Total a pagar</span><span id="sumTotal"></span></div>
+      </aside>
 
       <details class="precontract" id="precontract">
         <summary>Información precontractual</summary>
@@ -568,7 +585,7 @@ html.sprint-eb .reg-only{ display:none !important; }
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 <script>
   var PLANS = {"online": {"name": "Revisión online del anuncio", "price": "21 €", "turnaround": "Resultado en menos de 8 horas hábiles", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visita presencial", "price": "59,99 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": ""}, "pack": {"name": "Visita + asesoría legal", "price": "169 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "sprint": {"name": "Sprint de 30 días", "price": "149 €", "price_eb": "99 €", "turnaround": "30 días · pago único, sin renovación", "stripe": ""}};
-  var REQ = {"submitting_button": "Te llevamos al pago…", "submit_button": "Continuar al pago (pedido con obligación de pago) →", "error_prefix": "Algo ha fallado al enviar tus datos", "error_fallback": "Inténtalo de nuevo, o escríbenos directamente a contacto@confirmad.es.", "reference_label": "Tu referencia", "pending_whatsapp_text": "Hola, acabo de enviar una solicitud (ref. {reference}) para {plan}. ¿Podéis enviarme el enlace de pago?", "sprint_whatsapp_text": "Hola, quiero empezar el Sprint de 30 días (ref. {reference})", "sprint_title": "Alta en el Sprint de 30 días", "sprint_step1": "Tu búsqueda", "sprint_guarantee": "Garantía: si no te gusta cómo trabajamos, pide el reembolso hasta 15 días después de empezar el Sprint y te devolvemos el 100 %.", "sprint_lede": "Solo seis datos para empezar. El resto de tu perfil lo completas por WhatsApp después del pago.", "sprint_whatsapp_label": "WhatsApp (con prefijo del país)", "sprint_whatsapp_ph": "+34 600 000 000", "pre_price": "Precio total: {price}, IVA incluido, en un solo pago.", "plan_desc": {"online": "Comprobación en el Registro de la Propiedad frente al anunciante, búsqueda inversa de fotos y comparación de precio, con un veredicto claro. Válido para cualquier piso en España.", "visit": "Una persona visita el piso y comprueba su estado real, el edificio y la zona, con informe escrito, fotos fechadas y comparación de precio. No incluye la nota simple del Registro, que es un extra opcional de 14,99 €.", "pack": "Todo lo de la visita presencial, más una revisión del contrato de alquiler y asesoramiento legal de nuestro socio MEDLA.", "sprint": "Durante 30 días, los mejores anuncios nuevos cada día en tu email, con aviso por WhatsApp. Contactamos a los caseros en español para confirmar disponibilidad y condiciones (hasta 30) y te pasamos su contacto. Pago único, sin renovación automática."}, "sprint_old_price": "149 €"};
+  var REQ = {"submitting_button": "Te llevamos al pago…", "submit_button": "Continuar al pago (pedido con obligación de pago) →", "error_prefix": "Algo ha fallado al enviar tus datos", "error_fallback": "Inténtalo de nuevo, o escríbenos directamente a contacto@confirmad.es.", "reference_label": "Tu referencia", "pending_whatsapp_text": "Hola, acabo de enviar una solicitud (ref. {reference}) para {plan}. ¿Podéis enviarme el enlace de pago?", "sprint_whatsapp_text": "Hola, quiero empezar el Sprint de 30 días (ref. {reference})", "sprint_title": "Alta en el Sprint de 30 días", "sprint_step1": "Tu búsqueda", "addon_hint_total": "Se suma al total de este pago.", "sum_separate": "se cobra aparte", "sprint_guarantee": "Garantía: si no te gusta cómo trabajamos, pide el reembolso hasta 15 días después de empezar el Sprint y te devolvemos el 100 %.", "sprint_lede": "Solo seis datos para empezar. El resto de tu perfil lo completas por WhatsApp después del pago.", "sprint_whatsapp_label": "WhatsApp (con prefijo del país)", "sprint_whatsapp_ph": "+34 600 000 000", "pre_price": "Precio total: {price}, IVA incluido, en un solo pago.", "plan_desc": {"online": "Comprobación en el Registro de la Propiedad frente al anunciante, búsqueda inversa de fotos y comparación de precio, con un veredicto claro. Válido para cualquier piso en España.", "visit": "Una persona visita el piso y comprueba su estado real, el edificio y la zona, con informe escrito, fotos fechadas y comparación de precio. No incluye la nota simple del Registro, que es un extra opcional de 14,99 €.", "pack": "Todo lo de la visita presencial, más una revisión del contrato de alquiler y asesoramiento legal de nuestro socio MEDLA.", "sprint": "Durante 30 días, los mejores anuncios nuevos cada día en tu email, con aviso por WhatsApp. Contactamos a los caseros en español para confirmar disponibilidad y condiciones (hasta 30) y te pasamos su contacto. Pago único, sin renovación automática."}, "sprint_old_price": "149 €"};
   var STRIPE_LOCALE = "es";
 
   function isValidEmail(value){
@@ -661,6 +678,38 @@ html.sprint-eb .reg-only{ display:none !important; }
   var addonNotaCheckbox = document.getElementById('addonNota');
   if (isVisitPlan){ addonNotaField.classList.add('show'); }
   else { addonNotaField.classList.remove('show'); addonNotaCheckbox.checked = false; }
+
+  // Order summary: what will be charged now. With a visit + nota simple
+  // payment link in /config.js, ticking the nota simple adds its 14,99 € to
+  // this payment; without it, the nota simple is arranged and charged apart.
+  var NOTA_PRICE = 14.99;
+  var notaLink = isVisitPlan ? (CFG.stripeVisitaNota || '') : '';
+  var notaInTotal = /^https:\/\/buy\.stripe\.com\//.test(notaLink);
+  var baseStripe = plan.stripe, basePrice = plan.price;
+  function toNumber(text){ return parseFloat(String(text).replace(/[^0-9.,]/g, '').replace(',', '.')) || 0; }
+  function money(n){
+    var v = n.toFixed(2);
+    if (STRIPE_LOCALE === 'en') return '€' + v.replace(/\.00$/, '');
+    return v.replace('.', ',').replace(/,00$/, '') + ' €';
+  }
+  if (notaInTotal){ document.getElementById('addonHint').textContent = REQ.addon_hint_total; }
+  function updateSummary(){
+    var withNota = isVisitPlan && addonNotaCheckbox.checked;
+    var charged = withNota && notaInTotal;
+    plan.stripe = charged ? notaLink : baseStripe;
+    plan.price = charged ? money(toNumber(basePrice) + NOTA_PRICE) : basePrice;
+    document.getElementById('sumPlanName').textContent = plan.name;
+    document.getElementById('sumPlanPrice').textContent = basePrice;
+    document.getElementById('sumNotaLine').hidden = !withNota;
+    document.getElementById('sumNotaPrice').textContent = '+' + money(NOTA_PRICE) + (charged ? '' : ' · ' + REQ.sum_separate);
+    document.getElementById('sumTotal').textContent = plan.price;
+    document.getElementById('prePrice').textContent = REQ.pre_price.replace('{price}', plan.price);
+    if (isVisitPlan){
+      document.getElementById('planAmount').innerHTML = plan.price + ' <span class="vat-note">IVA incluido</span>';
+    }
+  }
+  addonNotaCheckbox.addEventListener('change', updateSummary);
+  updateSummary();
 
   var medlaBox = document.getElementById('medlaBox');
   var consentMedlaField = document.getElementById('consentMedlaField');
@@ -782,7 +831,9 @@ html.sprint-eb .reg-only{ display:none !important; }
     var message = lines.join('\n');
 
     if (addonNotaCheckbox && addonNotaCheckbox.checked){
-      message += '\nAdd-on requested: Nota simple del Registro (+14.99 EUR, VAT included, invoiced separately)';
+      message += notaInTotal
+        ? '\nAdd-on included in this payment: Nota simple del Registro (+14.99 EUR, VAT included). Total charged: ' + plan.price
+        : '\nAdd-on requested: Nota simple del Registro (+14.99 EUR, VAT included, invoiced separately)';
     }
 
     sendBtn.disabled = true;

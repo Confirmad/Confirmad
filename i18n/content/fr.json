@@ -444,7 +444,12 @@
       "whatsapp_ph": "+33 6 00 00 00 00",
       "auth_contact": "J'autorise ConfirMad à contacter des propriétaires en mon nom et à leur communiquer les informations de ma recherche."
     },
-    "pre_refund": "Garantie : si notre façon de travailler ne vous plaît pas, demandez le remboursement jusqu'à 15 jours après le début du Sprint et nous vous rendons 100 %."
+    "pre_refund": "Garantie : si notre façon de travailler ne vous plaît pas, demandez le remboursement jusqu'à 15 jours après le début du Sprint et nous vous rendons 100 %.",
+    "sum_title": "Récapitulatif",
+    "sum_nota": "Extrait du registre foncier (nota simple)",
+    "sum_total": "Total à payer",
+    "addon_hint_total": "Il s'ajoute au total de ce paiement.",
+    "sum_separate": "facturé séparément"
   },
   "scam_block": {
     "h2": "Un doute sur une annonce ?",

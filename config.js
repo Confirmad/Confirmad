@@ -22,6 +22,11 @@ window.CONFIRMAD_CONFIG = {
   stripeSprintEarly: 'https://buy.stripe.com/fZufZbb04eZb5B7es2aZi0f',   // Sprint de 30 días · early bird · 99 €
   stripeSprint: 'https://buy.stripe.com/dRm9ANb04g3f4x35VwaZi0g',        // Sprint de 30 días · precio normal · 149 €
   stripeVisita: 'https://buy.stripe.com/6oU9AN6JO3gte7DgAaaZi01',        // Visita presencial · 59,99 € (con códigos promocionales activados)
+  // Visita + nota simple en un solo pago (59,99 € + 14,99 € = 74,98 €).
+  // Con el enlace puesto, al marcar la casilla de la nota simple el total
+  // sube a 74,98 € y se cobra con este enlace. Vacío = la nota simple se
+  // gestiona aparte, como hasta ahora, y solo se cobran 59,99 €.
+  stripeVisitaNota: '',
 
   // Reseñas: pon true cuando haya al menos 3 reseñas cargadas en la web.
   showReviews: false

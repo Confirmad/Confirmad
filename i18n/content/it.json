@@ -444,7 +444,12 @@
       "whatsapp_ph": "+39 300 000 0000",
       "auth_contact": "Autorizzo ConfirMad a contattare proprietari a mio nome e a condividere con loro i dati della mia ricerca."
     },
-    "pre_refund": "Garanzia: se non ti piace come lavoriamo, chiedi il rimborso fino a 15 giorni dopo l'inizio dello Sprint e ti restituiamo il 100%."
+    "pre_refund": "Garanzia: se non ti piace come lavoriamo, chiedi il rimborso fino a 15 giorni dopo l'inizio dello Sprint e ti restituiamo il 100%.",
+    "sum_title": "Riepilogo",
+    "sum_nota": "Visura del Registro (nota simple)",
+    "sum_total": "Totale da pagare",
+    "addon_hint_total": "Si aggiunge al totale di questo pagamento.",
+    "sum_separate": "si paga a parte"
   },
   "scam_block": {
     "h2": "Qualcosa non ti torna?",
