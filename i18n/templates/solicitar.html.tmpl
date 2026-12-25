@@ -191,7 +191,7 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
 @media (min-width: 560px){ .field-row{ grid-template-columns:1fr 1fr; } }
 .sprint-group{ border:1px solid var(--line); border-radius:14px; background: rgba(255,255,255,0.55); padding: 14px 16px 2px; margin: 0 0 18px; }
 .sprint-group legend{ font-weight:800; font-size:0.95rem; color: var(--ink); padding: 0 6px; }
-.sprint-group .consent-field{ margin-bottom:14px; }
+#sprintFields .consent-field{ margin-bottom:20px; }
 .sprint-group textarea{ min-height:64px; }
 .check-grid{ display:grid; grid-template-columns:1fr; gap:6px; }
 @media (min-width: 560px){ .check-grid{ grid-template-columns:1fr 1fr; } }
@@ -256,15 +256,6 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
       <div class="field">
         <label for="phone">[[request.phone_label]]</label>
         <input id="phone" type="tel" placeholder="[[request.phone_placeholder]]" autocomplete="tel">
-      </div>
-      <div class="field" id="langField" hidden>
-        <label for="prefLang">[[request.sprint.lang_label]]</label>
-        <select id="prefLang">
-          <option value="Español">Español</option>
-          <option value="English">English</option>
-          <option value="Italiano">Italiano</option>
-          <option value="Français">Français</option>
-        </select>
       </div>
       </div>
       <div id="listingFields">
@@ -439,8 +430,8 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
   document.getElementById('preDuration').hidden = !isSprint;
   document.getElementById('preRefund').hidden = !isSprint;
 
-  // Sprint: its own sign-up questions instead of the listing fields; the
-  // contact details move to the last group, with WhatsApp and language.
+  // Sprint: six details before paying (name, email, WhatsApp, area, budget,
+  // move-in date). The rest of the profile is asked on WhatsApp after payment.
   var sprintFields = document.getElementById('sprintFields');
   var listingFields = document.getElementById('listingFields');
   if (isSprint){
@@ -449,14 +440,10 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
     sprintFields.hidden = false;
     listingFields.hidden = true;
     document.getElementById('listing').required = false;
-    document.getElementById('sprintContactSlot').appendChild(document.getElementById('contactFields'));
     var phoneInput = document.getElementById('phone');
     phoneInput.required = true;
     phoneInput.placeholder = REQ.sprint_whatsapp_ph;
     document.querySelector('label[for=phone]').textContent = REQ.sprint_whatsapp_label;
-    document.getElementById('langField').hidden = false;
-    var langMap = { es: 'Español', en: 'English', it: 'Italiano', fr: 'Français' };
-    document.getElementById('prefLang').value = langMap[STRIPE_LOCALE] || 'English';
     sprintFields.querySelectorAll('[data-sprint-required]').forEach(function(el){ el.required = true; });
     document.getElementById('step1Label').textContent = REQ.sprint_step1;
     // The Sprint has its own guarantee; the report line doesn't apply to it.
@@ -547,44 +534,46 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
       }));
     } catch (err) { console.warn('sessionStorage unavailable:', err); }
 
-    var utmLine = Object.keys(utmParams).length
-      ? Object.keys(utmParams).map(function(k){ return k + '=' + utmParams[k]; }).join(', ')
+    var utmSet = Object.keys(utmParams).filter(function(k){ return utmParams[k]; });
+    var utmLine = utmSet.length
+      ? utmSet.map(function(k){ return k + '=' + utmParams[k]; }).join(', ')
       : '(none)';
 
-    var message =
-      'Reference: ' + reference + '\n' +
-      'Plan: ' + plan.name + ' (' + plan.price + ', VAT included)\n' +
-      'Phone/WhatsApp: ' + phone + '\n' +
-      'Listing: ' + listing + '\n' +
-      'Landlord contact: ' + landlord + '\n' +
-      'UTM: ' + utmLine + '\n' +
-      'Notes: ' + notes + '\n' +
-      '--- Consent record (' + consentTimestamp + ') ---\n' +
-      'Requested immediate start within withdrawal period: ' + consentStart + '\n' +
-      'Acknowledged loss of withdrawal right / pro-rata payment: ' + consentWithdrawal + '\n' +
-      'Accepted Terms of Service and Privacy Policy: ' + consentTerms + '\n' +
-      'Opted in to marketing emails: ' + consentMarketing;
-
-    if (planKey === 'pack'){
-      message += '\nAuthorised sharing contact details and rental contract with MEDLA, and being contacted by MEDLA: ' + consentMedla;
-    }
-
+    // Only the lines that apply to this plan, so the email has no empty fields.
+    var lines = [
+      'Reference: ' + reference,
+      'Plan: ' + plan.name + ' (' + plan.price + ', VAT included)',
+      'Phone/WhatsApp: ' + phone
+    ];
     if (isSprint){
       var val = function(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; };
-      var authContact = document.getElementById('sAuthContact').checked;
-      var authAuto = document.getElementById('sAuthAuto').checked;
-      message +=
-        '\n--- 30-day Sprint sign-up ---\n' +
-        'Early-bird price: ' + (sprintEarly ? 'yes' : 'no') + '\n' +
-        'City and areas: ' + val('sZone') + '\n' +
-        'Max budget per month: ' + val('sBudget') + ' EUR | Type: ' + val('sType') + '\n' +
-        'Move-in: ' + val('sMoveIn') + ' | Months: ' + val('sMonths') + '\n' +
-        'Occupation: ' + val('sOccupation') + ' | Nationality: ' + val('sNationality') + '\n' +
-        'Anything else: ' + val('sNotes') + '\n' +
-        'Authorised contacting landlords on their behalf and sharing name, nationality, occupation and dates: ' + authContact + '\n' +
-        'May contact up to 2 matching listings a day without asking first: ' + authAuto + '\n' +
-        'Preferred language: ' + val('prefLang');
+      lines.push(
+        '--- 30-day Sprint sign-up ---',
+        'Early-bird price: ' + (sprintEarly ? 'yes' : 'no'),
+        'City and areas: ' + val('sZone'),
+        'Max budget per month: ' + val('sBudget') + ' EUR',
+        'Move-in: ' + val('sMoveIn'),
+        'Language (site version): ' + STRIPE_LOCALE,
+        'Authorised contacting landlords on their behalf and sharing the details of their search: ' + document.getElementById('sAuthContact').checked,
+        'Rest of the profile: asked on WhatsApp after payment'
+      );
+    } else {
+      lines.push('Listing: ' + listing);
+      if (landlord) lines.push('Landlord contact: ' + landlord);
+      if (notes) lines.push('Notes: ' + notes);
     }
+    lines.push(
+      'UTM: ' + utmLine,
+      '--- Consent record (' + consentTimestamp + ') ---',
+      'Requested immediate start within withdrawal period: ' + consentStart,
+      'Acknowledged loss of withdrawal right / pro-rata payment: ' + consentWithdrawal,
+      'Accepted Terms of Service and Privacy Policy: ' + consentTerms,
+      'Opted in to marketing emails: ' + consentMarketing
+    );
+    if (planKey === 'pack'){
+      lines.push('Authorised sharing contact details and rental contract with MEDLA, and being contacted by MEDLA: ' + consentMedla);
+    }
+    var message = lines.join('\n');
 
     if (addonNotaCheckbox && addonNotaCheckbox.checked){
       message += '\nAdd-on requested: Nota simple del Registro (+14.99 EUR, VAT included, invoiced separately)';

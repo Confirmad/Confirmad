@@ -451,19 +451,11 @@ def sprint_fieldset(lang_data):
 
     row = lambda *xs: '<div class="field-row">' + "".join(xs) + "</div>"
     parts = [
-        group("ga", text("sZone", "zone_label", "zone_ph", True)
-              + row(text("sBudget", "budget_label", "budget_ph", True, "number", ' min="0" inputmode="numeric"'),
-                    select("sType", "type_label", "type_opts", True))
-              + row(text("sMoveIn", "move_in_label", "", True, "date"),
-                    text("sMonths", "months_label", "months_ph", True, "number", ' min="1" max="60" inputmode="numeric"'))),
-        group("gb", row(select("sOccupation", "occupation_label", "occupation_opts", True),
-                        text("sNationality", "nationality_label", "nationality_ph", True))
-              + area("sNotes", "notes_label", "notes_ph")
-              + '<div class="consent-field"><label><input type="checkbox" id="sAuthContact" data-sprint-required>'
-              '<span>{0}</span></label></div>'.format(esc(t["auth_contact"]))
-              + '<div class="consent-field"><label><input type="checkbox" id="sAuthAuto">'
-              '<span>{0}</span></label></div>'.format(esc(t["auth_auto"]))),
-        '<fieldset class="sprint-group"><legend>{0}</legend><div id="sprintContactSlot"></div></fieldset>'.format(esc(t["gc"])),
+        text("sZone", "zone_label", "zone_ph", True),
+        row(text("sBudget", "budget_label", "budget_ph", True, "number", ' min="0" inputmode="numeric"'),
+            text("sMoveIn", "move_in_label", "", True, "date")),
+        '<div class="consent-field"><label><input type="checkbox" id="sAuthContact" data-sprint-required>'
+        '<span>{0}</span></label></div>'.format(esc(t["auth_contact"])),
     ]
     return '<div id="sprintFields" hidden>\n' + "\n".join(parts) + "\n</div>"
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="9a35176">
+<meta name="confirmad-build" content="5c23db5">
 <title>Réserver une vérification · ConfirMad</title>
 <meta name="description" content="Réservez une vérification indépendante d'une annonce de location à Madrid. Remplissez les détails de l'annonce, acceptez les conditions et payez en toute sécurité — nous commençons dès réception du paiement et des détails.">
 <meta name="robots" content="noindex, follow">
@@ -377,7 +377,7 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
 @media (min-width: 560px){ .field-row{ grid-template-columns:1fr 1fr; } }
 .sprint-group{ border:1px solid var(--line); border-radius:14px; background: rgba(255,255,255,0.55); padding: 14px 16px 2px; margin: 0 0 18px; }
 .sprint-group legend{ font-weight:800; font-size:0.95rem; color: var(--ink); padding: 0 6px; }
-.sprint-group .consent-field{ margin-bottom:14px; }
+#sprintFields .consent-field{ margin-bottom:20px; }
 .sprint-group textarea{ min-height:64px; }
 .check-grid{ display:grid; grid-template-columns:1fr; gap:6px; }
 @media (min-width: 560px){ .check-grid{ grid-template-columns:1fr 1fr; } }
@@ -459,15 +459,6 @@ html.sprint-eb .reg-only{ display:none !important; }
         <label for="phone">Téléphone ou WhatsApp (facultatif)</label>
         <input id="phone" type="tel" placeholder="+34 600 000 000" autocomplete="tel">
       </div>
-      <div class="field" id="langField" hidden>
-        <label for="prefLang">Langue préférée</label>
-        <select id="prefLang">
-          <option value="Español">Español</option>
-          <option value="English">English</option>
-          <option value="Italiano">Italiano</option>
-          <option value="Français">Français</option>
-        </select>
-      </div>
       </div>
       <div id="listingFields">
       <div class="field">
@@ -485,9 +476,9 @@ html.sprint-eb .reg-only{ display:none !important; }
       </div>
 
 <div id="sprintFields" hidden>
-<fieldset class="sprint-group"><legend>Ce que vous cherchez</legend><div class="field"><label for="sZone">Ville et quartiers</label><input id="sZone" type="text" placeholder="ex. Madrid : Chamberí, Argüelles" data-sprint-required></div><div class="field-row"><div class="field"><label for="sBudget">Budget maximum par mois (€)</label><input id="sBudget" type="number" placeholder="700" data-sprint-required min="0" inputmode="numeric"></div><div class="field"><label for="sType">Type</label><select id="sType" data-sprint-required><option value="">Choisir…</option><option value="Chambre">Chambre</option><option value="Studio">Studio</option><option value="Appartement entier">Appartement entier</option></select></div></div><div class="field-row"><div class="field"><label for="sMoveIn">Date d&#x27;entrée</label><input id="sMoveIn" type="date" placeholder="" data-sprint-required></div><div class="field"><label for="sMonths">Mois</label><input id="sMonths" type="number" placeholder="ex. 10" data-sprint-required min="1" max="60" inputmode="numeric"></div></div></fieldset>
-<fieldset class="sprint-group"><legend>Votre profil pour le propriétaire</legend><div class="field-row"><div class="field"><label for="sOccupation">Vous êtes…</label><select id="sOccupation" data-sprint-required><option value="">Choisir…</option><option value="Étudiant(e)">Étudiant(e)</option><option value="Salarié(e)">Salarié(e)</option><option value="Autre">Autre</option></select></div><div class="field"><label for="sNationality">Nationalité</label><input id="sNationality" type="text" placeholder="ex. française" data-sprint-required></div></div><div class="field"><label for="sNotes">Autre chose à savoir (facultatif)</label><textarea id="sNotes" placeholder="ex. salle de bain privée, animaux, nous sommes deux…"></textarea></div><div class="consent-field"><label><input type="checkbox" id="sAuthContact" data-sprint-required><span>J&#x27;autorise ConfirMad à contacter des propriétaires en mon nom et à leur communiquer mon nom, ma nationalité, ma profession et mes dates.</span></label></div><div class="consent-field"><label><input type="checkbox" id="sAuthAuto"><span>Vous pouvez contacter jusqu&#x27;à 2 annonces par jour qui me correspondent sans me demander avant. (Facultatif)</span></label></div></fieldset>
-<fieldset class="sprint-group"><legend>Vos coordonnées</legend><div id="sprintContactSlot"></div></fieldset>
+<div class="field"><label for="sZone">Ville et quartiers</label><input id="sZone" type="text" placeholder="ex. Madrid : Chamberí, Argüelles" data-sprint-required></div>
+<div class="field-row"><div class="field"><label for="sBudget">Budget maximum par mois (€)</label><input id="sBudget" type="number" placeholder="700" data-sprint-required min="0" inputmode="numeric"></div><div class="field"><label for="sMoveIn">Date d&#x27;entrée</label><input id="sMoveIn" type="date" placeholder="" data-sprint-required></div></div>
+<div class="consent-field"><label><input type="checkbox" id="sAuthContact" data-sprint-required><span>J&#x27;autorise ConfirMad à contacter des propriétaires en mon nom et à leur communiquer les informations de ma recherche.</span></label></div>
 </div>
 
       <div class="addon-field" id="addonNotaField">
@@ -577,7 +568,7 @@ html.sprint-eb .reg-only{ display:none !important; }
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 <script>
   var PLANS = {"online": {"name": "Contrôle en ligne de l'annonce", "price": "21 €", "turnaround": "Résultat en moins de 8 heures ouvrées", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visite sur place", "price": "59,99 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": ""}, "pack": {"name": "Visite + conseil juridique", "price": "169 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "sprint": {"name": "Sprint de 30 jours", "price": "149 €", "price_eb": "99 €", "turnaround": "30 jours · paiement unique, sans renouvellement", "stripe": ""}};
-  var REQ = {"submitting_button": "Direction le paiement…", "submit_button": "Continuer vers le paiement (commande avec obligation de paiement) →", "error_prefix": "Un problème est survenu lors de l'envoi de vos informations", "error_fallback": "Veuillez réessayer, ou écrivez-nous directement à contacto@confirmad.es.", "reference_label": "Votre référence", "pending_whatsapp_text": "Bonjour, je viens d'envoyer une demande (réf. {reference}) pour {plan}. Pouvez-vous m'envoyer le lien de paiement ?", "sprint_whatsapp_text": "Bonjour, je veux commencer le Sprint de 30 jours (réf. {reference})", "sprint_title": "Inscription au Sprint de 30 jours", "sprint_step1": "Votre recherche", "sprint_guarantee": "Garantie : si notre façon de travailler ne vous plaît pas, demandez le remboursement jusqu'à 15 jours après le début du Sprint et nous vous rendons 100 %.", "sprint_lede": "Juste l'essentiel : ce que vous cherchez et votre profil pour le propriétaire. En l'envoyant, vous passez au paiement.", "sprint_whatsapp_label": "WhatsApp (avec indicatif du pays)", "sprint_whatsapp_ph": "+33 6 00 00 00 00", "pre_price": "Prix total : {price}, TVA incluse, en un seul paiement.", "plan_desc": {"online": "Vérification au registre foncier par rapport à l'annonceur, recherche inversée des photos et comparaison du prix, avec un verdict clair. Valable pour n'importe quel logement en Espagne.", "visit": "Une personne visite le logement et vérifie son état réel, l'immeuble et le quartier, avec rapport écrit, photos datées et comparaison de prix. N'inclut pas l'extrait du registre foncier (nota simple), une option à 14,99 €.", "pack": "Tout ce qui est inclus dans la visite sur place, plus une révision du bail et un conseil juridique de notre partenaire MEDLA.", "sprint": "Pendant 30 jours, les meilleures nouvelles annonces chaque jour dans votre boîte mail, avec une alerte WhatsApp. Nous contactons les propriétaires en espagnol pour confirmer disponibilité et conditions (jusqu'à 30) et vous transmettons leur contact. Paiement unique, sans renouvellement automatique."}, "sprint_old_price": "149 €"};
+  var REQ = {"submitting_button": "Direction le paiement…", "submit_button": "Continuer vers le paiement (commande avec obligation de paiement) →", "error_prefix": "Un problème est survenu lors de l'envoi de vos informations", "error_fallback": "Veuillez réessayer, ou écrivez-nous directement à contacto@confirmad.es.", "reference_label": "Votre référence", "pending_whatsapp_text": "Bonjour, je viens d'envoyer une demande (réf. {reference}) pour {plan}. Pouvez-vous m'envoyer le lien de paiement ?", "sprint_whatsapp_text": "Bonjour, je veux commencer le Sprint de 30 jours (réf. {reference})", "sprint_title": "Inscription au Sprint de 30 jours", "sprint_step1": "Votre recherche", "sprint_guarantee": "Garantie : si notre façon de travailler ne vous plaît pas, demandez le remboursement jusqu'à 15 jours après le début du Sprint et nous vous rendons 100 %.", "sprint_lede": "Seulement six informations pour commencer. Vous complétez le reste de votre profil sur WhatsApp après le paiement.", "sprint_whatsapp_label": "WhatsApp (avec indicatif du pays)", "sprint_whatsapp_ph": "+33 6 00 00 00 00", "pre_price": "Prix total : {price}, TVA incluse, en un seul paiement.", "plan_desc": {"online": "Vérification au registre foncier par rapport à l'annonceur, recherche inversée des photos et comparaison du prix, avec un verdict clair. Valable pour n'importe quel logement en Espagne.", "visit": "Une personne visite le logement et vérifie son état réel, l'immeuble et le quartier, avec rapport écrit, photos datées et comparaison de prix. N'inclut pas l'extrait du registre foncier (nota simple), une option à 14,99 €.", "pack": "Tout ce qui est inclus dans la visite sur place, plus une révision du bail et un conseil juridique de notre partenaire MEDLA.", "sprint": "Pendant 30 jours, les meilleures nouvelles annonces chaque jour dans votre boîte mail, avec une alerte WhatsApp. Nous contactons les propriétaires en espagnol pour confirmer disponibilité et conditions (jusqu'à 30) et vous transmettons leur contact. Paiement unique, sans renouvellement automatique."}, "sprint_old_price": "149 €"};
   var STRIPE_LOCALE = "fr";
 
   function isValidEmail(value){
@@ -645,8 +636,8 @@ html.sprint-eb .reg-only{ display:none !important; }
   document.getElementById('preDuration').hidden = !isSprint;
   document.getElementById('preRefund').hidden = !isSprint;
 
-  // Sprint: its own sign-up questions instead of the listing fields; the
-  // contact details move to the last group, with WhatsApp and language.
+  // Sprint: six details before paying (name, email, WhatsApp, area, budget,
+  // move-in date). The rest of the profile is asked on WhatsApp after payment.
   var sprintFields = document.getElementById('sprintFields');
   var listingFields = document.getElementById('listingFields');
   if (isSprint){
@@ -655,14 +646,10 @@ html.sprint-eb .reg-only{ display:none !important; }
     sprintFields.hidden = false;
     listingFields.hidden = true;
     document.getElementById('listing').required = false;
-    document.getElementById('sprintContactSlot').appendChild(document.getElementById('contactFields'));
     var phoneInput = document.getElementById('phone');
     phoneInput.required = true;
     phoneInput.placeholder = REQ.sprint_whatsapp_ph;
     document.querySelector('label[for=phone]').textContent = REQ.sprint_whatsapp_label;
-    document.getElementById('langField').hidden = false;
-    var langMap = { es: 'Español', en: 'English', it: 'Italiano', fr: 'Français' };
-    document.getElementById('prefLang').value = langMap[STRIPE_LOCALE] || 'English';
     sprintFields.querySelectorAll('[data-sprint-required]').forEach(function(el){ el.required = true; });
     document.getElementById('step1Label').textContent = REQ.sprint_step1;
     // The Sprint has its own guarantee; the report line doesn't apply to it.
@@ -753,44 +740,46 @@ html.sprint-eb .reg-only{ display:none !important; }
       }));
     } catch (err) { console.warn('sessionStorage unavailable:', err); }
 
-    var utmLine = Object.keys(utmParams).length
-      ? Object.keys(utmParams).map(function(k){ return k + '=' + utmParams[k]; }).join(', ')
+    var utmSet = Object.keys(utmParams).filter(function(k){ return utmParams[k]; });
+    var utmLine = utmSet.length
+      ? utmSet.map(function(k){ return k + '=' + utmParams[k]; }).join(', ')
       : '(none)';
 
-    var message =
-      'Reference: ' + reference + '\n' +
-      'Plan: ' + plan.name + ' (' + plan.price + ', VAT included)\n' +
-      'Phone/WhatsApp: ' + phone + '\n' +
-      'Listing: ' + listing + '\n' +
-      'Landlord contact: ' + landlord + '\n' +
-      'UTM: ' + utmLine + '\n' +
-      'Notes: ' + notes + '\n' +
-      '--- Consent record (' + consentTimestamp + ') ---\n' +
-      'Requested immediate start within withdrawal period: ' + consentStart + '\n' +
-      'Acknowledged loss of withdrawal right / pro-rata payment: ' + consentWithdrawal + '\n' +
-      'Accepted Terms of Service and Privacy Policy: ' + consentTerms + '\n' +
-      'Opted in to marketing emails: ' + consentMarketing;
-
-    if (planKey === 'pack'){
-      message += '\nAuthorised sharing contact details and rental contract with MEDLA, and being contacted by MEDLA: ' + consentMedla;
-    }
-
+    // Only the lines that apply to this plan, so the email has no empty fields.
+    var lines = [
+      'Reference: ' + reference,
+      'Plan: ' + plan.name + ' (' + plan.price + ', VAT included)',
+      'Phone/WhatsApp: ' + phone
+    ];
     if (isSprint){
       var val = function(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; };
-      var authContact = document.getElementById('sAuthContact').checked;
-      var authAuto = document.getElementById('sAuthAuto').checked;
-      message +=
-        '\n--- 30-day Sprint sign-up ---\n' +
-        'Early-bird price: ' + (sprintEarly ? 'yes' : 'no') + '\n' +
-        'City and areas: ' + val('sZone') + '\n' +
-        'Max budget per month: ' + val('sBudget') + ' EUR | Type: ' + val('sType') + '\n' +
-        'Move-in: ' + val('sMoveIn') + ' | Months: ' + val('sMonths') + '\n' +
-        'Occupation: ' + val('sOccupation') + ' | Nationality: ' + val('sNationality') + '\n' +
-        'Anything else: ' + val('sNotes') + '\n' +
-        'Authorised contacting landlords on their behalf and sharing name, nationality, occupation and dates: ' + authContact + '\n' +
-        'May contact up to 2 matching listings a day without asking first: ' + authAuto + '\n' +
-        'Preferred language: ' + val('prefLang');
+      lines.push(
+        '--- 30-day Sprint sign-up ---',
+        'Early-bird price: ' + (sprintEarly ? 'yes' : 'no'),
+        'City and areas: ' + val('sZone'),
+        'Max budget per month: ' + val('sBudget') + ' EUR',
+        'Move-in: ' + val('sMoveIn'),
+        'Language (site version): ' + STRIPE_LOCALE,
+        'Authorised contacting landlords on their behalf and sharing the details of their search: ' + document.getElementById('sAuthContact').checked,
+        'Rest of the profile: asked on WhatsApp after payment'
+      );
+    } else {
+      lines.push('Listing: ' + listing);
+      if (landlord) lines.push('Landlord contact: ' + landlord);
+      if (notes) lines.push('Notes: ' + notes);
     }
+    lines.push(
+      'UTM: ' + utmLine,
+      '--- Consent record (' + consentTimestamp + ') ---',
+      'Requested immediate start within withdrawal period: ' + consentStart,
+      'Acknowledged loss of withdrawal right / pro-rata payment: ' + consentWithdrawal,
+      'Accepted Terms of Service and Privacy Policy: ' + consentTerms,
+      'Opted in to marketing emails: ' + consentMarketing
+    );
+    if (planKey === 'pack'){
+      lines.push('Authorised sharing contact details and rental contract with MEDLA, and being contacted by MEDLA: ' + consentMedla);
+    }
+    var message = lines.join('\n');
 
     if (addonNotaCheckbox && addonNotaCheckbox.checked){
       message += '\nAdd-on requested: Nota simple del Registro (+14.99 EUR, VAT included, invoiced separately)';
