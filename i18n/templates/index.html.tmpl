@@ -502,6 +502,7 @@
   .card-guarantee{ display:flex; gap:9px; align-items:flex-start; margin: 10px 0; }
   .card-guarantee svg{ flex:none; width:18px; height:18px; color: var(--stamp); margin-top:2px; }
   .card-guarantee p{ margin:0; font-size:0.86rem; color: var(--ink); max-width:none; }
+  .card-extra{ font-size:0.84rem; line-height:1.45; color: var(--ink-soft); margin: 0 0 12px; padding: 10px 12px; border:1px dashed var(--line); border-radius:12px; max-width:none; }
   .card-note{ font-size:0.84rem; color: var(--ink-soft); margin: 6px 0 10px; max-width:none; }
   .addon-box a{ color: var(--stamp); font-weight:700; text-underline-offset:3px; }
   .card-alt-link, .card-more-link{ display:block; text-align:center; margin-top:10px; font-size:0.88rem; color: var(--ink); font-weight:600; text-underline-offset:3px; }
@@ -1078,6 +1079,7 @@ section{ border-top:none; padding: 72px 0; }
             <li>[[pricing.visit_li2]]</li>
             <li>[[pricing.visit_li3]]</li>
           </ul>
+          <p class="card-extra">[[pricing.visit_nota_line]]</p>
           <div class="card-guarantee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><p>[[pricing.guarantee_access]]</p></div>
           <div class="card-guarantee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p>[[pricing.visit_report_guarantee]]</p></div>
           <a href="[[LANG_PREFIX]]/solicitar.html?plan=visit" class="btn btn-primary" data-plan="visit" data-position="pricing_card">[[pricing.visit_cta]]</a>
@@ -1168,6 +1170,10 @@ section{ border-top:none; padding: 72px 0; }
         <details>
           <summary aria-expanded="false">[[faq.q10]]<span class="ind"></span></summary>
           <p>[[faq.a10]]</p>
+        </details>
+        <details>
+          <summary aria-expanded="false">[[faq.q11]]<span class="ind"></span></summary>
+          <p>[[faq.a11]]</p>
         </details>
         <details>
           <summary aria-expanded="false">[[faq.q2]]<span class="ind"></span></summary>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="003d834">
+<meta name="confirmad-build" content="9a35176">
 <title>Reservar una comprobación · ConfirMad</title>
 <meta name="description" content="Reserva una comprobación independiente de un piso en alquiler en Madrid. Rellena los datos del anuncio, acepta las condiciones y paga de forma segura — empezamos en cuanto llegan el pago y los datos.">
 <meta name="robots" content="noindex, follow">
@@ -112,7 +112,7 @@
     "provider": {
      "@id": "https://confirmad.es/#business"
     },
-    "description": "Todo lo de la revisión online del anuncio, más una visita presencial con informe escrito, fotos fechadas y análisis de precio."
+    "description": "Una persona visita el piso y comprueba su estado real, el edificio y la zona, con informe escrito, fotos fechadas y comparación de precio. No incluye la nota simple del Registro, que es un extra opcional de 14,99 €."
    }
   },
   {
@@ -493,7 +493,7 @@ html.sprint-eb .reg-only{ display:none !important; }
       <div class="addon-field" id="addonNotaField">
         <label>
           <input type="checkbox" id="addonNota">
-          <span>+ Nota simple del Registro · +14,99 € (IVA incluido)</span>
+          <span>Quiero saber quién es el dueño: tramitad la nota simple del Registro · +14,99 € (IVA incluido)</span>
         </label>
         <p class="addon-hint">Lo gestionamos aparte por email o WhatsApp después de que reserves — no se añade a este pago.</p>
       </div>
@@ -577,7 +577,7 @@ html.sprint-eb .reg-only{ display:none !important; }
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 <script>
   var PLANS = {"online": {"name": "Revisión online del anuncio", "price": "21 €", "turnaround": "Resultado en menos de 8 horas hábiles", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visita presencial", "price": "59,99 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": ""}, "pack": {"name": "Visita + asesoría legal", "price": "169 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "sprint": {"name": "Sprint de 30 días", "price": "149 €", "price_eb": "99 €", "turnaround": "30 días · pago único, sin renovación", "stripe": ""}};
-  var REQ = {"submitting_button": "Te llevamos al pago…", "submit_button": "Continuar al pago (pedido con obligación de pago) →", "error_prefix": "Algo ha fallado al enviar tus datos", "error_fallback": "Inténtalo de nuevo, o escríbenos directamente a contacto@confirmad.es.", "reference_label": "Tu referencia", "pending_whatsapp_text": "Hola, acabo de enviar una solicitud (ref. {reference}) para {plan}. ¿Podéis enviarme el enlace de pago?", "sprint_whatsapp_text": "Hola, quiero empezar el Sprint de 30 días (ref. {reference})", "sprint_title": "Alta en el Sprint de 30 días", "sprint_step1": "Tu búsqueda", "sprint_guarantee": "Garantía: si no te gusta cómo trabajamos, pide el reembolso hasta 15 días después de empezar el Sprint y te devolvemos el 100 %.", "sprint_lede": "Solo lo esencial: qué buscas y tu perfil para el casero. Al enviarlo pasas al pago.", "sprint_whatsapp_label": "WhatsApp (con prefijo del país)", "sprint_whatsapp_ph": "+34 600 000 000", "pre_price": "Precio total: {price}, IVA incluido, en un solo pago.", "plan_desc": {"online": "Comprobación en el Registro de la Propiedad frente al anunciante, búsqueda inversa de fotos y comparación de precio, con un veredicto claro. Válido para cualquier piso en España.", "visit": "Todo lo de la revisión online del anuncio, más una visita presencial con informe escrito, fotos fechadas y análisis de precio.", "pack": "Todo lo de la visita presencial, más una revisión del contrato de alquiler y asesoramiento legal de nuestro socio MEDLA.", "sprint": "Durante 30 días, los mejores anuncios nuevos cada día en tu email, con aviso por WhatsApp. Contactamos a los caseros en español para confirmar disponibilidad y condiciones (hasta 30) y te pasamos su contacto. Pago único, sin renovación automática."}, "sprint_old_price": "149 €"};
+  var REQ = {"submitting_button": "Te llevamos al pago…", "submit_button": "Continuar al pago (pedido con obligación de pago) →", "error_prefix": "Algo ha fallado al enviar tus datos", "error_fallback": "Inténtalo de nuevo, o escríbenos directamente a contacto@confirmad.es.", "reference_label": "Tu referencia", "pending_whatsapp_text": "Hola, acabo de enviar una solicitud (ref. {reference}) para {plan}. ¿Podéis enviarme el enlace de pago?", "sprint_whatsapp_text": "Hola, quiero empezar el Sprint de 30 días (ref. {reference})", "sprint_title": "Alta en el Sprint de 30 días", "sprint_step1": "Tu búsqueda", "sprint_guarantee": "Garantía: si no te gusta cómo trabajamos, pide el reembolso hasta 15 días después de empezar el Sprint y te devolvemos el 100 %.", "sprint_lede": "Solo lo esencial: qué buscas y tu perfil para el casero. Al enviarlo pasas al pago.", "sprint_whatsapp_label": "WhatsApp (con prefijo del país)", "sprint_whatsapp_ph": "+34 600 000 000", "pre_price": "Precio total: {price}, IVA incluido, en un solo pago.", "plan_desc": {"online": "Comprobación en el Registro de la Propiedad frente al anunciante, búsqueda inversa de fotos y comparación de precio, con un veredicto claro. Válido para cualquier piso en España.", "visit": "Una persona visita el piso y comprueba su estado real, el edificio y la zona, con informe escrito, fotos fechadas y comparación de precio. No incluye la nota simple del Registro, que es un extra opcional de 14,99 €.", "pack": "Todo lo de la visita presencial, más una revisión del contrato de alquiler y asesoramiento legal de nuestro socio MEDLA.", "sprint": "Durante 30 días, los mejores anuncios nuevos cada día en tu email, con aviso por WhatsApp. Contactamos a los caseros en español para confirmar disponibilidad y condiciones (hasta 30) y te pasamos su contacto. Pago único, sin renovación automática."}, "sprint_old_price": "149 €"};
   var STRIPE_LOCALE = "es";
 
   function isValidEmail(value){

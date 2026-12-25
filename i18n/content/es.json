@@ -10,7 +10,7 @@
     "check_twitter_description": "Comprobación gratuita e instantánea de las señales de alarma más comunes en alquileres en Madrid.",
     "jsonld_description": "Visitas presenciales en Madrid, revisión online del anuncio para cualquier piso en España y Sprint de 30 días para buscar piso en Madrid, antes de que pagues.",
     "jsonld_offer_online": "Comprobación en el Registro de la Propiedad frente al anunciante, búsqueda inversa de fotos y comparación de precio, con un veredicto claro. Válido para cualquier piso en España.",
-    "jsonld_offer_visit": "Todo lo de la revisión online del anuncio, más una visita presencial con informe escrito, fotos fechadas y análisis de precio.",
+    "jsonld_offer_visit": "Una persona visita el piso y comprueba su estado real, el edificio y la zona, con informe escrito, fotos fechadas y comparación de precio. No incluye la nota simple del Registro, que es un extra opcional de 14,99 €.",
     "jsonld_offer_pack": "Todo lo de la visita presencial, más una revisión del contrato de alquiler y asesoramiento legal de nuestro socio MEDLA.",
     "business_title": "Verificación de pisos en Madrid para universidades y empresas | ConfirMad",
     "business_description": "Revisiones online de anuncios y visitas presenciales de pisos en Madrid para los estudiantes, empleados o clientes que traes de fuera. Precio según volumen.",
@@ -95,7 +95,7 @@
   "get": {
     "h2": "Qué incluye",
     "item1_title": "Es real",
-    "item1_body": "Registro y fotos verificados",
+    "item1_body": "El piso existe en la dirección del anuncio",
     "item2_title": "Coincide con el anuncio",
     "item2_body": "Habitaciones, estado y electrodomésticos",
     "item3_title": "Lo que no sale en las fotos",
@@ -146,7 +146,7 @@
     "online_schedule_note": "Horas hábiles: lunes a viernes de 9:00 a 18:00, excepto festivos en Madrid. Si lo pides en fin de semana, lo recibes el lunes.",
     "online_coverage": "Válido para cualquier piso en España, no solo en Madrid",
     "visit_addon_label": "Extra opcional",
-    "visit_addon_nota": "+ Nota simple del Registro · +14,99 € (IVA incluido)",
+    "visit_addon_nota": "Quiero saber quién es el dueño: tramitad la nota simple del Registro · +14,99 € (IVA incluido)",
     "pack_tag": "Visita + asesoría legal",
     "pack_amount": "169 €",
     "pack_turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora",
@@ -172,7 +172,8 @@
     "tailored_cta": "Pedir mi paquete por WhatsApp",
     "tailored_short": "¿Quieres ver varios pisos? Te preparamos un precio por paquete.",
     "updated": "Precios y condiciones actualizados el",
-    "updated_date": "22 de diciembre de 2026"
+    "updated_date": "22 de diciembre de 2026",
+    "visit_nota_line": "¿Quieres saber quién es el dueño? Te tramitamos la nota simple del Registro por 14,99 € más."
   },
   "about": {
     "h2": "Quién está detrás de esto",
@@ -206,7 +207,9 @@
     "a7_link": "Ver el Sprint de 30 días →",
     "a3_link": "Cómo funciona la revisión online en toda España →",
     "q10": "¿No basta con una videollamada con el casero?",
-    "a10": "Ayuda, pero el casero decide qué ves: el ángulo, la habitación, la hora del día. Nosotros vamos en persona, sin que nos guíen, y revisamos también el edificio, la calle y el ruido, y comprobamos que la dirección coincide con el anuncio. Todas las fotos del informe van fechadas."
+    "a10": "Ayuda, pero el casero decide qué ves: el ángulo, la habitación, la hora del día. Nosotros vamos en persona, sin que nos guíen, y revisamos también el edificio, la calle y el ruido, y comprobamos que la dirección coincide con el anuncio. Todas las fotos del informe van fechadas.",
+    "q11": "¿Comprobáis quién es el dueño?",
+    "a11": "La visita comprueba el piso en persona, no la propiedad. Si quieres saber quién es el titular, te tramitamos la nota simple por 14,99 €. La revisión online de 21 € ya la incluye."
   },
   "closing": {
     "h2": "Firma sabiendo lo que firmas.",

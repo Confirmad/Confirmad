@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="003d834">
+<meta name="confirmad-build" content="9a35176">
 <title>Book a check · ConfirMad</title>
 <meta name="description" content="Book an independent check of a Madrid rental listing. Fill in the listing details, agree to the terms, and pay securely — we start as soon as payment and the details come through.">
 <meta name="robots" content="noindex, follow">
@@ -112,7 +112,7 @@
     "provider": {
      "@id": "https://confirmad.es/#business"
     },
-    "description": "Everything in the online listing check, plus an in-person visit with a written report, dated photos and a price check."
+    "description": "A person visits the flat and checks its real condition, the building and the area, with a written report, dated photos and a price comparison. It does not include the Land Registry extract (nota simple), an optional €14.99 add-on."
    }
   },
   {
@@ -493,7 +493,7 @@ html.sprint-eb .reg-only{ display:none !important; }
       <div class="addon-field" id="addonNotaField">
         <label>
           <input type="checkbox" id="addonNota">
-          <span>+ Land Registry extract (nota simple) · +€14.99 (VAT included)</span>
+          <span>I want to know who the owner is: get the Land Registry extract (nota simple) · +€14.99 (VAT included)</span>
         </label>
         <p class="addon-hint">We'll arrange this separately by email or WhatsApp after you book — it isn't added to this payment.</p>
       </div>
@@ -577,7 +577,7 @@ html.sprint-eb .reg-only{ display:none !important; }
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 <script>
   var PLANS = {"online": {"name": "Online listing check", "price": "€21", "turnaround": "Result in under 8 business hours", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "In-person visit", "price": "€59.99", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": ""}, "pack": {"name": "Visit + legal review", "price": "€169", "turnaround": "Visit within 24 h of the landlord confirming a time", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "sprint": {"name": "30-day Sprint", "price": "€149", "price_eb": "€99", "turnaround": "30 days · one payment, no renewal", "stripe": ""}};
-  var REQ = {"submitting_button": "Taking you to payment…", "submit_button": "Continue to payment (order with obligation to pay) →", "error_prefix": "Something went wrong sending your details", "error_fallback": "Please try again, or email us directly at contacto@confirmad.es.", "reference_label": "Your reference", "pending_whatsapp_text": "Hi, I just submitted a request (ref. {reference}) for {plan}. Could you send me the payment link?", "sprint_whatsapp_text": "Hi, I'd like to start the 30-day Sprint (ref. {reference})", "sprint_title": "Sign up for the 30-day Sprint", "sprint_step1": "Your search", "sprint_guarantee": "Guarantee: if you don't like how we work, ask for a refund up to 15 days after your Sprint starts and we give you back 100%.", "sprint_lede": "Just the essentials: what you're looking for and your profile for the landlord. When you send it, you go on to payment.", "sprint_whatsapp_label": "WhatsApp (with country code)", "sprint_whatsapp_ph": "+34 600 000 000", "pre_price": "Total price: {price}, VAT included, in one payment.", "plan_desc": {"online": "Land Registry check against the advertiser, reverse photo search, and a price comparison, with a clear verdict. Valid for any flat in Spain.", "visit": "Everything in the online listing check, plus an in-person visit with a written report, dated photos and a price check.", "pack": "Everything in the in-person visit, plus a rental contract review and legal advice from our partner MEDLA.", "sprint": "For 30 days, the best new listings every day in your email, with a WhatsApp alert. We contact landlords in Spanish to confirm availability and conditions (up to 30) and pass you their contact. One payment, no automatic renewal."}, "sprint_old_price": "€149"};
+  var REQ = {"submitting_button": "Taking you to payment…", "submit_button": "Continue to payment (order with obligation to pay) →", "error_prefix": "Something went wrong sending your details", "error_fallback": "Please try again, or email us directly at contacto@confirmad.es.", "reference_label": "Your reference", "pending_whatsapp_text": "Hi, I just submitted a request (ref. {reference}) for {plan}. Could you send me the payment link?", "sprint_whatsapp_text": "Hi, I'd like to start the 30-day Sprint (ref. {reference})", "sprint_title": "Sign up for the 30-day Sprint", "sprint_step1": "Your search", "sprint_guarantee": "Guarantee: if you don't like how we work, ask for a refund up to 15 days after your Sprint starts and we give you back 100%.", "sprint_lede": "Just the essentials: what you're looking for and your profile for the landlord. When you send it, you go on to payment.", "sprint_whatsapp_label": "WhatsApp (with country code)", "sprint_whatsapp_ph": "+34 600 000 000", "pre_price": "Total price: {price}, VAT included, in one payment.", "plan_desc": {"online": "Land Registry check against the advertiser, reverse photo search, and a price comparison, with a clear verdict. Valid for any flat in Spain.", "visit": "A person visits the flat and checks its real condition, the building and the area, with a written report, dated photos and a price comparison. It does not include the Land Registry extract (nota simple), an optional €14.99 add-on.", "pack": "Everything in the in-person visit, plus a rental contract review and legal advice from our partner MEDLA.", "sprint": "For 30 days, the best new listings every day in your email, with a WhatsApp alert. We contact landlords in Spanish to confirm availability and conditions (up to 30) and pass you their contact. One payment, no automatic renewal."}, "sprint_old_price": "€149"};
   var STRIPE_LOCALE = "en";
 
   function isValidEmail(value){

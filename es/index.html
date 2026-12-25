@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="003d834">
+<meta name="confirmad-build" content="9a35176">
 <title>Verificar un piso en Madrid antes de pagar | ConfirMad</title>
 <meta name="description" content="¿Alquilas en Madrid sin poder ver el piso? Lo vemos por ti antes de que pagues: comprobamos que existe y te mandamos un informe con fotos fechadas.">
 <link rel="canonical" href="https://confirmad.es/es/">
@@ -111,7 +111,7 @@
     "provider": {
      "@id": "https://confirmad.es/#business"
     },
-    "description": "Todo lo de la revisión online del anuncio, más una visita presencial con informe escrito, fotos fechadas y análisis de precio."
+    "description": "Una persona visita el piso y comprueba su estado real, el edificio y la zona, con informe escrito, fotos fechadas y comparación de precio. No incluye la nota simple del Registro, que es un extra opcional de 14,99 €."
    }
   },
   {
@@ -231,6 +231,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Ayuda, pero el casero decide qué ves: el ángulo, la habitación, la hora del día. Nosotros vamos en persona, sin que nos guíen, y revisamos también el edificio, la calle y el ruido, y comprobamos que la dirección coincide con el anuncio. Todas las fotos del informe van fechadas."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Comprobáis quién es el dueño?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "La visita comprueba el piso en persona, no la propiedad. Si quieres saber quién es el titular, te tramitamos la nota simple por 14,99 €. La revisión online de 21 € ya la incluye."
    }
   },
   {
@@ -775,6 +783,7 @@
   .card-guarantee{ display:flex; gap:9px; align-items:flex-start; margin: 10px 0; }
   .card-guarantee svg{ flex:none; width:18px; height:18px; color: var(--stamp); margin-top:2px; }
   .card-guarantee p{ margin:0; font-size:0.86rem; color: var(--ink); max-width:none; }
+  .card-extra{ font-size:0.84rem; line-height:1.45; color: var(--ink-soft); margin: 0 0 12px; padding: 10px 12px; border:1px dashed var(--line); border-radius:12px; max-width:none; }
   .card-note{ font-size:0.84rem; color: var(--ink-soft); margin: 6px 0 10px; max-width:none; }
   .addon-box a{ color: var(--stamp); font-weight:700; text-underline-offset:3px; }
   .card-alt-link, .card-more-link{ display:block; text-align:center; margin-top:10px; font-size:0.88rem; color: var(--ink); font-weight:600; text-underline-offset:3px; }
@@ -1282,7 +1291,7 @@ html.sprint-eb .reg-only{ display:none !important; }
             <span class="get-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
             <div>
               <h3>Es real</h3>
-              <p>Registro y fotos verificados</p>
+              <p>El piso existe en la dirección del anuncio</p>
             </div>
           </div>
           <div class="get-item">
@@ -1367,6 +1376,7 @@ html.sprint-eb .reg-only{ display:none !important; }
             <li>El edificio, la calle y la zona, vistos de verdad</li>
             <li>Informe escrito con fotos fechadas y comparación de precio</li>
           </ul>
+          <p class="card-extra">¿Quieres saber quién es el dueño? Te tramitamos la nota simple del Registro por 14,99 € más.</p>
           <div class="card-guarantee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><p>Si el anunciante no nos deja entrar, lo intentamos otra vez gratis. Si tampoco, te devolvemos el 100 %.</p></div>
           <div class="card-guarantee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p>Recibes el informe en menos de 24 h desde la hora de visita acordada. Si no, te devolvemos el 100 %.</p></div>
           <a href="/es/solicitar.html?plan=visit" class="btn btn-primary" data-plan="visit" data-position="pricing_card">Reservar visita · 59,99 €</a>
@@ -1465,6 +1475,10 @@ html.sprint-eb .reg-only{ display:none !important; }
         <details>
           <summary aria-expanded="false">¿No basta con una videollamada con el casero?<span class="ind"></span></summary>
           <p>Ayuda, pero el casero decide qué ves: el ángulo, la habitación, la hora del día. Nosotros vamos en persona, sin que nos guíen, y revisamos también el edificio, la calle y el ruido, y comprobamos que la dirección coincide con el anuncio. Todas las fotos del informe van fechadas.</p>
+        </details>
+        <details>
+          <summary aria-expanded="false">¿Comprobáis quién es el dueño?<span class="ind"></span></summary>
+          <p>La visita comprueba el piso en persona, no la propiedad. Si quieres saber quién es el titular, te tramitamos la nota simple por 14,99 €. La revisión online de 21 € ya la incluye.</p>
         </details>
         <details>
           <summary aria-expanded="false">Ya he pagado una fianza — ¿podéis ayudarme igualmente?<span class="ind"></span></summary>

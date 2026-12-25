@@ -10,7 +10,7 @@
     "check_twitter_description": "Vérification gratuite et instantanée des signaux d'alerte les plus courants dans les locations à Madrid.",
     "jsonld_description": "Visites sur place à Madrid, contrôle en ligne de l'annonce pour tout logement en Espagne et Sprint de 30 jours pour chercher un logement à Madrid, avant que vous payiez.",
     "jsonld_offer_online": "Vérification au registre foncier par rapport à l'annonceur, recherche inversée des photos et comparaison du prix, avec un verdict clair. Valable pour n'importe quel logement en Espagne.",
-    "jsonld_offer_visit": "Tout ce qui est inclus dans le contrôle en ligne de l'annonce, plus une visite sur place avec rapport écrit, photos datées et analyse du prix.",
+    "jsonld_offer_visit": "Une personne visite le logement et vérifie son état réel, l'immeuble et le quartier, avec rapport écrit, photos datées et comparaison de prix. N'inclut pas l'extrait du registre foncier (nota simple), une option à 14,99 €.",
     "jsonld_offer_pack": "Tout ce qui est inclus dans la visite sur place, plus une révision du bail et un conseil juridique de notre partenaire MEDLA.",
     "business_title": "Vérification de logements à Madrid pour universités et entreprises | ConfirMad",
     "business_description": "Contrôles en ligne d'annonces et visites sur place de logements à Madrid pour les étudiants, salariés ou clients que vous faites venir. Tarif selon le volume.",
@@ -95,7 +95,7 @@
   "get": {
     "h2": "Ce que vous obtenez",
     "item1_title": "Il existe",
-    "item1_body": "Registre et photos vérifiés",
+    "item1_body": "Le logement existe à l'adresse de l'annonce",
     "item2_title": "Conforme à l'annonce",
     "item2_body": "Pièces, état et équipements",
     "item3_title": "Ce que les photos cachent",
@@ -146,7 +146,7 @@
     "online_schedule_note": "Heures ouvrées : du lundi au vendredi, 9h–18h, hors jours fériés à Madrid. Une demande le week-end est traitée le lundi.",
     "online_coverage": "Valable pour n'importe quel logement en Espagne, pas seulement à Madrid",
     "visit_addon_label": "Option supplémentaire",
-    "visit_addon_nota": "+ Extrait du registre foncier (nota simple) · +14,99 € (TVA incluse)",
+    "visit_addon_nota": "Je veux savoir qui est le propriétaire : demandez l'extrait du registre foncier (nota simple) · +14,99 € (TVA incluse)",
     "pack_tag": "Visite + conseil juridique",
     "pack_amount": "169 €",
     "pack_turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire",
@@ -172,7 +172,8 @@
     "tailored_cta": "Demander mon forfait sur WhatsApp",
     "tailored_short": "Plusieurs logements à voir ? Nous vous préparons un prix forfaitaire.",
     "updated": "Prix et conditions mis à jour le",
-    "updated_date": "22 décembre 2026"
+    "updated_date": "22 décembre 2026",
+    "visit_nota_line": "Vous voulez savoir qui est le propriétaire ? Nous demandons pour vous l'extrait du registre foncier (nota simple) pour 14,99 € de plus."
   },
   "about": {
     "h2": "Qui est derrière tout ça",
@@ -206,7 +207,9 @@
     "a7_link": "Voir le Sprint de 30 jours →",
     "a3_link": "Comment fonctionne le contrôle en ligne dans toute l'Espagne →",
     "q10": "Un appel vidéo avec le propriétaire ne suffit-il pas ?",
-    "a10": "Cela aide, mais c'est le propriétaire qui décide de ce que vous voyez : l'angle, la pièce, l'heure. Nous y allons en personne, sans être guidés, et vérifions aussi l'immeuble, la rue et le bruit, et que l'adresse correspond à l'annonce. Toutes les photos du rapport sont datées."
+    "a10": "Cela aide, mais c'est le propriétaire qui décide de ce que vous voyez : l'angle, la pièce, l'heure. Nous y allons en personne, sans être guidés, et vérifions aussi l'immeuble, la rue et le bruit, et que l'adresse correspond à l'annonce. Toutes les photos du rapport sont datées.",
+    "q11": "Vérifiez-vous qui est le propriétaire ?",
+    "a11": "La visite vérifie le logement en personne, pas la propriété. Si vous voulez savoir qui est le titulaire, nous demandons pour vous l'extrait du registre foncier (nota simple) pour 14,99 €. Le contrôle en ligne à 21 € l'inclut déjà."
   },
   "closing": {
     "h2": "Signez en sachant ce que vous signez.",

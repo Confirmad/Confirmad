@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="003d834">
+<meta name="confirmad-build" content="9a35176">
 <title>Visita a una casa a Madrid prima di pagare | ConfirMad</title>
 <meta name="description" content="Affitti a Madrid senza poter vedere la casa? La vediamo noi per te prima che paghi: verifichiamo che esista e ti mandiamo un report con foto datate.">
 <link rel="canonical" href="https://confirmad.es/it/">
@@ -111,7 +111,7 @@
     "provider": {
      "@id": "https://confirmad.es/#business"
     },
-    "description": "Tutto quello del controllo online dell'annuncio, più una visita di persona con report scritto, foto datate e analisi del prezzo."
+    "description": "Una persona visita la casa e ne verifica lo stato reale, l'edificio e la zona, con report scritto, foto datate e confronto del prezzo. Non include la visura del Registro (nota simple), un extra facoltativo da 14,99 €."
    }
   },
   {
@@ -231,6 +231,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Aiuta, ma è il proprietario a decidere cosa vedi: l'inquadratura, la stanza, l'ora del giorno. Noi andiamo di persona, senza essere guidati, e controlliamo anche l'edificio, la strada e il rumore, e verifichiamo che l'indirizzo corrisponda all'annuncio. Tutte le foto del report sono datate."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Verificate chi è il proprietario?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "La visita verifica la casa di persona, non la proprietà. Se vuoi sapere chi è l'intestatario, ti richiediamo la visura del Registro (nota simple) per 14,99 €. Il controllo online da 21 € la include già."
    }
   },
   {
@@ -775,6 +783,7 @@
   .card-guarantee{ display:flex; gap:9px; align-items:flex-start; margin: 10px 0; }
   .card-guarantee svg{ flex:none; width:18px; height:18px; color: var(--stamp); margin-top:2px; }
   .card-guarantee p{ margin:0; font-size:0.86rem; color: var(--ink); max-width:none; }
+  .card-extra{ font-size:0.84rem; line-height:1.45; color: var(--ink-soft); margin: 0 0 12px; padding: 10px 12px; border:1px dashed var(--line); border-radius:12px; max-width:none; }
   .card-note{ font-size:0.84rem; color: var(--ink-soft); margin: 6px 0 10px; max-width:none; }
   .addon-box a{ color: var(--stamp); font-weight:700; text-underline-offset:3px; }
   .card-alt-link, .card-more-link{ display:block; text-align:center; margin-top:10px; font-size:0.88rem; color: var(--ink); font-weight:600; text-underline-offset:3px; }
@@ -1282,7 +1291,7 @@ html.sprint-eb .reg-only{ display:none !important; }
             <span class="get-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
             <div>
               <h3>È vera</h3>
-              <p>Registro e foto verificati</p>
+              <p>La casa esiste all'indirizzo dell'annuncio</p>
             </div>
           </div>
           <div class="get-item">
@@ -1367,6 +1376,7 @@ html.sprint-eb .reg-only{ display:none !important; }
             <li>L'edificio, la strada e la zona, visti dal vivo</li>
             <li>Report scritto con foto datate e confronto del prezzo</li>
           </ul>
+          <p class="card-extra">Vuoi sapere chi è il proprietario? Ti richiediamo la visura del Registro (nota simple) per 14,99 € in più.</p>
           <div class="card-guarantee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><p>Se il padrone di casa non ci fa entrare, riproviamo gratis. Se fallisce anche quello, ti rimborsiamo al 100%.</p></div>
           <div class="card-guarantee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p>Ricevi il report entro 24 h dall'orario di visita concordato. Altrimenti ti rimborsiamo al 100%.</p></div>
           <a href="/it/solicitar.html?plan=visit" class="btn btn-primary" data-plan="visit" data-position="pricing_card">Prenota la visita · 59,99 €</a>
@@ -1465,6 +1475,10 @@ html.sprint-eb .reg-only{ display:none !important; }
         <details>
           <summary aria-expanded="false">Non basta una videochiamata con il proprietario?<span class="ind"></span></summary>
           <p>Aiuta, ma è il proprietario a decidere cosa vedi: l'inquadratura, la stanza, l'ora del giorno. Noi andiamo di persona, senza essere guidati, e controlliamo anche l'edificio, la strada e il rumore, e verifichiamo che l'indirizzo corrisponda all'annuncio. Tutte le foto del report sono datate.</p>
+        </details>
+        <details>
+          <summary aria-expanded="false">Verificate chi è il proprietario?<span class="ind"></span></summary>
+          <p>La visita verifica la casa di persona, non la proprietà. Se vuoi sapere chi è l'intestatario, ti richiediamo la visura del Registro (nota simple) per 14,99 €. Il controllo online da 21 € la include già.</p>
         </details>
         <details>
           <summary aria-expanded="false">Ho già pagato una caparra — potete aiutarmi comunque?<span class="ind"></span></summary>

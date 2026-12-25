@@ -10,7 +10,7 @@
     "check_twitter_description": "Free, instant check for common Madrid rental scam warning signs.",
     "jsonld_description": "In-person visits in Madrid, an online listing check for any flat in Spain and a 30-day Sprint to find a flat in Madrid, before you pay.",
     "jsonld_offer_online": "Land Registry check against the advertiser, reverse photo search, and a price comparison, with a clear verdict. Valid for any flat in Spain.",
-    "jsonld_offer_visit": "Everything in the online listing check, plus an in-person visit with a written report, dated photos and a price check.",
+    "jsonld_offer_visit": "A person visits the flat and checks its real condition, the building and the area, with a written report, dated photos and a price comparison. It does not include the Land Registry extract (nota simple), an optional €14.99 add-on.",
     "jsonld_offer_pack": "Everything in the in-person visit, plus a rental contract review and legal advice from our partner MEDLA.",
     "business_title": "Apartment checks in Madrid for universities and companies | ConfirMad",
     "business_description": "Online listing checks and in-person visits in Madrid for the students, staff or clients you bring from abroad. Priced by volume.",
@@ -95,7 +95,7 @@
   "get": {
     "h2": "What you get",
     "item1_title": "It's real",
-    "item1_body": "Registry and photos verified",
+    "item1_body": "The flat exists at the address in the listing",
     "item2_title": "Matches the listing",
     "item2_body": "Rooms, condition and appliances",
     "item3_title": "What photos don't show",
@@ -146,7 +146,7 @@
     "online_schedule_note": "Business hours: Monday to Friday, 9:00–18:00, except public holidays in Madrid. Ask over the weekend and you'll have it Monday.",
     "online_coverage": "Valid for any flat in Spain, not just Madrid",
     "visit_addon_label": "Optional add-on",
-    "visit_addon_nota": "+ Land Registry extract (nota simple) · +€14.99 (VAT included)",
+    "visit_addon_nota": "I want to know who the owner is: get the Land Registry extract (nota simple) · +€14.99 (VAT included)",
     "pack_tag": "Visit + legal review",
     "pack_amount": "€169",
     "pack_turnaround": "Visit within 24 h of the landlord confirming a time",
@@ -172,7 +172,8 @@
     "tailored_cta": "Get my package on WhatsApp",
     "tailored_short": "Want to see several flats? We'll put together a package price.",
     "updated": "Prices and conditions updated on",
-    "updated_date": "22 December 2026"
+    "updated_date": "22 December 2026",
+    "visit_nota_line": "Want to know who the owner is? We'll get the Land Registry extract (nota simple) for you for €14.99 more."
   },
   "about": {
     "h2": "Who's behind this",
@@ -206,7 +207,9 @@
     "a7_link": "See the 30-day Sprint →",
     "a3_link": "How the online listing check works anywhere in Spain →",
     "q10": "Isn't a video call with the landlord enough?",
-    "a10": "It helps, but the landlord decides what you see: the angle, the room, the time of day. We go in person, without being guided around, and also check the building, the street and the noise, and confirm the address matches the listing. Every photo in the report is dated."
+    "a10": "It helps, but the landlord decides what you see: the angle, the room, the time of day. We go in person, without being guided around, and also check the building, the street and the noise, and confirm the address matches the listing. Every photo in the report is dated.",
+    "q11": "Do you check who the owner is?",
+    "a11": "The visit checks the flat in person, not who owns it. If you want to know who the registered owner is, we'll get the Land Registry extract (nota simple) for you for €14.99. The €21 online check already includes it."
   },
   "closing": {
     "h2": "Sign knowing exactly what you're signing.",

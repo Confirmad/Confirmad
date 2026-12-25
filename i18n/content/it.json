@@ -10,7 +10,7 @@
     "check_twitter_description": "Verifica gratuita e immediata dei segnali d'allarme più comuni negli affitti a Madrid.",
     "jsonld_description": "Visite di persona a Madrid, controllo online dell'annuncio per qualsiasi casa in Spagna e Sprint di 30 giorni per cercare casa a Madrid, prima che tu paghi.",
     "jsonld_offer_online": "Controllo al Registro de la Propiedad rispetto all'inserzionista, ricerca inversa delle foto e confronto del prezzo, con un verdetto chiaro. Valido per qualsiasi appartamento in Spagna.",
-    "jsonld_offer_visit": "Tutto quello del controllo online dell'annuncio, più una visita di persona con report scritto, foto datate e analisi del prezzo.",
+    "jsonld_offer_visit": "Una persona visita la casa e ne verifica lo stato reale, l'edificio e la zona, con report scritto, foto datate e confronto del prezzo. Non include la visura del Registro (nota simple), un extra facoltativo da 14,99 €.",
     "jsonld_offer_pack": "Tutto quello della visita di persona, più una revisione del contratto d'affitto e consulenza legale dal nostro partner MEDLA.",
     "business_title": "Verifica di appartamenti a Madrid per università e aziende | ConfirMad",
     "business_description": "Controlli online degli annunci e visite di persona a Madrid per gli studenti, i dipendenti o i clienti che arrivano da fuori. Prezzo in base al volume.",
@@ -95,7 +95,7 @@
   "get": {
     "h2": "Cosa include",
     "item1_title": "È vera",
-    "item1_body": "Registro e foto verificati",
+    "item1_body": "La casa esiste all'indirizzo dell'annuncio",
     "item2_title": "Corrisponde all'annuncio",
     "item2_body": "Stanze, stato ed elettrodomestici",
     "item3_title": "Quello che le foto non mostrano",
@@ -146,7 +146,7 @@
     "online_schedule_note": "Orario lavorativo: dal lunedì al venerdì, 9:00–18:00, festivi di Madrid esclusi. Se lo richiedi nel weekend, lo ricevi il lunedì.",
     "online_coverage": "Valido per qualsiasi appartamento in Spagna, non solo a Madrid",
     "visit_addon_label": "Extra facoltativo",
-    "visit_addon_nota": "+ Visura del Registro immobiliare (nota simple) · +14,99 € (IVA inclusa)",
+    "visit_addon_nota": "Voglio sapere chi è il proprietario: richiedete la visura del Registro (nota simple) · +14,99 € (IVA inclusa)",
     "pack_tag": "Visita + consulenza legale",
     "pack_amount": "169 €",
     "pack_turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa",
@@ -172,7 +172,8 @@
     "tailored_cta": "Chiedi il pacchetto su WhatsApp",
     "tailored_short": "Vuoi vedere più case? Ti prepariamo un prezzo a pacchetto.",
     "updated": "Prezzi e condizioni aggiornati il",
-    "updated_date": "22 dicembre 2026"
+    "updated_date": "22 dicembre 2026",
+    "visit_nota_line": "Vuoi sapere chi è il proprietario? Ti richiediamo la visura del Registro (nota simple) per 14,99 € in più."
   },
   "about": {
     "h2": "Chi c'è dietro",
@@ -206,7 +207,9 @@
     "a7_link": "Vedi lo Sprint di 30 giorni →",
     "a3_link": "Come funziona il controllo online in tutta la Spagna →",
     "q10": "Non basta una videochiamata con il proprietario?",
-    "a10": "Aiuta, ma è il proprietario a decidere cosa vedi: l'inquadratura, la stanza, l'ora del giorno. Noi andiamo di persona, senza essere guidati, e controlliamo anche l'edificio, la strada e il rumore, e verifichiamo che l'indirizzo corrisponda all'annuncio. Tutte le foto del report sono datate."
+    "a10": "Aiuta, ma è il proprietario a decidere cosa vedi: l'inquadratura, la stanza, l'ora del giorno. Noi andiamo di persona, senza essere guidati, e controlliamo anche l'edificio, la strada e il rumore, e verifichiamo che l'indirizzo corrisponda all'annuncio. Tutte le foto del report sono datate.",
+    "q11": "Verificate chi è il proprietario?",
+    "a11": "La visita verifica la casa di persona, non la proprietà. Se vuoi sapere chi è l'intestatario, ti richiediamo la visura del Registro (nota simple) per 14,99 €. Il controllo online da 21 € la include già."
   },
   "closing": {
     "h2": "Firma sapendo cosa stai firmando.",
