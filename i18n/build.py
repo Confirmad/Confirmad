@@ -288,24 +288,18 @@ OFFERS = [
     ("visit", "59.99", _MADRID, ("plans", "visit"), ("meta", "jsonld_offer_visit")),
     ("pack", "169", _MADRID, ("plans", "pack"), ("meta", "jsonld_offer_pack")),
     ("sprint", "149", _MADRID, ("plans", "sprint"), ("meta", "jsonld_offer_sprint")),
-    ("premium1", "749.99", _MADRID, ("premium", "p1_name"), None),
-    ("premium2", "1499", _MADRID, ("premium", "p2_name"), None),
-    ("premium3", "1999", _MADRID, ("premium", "p3_name"), None),
 ]
 
 
-def _offer(spec, plans, meta, premium):
+def _offer(spec, plans, meta):
     key, price, area, name_src, desc_src = spec
-    if name_src[0] == "plans":
-        name = plans.get(name_src[1], {}).get("name", "")
-    else:
-        name = premium.get("name", "") + " · " + premium.get(name_src[1], "")
+    name = plans.get(name_src[1], {}).get("name", "")
     service = {"@type": "Service", "name": name, "areaServed": area,
                "provider": {"@id": BUSINESS_ID}}
     if desc_src:
         service["description"] = meta.get(desc_src[1], "")
     return {"@type": "Offer", "price": price, "priceCurrency": "EUR",
-            "url": SITE + ("/encuentra-piso.html" if key.startswith(("sprint", "premium")) else "/"),
+            "url": SITE + ("/encuentra-piso.html" if key == "sprint" else "/"),
             "itemOffered": service}
 
 
@@ -313,7 +307,6 @@ def org_jsonld(lang_data):
     """The one LocalBusiness entity every page describes, with a stable @id."""
     meta = lang_data.get("meta", {})
     plans = lang_data.get("plans", {})
-    premium = lang_data.get("premium", {})
     data = {
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
@@ -331,7 +324,7 @@ def org_jsonld(lang_data):
             {"@type": "Country", "name": "España"},
         ],
         "knowsLanguage": ["es", "en", "it", "fr"],
-        "priceRange": "€21–€1,999",
+        "priceRange": "€21–€169",
         "founder": {
             "@type": "Person",
             "name": "Santiago Antonio Platas Rengel",
@@ -340,7 +333,7 @@ def org_jsonld(lang_data):
             "sameAs": ["https://www.linkedin.com/in/santiagoplatas/"],
         },
         "sameAs": SAME_AS,
-        "makesOffer": [_offer(p, plans, meta, premium) for p in OFFERS],
+        "makesOffer": [_offer(p, plans, meta) for p in OFFERS],
     }
     return ('<script type="application/ld+json">\n'
             + json.dumps(data, ensure_ascii=False, indent=1) + "\n</script>")
@@ -592,7 +585,6 @@ def render(page, lang, template_text, lang_data, build_id, urls=None, extra=None
         "WA_SHARE_TEXT": quote(get_path(lang_data, "whatsapp.share_message") or ""),
         "EMAIL_SHARE_SUBJECT": quote(get_path(lang_data, "whatsapp.share_email_subject") or ""),
         "WA_BUSINESS_TEXT": quote(get_path(lang_data, "whatsapp.business_message") or ""),
-        "WA_PREMIUM_TEXT": quote(get_path(lang_data, "premium.wa") or ""),
         "WA_CUSTOM_PACK_TEXT": quote(get_path(lang_data, "whatsapp.custom_pack_message") or ""),
         "JSON_I18N_BUSINESS": json.dumps(
             {

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="7c05cd0">
+<meta name="confirmad-build" content="89d2857">
 <title>Visita a una casa a Madrid prima di pagare | ConfirMad</title>
 <meta name="description" content="Affitti a Madrid senza poter vedere la casa? La vediamo noi per te prima che paghi: verifichiamo che esista e ti mandiamo un report con foto datate.">
 <link rel="canonical" href="https://confirmad.es/it/">
@@ -61,7 +61,7 @@
   "it",
   "fr"
  ],
- "priceRange": "€21–€1,999",
+ "priceRange": "€21–€169",
  "founder": {
   "@type": "Person",
   "name": "Santiago Antonio Platas Rengel",
@@ -148,57 +148,6 @@
      "@id": "https://confirmad.es/#business"
     },
     "description": "Per 30 giorni, i migliori annunci nuovi ogni giorno nella tua email, con un avviso su WhatsApp. Contattiamo i proprietari in spagnolo per confermare disponibilità e condizioni (fino a 30) e ti passiamo il loro contatto. Pagamento unico, senza rinnovo automatico."
-   }
-  },
-  {
-   "@type": "Offer",
-   "price": "749.99",
-   "priceCurrency": "EUR",
-   "url": "https://confirmad.es/encuentra-piso.html",
-   "itemOffered": {
-    "@type": "Service",
-    "name": "Ricerca premium · Stanza",
-    "areaServed": {
-     "@type": "City",
-     "name": "Madrid"
-    },
-    "provider": {
-     "@id": "https://confirmad.es/#business"
-    }
-   }
-  },
-  {
-   "@type": "Offer",
-   "price": "1499",
-   "priceCurrency": "EUR",
-   "url": "https://confirmad.es/encuentra-piso.html",
-   "itemOffered": {
-    "@type": "Service",
-    "name": "Ricerca premium · Appartamento fino a 1.800 €/mese di affitto",
-    "areaServed": {
-     "@type": "City",
-     "name": "Madrid"
-    },
-    "provider": {
-     "@id": "https://confirmad.es/#business"
-    }
-   }
-  },
-  {
-   "@type": "Offer",
-   "price": "1999",
-   "priceCurrency": "EUR",
-   "url": "https://confirmad.es/encuentra-piso.html",
-   "itemOffered": {
-    "@type": "Service",
-    "name": "Ricerca premium · Appartamento oltre 1.800 €/mese di affitto",
-    "areaServed": {
-     "@type": "City",
-     "name": "Madrid"
-    },
-    "provider": {
-     "@id": "https://confirmad.es/#business"
-    }
    }
   }
  ]
@@ -1040,30 +989,9 @@
 .sec-item p{ margin:0 0 6px; font-size:0.86rem; color: var(--ink-soft); }
 .sec-item a{ font-size:0.86rem; font-weight:700; color: var(--stamp); }
 
-/* Premium search banner: full-width dark band, its own product category */
-.premium-band{ background: var(--ink); color:#fff; border-top:none; padding: 56px 0; box-shadow: inset 0 3px 0 #F2C14E; }
-.premium-inner{ display:flex; align-items:center; justify-content:space-between; gap:36px; }
-.premium-text{ max-width: 620px; }
-.premium-eyebrow{ display:inline-block; font-family: var(--font-mono); font-size:0.74rem; letter-spacing:0.08em; text-transform:uppercase; color:#9fd3b4; margin-bottom:10px; }
-.premium-star{ display:inline-block; margin:0 0 12px 10px; padding:4px 12px; border-radius:999px; background:#F2C14E; color:#16233B; font-weight:800; font-size:0.8rem; letter-spacing:0.01em; vertical-align:middle; box-shadow:0 6px 16px -8px rgba(242,193,78,0.8); }
-.premium-band h2{ color:#fff; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height:1.2; margin:0 0 10px; }
-.premium-sub{ color: rgba(255,255,255,0.85); font-size:1.05rem; margin:0 0 14px; max-width:none; }
-.premium-price{ display:inline-block; color:#fff; font-weight:700; font-size:0.92rem; background: rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:999px; padding:6px 14px; margin:0 0 14px; max-width:none; }
-.premium-more{ display:block; width:max-content; color:#9fd3b4; font-weight:700; font-size:0.95rem; text-underline-offset:3px; }
-.premium-more:hover{ color:#fff; }
-.premium-action{ flex:none; width: 320px; display:flex; flex-direction:column; align-items:stretch; gap:10px; }
-.premium-cta{ gap:10px; min-height:52px; background: var(--stamp); color:#fff; border-color: var(--stamp); font-size:1.02rem; padding:14px 24px; box-shadow: 0 14px 30px -14px rgba(0,0,0,0.6); }
-.premium-cta:hover{ background: var(--stamp-dark, #24493a); color:#fff; }
-.premium-cta svg{ width:20px; height:20px; flex:none; }
-.premium-note{ color: rgba(255,255,255,0.72); font-size:0.8rem; line-height:1.45; margin:0; text-align:center; max-width:none; }
-@media (max-width: 860px){
-  .premium-band{ padding: 44px 0; }
-  .premium-inner{ flex-direction:column; align-items:stretch; gap:24px; }
-  .premium-action{ width:auto; }
-}
 
 /* Design pass: steadier rhythm, larger headings, softer cards */
-@media (min-width: 900px){ section{ padding: 84px 0; } #get{ padding: 72px 0; } .premium-band{ padding: 64px 0; } }
+@media (min-width: 900px){ section{ padding: 84px 0; } #get{ padding: 72px 0; } }
 .section-head h2{ font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -0.02em; line-height: 1.2; }
 .section-head p{ font-size: 1.02rem; line-height: 1.6; }
 .price-card{ border-radius: 20px; }
@@ -1632,10 +1560,6 @@ html.sprint-eb .reg-only{ display:none !important; }
 
   // GA4 event tracking — only fires if gtag is loaded (i.e. cookies accepted)
   var PLANS = {"online": {"name": "Controllo online dell'annuncio", "price": "21 €", "turnaround": "Risultato in meno di 8 ore lavorative", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visita di persona", "price": "59,99 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": ""}, "pack": {"name": "Visita + consulenza legale", "price": "169 €", "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "sprint": {"name": "Sprint di 30 giorni", "price": "149 €", "price_eb": "99 €", "turnaround": "30 giorni · pagamento unico, senza rinnovo", "stripe": ""}};
-  document.addEventListener('click', function(e){
-    var el = e.target.closest && e.target.closest('[data-premium-cta]');
-    if (el) cmTrack('premium_call_click', { position: el.getAttribute('data-premium-cta') });
-  });
   function cmTrack(name, params){
     if (typeof window.gtag === 'function'){
       window.gtag('event', name, params || {});
