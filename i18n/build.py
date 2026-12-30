@@ -74,6 +74,7 @@ ORG_BLOCK_RE = re.compile(
 
 
 ACCENT_PATH = ROOT / "i18n" / "accent.css"
+CONFIG_TAG_RE = re.compile(r'<script src="/config\.js(?:\?v=[0-9a-f]+)?"></script>\n?')
 ACCENT_RE = re.compile(r'<style id="cm-accent">.*?</style>\n?', re.S)
 
 
@@ -83,8 +84,11 @@ def inject_accent(html):
     css = ACCENT_PATH.read_text(encoding="utf-8").strip()
     block = '<style id="cm-accent">\n' + css + "\n</style>\n"
     html = ACCENT_RE.sub("", html)
-    if 'src="/config.js"' not in html:
-        block = '<script src="/config.js"></script>\n' + block
+    # ?v=<hash of the file>: a change in config.js reaches visitors at once
+    # instead of waiting for their browser cache to expire.
+    ver = hashlib.md5((ROOT / "config.js").read_bytes()).hexdigest()[:8]
+    html = CONFIG_TAG_RE.sub("", html)
+    block = '<script src="/config.js?v=' + ver + '"></script>\n' + block
     return html.replace("</head>", block + "</head>", 1)
 
 
