@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="794f1f9">
+<meta name="confirmad-build" content="8308142">
 <title>Reservar una comprobación · ConfirMad</title>
 <meta name="description" content="Reserva una comprobación independiente de un piso en alquiler en Madrid. Rellena los datos del anuncio, acepta las condiciones y paga de forma segura — empezamos en cuanto llegan el pago y los datos.">
 <meta name="robots" content="noindex, follow">
@@ -83,7 +83,7 @@
    "@type": "Offer",
    "price": "21",
    "priceCurrency": "EUR",
-   "url": "https://confirmad.es/",
+   "url": "https://confirmad.es/comprobar-piso.html",
    "itemOffered": {
     "@type": "Service",
     "name": "Revisión online del anuncio",
@@ -101,7 +101,7 @@
    "@type": "Offer",
    "price": "59.99",
    "priceCurrency": "EUR",
-   "url": "https://confirmad.es/",
+   "url": "https://confirmad.es/comprobar-piso.html",
    "itemOffered": {
     "@type": "Service",
     "name": "Visita presencial",
@@ -112,25 +112,7 @@
     "provider": {
      "@id": "https://confirmad.es/#business"
     },
-    "description": "Una persona visita el piso y comprueba su estado real, el edificio y la zona, con informe escrito, fotos fechadas y comparación de precio. No incluye la nota simple del Registro, que es un extra opcional de 14,99 €."
-   }
-  },
-  {
-   "@type": "Offer",
-   "price": "169",
-   "priceCurrency": "EUR",
-   "url": "https://confirmad.es/",
-   "itemOffered": {
-    "@type": "Service",
-    "name": "Visita + asesoría legal",
-    "areaServed": {
-     "@type": "City",
-     "name": "Madrid"
-    },
-    "provider": {
-     "@id": "https://confirmad.es/#business"
-    },
-    "description": "Todo lo de la visita presencial, más una revisión del contrato de alquiler y asesoramiento legal de nuestro socio MEDLA."
+    "description": "Una persona visita el piso y comprueba su estado real, el edificio y la zona, con informe escrito, fotos fechadas y comparación de precio. No incluye la nota simple del Registro, que es un extra opcional de 14,99 €. Se puede añadir la revisión del contrato con un abogado de MEDLA por 109,01 € (169 € en total)."
    }
   },
   {
@@ -338,6 +320,7 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
 .order-summary h2{ font-size:0.8rem; font-family: var(--font-mono); font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color: var(--ink-faint); margin:0 0 10px; }
 .sum-line{ display:flex; justify-content:space-between; gap:14px; font-size:0.92rem; color: var(--ink-soft); padding:4px 0; }
 .sum-line span:last-child{ white-space:nowrap; color: var(--ink); text-align:right; }
+.sum-line span:last-child small{ display:block; font-size:0.76rem; color: var(--ink-faint); }
 .sum-total{ border-top:1px solid var(--line); margin-top:8px; padding-top:10px; font-weight:800; font-size:1.05rem; color: var(--ink); }
 .sum-total span:last-child{ font-size:1.3rem; }
 /* On wide screens the summary stays in view at the right of the form */
@@ -355,7 +338,7 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
 .pay-trust-founder img{ width:44px; height:44px; border-radius:50%; object-fit:cover; flex:none; }
 .pay-trust-founder p{ margin:0; font-size:0.86rem; color: var(--ink); }
 </style>
-<script src="/config.js?v=84a38003"></script>
+<script src="/config.js?v=2db33de6"></script>
 <style id="cm-accent">
 /* Yellow is the spark, not the base: green, white and navy carry the page.
    Yellow appears only on the one main button of a page and on small labels.
@@ -371,14 +354,43 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
    Without it (config not loaded) the regular price shows. */
 html:not(.sprint-eb) .eb-only{ display:none !important; }
 html.sprint-eb .reg-only{ display:none !important; }
+/* Menu: the two services are the only buttons; the page you are on is filled. */
+.nav-links .nav-svc{ display:inline-flex; align-items:center; padding:9px 16px; border-radius:999px; border:1.5px solid var(--stamp, #2F5D45); color: var(--stamp, #2F5D45); font-weight:700; text-decoration:none; }
+.nav-links .nav-svc::after{ display:none; }
+.nav-links .nav-svc:hover{ background: rgba(47,93,69,0.08); color: var(--stamp, #2F5D45); }
+.nav-links .nav-svc[aria-current="page"]{ background: var(--ink, #16233B); border-color: var(--ink, #16233B); color:#fff; }
+@media (max-width: 959px){
+  .nav-links .nav-svc{ display:flex; justify-content:center; margin: 6px 20px; padding: 14px 18px; font-size:1.02rem; }
+}
+/* Check page: two price cards, the free detector line and the links between services */
+@media (min-width: 900px){ .service-grid.two{ grid-template-columns: repeat(2, 1fr); max-width: 900px; margin-left:auto; margin-right:auto; } }
+.card-extra-medla img{ display:block; height:18px; width:auto; margin:0 0 6px; }
+.detector-line{ text-align:center; margin: 26px auto 0; max-width:none; font-size:0.98rem; }
+.detector-line a{ color: var(--stamp, #2F5D45); font-weight:700; text-underline-offset:3px; }
+.cross-link{ text-align:center; margin: 26px auto 0; max-width:none; }
+.cross-link a{ color:#fff; font-weight:700; text-underline-offset:4px; }
+.guarantee-section{ padding-top:0; padding-bottom:56px; background:#fff; border-top:none; }
+.guarantee-section .refund-banner{ display:flex; align-items:center; gap:22px; background: var(--stamp, #2F5D45); color:#fff; border-radius:22px; padding:26px 28px; margin:0; }
+.guarantee-section .refund-banner h2{ color:#fff; font-size: clamp(1.3rem, 3vw, 1.7rem); line-height:1.2; margin:0 0 8px; }
+.guarantee-section .refund-banner ul{ margin:0; padding-left:18px; display:grid; gap:6px; color: rgba(255,255,255,0.94); font-size:1rem; line-height:1.5; }
+.guarantee-section .refund-badge{ flex:none; width:86px; height:86px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.35rem; }
+@media (max-width: 560px){ .guarantee-section .refund-banner{ flex-direction:column; align-items:flex-start; padding:22px; } .guarantee-section .refund-badge{ width:68px; height:68px; font-size:1.1rem; } }
+/* Sprint: start on WhatsApp, card payment as the quieter second option */
+.cta-card-link{ display:inline-block; margin-top:12px; font-size:0.92rem; font-weight:600; text-underline-offset:3px; }
+.cta-card-p{ margin: 12px 0 0; max-width:none; }
+.find-hero .cta-card-link{ color:#fff; opacity:0.9; margin-top:0; }
+.btn .wa-ico{ width:20px; height:20px; flex:none; margin-right:8px; }
+.sprint-card .cta-card-p{ text-align:center; }
+.closing-section .cross-link a{ font-weight:600; }
 </style>
+<script src="/cm-events.js?v=3c0c613c" defer></script>
 </head>
 <body>
 
 <header class="site">
   <div class="wrap" style="display:flex; align-items:center; justify-content:space-between;">
-    <a href="/es/" class="brand"><img src="/confirmad-logo-horizontal.png" alt="ConfirMad" class="brand-logo"></a>
-    <a href="/es/#pricing" class="back">← Volver a los precios</a>
+    <a href="/es/" class="brand"><picture><source srcset="/confirmad-logo-320.webp" type="image/webp"><img src="/confirmad-logo-320.png" alt="ConfirMad" class="brand-logo" width="121" height="30"></picture></a>
+    <a href="/es/comprobar-piso.html#pricing" class="back" id="backLink">← Volver a los precios</a>
   </div>
 </header>
 
@@ -451,15 +463,18 @@ html.sprint-eb .reg-only{ display:none !important; }
         <p class="addon-hint" id="addonHint">Lo gestionamos aparte por email o WhatsApp después de que reserves — no se añade a este pago.</p>
       </div>
 
+      <div class="addon-field" id="addonMedlaField">
+        <label>
+          <input type="checkbox" id="addonMedla">
+          <span>Añadir revisión del contrato con abogado (MEDLA) · +109,01 €</span>
+        </label>
+        <p class="addon-hint">Un abogado de nuestro socio MEDLA revisa tu contrato de alquiler y te asesora antes de firmar. ConfirMad recibe una compensación por esta colaboración.</p>
+      </div>
+
       <div class="field promo-code" id="promoField" hidden>
         <label for="promoCode">¿Tienes un código de descuento?</label>
         <input id="promoCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Tu código">
         <p class="promo-note">El descuento se aplica en la página de pago, antes de pagar.</p>
-      </div>
-
-      <div class="medla-box" id="medlaBox">
-        <img src="/medla-logo.png" alt="MEDLA Asesores" loading="lazy" decoding="async" width="90" height="25">
-        <p>El asesoramiento jurídico lo presta MEDLA, socio externo de ConfirMad. ConfirMad recibe una compensación por esta colaboración.</p>
       </div>
 
       <div class="consent-field">
@@ -483,7 +498,7 @@ html.sprint-eb .reg-only{ display:none !important; }
       <div class="consent-field consent-medla" id="consentMedlaField">
         <label>
           <input type="checkbox" id="consentMedla">
-          <span>Autorizo a ConfirMad a facilitar a MEDLA Asesores mis datos de contacto y mi contrato de alquiler, y a que MEDLA me contacte para prestarme el asesoramiento jurídico incluido en el pack.</span>
+          <span>Autorizo a ConfirMad a facilitar a MEDLA Asesores mis datos de contacto y mi contrato de alquiler, y a que MEDLA me contacte para prestarme el asesoramiento jurídico de la revisión del contrato que he añadido.</span>
         </label>
       </div>
       <div class="consent-field">
@@ -496,6 +511,7 @@ html.sprint-eb .reg-only{ display:none !important; }
       <aside class="order-summary" id="orderSummary" aria-live="polite">
         <h2>Resumen</h2>
         <div class="sum-line"><span id="sumPlanName"></span><span id="sumPlanPrice"></span></div>
+        <div class="sum-line" id="sumMedlaLine" hidden><span>Revisión del contrato con abogado (MEDLA)</span><span id="sumMedlaPrice"></span></div>
         <div class="sum-line" id="sumNotaLine" hidden><span>Nota simple del Registro</span><span id="sumNotaPrice"></span></div>
         <div class="sum-line" id="sumPromoLine" hidden><span>Código de descuento <strong id="sumPromoCode"></strong></span><span>se aplica al pagar</span></div>
         <div class="sum-line sum-total"><span>Total a pagar</span><span id="sumTotal"></span></div>
@@ -522,7 +538,7 @@ html.sprint-eb .reg-only{ display:none !important; }
         <p class="pay-trust-line" id="trustGuarantee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span>Si el casero no nos deja entrar, o el informe no llega en las 24 h siguientes a la visita acordada, te devolvemos el 100 %</span></p>
         <p class="pay-trust-line"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Pago seguro con tarjeta a través de Stripe</span></p>
         <div class="pay-trust-founder" id="trustFounder">
-          <img src="/confirmad-founder-santiago.jpg" alt="Santiago" width="44" height="44" loading="lazy" decoding="async">
+          <picture><source srcset="/confirmad-founder-santiago.webp" type="image/webp"><img src="/confirmad-founder-santiago.jpg" alt="Santiago" width="44" height="44" loading="lazy" decoding="async"></picture>
           <p><strong>Santiago</strong> · Reviso cada informe antes de enviártelo.</p>
         </div>
       </div>
@@ -543,8 +559,8 @@ html.sprint-eb .reg-only{ display:none !important; }
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 <script>
-  var PLANS = {"online": {"name": "Revisión online del anuncio", "price": "21 €", "turnaround": "Resultado en menos de 8 horas hábiles", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visita presencial", "price": "59,99 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": ""}, "pack": {"name": "Visita + asesoría legal", "price": "169 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "sprint": {"name": "Sprint de 30 días", "price": "149 €", "price_eb": "99 €", "turnaround": "30 días · pago único, sin renovación", "stripe": ""}};
-  var REQ = {"submitting_button": "Te llevamos al pago…", "submit_button": "Continuar al pago (pedido con obligación de pago) →", "error_prefix": "Algo ha fallado al enviar tus datos", "error_fallback": "Inténtalo de nuevo, o escríbenos directamente a contacto@confirmad.es.", "reference_label": "Tu referencia", "pending_whatsapp_text": "Hola, acabo de enviar una solicitud (ref. {reference}) para {plan}. ¿Podéis enviarme el enlace de pago?", "sprint_whatsapp_text": "Hola, quiero empezar el Sprint de 30 días (ref. {reference})", "sprint_title": "Alta en el Sprint de 30 días", "sprint_step1": "Tu búsqueda", "addon_hint_total": "Se suma al total de este pago.", "sum_separate": "se cobra aparte", "sprint_guarantee": "Garantía: si no te gusta cómo trabajamos, pide el reembolso hasta 15 días después de empezar el Sprint y te devolvemos el 100 %.", "sprint_lede": "Solo seis datos para empezar. El resto de tu perfil lo completas por WhatsApp después del pago.", "sprint_whatsapp_label": "WhatsApp (con prefijo del país)", "sprint_whatsapp_ph": "+34 600 000 000", "pre_price": "Precio total: {price}, IVA incluido, en un solo pago.", "plan_desc": {"online": "Comprobación en el Registro de la Propiedad frente al anunciante, búsqueda inversa de fotos y comparación de precio, con un veredicto claro. Válido para cualquier piso en España.", "visit": "Una persona visita el piso y comprueba su estado real, el edificio y la zona, con informe escrito, fotos fechadas y comparación de precio. No incluye la nota simple del Registro, que es un extra opcional de 14,99 €.", "pack": "Todo lo de la visita presencial, más una revisión del contrato de alquiler y asesoramiento legal de nuestro socio MEDLA.", "sprint": "Durante 30 días, los mejores anuncios nuevos cada día en tu email, con aviso por WhatsApp. Contactamos a los caseros en español para confirmar disponibilidad y condiciones (hasta 30) y te pasamos su contacto. Pago único, sin renovación automática."}, "sprint_old_price": "149 €"};
+  var PLANS = {"online": {"name": "Revisión online del anuncio", "price": "21 €", "turnaround": "Resultado en menos de 8 horas hábiles", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visita presencial", "price": "59,99 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": ""}, "pack": {"name": "Visita con revisión del contrato", "price": "169 €", "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "sprint": {"name": "Sprint de 30 días", "price": "149 €", "price_eb": "99 €", "turnaround": "30 días · pago único, sin renovación", "stripe": ""}};
+  var REQ = {"submitting_button": "Te llevamos al pago…", "submit_button": "Continuar al pago (pedido con obligación de pago) →", "error_prefix": "Algo ha fallado al enviar tus datos", "error_fallback": "Inténtalo de nuevo, o escríbenos directamente a contacto@confirmad.es.", "reference_label": "Tu referencia", "pending_whatsapp_text": "Hola, acabo de enviar una solicitud (ref. {reference}) para {plan}. ¿Podéis enviarme el enlace de pago?", "sprint_whatsapp_text": "Hola, quiero empezar el Sprint de 30 días (ref. {reference})", "sprint_title": "Alta en el Sprint de 30 días", "sprint_step1": "Tu búsqueda", "addon_hint_total": "Se suma al total de este pago.", "sum_separate": "se cobra aparte", "sum_medla": "Revisión del contrato con abogado (MEDLA)", "back_check": "/es/comprobar-piso.html#pricing", "back_sprint": "/es/encuentra-piso.html#pricing", "sprint_guarantee": "Garantía: si no te gusta cómo trabajamos, pide el reembolso hasta 15 días después de empezar el Sprint y te devolvemos el 100 %.", "sprint_lede": "Solo seis datos para empezar. El resto de tu perfil lo completas por WhatsApp después del pago.", "sprint_whatsapp_label": "WhatsApp (con prefijo del país)", "sprint_whatsapp_ph": "+34 600 000 000", "pre_price": "Precio total: {price}, IVA incluido, en un solo pago.", "plan_desc": {"online": "Comprobación en el Registro de la Propiedad frente al anunciante, búsqueda inversa de fotos y comparación de precio, con un veredicto claro. Válido para cualquier piso en España.", "visit": "Una persona visita el piso y comprueba su estado real, el edificio y la zona, con informe escrito, fotos fechadas y comparación de precio. No incluye la nota simple del Registro, que es un extra opcional de 14,99 €. Se puede añadir la revisión del contrato con un abogado de MEDLA por 109,01 € (169 € en total).", "sprint": "Durante 30 días, los mejores anuncios nuevos cada día en tu email, con aviso por WhatsApp. Contactamos a los caseros en español para confirmar disponibilidad y condiciones (hasta 30) y te pasamos su contacto. Pago único, sin renovación automática."}, "sprint_old_price": "149 €"};
   var STRIPE_LOCALE = "es";
 
   function isValidEmail(value){
@@ -585,6 +601,10 @@ html.sprint-eb .reg-only{ display:none !important; }
   // Old links (launch price, subscriber price, guided search) land on today's plans.
   if (requested === 'visit_early' || requested === 'visit_sub'){ requested = 'visit'; }
   if (requested === 'pilot15' || requested === 'pilot30'){ requested = 'sprint'; }
+  // The 169 EUR pack is now the visit with the contract review ticked. Old
+  // links (flyers, partner PDFs) open the visit with that box already checked.
+  var cameFromPack = requested === 'pack';
+  if (cameFromPack){ requested = 'visit'; }
   var planKey = PLANS[requested] ? requested : 'visit';
   var isVisitPlan = planKey === 'visit';
   var isSprint = planKey === 'sprint';
@@ -614,6 +634,7 @@ html.sprint-eb .reg-only{ display:none !important; }
 
   // Sprint: six details before paying (name, email, WhatsApp, area, budget,
   // move-in date). The rest of the profile is asked on WhatsApp after payment.
+  if (isSprint){ document.getElementById('backLink').setAttribute('href', REQ.back_sprint); }
   var sprintFields = document.getElementById('sprintFields');
   var listingFields = document.getElementById('listingFields');
   if (isSprint){
@@ -635,69 +656,97 @@ html.sprint-eb .reg-only{ display:none !important; }
 
   var addonNotaField = document.getElementById('addonNotaField');
   var addonNotaCheckbox = document.getElementById('addonNota');
-  if (isVisitPlan){ addonNotaField.classList.add('show'); }
-  else { addonNotaField.classList.remove('show'); addonNotaCheckbox.checked = false; }
+  var addonMedlaField = document.getElementById('addonMedlaField');
+  var addonMedlaCheckbox = document.getElementById('addonMedla');
+  if (isVisitPlan){
+    addonNotaField.classList.add('show');
+    addonMedlaField.classList.add('show');
+    if (cameFromPack){ addonMedlaCheckbox.checked = true; }
+  } else {
+    addonNotaField.classList.remove('show'); addonNotaCheckbox.checked = false;
+    addonMedlaField.classList.remove('show'); addonMedlaCheckbox.checked = false;
+  }
 
-  // Order summary: what will be charged now. With a visit + nota simple
-  // payment link in /config.js, ticking the nota simple adds its 14,99 € to
-  // this payment; without it, the nota simple is arranged and charged apart.
-  var NOTA_PRICE = 14.99;
+  // Order summary: what will be charged now, with one payment link per
+  // combination of extras. Links that are filled in by hand live in /config.js.
+  //   visit                         59,99   stripeVisita
+  //   visit + nota simple           74,98   stripeVisitaNota
+  //   visit + contract review      169,00   the old pack link (plans.pack.stripe)
+  //   visit + review + nota simple 183,99   stripeVisitaMedlaNota
+  // While a link with the nota simple is empty, the nota simple is arranged
+  // and charged apart and the summary says so.
+  var NOTA_PRICE = 14.99, MEDLA_PRICE = 109.01;
+  function isStripe(u){ return /^https:\/\/buy\.stripe\.com\//.test(u || ''); }
   var notaLink = isVisitPlan ? (CFG.stripeVisitaNota || '') : '';
-  var notaInTotal = /^https:\/\/buy\.stripe\.com\//.test(notaLink);
+  var medlaLink = isVisitPlan ? ((PLANS.pack && PLANS.pack.stripe) || '') : '';
+  var medlaNotaLink = isVisitPlan ? (CFG.stripeVisitaMedlaNota || '') : '';
   var baseStripe = plan.stripe, basePrice = plan.price;
+  var HINT_APART = document.getElementById('addonHint').textContent;
   function toNumber(text){ return parseFloat(String(text).replace(/[^0-9.,]/g, '').replace(',', '.')) || 0; }
   function money(n){
     var v = n.toFixed(2);
     if (STRIPE_LOCALE === 'en') return '€' + v.replace(/\.00$/, '');
     return v.replace('.', ',').replace(/,00$/, '') + ' €';
   }
-  if (notaInTotal){ document.getElementById('addonHint').textContent = REQ.addon_hint_total; }
-  function updateSummary(){
-    var withNota = isVisitPlan && addonNotaCheckbox.checked;
-    var charged = withNota && notaInTotal;
-    plan.stripe = charged ? notaLink : baseStripe;
-    plan.price = charged ? money(toNumber(basePrice) + NOTA_PRICE) : basePrice;
-    document.getElementById('sumPlanName').textContent = plan.name;
-    document.getElementById('sumPlanPrice').textContent = basePrice;
-    document.getElementById('sumNotaLine').hidden = !withNota;
-    document.getElementById('sumNotaPrice').textContent = '+' + money(NOTA_PRICE) + (charged ? '' : ' · ' + REQ.sum_separate);
-    document.getElementById('sumTotal').textContent = plan.price;
-    document.getElementById('prePrice').textContent = REQ.pre_price.replace('{price}', plan.price);
-    if (isVisitPlan){
-      document.getElementById('planAmount').innerHTML = plan.price + ' <span class="vat-note">IVA incluido</span>';
-    }
-  }
-  addonNotaCheckbox.addEventListener('change', updateSummary);
-  updateSummary();
-
-  // Discount code (visit only). The code is never written on the site: the
-  // visitor types it and Stripe checks it and applies the discount at payment.
-  var promoInput = document.getElementById('promoCode');
-  function promoCode(){ return isVisitPlan ? promoInput.value.replace(/\s+/g, '').toUpperCase() : ''; }
-  if (isVisitPlan && /^https:\/\/buy\.stripe\.com\//.test(baseStripe)){
-    document.getElementById('promoField').hidden = false;
-    promoInput.addEventListener('input', function(){
-      var code = promoCode();
-      document.getElementById('sumPromoLine').hidden = !code;
-      document.getElementById('sumPromoCode').textContent = code;
-    });
-  }
-
-  var medlaBox = document.getElementById('medlaBox');
+  var withNota = false, withMedla = false, notaCharged = false;
   var consentMedlaField = document.getElementById('consentMedlaField');
   var consentMedlaCheckbox = document.getElementById('consentMedla');
-  // Pack only: the customer must authorise sharing their details and
-  // contract with MEDLA, and being contacted by MEDLA, before paying.
-  if (planKey === 'pack'){
-    medlaBox.classList.add('show');
-    consentMedlaField.classList.add('show');
-    consentMedlaCheckbox.required = true;
-  } else {
-    medlaBox.classList.remove('show');
-    consentMedlaField.classList.remove('show');
-    consentMedlaCheckbox.required = false;
-    consentMedlaCheckbox.checked = false;
+  var promoInput = document.getElementById('promoCode');
+  function updateSummary(){
+    withNota = isVisitPlan && addonNotaCheckbox.checked;
+    withMedla = isVisitPlan && addonMedlaCheckbox.checked;
+    var total = toNumber(basePrice);
+    var link = baseStripe;
+    notaCharged = false;
+    if (withMedla){
+      total += MEDLA_PRICE;
+      if (withNota && isStripe(medlaNotaLink)){ link = medlaNotaLink; total += NOTA_PRICE; notaCharged = true; }
+      else { link = medlaLink; }
+    } else if (withNota && isStripe(notaLink)){
+      link = notaLink; total += NOTA_PRICE; notaCharged = true;
+    }
+    var extras = withNota || withMedla;
+    plan.stripe = link;
+    plan.price = extras ? money(total) : basePrice;
+    document.getElementById('sumPlanName').textContent = plan.name;
+    document.getElementById('sumPlanPrice').textContent = basePrice;
+    document.getElementById('sumMedlaLine').hidden = !withMedla;
+    document.getElementById('sumMedlaPrice').textContent = '+' + money(MEDLA_PRICE);
+    document.getElementById('sumNotaLine').hidden = !withNota;
+    document.getElementById('sumNotaPrice').innerHTML = '+' + money(NOTA_PRICE) + (notaCharged ? '' : '<small>' + REQ.sum_separate + '</small>');
+    document.getElementById('sumTotal').textContent = plan.price;
+    document.getElementById('prePrice').textContent = REQ.pre_price.replace('{price}', plan.price);
+    // The hint under the nota simple says whether it joins this payment.
+    var willJoin = withMedla ? isStripe(medlaNotaLink) : isStripe(notaLink);
+    document.getElementById('addonHint').textContent = willJoin ? REQ.addon_hint_total : HINT_APART;
+    if (isVisitPlan){
+      document.getElementById('planAmount').innerHTML = plan.price + ' <span class="vat-note">IVA incluido</span>';
+      document.getElementById('preService').textContent = plan.name + '. ' + ((REQ.plan_desc || {})[planKey] || '')
+        + (withMedla ? ' + ' + REQ.sum_medla + '.' : '');
+    }
+    // Contract review: the customer must authorise sharing their details and
+    // contract with MEDLA, and being contacted by MEDLA, before paying.
+    consentMedlaField.classList.toggle('show', withMedla);
+    consentMedlaCheckbox.required = withMedla;
+    if (!withMedla){ consentMedlaCheckbox.checked = false; }
+    // The discount code is for the visit on its own (it is checked by Stripe
+    // on the visit payment links), so it is not offered with the contract review.
+    var promoOk = isVisitPlan && isStripe(baseStripe) && !withMedla;
+    document.getElementById('promoField').hidden = !promoOk;
+    var code = promoCode();
+    document.getElementById('sumPromoLine').hidden = !code;
+    document.getElementById('sumPromoCode').textContent = code;
   }
+  // Discount code (visit only). The code is never written on the site: the
+  // visitor types it and Stripe checks it and applies the discount at payment.
+  function promoCode(){
+    if (!isVisitPlan || !isStripe(baseStripe) || (addonMedlaCheckbox && addonMedlaCheckbox.checked)) return '';
+    return promoInput.value.replace(/\s+/g, '').toUpperCase();
+  }
+  addonNotaCheckbox.addEventListener('change', updateSummary);
+  addonMedlaCheckbox.addEventListener('change', updateSummary);
+  promoInput.addEventListener('input', updateSummary);
+  updateSummary();
 
   // GA4 event tracking — only fires if gtag is loaded (i.e. cookies accepted).
   // begin_checkout itself fires earlier, when the "Book a visit"/etc. button
@@ -706,12 +755,6 @@ html.sprint-eb .reg-only{ display:none !important; }
     if (typeof window.gtag === 'function'){
       window.gtag('event', name, trackParams || {});
     }
-  }
-  var waFloat = document.querySelector('.whatsapp-float');
-  if (waFloat){
-    waFloat.addEventListener('click', function(){
-      cmTrack('whatsapp_click', { position: 'float' });
-    });
   }
 
   var utmParams = {};
@@ -747,15 +790,18 @@ html.sprint-eb .reg-only{ display:none !important; }
     var consentWithdrawal = document.getElementById('consentWithdrawal').checked;
     var consentTerms = document.getElementById('consentTerms').checked;
     var consentMarketing = document.getElementById('consentMarketing').checked;
-    var consentMedla = planKey === 'pack' ? consentMedlaCheckbox.checked : null;
+    var consentMedla = withMedla ? consentMedlaCheckbox.checked : null;
     var consentTimestamp = new Date().toISOString();
     var reference = generateReference();
 
     formError.classList.remove('show');
+    if (window.cmEvent){
+      window.cmEvent('checkout_enviado', { plan: planKey, extra_nota: withNota ? 'si' : 'no', extra_medla: withMedla ? 'si' : 'no' });
+    }
 
     try {
       sessionStorage.setItem('confirmad_order', JSON.stringify({
-        reference: reference, plan: planKey, planName: plan.name, amount: plan.price,
+        reference: reference, plan: withMedla ? 'pack' : planKey, planName: withMedla ? PLANS.pack.name : plan.name, amount: plan.price,
         turnaround: plan.turnaround, name: name, email: email, phone: phone,
         listing: listing, lang: STRIPE_LOCALE, createdAt: consentTimestamp
       }));
@@ -769,7 +815,7 @@ html.sprint-eb .reg-only{ display:none !important; }
     // Only the lines that apply to this plan, so the email has no empty fields.
     var lines = [
       'Reference: ' + reference,
-      'Plan: ' + plan.name + ' (' + plan.price + ', VAT included)',
+      'Plan: ' + plan.name + (withMedla ? ' + contract review (MEDLA)' : '') + ' (total charged now: ' + plan.price + ', VAT included)',
       'Phone/WhatsApp: ' + phone
     ];
     if (isSprint){
@@ -797,14 +843,15 @@ html.sprint-eb .reg-only{ display:none !important; }
       'Accepted Terms of Service and Privacy Policy: ' + consentTerms,
       'Opted in to marketing emails: ' + consentMarketing
     );
-    if (planKey === 'pack'){
+    if (withMedla){
+      lines.push('Add-on included in this payment: contract review by a MEDLA lawyer (+109.01 EUR, VAT included)');
       lines.push('Authorised sharing contact details and rental contract with MEDLA, and being contacted by MEDLA: ' + consentMedla);
     }
     if (promoCode()) lines.push('Discount code typed (checked by Stripe at payment): ' + promoCode());
     var message = lines.join('\n');
 
-    if (addonNotaCheckbox && addonNotaCheckbox.checked){
-      message += notaInTotal
+    if (withNota){
+      message += notaCharged
         ? '\nAdd-on included in this payment: Nota simple del Registro (+14.99 EUR, VAT included). Total charged: ' + plan.price
         : '\nAdd-on requested: Nota simple del Registro (+14.99 EUR, VAT included, invoiced separately)';
     }
@@ -835,7 +882,7 @@ html.sprint-eb .reg-only{ display:none !important; }
         consent_start: consentStart ? 'Yes' : 'No',
         consent_withdrawal: consentWithdrawal ? 'Yes' : 'No',
         consent_timestamp: consentTimestamp,
-        consent_medla: planKey === 'pack' ? (consentMedla ? 'Yes' : 'No') : '',
+        consent_medla: withMedla ? (consentMedla ? 'Yes' : 'No') : '',
         listing: listing
       });
       if (/^https:\/\/buy\.stripe\.com\//.test(plan.stripe)){

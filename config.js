@@ -28,6 +28,12 @@ window.CONFIRMAD_CONFIG = {
   // gestiona aparte, como hasta ahora, y solo se cobran 59,99 €.
   stripeVisitaNota: 'https://buy.stripe.com/3cI9AN0lq9ERd3zgAaaZi0h',
 
+  // Visita + revisión del contrato con abogado (MEDLA) + nota simple, en un
+  // solo pago (59,99 € + 109,01 € + 14,99 € = 183,99 €). Mientras esté vacío,
+  // con las dos casillas marcadas se cobran 169 € (visita + revisión del
+  // contrato, con el enlace de siempre) y la nota simple se cobra aparte.
+  stripeVisitaMedlaNota: '',
+
   // Reseñas: pon true cuando haya al menos 3 reseñas cargadas en la web.
   showReviews: false
 };

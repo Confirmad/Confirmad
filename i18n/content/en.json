@@ -1,21 +1,25 @@
 {
   "meta": {
-    "index_title": "Madrid flat viewing: check it before you pay | ConfirMad",
-    "index_description": "Renting in Madrid without seeing the flat? We see it for you before you pay: we check it exists and send you a report with dated photos.",
-    "index_og_description": "For students and newcomers who can't view the flat in person. In-person visit for €59.99, with a report and dated photos before you pay.",
-    "index_twitter_description": "For students and newcomers who can't view the flat in person.",
+    "index_title": "Rent in Madrid from abroad, without scams | ConfirMad",
+    "index_description": "Renting in Madrid from another country? We check the flat you've found before you pay, or help you find one with the 30-day Sprint.",
+    "index_og_description": "Check a flat before you pay (online check €21, in-person visit €59.99) or find one with the 30-day Sprint.",
+    "index_twitter_description": "Check a Madrid flat before you pay, or find one with our help.",
     "check_title": "Is this rental listing a scam? Check it for free | ConfirMad",
     "check_description": "Answer a few questions about the listing and see straight away if it shows the classic scam signs: unrealistic price, deposit before viewing, landlord abroad.",
     "check_og_description": "Free, instant check for common Madrid rental scam warning signs. No sign-up: it runs entirely in your browser and nothing is sent to us unless you choose to.",
     "check_twitter_description": "Free, instant check for common Madrid rental scam warning signs.",
     "jsonld_description": "In-person visits in Madrid, an online listing check for any flat in Spain and a 30-day Sprint to find a flat in Madrid, before you pay.",
     "jsonld_offer_online": "Land Registry check against the advertiser, reverse photo search, and a price comparison, with a clear verdict. Valid for any flat in Spain.",
-    "jsonld_offer_visit": "A person visits the flat and checks its real condition, the building and the area, with a written report, dated photos and a price comparison. It does not include the Land Registry extract (nota simple), an optional €14.99 add-on.",
-    "jsonld_offer_pack": "Everything in the in-person visit, plus a rental contract review and legal advice from our partner MEDLA.",
+    "jsonld_offer_visit": "A person visits the flat and checks its real condition, the building and the area, with a written report, dated photos and a price comparison. It does not include the Land Registry extract (nota simple), an optional €14.99 add-on. A contract review by a MEDLA lawyer can be added for €109.01 (€169 in total).",
     "business_title": "Apartment checks in Madrid for universities and companies | ConfirMad",
     "business_description": "Online listing checks and in-person visits in Madrid for the students, staff or clients you bring from abroad. Priced by volume.",
-    "index_og_title": "A Madrid flat you haven't seen? We'll see it for you before you pay",
-    "jsonld_offer_sprint": "For 30 days, the best new listings every day in your email, with a WhatsApp alert. We contact landlords in Spanish to confirm availability and conditions (up to 30) and pass you their contact. One payment, no automatic renewal."
+    "index_og_title": "Rent in Madrid without scams, even from another country",
+    "jsonld_offer_sprint": "For 30 days, the best new listings every day in your email, with a WhatsApp alert. We contact landlords in Spanish to confirm availability and conditions (up to 30) and pass you their contact. One payment, no automatic renewal.",
+    "comprobar_title": "Madrid flat viewing: check it before you pay | ConfirMad",
+    "comprobar_description": "Renting in Madrid without seeing the flat? We see it for you before you pay: we check it exists and send you a report with dated photos.",
+    "comprobar_og_title": "A Madrid flat you haven't seen? We'll see it for you before you pay",
+    "comprobar_og_description": "For students and newcomers who can't view the flat in person. In-person visit for €59.99, with a report and dated photos before you pay.",
+    "comprobar_twitter_description": "For students and newcomers who can't view the flat in person."
   },
   "plans": {
     "online": {
@@ -31,7 +35,7 @@
       "stripe": ""
     },
     "pack": {
-      "name": "Visit + legal review",
+      "name": "Visit with contract review",
       "price": "€169",
       "turnaround": "Visit within 24 h of the landlord confirming a time",
       "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"
@@ -55,7 +59,9 @@
     "menu_label": "Open menu",
     "request_cta_short": "Book",
     "guides": "Guides",
-    "check_short": "Free check"
+    "check_short": "Free check",
+    "svc_check": "Check a flat",
+    "svc_find": "Find a flat"
   },
   "hero": {
     "audience": "For anyone renting in Madrid from abroad",
@@ -147,33 +153,19 @@
     "online_coverage": "Valid for any flat in Spain, not just Madrid",
     "visit_addon_label": "Optional add-on",
     "visit_addon_nota": "I want to know who the owner is: get the Land Registry extract (nota simple) · +€14.99 (VAT included)",
-    "pack_tag": "Visit + legal review",
-    "pack_amount": "€169",
-    "pack_turnaround": "Visit within 24 h of the landlord confirming a time",
-    "pack_li1": "Everything in the in-person visit",
-    "pack_li2": "Your rental contract reviewed by a lawyer at MEDLA, our legal partner",
-    "pack_li3": "A direct answer to your questions before you sign",
     "pack_disclosure": "Legal advice is provided by MEDLA, an external partner of ConfirMad. ConfirMad receives compensation for this partnership.",
-    "pack_cta": "Book the pack · €169",
-    "custom_pack_line": "Several flats?",
-    "custom_pack_cta": "Message us on WhatsApp.",
     "visit_alias": "express check",
     "visit_report_guarantee": "You get the report within 24 h of the agreed visit time. If not, you get a full refund.",
-    "more_h3": "Other options",
     "online_short": "We check the Land Registry, the photos, the advertiser and the price. For any flat in Spain.",
-    "pack_short": "The in-person visit, plus a MEDLA lawyer reviews your contract before you sign.",
     "check_title": "Red-flag check",
     "check_price": "Free",
     "check_short": "Run a listing past the most common scam signs in 2 minutes.",
     "check_cta": "Try the free check",
-    "tailored_eyebrow": "Tailored package",
-    "tailored_title": "Visiting several flats? We'll build you a tailored package",
-    "tailored_body": "Tell us how many flats you want to see and where, and we'll put together a package price, cheaper than booking each visit separately.",
-    "tailored_cta": "Get my package on WhatsApp",
-    "tailored_short": "Want to see several flats? We'll put together a package price.",
     "updated": "Prices and conditions updated on",
-    "updated_date": "22 December 2026",
-    "visit_nota_line": "Want to know who the owner is? We'll get the Land Registry extract (nota simple) for you for €14.99 more."
+    "updated_date": "31 December 2026",
+    "visit_nota_line": "Want to know who the owner is? We'll get the Land Registry extract (nota simple) for you for €14.99 more.",
+    "visit_medla_line": "About to sign? Add a contract review by a MEDLA lawyer for €109.01 more (€169 in total).",
+    "visit_addon_medla": "Add a contract review by a lawyer (MEDLA) · +€109.01"
   },
   "about": {
     "h2": "Who's behind this",
@@ -191,17 +183,17 @@
     "q3": "Do you check flats outside Madrid?",
     "a3": "In-person visits are within the city of Madrid. The online listing check (€21) works for any flat in Spain: the Land Registry, the photos and the price are all checked remotely.",
     "q4": "Is this legal advice?",
-    "a4": "No. We check that what you were promised matches reality. We're not lawyers, and we don't review contracts for legal validity — except on the visit + legal review pack, where our partner MEDLA does exactly that (see below).",
+    "a4": "No. We check that what you were promised matches reality. We're not lawyers, and we don't review contracts for legal validity — unless you add the contract review to your visit: our partner MEDLA does that.",
     "q5": "How common are rental scams?",
     "a5": "In the ESN/ESU International Student Housing Report (2023), around 7,000 exchange students across Europe answered this question: 1 in 4 said they had experienced a housing scam while searching; among those who came to Spain, 21%.",
     "a5_source_label": "Source:",
     "a5_source_name": "ESU/ESN, International Student Housing Report, 2023",
     "q6": "Can my parents pay for it?",
-    "a6": "Yes — use the share buttons in the pricing section to send them the link, or they can book directly using your details.",
+    "a6": "Yes: send them the link to this page, or they can book directly using your details.",
     "q7": "What's the 30-day Sprint?",
     "a7": "It's our flat-search service: for 30 days we email you the best new listings that fit what you're looking for every day, and alert you on WhatsApp. When you like one, we contact the landlord in Spanish, confirm availability and conditions, and pass you their contact so you can negotiate and sign. It costs €149 VAT included, as one payment with no automatic renewal.<span class=\"eb-only\"> Right now the first 10 customers get it for €99.</span><!--/eb-->",
     "q8": "Who is MEDLA?",
-    "a8": "MEDLA Asesores is an independent law firm we partner with for the visit + legal review pack. ConfirMad isn't a law firm, and we receive compensation for this partnership.",
+    "a8": "MEDLA Asesores is an independent law firm we partner with: it reviews your contract if you add that option to your visit (€109.01 more). ConfirMad isn't a law firm, and we receive compensation for this partnership.",
     "q9": "Can you view the flat for me if I'm not in Madrid?",
     "a9": "Yes, that's exactly what we're for. We go within 24 hours of the advertiser confirming a time, check the flat exists and matches the listing, and send you a report with dated photos so you can decide before you pay.",
     "a7_link": "See the 30-day Sprint →",
@@ -209,7 +201,12 @@
     "q10": "Isn't a video call with the landlord enough?",
     "a10": "It helps, but the landlord decides what you see: the angle, the room, the time of day. We go in person, without being guided around, and also check the building, the street and the noise, and confirm the address matches the listing. Every photo in the report is dated.",
     "q11": "Do you check who the owner is?",
-    "a11": "The visit checks the flat in person, not who owns it. If you want to know who the registered owner is, we'll get the Land Registry extract (nota simple) for you for €14.99. The €21 online check already includes it."
+    "a11": "The visit checks the flat in person, not who owns it. If you want to know who the registered owner is, we'll get the Land Registry extract (nota simple) for you for €14.99. The €21 online check already includes it.",
+    "q12": "Can I have several flats visited?",
+    "a12": "Yes. Message us on WhatsApp with how many flats and where they are, and we'll give you one price for all of them.",
+    "a12_link": "Message us on WhatsApp →",
+    "q13": "Can you help with immigration, tax or legal matters?",
+    "a13": "We'll put you in touch with MEDLA, the law firm we work with. Message us and we'll explain."
   },
   "closing": {
     "h2": "Sign knowing exactly what you're signing.",
@@ -235,10 +232,11 @@
     "share_message": "I'm using ConfirMad to verify a Madrid rental before paying anything — thought you should see this too: https://confirmad.es",
     "share_email_subject": "A listing I'm checking with ConfirMad",
     "business_message": "Hi, I'd like to ask about ConfirMad for our organization",
-    "custom_pack_message": "Hi, I'd like to visit several flats — could you put together a custom pack for me?",
+    "custom_pack_message": "Hi, I'd like to have several flats visited — could you give me a price for all of them?",
     "legal_message": "Hi, I need immigration, tax or legal advice. Here's my situation:",
     "sprint_message": "Hi, I'd like to start the 30-day Sprint",
-    "sprint_question": "Hi, I have a question about the 30-day Sprint"
+    "sprint_question": "Hi, I have a question about the 30-day Sprint",
+    "sprint_start": "Hi, I'd like to start the 30-day Sprint.\nLooking in (area): \nMaximum budget per month: \nMove-in date: \nRoom or flat, and for how many people: "
   },
   "business": {
     "h2": "For relocation agencies, universities and companies",
@@ -417,7 +415,7 @@
     "reference_label": "Your reference",
     "addon_hint": "We'll arrange this separately by email or WhatsApp after you book — it isn't added to this payment.",
     "pending_whatsapp_text": "Hi, I just submitted a request (ref. {reference}) for {plan}. Could you send me the payment link?",
-    "consent_medla": "I authorise ConfirMad to share my contact details and rental contract with MEDLA Asesores, and for MEDLA to contact me to provide the legal advice included in the pack.",
+    "consent_medla": "I authorise ConfirMad to share my contact details and rental contract with MEDLA Asesores, and for MEDLA to contact me to provide the legal advice in the contract review I've added.",
     "step1": "Listing details",
     "step2": "Secure payment",
     "trust_stripe": "Secure card payment through Stripe",
@@ -454,7 +452,9 @@
     "promo_placeholder": "Your code",
     "promo_note": "The discount is applied on the payment page, before you pay.",
     "sum_promo": "Discount code",
-    "sum_promo_note": "applied at payment"
+    "sum_promo_note": "applied at payment",
+    "addon_medla_hint": "A lawyer from our partner MEDLA reviews your rental contract and advises you before you sign. ConfirMad receives compensation for this partnership.",
+    "sum_medla": "Contract review by a lawyer (MEDLA)"
   },
   "scam_block": {
     "h2": "Something feel off?",
@@ -513,9 +513,9 @@
     "cta_visit_title": "In-person visit (express check) in Madrid · €59.99",
     "cta_visit_text": "We go to the flat for you within 24 hours of the advertiser confirming a time and send you a report with dated photos.",
     "cta_visit_btn": "Book a viewing",
-    "cta_pack_title": "Viewing + legal review · €169",
+    "cta_pack_title": "Visit with contract review · €169",
     "cta_pack_text": "The viewing, plus a MEDLA lawyer reviews your contract before you sign.",
-    "cta_pack_btn": "See the pack",
+    "cta_pack_btn": "Book with contract review",
     "cta_pilot_title": "30-day Sprint",
     "cta_pilot_text": "For 30 days we email you new listings that fit you every day, with a WhatsApp alert, and we talk to landlords in Spanish to confirm availability and conditions. One payment of €149<span class=\"eb-only\"> (€99 for the first 10 customers)</span><!--/eb-->.",
     "cta_pilot_btn": "See the 30-day Sprint"
@@ -706,6 +706,38 @@
     "start_note": "The 30 days start when you send us the form and pay.",
     "fq13": "What if I don't like how you work?",
     "fa13": "Ask for a refund up to 15 days after your Sprint starts, by email to contacto@confirmad.es or on WhatsApp, and we give you back 100% of what you paid.",
-    "mail_label": "Today's email"
+    "mail_label": "Today's email",
+    "cross_check": "Already found one? We'll see it for you before you pay →",
+    "cta_wa": "Start on WhatsApp",
+    "cta_card": "I'd rather pay by card now →"
+  },
+  "home": {
+    "h1": "Rent in Madrid without scams, even from another country",
+    "sub": "We check the flat you've found before you pay, or help you find one.",
+    "btn_check_q": "I already have a flat",
+    "btn_check_a": "Check it",
+    "btn_find_q": "I don't have a flat yet",
+    "btn_find_a": "Find one",
+    "detector": "Just a quick doubt? Try the free red-flag check →",
+    "trust_medla_t": "Legal partner: MEDLA",
+    "trust_medla_b": "An independent law firm that reviews your rental contract if you ask for it. ConfirMad receives compensation for this partnership.",
+    "trust_stripe_t": "Secure payment with Stripe",
+    "trust_stripe_b": "You pay by card on Stripe's own page.",
+    "trust_guarantee_t": "Access guarantee on the visit",
+    "cols_h2": "Two ways we can help",
+    "check_l1": "<strong>Online listing check · €21.</strong> Land Registry, photos and price, for any flat in Spain.",
+    "check_l2": "<strong>In-person visit · €59.99.</strong> We go to the flat in Madrid and send you a report with dated photos.",
+    "check_cta": "Check a flat →",
+    "find_l1": "<strong>30-day Sprint · €149.</strong> The best new listings every day in your email, with a WhatsApp alert.",
+    "find_l2": "We contact landlords in Spanish, confirm availability and conditions, and pass you their contact.",
+    "find_eb": "<strong>Early bird €99:</strong> {sprint_left} of {sprint_total} places left.",
+    "find_more": "See how the Sprint works →",
+    "faq_h2": "Frequently asked questions",
+    "check_l3": "<strong>Free red-flag check.</strong> A first clue about the listing in 2 minutes, no sign-up."
+  },
+  "checkpage": {
+    "detector_line": "Just want a first clue? Run the listing through the free red-flag check →",
+    "guarantee_h2": "Our guarantee",
+    "cross_find": "No flat yet? We'll look for one with you in the Sprint →"
   }
 }

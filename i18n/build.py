@@ -75,6 +75,7 @@ ORG_BLOCK_RE = re.compile(
 
 ACCENT_PATH = ROOT / "i18n" / "accent.css"
 CONFIG_TAG_RE = re.compile(r'<script src="/config\.js(?:\?v=[0-9a-f]+)?"></script>\n?')
+EVENTS_TAG_RE = re.compile(r'<script src="/cm-events\.js(?:\?v=[0-9a-f]+)?" defer></script>\n?')
 ACCENT_RE = re.compile(r'<style id="cm-accent">.*?</style>\n?', re.S)
 
 
@@ -89,6 +90,9 @@ def inject_accent(html):
     ver = hashlib.md5((ROOT / "config.js").read_bytes()).hexdigest()[:8]
     html = CONFIG_TAG_RE.sub("", html)
     block = '<script src="/config.js?v=' + ver + '"></script>\n' + block
+    ever = hashlib.md5((ROOT / "cm-events.js").read_bytes()).hexdigest()[:8]
+    html = EVENTS_TAG_RE.sub("", html)
+    block = block + '<script src="/cm-events.js?v=' + ever + '" defer></script>\n'
     return html.replace("</head>", block + "</head>", 1)
 
 
@@ -145,7 +149,7 @@ def stamp_static_page(path, build_id, content=None):
 LANGS = ["en", "es", "it", "fr"]
 LANG_NAMES = {"en": "EN", "es": "ES", "it": "IT", "fr": "FR"}
 
-PAGES = ["index", "check", "solicitar", "empresas", "busqueda", "encuentra-piso", "verificar"]
+PAGES = ["index", "comprobar-piso", "check", "solicitar", "empresas", "busqueda", "encuentra-piso", "verificar"]
 
 PAGE_URLS = {
     "index": {
@@ -153,6 +157,13 @@ PAGE_URLS = {
         "es": "https://confirmad.es/es/",
         "it": "https://confirmad.es/it/",
         "fr": "https://confirmad.es/fr/",
+    },
+    # Everything about checking a flat you have already found.
+    "comprobar-piso": {
+        "en": "https://confirmad.es/comprobar-piso.html",
+        "es": "https://confirmad.es/es/comprobar-piso.html",
+        "it": "https://confirmad.es/it/comprobar-piso.html",
+        "fr": "https://confirmad.es/fr/comprobar-piso.html",
     },
     "check": {
         "en": "https://confirmad.es/check.html",
@@ -198,6 +209,10 @@ OUTPUT_PATHS = {
     ("index", "es"): "es/index.html",
     ("index", "it"): "it/index.html",
     ("index", "fr"): "fr/index.html",
+    ("comprobar-piso", "en"): "comprobar-piso.html",
+    ("comprobar-piso", "es"): "es/comprobar-piso.html",
+    ("comprobar-piso", "it"): "it/comprobar-piso.html",
+    ("comprobar-piso", "fr"): "fr/comprobar-piso.html",
     ("check", "en"): "check.html",
     ("check", "es"): "es/check.html",
     ("check", "it"): "it/check.html",
@@ -237,7 +252,7 @@ GUIDES_DIRS = {"en": "guides", "es": "es/guias", "it": "it/guide", "fr": "fr/gui
 
 # Translated pages that search engines should index (the rest are noindex
 # checkout/thank-you pages). Used to build sitemap.xml.
-INDEXABLE_PAGES = ["index", "encuentra-piso", "verificar", "check", "empresas"]
+INDEXABLE_PAGES = ["index", "comprobar-piso", "encuentra-piso", "verificar", "check", "empresas"]
 # Hand-maintained pages that are indexable but exist in English only.
 INDEXABLE_STATIC = {
     "sample-report.html": SITE + "/sample-report.html",
@@ -273,7 +288,7 @@ BUSINESS_ID = SITE + "/#business"
 
 # The date shown under the home pricing ("prices updated on ...") and used
 # as the offers' validity anchor. Bump it whenever a price or condition changes.
-PRICES_UPDATED = "2026-12-22"
+PRICES_UPDATED = "2026-12-31"
 
 # Public profiles that are the same entity as ConfirMad (schema.org sameAs).
 SAME_AS = [
@@ -290,7 +305,6 @@ _MADRID = {"@type": "City", "name": "Madrid"}
 OFFERS = [
     ("online", "21", _SPAIN, ("plans", "online"), ("meta", "jsonld_offer_online")),
     ("visit", "59.99", _MADRID, ("plans", "visit"), ("meta", "jsonld_offer_visit")),
-    ("pack", "169", _MADRID, ("plans", "pack"), ("meta", "jsonld_offer_pack")),
     ("sprint", "149", _MADRID, ("plans", "sprint"), ("meta", "jsonld_offer_sprint")),
 ]
 
@@ -303,7 +317,7 @@ def _offer(spec, plans, meta):
     if desc_src:
         service["description"] = meta.get(desc_src[1], "")
     return {"@type": "Offer", "price": price, "priceCurrency": "EUR",
-            "url": SITE + ("/encuentra-piso.html" if key == "sprint" else "/"),
+            "url": SITE + ("/encuentra-piso.html" if key == "sprint" else "/comprobar-piso.html"),
             "itemOffered": service}
 
 
@@ -554,6 +568,19 @@ def lang_selector(page, current_lang):
     return lang_selector_for(PAGE_URLS[page], current_lang)
 
 
+def nav_items(page, lang, lang_data):
+    """The site menu, the same on every page: the two services, then guides.
+    The language links repeat inside it for the phone menu."""
+    nav = lang_data["nav"]
+    prefix = "" if lang == "en" else "/" + lang
+    items = []
+    for key, label in (("comprobar-piso", nav["svc_check"]), ("encuentra-piso", nav["svc_find"])):
+        cur = ' aria-current="page"' if page == key else ""
+        items.append('<li><a class="nav-svc" href="{0}/{1}.html"{2}>{3}</a></li>'.format(prefix, key, cur, label))
+    items.append('<li><a href="/{0}/">{1}</a></li>'.format(GUIDES_DIRS[lang], nav["guides"]))
+    return "\n      ".join(items)
+
+
 def render(page, lang, template_text, lang_data, build_id, urls=None, extra=None):
     urls = urls or PAGE_URLS[page]
     special = {
@@ -618,6 +645,9 @@ def render(page, lang, template_text, lang_data, build_id, urls=None, extra=None
                 "sprint_step1": get_path(lang_data, "request.sprint.step1"),
                 "addon_hint_total": get_path(lang_data, "request.addon_hint_total"),
                 "sum_separate": get_path(lang_data, "request.sum_separate"),
+                "sum_medla": get_path(lang_data, "request.sum_medla"),
+                "back_check": path_of(PAGE_URLS["comprobar-piso"][lang]) + "#pricing",
+                "back_sprint": path_of(PAGE_URLS["encuentra-piso"][lang]) + "#pricing",
                 "sprint_guarantee": get_path(lang_data, "request.pre_refund"),
                 "sprint_lede": get_path(lang_data, "request.sprint.lede"),
                 "sprint_whatsapp_label": get_path(lang_data, "request.sprint.whatsapp_label"),
@@ -626,7 +656,6 @@ def render(page, lang, template_text, lang_data, build_id, urls=None, extra=None
                 "plan_desc": {
                     "online": get_path(lang_data, "meta.jsonld_offer_online"),
                     "visit": get_path(lang_data, "meta.jsonld_offer_visit"),
-                    "pack": get_path(lang_data, "meta.jsonld_offer_pack"),
                     "sprint": get_path(lang_data, "meta.jsonld_offer_sprint"),
                 },
                 "sprint_old_price": get_path(lang_data, "plans.sprint.price"),
@@ -639,6 +668,10 @@ def render(page, lang, template_text, lang_data, build_id, urls=None, extra=None
         "SPRINT_LEFT": str(SPRINT_CFG["left"]),
         "SPRINT_TOTAL": str(SPRINT_CFG["total"]),
         "WA_SPRINT_TEXT": quote(get_path(lang_data, "whatsapp.sprint_message") or ""),
+        "WA_SPRINT_START_TEXT": quote(get_path(lang_data, "whatsapp.sprint_start") or ""),
+        "NAV_ITEMS": nav_items(page, lang, lang_data),
+        "CHECK_URL": path_of(PAGE_URLS["comprobar-piso"][lang]),
+        "FIND_URL": path_of(PAGE_URLS["encuentra-piso"][lang]),
         "WA_SPRINT_Q_TEXT": quote(get_path(lang_data, "whatsapp.sprint_question") or ""),
         "CONFI_FLOAT": '<confi-mascota modo="acompanante" lado="izquierda" lang="{0}" saludo="{1}"></confi-mascota>\n<script src="/confi-loader.js" defer></script>'.format(get_path(lang_data, "confi.lang"), htmllib.escape(get_path(lang_data, "confi.saludo_acompa"))),
         "JSON_CONFI_RECIBIDO": json.dumps(get_path(lang_data, "confi.recibido"), ensure_ascii=False),
@@ -1009,7 +1042,7 @@ def main():
     # Sitemap order: homes, the find-a-flat page, guides hub + guides, tools.
     by_url = {e[0]: e for e in written}
     ordered = []
-    for page in ["index", "encuentra-piso", "verificar"]:
+    for page in ["index", "comprobar-piso", "encuentra-piso", "verificar"]:
         for lang in LANGS:
             ordered.append(by_url[PAGE_URLS[page][lang]])
     ordered.extend(guide_entries[-len(LANGS):])

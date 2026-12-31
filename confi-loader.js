@@ -71,7 +71,8 @@
     find:    { es: 'Cada día, anuncios nuevos para ti.', en: 'New listings for you, every day.', it: 'Ogni giorno, annunci nuovi per te.', fr: 'Chaque jour, de nouvelles annonces pour toi.' },
     visit:   { es: '¡Voy al piso por ti!', en: "I'll go and see the flat for you!", it: 'Vado io a vedere la casa!', fr: 'Je vais voir le logement pour toi !' },
     online:  { es: 'Reviso el anuncio a fondo.', en: "I'll check the listing inside out.", it: "Controllo l'annuncio a fondo.", fr: "J'examine l'annonce à fond." },
-    pack:    { es: 'Visita y abogado, todo en uno.', en: 'Visit and lawyer, all in one.', it: 'Visita e avvocato, tutto in uno.', fr: 'Visite et avocat, tout en un.' },
+    pack:    { es: 'Visita con revisión del contrato.', en: 'A visit with a contract review.', it: 'Visita con revisione del contratto.', fr: 'Visite avec relecture du bail.' },
+    checkflat: { es: 'Lo comprobamos antes de que pagues.', en: "We check it before you pay.", it: 'La verifichiamo prima che paghi.', fr: 'On le vérifie avant que tu paies.' },
     check:   { es: 'Busquemos señales de alarma.', en: "Let's look for red flags.", it: "Cerchiamo i campanelli d'allarme.", fr: "Cherchons les signaux d'alerte." },
     whatsapp:{ es: '¡Hablamos por WhatsApp!', en: "Let's chat on WhatsApp!", it: 'Parliamo su WhatsApp!', fr: 'On parle sur WhatsApp !' },
     email:   { es: 'Escríbenos un email.', en: 'Drop us an email.', it: "Scrivici un'email.", fr: 'Écris-nous un email.' },
@@ -89,6 +90,7 @@
     if (/^mailto:/.test(h)) return 'email';
     if (/plan=sprint\b/.test(h)) return 'search';
     if (/encuentra-piso\.html/.test(h)) return 'find';
+    if (/comprobar-piso\.html/.test(h)) return 'checkflat';
     if (/plan=visit\b/.test(h)) return 'visit';
     if (/plan=online/.test(h)) return 'online';
     if (/plan=pack/.test(h)) return 'pack';

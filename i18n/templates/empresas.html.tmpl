@@ -142,7 +142,7 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
 
 <header class="site">
   <nav class="wrap">
-    <a href="[[HOME_URL]]" class="brand"><img src="/confirmad-logo-horizontal.png" alt="ConfirMad" class="brand-logo"></a>
+    <a href="[[HOME_URL]]" class="brand"><picture><source srcset="/confirmad-logo-320.webp" type="image/webp"><img src="/confirmad-logo-320.png" alt="ConfirMad" class="brand-logo" width="121" height="30"></picture></a>
     [[LANG_SELECTOR]]
   </nav>
 </header>
@@ -220,7 +220,6 @@ footer .lang-switch a.lang-current{ color: var(--stamp); }
   var waFloat = document.querySelector('.whatsapp-float');
   if (waFloat){
     waFloat.addEventListener('click', function(){
-      cmTrack('whatsapp_click', { position: 'float' });
     });
   }
 

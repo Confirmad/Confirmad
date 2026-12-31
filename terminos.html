@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="794f1f9">
+<meta name="confirmad-build" content="8308142">
 <title>Terms of service · ConfirMad</title>
 <meta name="description" content="Terms of service for ConfirMad's in-person rental listing checks in Madrid: scope, pricing, refunds, and liability.">
 <meta name="robots" content="noindex, follow">
@@ -76,7 +76,7 @@
    "@type": "Offer",
    "price": "21",
    "priceCurrency": "EUR",
-   "url": "https://confirmad.es/",
+   "url": "https://confirmad.es/comprobar-piso.html",
    "itemOffered": {
     "@type": "Service",
     "name": "Online listing check",
@@ -94,7 +94,7 @@
    "@type": "Offer",
    "price": "59.99",
    "priceCurrency": "EUR",
-   "url": "https://confirmad.es/",
+   "url": "https://confirmad.es/comprobar-piso.html",
    "itemOffered": {
     "@type": "Service",
     "name": "In-person visit",
@@ -105,25 +105,7 @@
     "provider": {
      "@id": "https://confirmad.es/#business"
     },
-    "description": "A person visits the flat and checks its real condition, the building and the area, with a written report, dated photos and a price comparison. It does not include the Land Registry extract (nota simple), an optional €14.99 add-on."
-   }
-  },
-  {
-   "@type": "Offer",
-   "price": "169",
-   "priceCurrency": "EUR",
-   "url": "https://confirmad.es/",
-   "itemOffered": {
-    "@type": "Service",
-    "name": "Visit + legal review",
-    "areaServed": {
-     "@type": "City",
-     "name": "Madrid"
-    },
-    "provider": {
-     "@id": "https://confirmad.es/#business"
-    },
-    "description": "Everything in the in-person visit, plus a rental contract review and legal advice from our partner MEDLA."
+    "description": "A person visits the flat and checks its real condition, the building and the area, with a written report, dated photos and a price comparison. It does not include the Land Registry extract (nota simple), an optional €14.99 add-on. A contract review by a MEDLA lawyer can be added for €109.01 (€169 in total)."
    }
   },
   {
@@ -243,7 +225,7 @@ footer a:hover{ text-decoration:underline; }
 @media (prefers-reduced-motion: reduce){ .whatsapp-float{ animation:none; } }
 @media (max-width:480px){ .whatsapp-float{ right:14px; bottom:14px; width:50px; height:50px; } .whatsapp-float svg{ width:24px; height:24px; } }
 </style>
-<script src="/config.js?v=84a38003"></script>
+<script src="/config.js?v=2db33de6"></script>
 <style id="cm-accent">
 /* Yellow is the spark, not the base: green, white and navy carry the page.
    Yellow appears only on the one main button of a page and on small labels.
@@ -259,27 +241,54 @@ footer a:hover{ text-decoration:underline; }
    Without it (config not loaded) the regular price shows. */
 html:not(.sprint-eb) .eb-only{ display:none !important; }
 html.sprint-eb .reg-only{ display:none !important; }
+/* Menu: the two services are the only buttons; the page you are on is filled. */
+.nav-links .nav-svc{ display:inline-flex; align-items:center; padding:9px 16px; border-radius:999px; border:1.5px solid var(--stamp, #2F5D45); color: var(--stamp, #2F5D45); font-weight:700; text-decoration:none; }
+.nav-links .nav-svc::after{ display:none; }
+.nav-links .nav-svc:hover{ background: rgba(47,93,69,0.08); color: var(--stamp, #2F5D45); }
+.nav-links .nav-svc[aria-current="page"]{ background: var(--ink, #16233B); border-color: var(--ink, #16233B); color:#fff; }
+@media (max-width: 959px){
+  .nav-links .nav-svc{ display:flex; justify-content:center; margin: 6px 20px; padding: 14px 18px; font-size:1.02rem; }
+}
+/* Check page: two price cards, the free detector line and the links between services */
+@media (min-width: 900px){ .service-grid.two{ grid-template-columns: repeat(2, 1fr); max-width: 900px; margin-left:auto; margin-right:auto; } }
+.card-extra-medla img{ display:block; height:18px; width:auto; margin:0 0 6px; }
+.detector-line{ text-align:center; margin: 26px auto 0; max-width:none; font-size:0.98rem; }
+.detector-line a{ color: var(--stamp, #2F5D45); font-weight:700; text-underline-offset:3px; }
+.cross-link{ text-align:center; margin: 26px auto 0; max-width:none; }
+.cross-link a{ color:#fff; font-weight:700; text-underline-offset:4px; }
+.guarantee-section{ padding-top:0; padding-bottom:56px; background:#fff; border-top:none; }
+.guarantee-section .refund-banner{ display:flex; align-items:center; gap:22px; background: var(--stamp, #2F5D45); color:#fff; border-radius:22px; padding:26px 28px; margin:0; }
+.guarantee-section .refund-banner h2{ color:#fff; font-size: clamp(1.3rem, 3vw, 1.7rem); line-height:1.2; margin:0 0 8px; }
+.guarantee-section .refund-banner ul{ margin:0; padding-left:18px; display:grid; gap:6px; color: rgba(255,255,255,0.94); font-size:1rem; line-height:1.5; }
+.guarantee-section .refund-badge{ flex:none; width:86px; height:86px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.35rem; }
+@media (max-width: 560px){ .guarantee-section .refund-banner{ flex-direction:column; align-items:flex-start; padding:22px; } .guarantee-section .refund-badge{ width:68px; height:68px; font-size:1.1rem; } }
+/* Sprint: start on WhatsApp, card payment as the quieter second option */
+.cta-card-link{ display:inline-block; margin-top:12px; font-size:0.92rem; font-weight:600; text-underline-offset:3px; }
+.cta-card-p{ margin: 12px 0 0; max-width:none; }
+.find-hero .cta-card-link{ color:#fff; opacity:0.9; margin-top:0; }
+.btn .wa-ico{ width:20px; height:20px; flex:none; margin-right:8px; }
+.sprint-card .cta-card-p{ text-align:center; }
+.closing-section .cross-link a{ font-weight:600; }
 </style>
+<script src="/cm-events.js?v=3c0c613c" defer></script>
 </head>
 <body>
 
 <header class="site">
   <nav class="wrap">
-    <a href="index.html#top" class="brand"><img src="confirmad-logo-horizontal.png" alt="ConfirMad" class="brand-logo"></a>
+    <a href="index.html#top" class="brand"><picture><source srcset="/confirmad-logo-320.webp" type="image/webp"><img src="/confirmad-logo-320.png" alt="ConfirMad" class="brand-logo" width="121" height="30"></picture></a>
     <ul class="nav-links">
-      <li><a href="index.html#how">How it works</a></li>
-      <li><a href="index.html#pricing">Pricing</a></li>
-      <li><a href="check.html">Free check</a></li>
-      <li><a href="index.html#faq">FAQ</a></li>
+      <li><a class="nav-svc" href="/comprobar-piso.html">Check a flat</a></li>
+      <li><a class="nav-svc" href="/encuentra-piso.html">Find a flat</a></li>
+      <li><a href="/guides/">Guides</a></li>
     </ul>
-    <a href="index.html#pricing" class="btn btn-primary nav-cta">Check a listing</a>
   </nav>
 </header>
 
 <main>
   <div class="wrap legal-content">
     <h1>Terms of service</h1>
-    <div class="updated">Last updated: 29 December 2026</div>
+    <div class="updated">Last updated: 31 December 2026</div>
 
     <h2>1. What you're agreeing to</h2>
     <p>These terms cover your use of confirmad.es and any service you book through it: the listing checks and the 30-day Sprint. By booking a service, you agree to them.</p>
@@ -289,7 +298,7 @@ html.sprint-eb .reg-only{ display:none !important; }
     <ul>
       <li><strong>Online listing check (€21)</strong>: we check the Land Registry (nota simple) and the Catastro, reverse-search the photos, check the advertiser or agency where public information allows it, compare the price with others in the area, and review the terms and payment method against known scam patterns. Delivered in under 8 business hours (Monday to Friday, 9:00–18:00, excluding Madrid public holidays; requests made over the weekend are delivered on Monday). Nobody visits the flat for this plan, and it's available for listings anywhere in Spain, not only Madrid.</li>
       <li><strong>In-person visit, also called the express check (€59.99)</strong> — someone visits the address in person within 24 hours of the advertiser confirming a time: the condition of the flat and its appliances, the building and the area, and whether the promised terms hold up — with a written report, dated photos and a price analysis. This plan does not include the Land Registry (nota simple) check; it can be added for an extra €14.99 (VAT included), arranged separately after booking.</li>
-      <li><strong>Visit + legal review (€169)</strong> — everything in the In-person visit, plus a review of your rental contract and legal advice from our external legal partner, MEDLA — see section 7 below.</li>
+      <li><strong>Contract review add-on (+€109.01; €169 in total with the In-person visit)</strong> — an optional extra you can add to an In-person visit: a lawyer from our external legal partner, MEDLA, reviews your rental contract and advises you before you sign — see section 7 below.</li>
       <li><strong>30-day Sprint (€149)</strong> — for 30 days, new listings that fit your search every day by email, with a WhatsApp alert, and up to 30 landlords contacted to confirm availability and conditions. See section 12 for its specific terms, including the early-bird price.</li>
     </ul>
     <p><strong>In-person visit for 30-day Sprint customers.</strong> 30-day Sprint customers can book one In-person visit for €49.99 instead of €59.99, using the Sprint discount code we give them, entered on the payment page. The code is valid for one visit and expires 15 days after the customer's Sprint ends. Everything else about the visit, including its guarantees, is the same at either price.</p>
@@ -299,20 +308,20 @@ html.sprint-eb .reg-only{ display:none !important; }
     <p>ConfirMad provides a best-efforts verification service. We describe what we were able to check online, or what our visitor observed during an in-person visit, on a specific date and against the specific points listed below. We do not and cannot guarantee that the advertiser or landlord is legitimate, that they are the lawful owner of the property, or that any contract they later offer you is valid.</p>
 
     <h2>4. What we check, and what we don't</h2>
-    <p><strong>What we check:</strong> for the Online listing check — whether the person advertising the listing matches the owner shown on the Land Registry record (nota simple) and the Catastro, whether the listing photos appear elsewhere online, how the price compares with others in the area, and whether the terms and payment method match known scam patterns. For an In-person visit (included in the Visit + legal review plan too): the real size, light, ventilation and visible condition of the flat, and whether its appliances, heating, hot water and wifi work; the building, the street and the noise at the time of the visit; and whether the price, fees, deposit and move-in date match what you were promised. For the Visit + legal review plan, we add a review of your rental contract and legal advice from MEDLA — see section 7 below for what that covers.</p>
-    <p><strong>What we don't check:</strong> legal ownership beyond matching the name on the Land Registry record we pull that day; whether any contract the advertiser later offers is legally valid or fair (unless you've booked the Visit + legal review plan); hidden defects such as damp behind furniture, noise at other times of day, or heating that only fails in winter; and anything that changes after our check is complete — a different unit being offered, a new price, or a new payment method.</p>
+    <p><strong>What we check:</strong> for the Online listing check — whether the person advertising the listing matches the owner shown on the Land Registry record (nota simple) and the Catastro, whether the listing photos appear elsewhere online, how the price compares with others in the area, and whether the terms and payment method match known scam patterns. For an In-person visit: the real size, light, ventilation and visible condition of the flat, and whether its appliances, heating, hot water and wifi work; the building, the street and the noise at the time of the visit; and whether the price, fees, deposit and move-in date match what you were promised. For the Visit + legal review plan, we add a review of your rental contract and legal advice from MEDLA — see section 7 below for what that covers.</p>
+    <p><strong>What we don't check:</strong> legal ownership beyond matching the name on the Land Registry record we pull that day; whether any contract the advertiser later offers is legally valid or fair (unless you've added the contract review to your visit); hidden defects such as damp behind furniture, noise at other times of day, or heating that only fails in winter; and anything that changes after our check is complete — a different unit being offered, a new price, or a new payment method.</p>
 
     <h2>5. Consent to enter</h2>
-    <p>We need the advertiser's consent to carry out an in-person visit (whether booked on its own or as part of the Visit + legal review plan). If they refuse entry, or despite reasonable coordination aren't present at the agreed time, that itself becomes a finding noted as a red flag in your report — see the refund policy below for what happens to your fee in that case.</p>
+    <p>We need the advertiser's consent to carry out an in-person visit (with or without the contract review add-on). If they refuse entry, or despite reasonable coordination aren't present at the agreed time, that itself becomes a finding noted as a red flag in your report — see the refund policy below for what happens to your fee in that case.</p>
 
     <h2>6. Timing</h2>
-    <p>The 24-hour window for an In-person visit or the Visit + legal review plan starts counting once the advertiser confirms a time for the visit — not from when you book. If the advertiser doesn't respond within 48 hours, we'll let you know; you can then switch to the Online listing check instead, or follow the standard refund policy in section 10 below.</p>
+    <p>The 24-hour window for an In-person visit (with or without the contract review add-on) starts counting once the advertiser confirms a time for the visit — not from when you book. If the advertiser doesn't respond within 48 hours, we'll let you know; you can then switch to the Online listing check instead, or follow the standard refund policy in section 10 below.</p>
 
-    <h2>7. Legal advice on the Visit + legal review plan</h2>
-    <p>The legal advice included in the Visit + legal review plan is provided by MEDLA, an external partner of ConfirMad, not by ConfirMad itself. ConfirMad receives compensation from MEDLA for this partnership. When you book this plan, you authorise us at checkout to share your contact details and rental contract with MEDLA and for MEDLA to contact you; without that authorisation we cannot provide the legal advice part of the plan. MEDLA reviews your rental contract and answers your questions about it directly; ConfirMad is not a party to that advice and is not liable for it. Any complaint about the legal advice itself should be directed to MEDLA; a complaint about the visit portion of this plan follows these terms as normal.</p>
+    <h2>7. Legal advice: the contract review add-on</h2>
+    <p>The contract review you can add to an In-person visit (legal advice on your rental contract) is provided by MEDLA, an external partner of ConfirMad, not by ConfirMad itself. ConfirMad receives compensation from MEDLA for this partnership. When you add it, you authorise us at checkout to share your contact details and rental contract with MEDLA and for MEDLA to contact you; without that authorisation we cannot provide the legal advice part of the plan. MEDLA reviews your rental contract and answers your questions about it directly; ConfirMad is not a party to that advice and is not liable for it. Any complaint about the legal advice itself should be directed to MEDLA; a complaint about the visit portion of this plan follows these terms as normal.</p>
 
     <h2>8. Not a law firm, not a rental agent</h2>
-    <p>ConfirMad is not a law firm and doesn't give legal advice. Outside the Visit + legal review plan (where legal advice is provided by our partner MEDLA, as described in section 7 above), we don't review tenancy contracts or leases for legal validity, and our report is not a substitute for legal counsel.</p>
+    <p>ConfirMad is not a law firm and doesn't give legal advice. Outside the contract review add-on (where legal advice is provided by our partner MEDLA, as described in section 7 above), we don't review tenancy contracts or leases for legal validity, and our report is not a substitute for legal counsel.</p>
     <p>We're not a party to your tenancy and we don't act as a rental agent. We don't negotiate the rental on your behalf, and we don't guarantee the landlord will rent to you or that the terms won't change after our check. In the 30-day Sprint we contact landlords on your behalf only to confirm availability and conditions and pass you their contact, as described in section 12; you negotiate and sign with the landlord yourself.</p>
 
     <h2>9. We never touch your rental money</h2>
@@ -322,7 +331,7 @@ html.sprint-eb .reg-only{ display:none !important; }
     <ul>
       <li>If we're unable to carry out any part of your check because of something on our end, you get a full refund.</li>
       <li>Once the check has been completed and the result or report delivered, the fee is non-refundable — the service was performed, whatever it finds. A result telling you not to send the deposit is still a successful check.</li>
-      <li>If the advertiser refuses access or is a no-show for an In-person visit or the Visit + legal review plan for reasons outside our control, we'll offer one free rescheduled visit; if a second attempt also fails for the same reason, you'll get a full refund.</li>
+      <li>If the advertiser refuses access or is a no-show for an In-person visit (with or without the contract review add-on) for reasons outside our control, we'll offer one free rescheduled visit; if a second attempt also fails for the same reason, you'll get a full refund.</li>
       <li>For an In-person visit (at either of its prices), you get the report within 24 hours of the agreed visit time. If the visit takes place and you don't receive the report within those 24 hours, you get a full refund.</li>
     </ul>
     <p>If something feels wrong about a check you booked, email us first at <a href="mailto:contacto@confirmad.es">contacto@confirmad.es</a> before opening a dispute with your bank or card provider — we'd rather sort it out directly.</p>
@@ -385,11 +394,6 @@ html.sprint-eb .reg-only{ display:none !important; }
       window.gtag('event', name, params || {});
     }
   }
-  document.querySelectorAll('a[href*="wa.me"]').forEach(function(el){
-    el.addEventListener('click', function(){
-      cmTrack('whatsapp_click', { position: el.getAttribute('data-wa-position') || 'other' });
-    });
-  });
 </script>
 
 <script src="/consent.js" defer></script>

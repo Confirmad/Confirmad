@@ -6,14 +6,42 @@ consentimiento — si rechaza o no decide, `window.gtag` nunca se define y no se
 manda ningún evento (está probado: no hay errores en consola ni falsos
 positivos). Todo lo de abajo asume que el visitante ha aceptado.
 
-## Los 4 eventos de conversión
+## Los eventos de conversión
 
 | Evento | Cuándo se dispara | Dónde | Parámetros |
 |---|---|---|---|
 | `begin_checkout` | Al hacer **clic** en cualquier botón de reservar un plan (hero, tarjetas de precio, página del Sprint, cierre de página, página de ejemplo, botón del resultado del chequeo gratuito) — no al cargar la página de checkout | `index.html`, `check.html`, `sample-report.html` | `plan` (`online`/`visit`/`pack`/`sprint`), `value` (precio numérico, con IVA), `currency` (`EUR`), `items` |
 | `purchase` | Al llegar a `gracias.html` después de pagar, con `?session_id=...` en la URL | `gracias.html` | `transaction_id` (el `session_id` de Stripe), `value` (con IVA), `currency` (`EUR`), `items` con el plan |
 | `free_check` | Al lanzar la comprobación gratuita de un anuncio en `check.html` (al enviar el formulario, o al abrir un enlace compartido que la ejecuta automáticamente) | `check.html` | `risk_level` (`green`/`amber`/`red`), `score` (puntuación interna) |
-| `whatsapp_click` | Al hacer clic en **cualquier** enlace de WhatsApp del sitio (botón flotante, pie de página, cierre de página, compartir, fotos del pedido, contacto en el aviso legal) | todas las páginas | `position` (`float`, `footer`, `closing`, `pricing_share`, `gracias_photos`, `gracias_share`, `contact_body`) |
+
+## Eventos de los botones importantes (`/cm-events.js`)
+
+Desde el 31 de diciembre de 2026 hay un archivo común, `/cm-events.js`, cargado
+en todas las páginas. Registra estos eventos, **solo si la persona aceptó las
+cookies** (si no, `window.gtag` no existe y no se manda nada). Todos llevan
+`idioma` (`es`, `en`, `it` o `fr`) y `pagina` (por ejemplo `home`,
+`comprobar-piso`, `encuentra-piso`, `solicitar`, `check`).
+
+| Evento | Cuándo se dispara | Parámetros propios |
+|---|---|---|
+| `click_comprobar` | Botón «Comprobarlo» de la home (y el botón de la columna «Comprobar un piso») | — |
+| `click_encontrar` | Botón «Encontrarlo» de la home | — |
+| `click_detector` | Cualquier enlace al detector gratuito (`check.html`) | `origen` = página:bloque |
+| `click_plan` | Cualquier botón que lleva a reservar un plan (tarjetas de precio, cierre, barra del móvil, guías…) | `plan` = `online`, `visit` o `sprint`; `origen` = página:bloque. Los enlaces antiguos `plan=pack` cuentan como `visit` |
+| `click_whatsapp` | Cualquier enlace de WhatsApp | `origen` = página:bloque (por ejemplo `comprobar-piso:closing`, `home:float`). Los botones «Empezar por WhatsApp» del Sprint mandan siempre `origen` = `sprint` |
+| `checkout_enviado` | Al enviar el formulario de `solicitar.html`, antes de ir a Stripe | `plan`; `extra_nota` y `extra_medla` (`si`/`no`) |
+
+`click_whatsapp` sustituye al antiguo `whatsapp_click` (ya no se manda).
+`begin_checkout`, `purchase`, `free_check` y `email_click` siguen igual.
+
+**Dónde verlos en Google Analytics:** *Informes → Tiempo real* (aparecen en
+segundos, en la tarjeta «Recuento de eventos por nombre del evento») y
+*Administrar → DebugView* si navegas con la extensión Google Analytics Debugger.
+En los informes normales (*Informes → Interacción → Eventos*) tardan entre 24
+y 48 horas. Para poder desglosar por `idioma`, `plan`, `origen` o `pagina` en
+los informes hay que darlos de alta una vez en *Administrar → Visualización de
+datos → Definiciones personalizadas → Crear dimensión personalizada* (ámbito
+«Evento», con el mismo nombre del parámetro); solo cuentan desde ese momento.
 
 ### Contacto desde el detector gratuito (`check.html`)
 
@@ -23,13 +51,13 @@ persona ha rellenado y solo sale de él si pulsa uno de los dos:
 
 | Evento | Cuándo se dispara | Parámetros |
 |---|---|---|
-| `whatsapp_click` | Clic en «Enviar por WhatsApp» | `position: 'check_result'` |
+| `click_whatsapp` | Clic en «Enviar por WhatsApp» | `origen: 'check:check_result'` |
 | `email_click` | Clic en «Prefiero por email» | `position: 'check_result'` |
 
 A GA4 **no** se manda ningún dato del anuncio (ni alquiler, ni metros, ni
 distrito, ni señales): solo que se pulsó el botón y dónde. En la página de
 gracias del Sprint, el botón «Completar mi perfil por WhatsApp» manda
-`whatsapp_click` con `position: 'gracias_profile'`.
+`click_whatsapp` con `origen: 'gracias:pedido'`.
 
 Todo funciona igual en los 4 idiomas (EN, ES, IT, FR): cada versión del sitio
 dispara los mismos eventos, con el plan y el precio ya traducidos/convertidos
@@ -45,10 +73,7 @@ etc.) disparan el mismo `begin_checkout` con `position=guide` o
 30 días disparan `guide_cta_click` con `target` (`check`/`pilot`) y `page` (la
 ruta de la guía). Así puedes ver en GA4 qué guía trae reservas.)*
 
-*(Ayuda legal: en la tarjeta "¿Necesitas asesoría de extranjería, fiscal o
-jurídica?" de la portada, el botón de WhatsApp dispara `whatsapp_click` con
-`position=legal_banner` y el de email dispara `email_click` con
-`position=legal_banner`.)*
+*(Ayuda legal: la pregunta frecuente "¿Me podéis ayudar con extranjería, impuestos o temas legales?" de `comprobar-piso.html` tiene un enlace de WhatsApp (`click_whatsapp`, `origen=comprobar-piso:legal_banner`) y uno de email (`email_click`, `position=legal_banner`).)*
 
 ## El evento `purchase`, en detalle
 
@@ -76,20 +101,25 @@ vuelta**, que funciona siempre, venga de donde venga el clic final de pago:
 
 ## Lo que tienes que configurar en Stripe (fuera de este repositorio)
 
-Oferta desde el 22 de diciembre de 2026: online (21 €) / visita presencial
-(59,99 €; 49,99 € para clientes del Sprint con código promocional) / pack visita +
-asesoría legal (169 €) / Sprint de 30 días (149 €; early bird 99 € para los
-10 primeros). La búsqueda guiada (suscripción de 19,99 € / 24,99 €), la
-visita de lanzamiento de 39 € y la visita de suscriptor de 30 € ya no existen.
+Oferta desde el 31 de diciembre de 2026: online (21 €) / visita presencial
+(59,99 €; 49,99 € para clientes del Sprint con código promocional), con dos
+extras opcionales: nota simple (+14,99 €) y revisión del contrato con abogado
+de MEDLA (+109,01 €, 169 € en total) / Sprint de 30 días (149 €; early bird
+99 € para los 10 primeros). El pack de 169 € ya no es un plan aparte: es la
+visita con la casilla de revisión del contrato marcada (los enlaces antiguos
+`solicitar.html?plan=pack` abren eso mismo). La búsqueda guiada, la Búsqueda
+premium, la visita de lanzamiento de 39 € y la visita de suscriptor de 30 € ya
+no existen.
 Los enlaces de pago de Stripe son de precio fijo, así que un cambio de precio
 o un plan nuevo siempre necesita un enlace nuevo:
 
 | Plan | Dónde va el enlace | URL de redirección a configurar |
 |---|---|---|
 | Online (21 €) | `i18n/content/*.json` → `plans.online.stripe` (`.../aFa3cp3xCbMZ3sZ1FgaZi09`) | `https://confirmad.es/gracias.html?plan=online&session_id={CHECKOUT_SESSION_ID}` |
-| Visita presencial (59,99 €) | `/config.js` → `stripeVisita` (pendiente: el enlace antiguo cobra 59,99 €) | `https://confirmad.es/gracias.html?plan=visit&session_id={CHECKOUT_SESSION_ID}` |
+| Visita presencial (59,99 €) | `/config.js` → `stripeVisita` (`.../6oU9AN6JO3gte7DgAaaZi01`) | `https://confirmad.es/gracias.html?plan=visit&session_id={CHECKOUT_SESSION_ID}` |
 | Visita presencial + nota simple (74,98 €) | `/config.js` → `stripeVisitaNota` (`.../3cI9AN0lq9ERd3zgAaaZi0h`) | `https://confirmad.es/gracias.html?plan=visit&session_id={CHECKOUT_SESSION_ID}` |
-| Pack visita + asesoría legal (169 €) | `i18n/content/*.json` → `plans.pack.stripe` (`.../8x24gtecgaIVaVr83EaZi08`) | `https://confirmad.es/gracias.html?plan=pack&session_id={CHECKOUT_SESSION_ID}` |
+| Visita + revisión del contrato MEDLA (169 €) | `i18n/content/*.json` → `plans.pack.stripe` (`.../8x24gtecgaIVaVr83EaZi08`) | `https://confirmad.es/gracias.html?plan=pack&session_id={CHECKOUT_SESSION_ID}` |
+| Visita + revisión del contrato + nota simple (183,99 €) | `/config.js` → `stripeVisitaMedlaNota` (vacío: mientras lo esté se cobran 169 € y la nota simple va aparte) | `https://confirmad.es/gracias.html?plan=pack&session_id={CHECKOUT_SESSION_ID}` |
 | Sprint de 30 días · early bird (99 €) | `/config.js` → `stripeSprintEarly` (`.../fZufZbb04eZb5B7es2aZi0f`) | `https://confirmad.es/gracias.html?plan=sprint&session_id={CHECKOUT_SESSION_ID}` |
 | Sprint de 30 días (149 €) | `/config.js` → `stripeSprint` (`.../dRm9ANb04g3f4x35VwaZi0g`) | `https://confirmad.es/gracias.html?plan=sprint&session_id={CHECKOUT_SESSION_ID}` |
 
@@ -164,7 +194,7 @@ evento llega y con qué nombre.
    botón.
 4. En cualquier página, haz clic en el icono flotante de WhatsApp (o en
    cualquier otro enlace de WhatsApp que veas: pie de página, "Enviar a
-   quien vaya a pagar", etc.) → debe verse `whatsapp_click`.
+   quien vaya a pagar", etc.) → debe verse `click_whatsapp`.
 5. Completa un pago de prueba (en modo test de Stripe) desde `solicitar.html`
    hasta el final. Si ya configuraste la redirección de la tabla de arriba,
    Stripe te devuelve a `gracias.html?plan=...&session_id=cs_test_...` →

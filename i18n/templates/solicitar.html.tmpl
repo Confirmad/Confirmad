@@ -204,6 +204,7 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
 .order-summary h2{ font-size:0.8rem; font-family: var(--font-mono); font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color: var(--ink-faint); margin:0 0 10px; }
 .sum-line{ display:flex; justify-content:space-between; gap:14px; font-size:0.92rem; color: var(--ink-soft); padding:4px 0; }
 .sum-line span:last-child{ white-space:nowrap; color: var(--ink); text-align:right; }
+.sum-line span:last-child small{ display:block; font-size:0.76rem; color: var(--ink-faint); }
 .sum-total{ border-top:1px solid var(--line); margin-top:8px; padding-top:10px; font-weight:800; font-size:1.05rem; color: var(--ink); }
 .sum-total span:last-child{ font-size:1.3rem; }
 /* On wide screens the summary stays in view at the right of the form */
@@ -226,8 +227,8 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
 
 <header class="site">
   <div class="wrap" style="display:flex; align-items:center; justify-content:space-between;">
-    <a href="[[HOME_URL]]" class="brand"><img src="/confirmad-logo-horizontal.png" alt="ConfirMad" class="brand-logo"></a>
-    <a href="[[HOME_URL]]#pricing" class="back">[[request.back_link]]</a>
+    <a href="[[HOME_URL]]" class="brand"><picture><source srcset="/confirmad-logo-320.webp" type="image/webp"><img src="/confirmad-logo-320.png" alt="ConfirMad" class="brand-logo" width="121" height="30"></picture></a>
+    <a href="[[CHECK_URL]]#pricing" class="back" id="backLink">[[request.back_link]]</a>
   </div>
 </header>
 
@@ -296,15 +297,18 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
         <p class="addon-hint" id="addonHint">[[request.addon_hint]]</p>
       </div>
 
+      <div class="addon-field" id="addonMedlaField">
+        <label>
+          <input type="checkbox" id="addonMedla">
+          <span>[[pricing.visit_addon_medla]]</span>
+        </label>
+        <p class="addon-hint">[[request.addon_medla_hint]]</p>
+      </div>
+
       <div class="field promo-code" id="promoField" hidden>
         <label for="promoCode">[[request.promo_label]]</label>
         <input id="promoCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="[[request.promo_placeholder]]">
         <p class="promo-note">[[request.promo_note]]</p>
-      </div>
-
-      <div class="medla-box" id="medlaBox">
-        <img src="/medla-logo.png" alt="MEDLA Asesores" loading="lazy" decoding="async" width="90" height="25">
-        <p>[[pricing.pack_disclosure]]</p>
       </div>
 
       <div class="consent-field">
@@ -341,6 +345,7 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
       <aside class="order-summary" id="orderSummary" aria-live="polite">
         <h2>[[request.sum_title]]</h2>
         <div class="sum-line"><span id="sumPlanName"></span><span id="sumPlanPrice"></span></div>
+        <div class="sum-line" id="sumMedlaLine" hidden><span>[[request.sum_medla]]</span><span id="sumMedlaPrice"></span></div>
         <div class="sum-line" id="sumNotaLine" hidden><span>[[request.sum_nota]]</span><span id="sumNotaPrice"></span></div>
         <div class="sum-line" id="sumPromoLine" hidden><span>[[request.sum_promo]] <strong id="sumPromoCode"></strong></span><span>[[request.sum_promo_note]]</span></div>
         <div class="sum-line sum-total"><span>[[request.sum_total]]</span><span id="sumTotal"></span></div>
@@ -367,7 +372,7 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
         <p class="pay-trust-line" id="trustGuarantee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span>[[hero.guarantee]]</span></p>
         <p class="pay-trust-line"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>[[request.trust_stripe]]</span></p>
         <div class="pay-trust-founder" id="trustFounder">
-          <img src="/confirmad-founder-santiago.jpg" alt="Santiago" width="44" height="44" loading="lazy" decoding="async">
+          <picture><source srcset="/confirmad-founder-santiago.webp" type="image/webp"><img src="/confirmad-founder-santiago.jpg" alt="Santiago" width="44" height="44" loading="lazy" decoding="async"></picture>
           <p><strong>Santiago</strong> · [[request.trust_founder]]</p>
         </div>
       </div>
@@ -430,6 +435,10 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
   // Old links (launch price, subscriber price, guided search) land on today's plans.
   if (requested === 'visit_early' || requested === 'visit_sub'){ requested = 'visit'; }
   if (requested === 'pilot15' || requested === 'pilot30'){ requested = 'sprint'; }
+  // The 169 EUR pack is now the visit with the contract review ticked. Old
+  // links (flyers, partner PDFs) open the visit with that box already checked.
+  var cameFromPack = requested === 'pack';
+  if (cameFromPack){ requested = 'visit'; }
   var planKey = PLANS[requested] ? requested : 'visit';
   var isVisitPlan = planKey === 'visit';
   var isSprint = planKey === 'sprint';
@@ -459,6 +468,7 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
 
   // Sprint: six details before paying (name, email, WhatsApp, area, budget,
   // move-in date). The rest of the profile is asked on WhatsApp after payment.
+  if (isSprint){ document.getElementById('backLink').setAttribute('href', REQ.back_sprint); }
   var sprintFields = document.getElementById('sprintFields');
   var listingFields = document.getElementById('listingFields');
   if (isSprint){
@@ -480,69 +490,97 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
 
   var addonNotaField = document.getElementById('addonNotaField');
   var addonNotaCheckbox = document.getElementById('addonNota');
-  if (isVisitPlan){ addonNotaField.classList.add('show'); }
-  else { addonNotaField.classList.remove('show'); addonNotaCheckbox.checked = false; }
+  var addonMedlaField = document.getElementById('addonMedlaField');
+  var addonMedlaCheckbox = document.getElementById('addonMedla');
+  if (isVisitPlan){
+    addonNotaField.classList.add('show');
+    addonMedlaField.classList.add('show');
+    if (cameFromPack){ addonMedlaCheckbox.checked = true; }
+  } else {
+    addonNotaField.classList.remove('show'); addonNotaCheckbox.checked = false;
+    addonMedlaField.classList.remove('show'); addonMedlaCheckbox.checked = false;
+  }
 
-  // Order summary: what will be charged now. With a visit + nota simple
-  // payment link in /config.js, ticking the nota simple adds its 14,99 € to
-  // this payment; without it, the nota simple is arranged and charged apart.
-  var NOTA_PRICE = 14.99;
+  // Order summary: what will be charged now, with one payment link per
+  // combination of extras. Links that are filled in by hand live in /config.js.
+  //   visit                         59,99   stripeVisita
+  //   visit + nota simple           74,98   stripeVisitaNota
+  //   visit + contract review      169,00   the old pack link (plans.pack.stripe)
+  //   visit + review + nota simple 183,99   stripeVisitaMedlaNota
+  // While a link with the nota simple is empty, the nota simple is arranged
+  // and charged apart and the summary says so.
+  var NOTA_PRICE = 14.99, MEDLA_PRICE = 109.01;
+  function isStripe(u){ return /^https:\/\/buy\.stripe\.com\//.test(u || ''); }
   var notaLink = isVisitPlan ? (CFG.stripeVisitaNota || '') : '';
-  var notaInTotal = /^https:\/\/buy\.stripe\.com\//.test(notaLink);
+  var medlaLink = isVisitPlan ? ((PLANS.pack && PLANS.pack.stripe) || '') : '';
+  var medlaNotaLink = isVisitPlan ? (CFG.stripeVisitaMedlaNota || '') : '';
   var baseStripe = plan.stripe, basePrice = plan.price;
+  var HINT_APART = document.getElementById('addonHint').textContent;
   function toNumber(text){ return parseFloat(String(text).replace(/[^0-9.,]/g, '').replace(',', '.')) || 0; }
   function money(n){
     var v = n.toFixed(2);
     if (STRIPE_LOCALE === 'en') return '€' + v.replace(/\.00$/, '');
     return v.replace('.', ',').replace(/,00$/, '') + ' €';
   }
-  if (notaInTotal){ document.getElementById('addonHint').textContent = REQ.addon_hint_total; }
-  function updateSummary(){
-    var withNota = isVisitPlan && addonNotaCheckbox.checked;
-    var charged = withNota && notaInTotal;
-    plan.stripe = charged ? notaLink : baseStripe;
-    plan.price = charged ? money(toNumber(basePrice) + NOTA_PRICE) : basePrice;
-    document.getElementById('sumPlanName').textContent = plan.name;
-    document.getElementById('sumPlanPrice').textContent = basePrice;
-    document.getElementById('sumNotaLine').hidden = !withNota;
-    document.getElementById('sumNotaPrice').textContent = '+' + money(NOTA_PRICE) + (charged ? '' : ' · ' + REQ.sum_separate);
-    document.getElementById('sumTotal').textContent = plan.price;
-    document.getElementById('prePrice').textContent = REQ.pre_price.replace('{price}', plan.price);
-    if (isVisitPlan){
-      document.getElementById('planAmount').innerHTML = plan.price + ' <span class="vat-note">[[pricing.vat_note]]</span>';
-    }
-  }
-  addonNotaCheckbox.addEventListener('change', updateSummary);
-  updateSummary();
-
-  // Discount code (visit only). The code is never written on the site: the
-  // visitor types it and Stripe checks it and applies the discount at payment.
-  var promoInput = document.getElementById('promoCode');
-  function promoCode(){ return isVisitPlan ? promoInput.value.replace(/\s+/g, '').toUpperCase() : ''; }
-  if (isVisitPlan && /^https:\/\/buy\.stripe\.com\//.test(baseStripe)){
-    document.getElementById('promoField').hidden = false;
-    promoInput.addEventListener('input', function(){
-      var code = promoCode();
-      document.getElementById('sumPromoLine').hidden = !code;
-      document.getElementById('sumPromoCode').textContent = code;
-    });
-  }
-
-  var medlaBox = document.getElementById('medlaBox');
+  var withNota = false, withMedla = false, notaCharged = false;
   var consentMedlaField = document.getElementById('consentMedlaField');
   var consentMedlaCheckbox = document.getElementById('consentMedla');
-  // Pack only: the customer must authorise sharing their details and
-  // contract with MEDLA, and being contacted by MEDLA, before paying.
-  if (planKey === 'pack'){
-    medlaBox.classList.add('show');
-    consentMedlaField.classList.add('show');
-    consentMedlaCheckbox.required = true;
-  } else {
-    medlaBox.classList.remove('show');
-    consentMedlaField.classList.remove('show');
-    consentMedlaCheckbox.required = false;
-    consentMedlaCheckbox.checked = false;
+  var promoInput = document.getElementById('promoCode');
+  function updateSummary(){
+    withNota = isVisitPlan && addonNotaCheckbox.checked;
+    withMedla = isVisitPlan && addonMedlaCheckbox.checked;
+    var total = toNumber(basePrice);
+    var link = baseStripe;
+    notaCharged = false;
+    if (withMedla){
+      total += MEDLA_PRICE;
+      if (withNota && isStripe(medlaNotaLink)){ link = medlaNotaLink; total += NOTA_PRICE; notaCharged = true; }
+      else { link = medlaLink; }
+    } else if (withNota && isStripe(notaLink)){
+      link = notaLink; total += NOTA_PRICE; notaCharged = true;
+    }
+    var extras = withNota || withMedla;
+    plan.stripe = link;
+    plan.price = extras ? money(total) : basePrice;
+    document.getElementById('sumPlanName').textContent = plan.name;
+    document.getElementById('sumPlanPrice').textContent = basePrice;
+    document.getElementById('sumMedlaLine').hidden = !withMedla;
+    document.getElementById('sumMedlaPrice').textContent = '+' + money(MEDLA_PRICE);
+    document.getElementById('sumNotaLine').hidden = !withNota;
+    document.getElementById('sumNotaPrice').innerHTML = '+' + money(NOTA_PRICE) + (notaCharged ? '' : '<small>' + REQ.sum_separate + '</small>');
+    document.getElementById('sumTotal').textContent = plan.price;
+    document.getElementById('prePrice').textContent = REQ.pre_price.replace('{price}', plan.price);
+    // The hint under the nota simple says whether it joins this payment.
+    var willJoin = withMedla ? isStripe(medlaNotaLink) : isStripe(notaLink);
+    document.getElementById('addonHint').textContent = willJoin ? REQ.addon_hint_total : HINT_APART;
+    if (isVisitPlan){
+      document.getElementById('planAmount').innerHTML = plan.price + ' <span class="vat-note">[[pricing.vat_note]]</span>';
+      document.getElementById('preService').textContent = plan.name + '. ' + ((REQ.plan_desc || {})[planKey] || '')
+        + (withMedla ? ' + ' + REQ.sum_medla + '.' : '');
+    }
+    // Contract review: the customer must authorise sharing their details and
+    // contract with MEDLA, and being contacted by MEDLA, before paying.
+    consentMedlaField.classList.toggle('show', withMedla);
+    consentMedlaCheckbox.required = withMedla;
+    if (!withMedla){ consentMedlaCheckbox.checked = false; }
+    // The discount code is for the visit on its own (it is checked by Stripe
+    // on the visit payment links), so it is not offered with the contract review.
+    var promoOk = isVisitPlan && isStripe(baseStripe) && !withMedla;
+    document.getElementById('promoField').hidden = !promoOk;
+    var code = promoCode();
+    document.getElementById('sumPromoLine').hidden = !code;
+    document.getElementById('sumPromoCode').textContent = code;
   }
+  // Discount code (visit only). The code is never written on the site: the
+  // visitor types it and Stripe checks it and applies the discount at payment.
+  function promoCode(){
+    if (!isVisitPlan || !isStripe(baseStripe) || (addonMedlaCheckbox && addonMedlaCheckbox.checked)) return '';
+    return promoInput.value.replace(/\s+/g, '').toUpperCase();
+  }
+  addonNotaCheckbox.addEventListener('change', updateSummary);
+  addonMedlaCheckbox.addEventListener('change', updateSummary);
+  promoInput.addEventListener('input', updateSummary);
+  updateSummary();
 
   // GA4 event tracking — only fires if gtag is loaded (i.e. cookies accepted).
   // begin_checkout itself fires earlier, when the "Book a visit"/etc. button
@@ -551,12 +589,6 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
     if (typeof window.gtag === 'function'){
       window.gtag('event', name, trackParams || {});
     }
-  }
-  var waFloat = document.querySelector('.whatsapp-float');
-  if (waFloat){
-    waFloat.addEventListener('click', function(){
-      cmTrack('whatsapp_click', { position: 'float' });
-    });
   }
 
   var utmParams = {};
@@ -592,15 +624,18 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
     var consentWithdrawal = document.getElementById('consentWithdrawal').checked;
     var consentTerms = document.getElementById('consentTerms').checked;
     var consentMarketing = document.getElementById('consentMarketing').checked;
-    var consentMedla = planKey === 'pack' ? consentMedlaCheckbox.checked : null;
+    var consentMedla = withMedla ? consentMedlaCheckbox.checked : null;
     var consentTimestamp = new Date().toISOString();
     var reference = generateReference();
 
     formError.classList.remove('show');
+    if (window.cmEvent){
+      window.cmEvent('checkout_enviado', { plan: planKey, extra_nota: withNota ? 'si' : 'no', extra_medla: withMedla ? 'si' : 'no' });
+    }
 
     try {
       sessionStorage.setItem('confirmad_order', JSON.stringify({
-        reference: reference, plan: planKey, planName: plan.name, amount: plan.price,
+        reference: reference, plan: withMedla ? 'pack' : planKey, planName: withMedla ? PLANS.pack.name : plan.name, amount: plan.price,
         turnaround: plan.turnaround, name: name, email: email, phone: phone,
         listing: listing, lang: STRIPE_LOCALE, createdAt: consentTimestamp
       }));
@@ -614,7 +649,7 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
     // Only the lines that apply to this plan, so the email has no empty fields.
     var lines = [
       'Reference: ' + reference,
-      'Plan: ' + plan.name + ' (' + plan.price + ', VAT included)',
+      'Plan: ' + plan.name + (withMedla ? ' + contract review (MEDLA)' : '') + ' (total charged now: ' + plan.price + ', VAT included)',
       'Phone/WhatsApp: ' + phone
     ];
     if (isSprint){
@@ -642,14 +677,15 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
       'Accepted Terms of Service and Privacy Policy: ' + consentTerms,
       'Opted in to marketing emails: ' + consentMarketing
     );
-    if (planKey === 'pack'){
+    if (withMedla){
+      lines.push('Add-on included in this payment: contract review by a MEDLA lawyer (+109.01 EUR, VAT included)');
       lines.push('Authorised sharing contact details and rental contract with MEDLA, and being contacted by MEDLA: ' + consentMedla);
     }
     if (promoCode()) lines.push('Discount code typed (checked by Stripe at payment): ' + promoCode());
     var message = lines.join('\n');
 
-    if (addonNotaCheckbox && addonNotaCheckbox.checked){
-      message += notaInTotal
+    if (withNota){
+      message += notaCharged
         ? '\nAdd-on included in this payment: Nota simple del Registro (+14.99 EUR, VAT included). Total charged: ' + plan.price
         : '\nAdd-on requested: Nota simple del Registro (+14.99 EUR, VAT included, invoiced separately)';
     }
@@ -680,7 +716,7 @@ select:focus{ outline:none; border-color: var(--stamp); box-shadow: 0 0 0 3px rg
         consent_start: consentStart ? 'Yes' : 'No',
         consent_withdrawal: consentWithdrawal ? 'Yes' : 'No',
         consent_timestamp: consentTimestamp,
-        consent_medla: planKey === 'pack' ? (consentMedla ? 'Yes' : 'No') : '',
+        consent_medla: withMedla ? (consentMedla ? 'Yes' : 'No') : '',
         listing: listing
       });
       if (/^https:\/\/buy\.stripe\.com\//.test(plan.stripe)){

@@ -1,21 +1,25 @@
 {
   "meta": {
-    "index_title": "Verificar un piso en Madrid antes de pagar | ConfirMad",
-    "index_description": "¿Alquilas en Madrid sin poder ver el piso? Lo vemos por ti antes de que pagues: comprobamos que existe y te mandamos un informe con fotos fechadas.",
-    "index_og_description": "Para estudiantes y gente que llega a Madrid y no puede ver el piso en persona. Visita presencial por 59,99 €, con informe y fotos fechadas antes de que pagues.",
-    "index_twitter_description": "Para estudiantes y gente que llega a Madrid y no puede ver el piso en persona.",
+    "index_title": "Alquilar en Madrid desde fuera, sin estafas | ConfirMad",
+    "index_description": "¿Alquilas en Madrid desde otro país? Comprobamos el piso que has encontrado antes de que pagues, o te ayudamos a encontrar uno con el Sprint de 30 días.",
+    "index_og_description": "Comprueba un piso antes de pagar (revisión online 21 €, visita presencial 59,99 €) o encuentra uno con el Sprint de 30 días.",
+    "index_twitter_description": "Comprueba un piso en Madrid antes de pagar, o encuentra uno con nuestra ayuda.",
     "check_title": "¿Es estafa este anuncio de alquiler? Compruébalo gratis | ConfirMad",
     "check_description": "Responde unas preguntas sobre el anuncio y mira al momento si tiene las señales típicas de estafa: precio irreal, fianza sin visita, casero en el extranjero.",
     "check_og_description": "Comprobación gratuita e instantánea de las señales de alarma más comunes en alquileres en Madrid. Sin registro: funciona entero en tu navegador y nada se nos envía salvo que tú lo decidas.",
     "check_twitter_description": "Comprobación gratuita e instantánea de las señales de alarma más comunes en alquileres en Madrid.",
     "jsonld_description": "Visitas presenciales en Madrid, revisión online del anuncio para cualquier piso en España y Sprint de 30 días para buscar piso en Madrid, antes de que pagues.",
     "jsonld_offer_online": "Comprobación en el Registro de la Propiedad frente al anunciante, búsqueda inversa de fotos y comparación de precio, con un veredicto claro. Válido para cualquier piso en España.",
-    "jsonld_offer_visit": "Una persona visita el piso y comprueba su estado real, el edificio y la zona, con informe escrito, fotos fechadas y comparación de precio. No incluye la nota simple del Registro, que es un extra opcional de 14,99 €.",
-    "jsonld_offer_pack": "Todo lo de la visita presencial, más una revisión del contrato de alquiler y asesoramiento legal de nuestro socio MEDLA.",
+    "jsonld_offer_visit": "Una persona visita el piso y comprueba su estado real, el edificio y la zona, con informe escrito, fotos fechadas y comparación de precio. No incluye la nota simple del Registro, que es un extra opcional de 14,99 €. Se puede añadir la revisión del contrato con un abogado de MEDLA por 109,01 € (169 € en total).",
     "business_title": "Verificación de pisos en Madrid para universidades y empresas | ConfirMad",
     "business_description": "Revisiones online de anuncios y visitas presenciales de pisos en Madrid para los estudiantes, empleados o clientes que traes de fuera. Precio según volumen.",
-    "index_og_title": "¿Un piso en Madrid que no has visto? Lo vemos por ti antes de que pagues",
-    "jsonld_offer_sprint": "Durante 30 días, los mejores anuncios nuevos cada día en tu email, con aviso por WhatsApp. Contactamos a los caseros en español para confirmar disponibilidad y condiciones (hasta 30) y te pasamos su contacto. Pago único, sin renovación automática."
+    "index_og_title": "Alquila en Madrid sin estafas, aunque estés en otro país",
+    "jsonld_offer_sprint": "Durante 30 días, los mejores anuncios nuevos cada día en tu email, con aviso por WhatsApp. Contactamos a los caseros en español para confirmar disponibilidad y condiciones (hasta 30) y te pasamos su contacto. Pago único, sin renovación automática.",
+    "comprobar_title": "Verificar un piso en Madrid antes de pagar | ConfirMad",
+    "comprobar_description": "¿Alquilas en Madrid sin poder ver el piso? Lo vemos por ti antes de que pagues: comprobamos que existe y te mandamos un informe con fotos fechadas.",
+    "comprobar_og_title": "¿Un piso en Madrid que no has visto? Lo vemos por ti antes de que pagues",
+    "comprobar_og_description": "Para estudiantes y gente que llega a Madrid y no puede ver el piso en persona. Visita presencial por 59,99 €, con informe y fotos fechadas antes de que pagues.",
+    "comprobar_twitter_description": "Para estudiantes y gente que llega a Madrid y no puede ver el piso en persona."
   },
   "plans": {
     "online": {
@@ -31,7 +35,7 @@
       "stripe": ""
     },
     "pack": {
-      "name": "Visita + asesoría legal",
+      "name": "Visita con revisión del contrato",
       "price": "169 €",
       "turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora",
       "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"
@@ -55,7 +59,9 @@
     "menu_label": "Abrir menú",
     "request_cta_short": "Reservar",
     "guides": "Guías",
-    "check_short": "Check gratis"
+    "check_short": "Check gratis",
+    "svc_check": "Comprobar un piso",
+    "svc_find": "Encontrar un piso"
   },
   "hero": {
     "audience": "Para quien alquila en Madrid desde fuera",
@@ -147,33 +153,19 @@
     "online_coverage": "Válido para cualquier piso en España, no solo en Madrid",
     "visit_addon_label": "Extra opcional",
     "visit_addon_nota": "Quiero saber quién es el dueño: tramitad la nota simple del Registro · +14,99 € (IVA incluido)",
-    "pack_tag": "Visita + asesoría legal",
-    "pack_amount": "169 €",
-    "pack_turnaround": "Visita en las 24 h siguientes a que el anunciante confirme la hora",
-    "pack_li1": "Todo lo de la visita presencial",
-    "pack_li2": "Revisión de tu contrato de alquiler por un abogado de MEDLA, nuestro socio legal",
-    "pack_li3": "Respuesta directa a tus dudas antes de firmar",
     "pack_disclosure": "El asesoramiento jurídico lo presta MEDLA, socio externo de ConfirMad. ConfirMad recibe una compensación por esta colaboración.",
-    "pack_cta": "Reservar el pack · 169 €",
-    "custom_pack_line": "¿Varios pisos?",
-    "custom_pack_cta": "Escríbenos por WhatsApp.",
     "visit_alias": "verificación exprés",
     "visit_report_guarantee": "Recibes el informe en menos de 24 h desde la hora de visita acordada. Si no, te devolvemos el 100 %.",
-    "more_h3": "Otras opciones",
     "online_short": "Revisamos Registro de la Propiedad, fotos, anunciante y precio. Para cualquier piso en España.",
-    "pack_short": "La visita presencial y, además, un abogado de MEDLA revisa tu contrato antes de firmar.",
     "check_title": "Detector de señales de alarma",
     "check_price": "Gratis",
     "check_short": "Pasa un anuncio por las señales de estafa más comunes en 2 minutos.",
     "check_cta": "Probar el detector",
-    "tailored_eyebrow": "Paquete a medida",
-    "tailored_title": "¿Quieres visitar varios pisos? Te hacemos un paquete a medida",
-    "tailored_body": "Dinos cuántos pisos quieres ver y en qué zonas, y te preparamos un precio por paquete, más barato que reservar cada visita por separado.",
-    "tailored_cta": "Pedir mi paquete por WhatsApp",
-    "tailored_short": "¿Quieres ver varios pisos? Te preparamos un precio por paquete.",
     "updated": "Precios y condiciones actualizados el",
-    "updated_date": "22 de diciembre de 2026",
-    "visit_nota_line": "¿Quieres saber quién es el dueño? Te tramitamos la nota simple del Registro por 14,99 € más."
+    "updated_date": "31 de diciembre de 2026",
+    "visit_nota_line": "¿Quieres saber quién es el dueño? Te tramitamos la nota simple del Registro por 14,99 € más.",
+    "visit_medla_line": "¿Vas a firmar? Añade la revisión del contrato con un abogado de MEDLA por 109,01 € más (169 € en total).",
+    "visit_addon_medla": "Añadir revisión del contrato con abogado (MEDLA) · +109,01 €"
   },
   "about": {
     "h2": "Quién está detrás de esto",
@@ -191,17 +183,17 @@
     "q3": "¿Comprobáis pisos fuera de Madrid?",
     "a3": "Las visitas presenciales son dentro del municipio de Madrid. La revisión online del anuncio (21 €) sirve para cualquier piso en España: el Registro de la Propiedad, las fotos y el precio se comprueban a distancia.",
     "q4": "¿Esto es asesoría legal?",
-    "a4": "No. Comprobamos que lo que te prometieron coincide con la realidad. No somos abogados, y no revisamos contratos para comprobar su validez legal — salvo en el pack de visita + asesoramiento jurídico, donde nuestro socio MEDLA sí lo hace (ver más abajo).",
+    "a4": "No. Comprobamos que lo que te prometieron coincide con la realidad. No somos abogados, y no revisamos contratos para comprobar su validez legal — salvo si añades a la visita la revisión del contrato con abogado: esa la hace nuestro socio MEDLA.",
     "q5": "¿Cómo de comunes son las estafas de alquiler?",
     "a5": "En el International Student Housing Report de ESN/ESU (2023), unos 7.000 estudiantes de intercambio en toda Europa respondieron a esta pregunta: 1 de cada 4 dijo haber sufrido una estafa con la vivienda buscando alojamiento; entre los que vinieron a España, un 21 %.",
     "a5_source_label": "Fuente:",
     "a5_source_name": "ESU/ESN, International Student Housing Report, 2023",
     "q6": "¿Pueden pagarlo mis padres?",
-    "a6": "Sí — usa los botones para compartir de la sección de precios y mándales el enlace, o pueden reservar directamente con tus datos.",
+    "a6": "Sí: mándales el enlace de esta página, o pueden reservar directamente con tus datos.",
     "q7": "¿Qué es el Sprint de 30 días?",
     "a7": "Es nuestro servicio para buscar piso: durante 30 días te mandamos cada día por email los mejores anuncios nuevos que encajan con lo que buscas y te avisamos por WhatsApp. Cuando te gusta uno, contactamos al casero en español, confirmamos disponibilidad y condiciones, y te pasamos su contacto para que tú negocies y firmes. Cuesta 149 € IVA incluido, en un solo pago y sin renovación automática.<span class=\"eb-only\"> Ahora, los 10 primeros clientes lo tienen por 99 €.</span><!--/eb-->",
     "q8": "¿Quién es MEDLA?",
-    "a8": "MEDLA Asesores es un despacho de abogados independiente con el que colaboramos para el pack de visita + asesoría legal. ConfirMad no es un despacho de abogados y recibe una compensación por esta colaboración.",
+    "a8": "MEDLA Asesores es un despacho de abogados independiente con el que colaboramos: revisa tu contrato si añades esa opción a la visita (109,01 € más). ConfirMad no es un despacho de abogados y recibe una compensación por esta colaboración.",
     "q9": "¿Podéis ir a ver el piso por mí si no estoy en Madrid?",
     "a9": "Sí, para eso existimos. Vamos en las 24 h siguientes a que el anunciante confirme la hora, comprobamos que el piso existe y coincide con el anuncio, y te mandamos un informe con fotos fechadas para que decidas antes de pagar.",
     "a7_link": "Ver el Sprint de 30 días →",
@@ -209,7 +201,12 @@
     "q10": "¿No basta con una videollamada con el casero?",
     "a10": "Ayuda, pero el casero decide qué ves: el ángulo, la habitación, la hora del día. Nosotros vamos en persona, sin que nos guíen, y revisamos también el edificio, la calle y el ruido, y comprobamos que la dirección coincide con el anuncio. Todas las fotos del informe van fechadas.",
     "q11": "¿Comprobáis quién es el dueño?",
-    "a11": "La visita comprueba el piso en persona, no la propiedad. Si quieres saber quién es el titular, te tramitamos la nota simple por 14,99 €. La revisión online de 21 € ya la incluye."
+    "a11": "La visita comprueba el piso en persona, no la propiedad. Si quieres saber quién es el titular, te tramitamos la nota simple por 14,99 €. La revisión online de 21 € ya la incluye.",
+    "q12": "¿Puedo visitar varios pisos?",
+    "a12": "Sí. Escríbenos por WhatsApp con cuántos pisos y dónde están y te preparamos un precio para todos.",
+    "a12_link": "Escribir por WhatsApp →",
+    "q13": "¿Me podéis ayudar con extranjería, impuestos o temas legales?",
+    "a13": "Te ponemos en contacto con MEDLA, el despacho de abogados con el que colaboramos. Escríbenos y te contamos."
   },
   "closing": {
     "h2": "Firma sabiendo lo que firmas.",
@@ -235,10 +232,11 @@
     "share_message": "Estoy usando ConfirMad para verificar un piso en Madrid antes de pagar nada — pensé que te interesaría verlo: https://confirmad.es",
     "share_email_subject": "Un anuncio que estoy comprobando con ConfirMad",
     "business_message": "Hola, quería preguntar sobre ConfirMad para nuestra organización",
-    "custom_pack_message": "Hola, quiero visitar varios pisos — ¿me podéis preparar un pack a medida?",
+    "custom_pack_message": "Hola, quiero visitar varios pisos — ¿me podéis preparar un precio para todos?",
     "legal_message": "Hola, necesito asesoría de extranjería, fiscal o jurídica. Os cuento mi caso:",
     "sprint_message": "Hola, quiero empezar el Sprint de 30 días",
-    "sprint_question": "Hola, tengo una duda sobre el Sprint de 30 días"
+    "sprint_question": "Hola, tengo una duda sobre el Sprint de 30 días",
+    "sprint_start": "Hola, quiero empezar el Sprint de 30 días.\nBusco en (zona): \nPresupuesto máximo al mes: \nFecha de entrada: \nHabitación o piso, y para cuántas personas: "
   },
   "business": {
     "h2": "Para agencias de relocation, universidades y empresas",
@@ -417,7 +415,7 @@
     "reference_label": "Tu referencia",
     "addon_hint": "Lo gestionamos aparte por email o WhatsApp después de que reserves — no se añade a este pago.",
     "pending_whatsapp_text": "Hola, acabo de enviar una solicitud (ref. {reference}) para {plan}. ¿Podéis enviarme el enlace de pago?",
-    "consent_medla": "Autorizo a ConfirMad a facilitar a MEDLA Asesores mis datos de contacto y mi contrato de alquiler, y a que MEDLA me contacte para prestarme el asesoramiento jurídico incluido en el pack.",
+    "consent_medla": "Autorizo a ConfirMad a facilitar a MEDLA Asesores mis datos de contacto y mi contrato de alquiler, y a que MEDLA me contacte para prestarme el asesoramiento jurídico de la revisión del contrato que he añadido.",
     "step1": "Datos del anuncio",
     "step2": "Pago seguro",
     "trust_stripe": "Pago seguro con tarjeta a través de Stripe",
@@ -454,7 +452,9 @@
     "promo_placeholder": "Tu código",
     "promo_note": "El descuento se aplica en la página de pago, antes de pagar.",
     "sum_promo": "Código de descuento",
-    "sum_promo_note": "se aplica al pagar"
+    "sum_promo_note": "se aplica al pagar",
+    "addon_medla_hint": "Un abogado de nuestro socio MEDLA revisa tu contrato de alquiler y te asesora antes de firmar. ConfirMad recibe una compensación por esta colaboración.",
+    "sum_medla": "Revisión del contrato con abogado (MEDLA)"
   },
   "scam_block": {
     "h2": "¿Algo no te cuadra?",
@@ -513,9 +513,9 @@
     "cta_visit_title": "Visita presencial (verificación exprés) en Madrid · 59,99 €",
     "cta_visit_text": "Vamos al piso por ti en las 24 h siguientes a que el anunciante confirme la hora y te mandamos un informe con fotos fechadas.",
     "cta_visit_btn": "Reservar una visita",
-    "cta_pack_title": "Visita + asesoría legal · 169 €",
+    "cta_pack_title": "Visita con revisión del contrato · 169 €",
     "cta_pack_text": "La visita y, además, un abogado de MEDLA revisa tu contrato antes de que firmes.",
-    "cta_pack_btn": "Ver el pack",
+    "cta_pack_btn": "Reservar con revisión del contrato",
     "cta_pilot_title": "Sprint de 30 días",
     "cta_pilot_text": "Durante 30 días te mandamos cada día por email anuncios nuevos que encajan contigo, con aviso por WhatsApp, y hablamos con los caseros en español para confirmar disponibilidad y condiciones. Pago único de 149 €<span class=\"eb-only\"> (99 € para los 10 primeros clientes)</span><!--/eb-->.",
     "cta_pilot_btn": "Ver el Sprint de 30 días"
@@ -706,6 +706,38 @@
     "start_note": "Los 30 días empiezan cuando nos envías el formulario y haces el pago.",
     "fq13": "¿Y si no me gusta cómo trabajáis?",
     "fa13": "Pide el reembolso hasta 15 días después de empezar el Sprint, por email a contacto@confirmad.es o por WhatsApp, y te devolvemos el 100 % de lo que pagaste.",
-    "mail_label": "Tu email de hoy"
+    "mail_label": "Tu email de hoy",
+    "cross_check": "¿Ya has encontrado uno? Lo vemos por ti antes de que pagues →",
+    "cta_wa": "Empezar por WhatsApp",
+    "cta_card": "Prefiero pagar ahora con tarjeta →"
+  },
+  "home": {
+    "h1": "Alquila en Madrid sin estafas, aunque estés en otro país",
+    "sub": "Comprobamos el piso que has encontrado antes de que pagues, o te ayudamos a encontrar uno.",
+    "btn_check_q": "Ya tengo un piso",
+    "btn_check_a": "Comprobarlo",
+    "btn_find_q": "Aún no tengo piso",
+    "btn_find_a": "Encontrarlo",
+    "detector": "¿Solo una duda rápida? Prueba el detector gratuito de señales de alarma →",
+    "trust_medla_t": "Socio legal: MEDLA",
+    "trust_medla_b": "Un despacho de abogados independiente que revisa tu contrato de alquiler si lo pides. ConfirMad recibe una compensación por esta colaboración.",
+    "trust_stripe_t": "Pago seguro con Stripe",
+    "trust_stripe_b": "Pagas con tarjeta en la página de Stripe.",
+    "trust_guarantee_t": "Garantía de acceso en la visita",
+    "cols_h2": "Dos formas de ayudarte",
+    "check_l1": "<strong>Revisión online del anuncio · 21 €.</strong> Registro, fotos y precio, para cualquier piso en España.",
+    "check_l2": "<strong>Visita presencial · 59,99 €.</strong> Vamos al piso en Madrid y te mandamos un informe con fotos fechadas.",
+    "check_cta": "Comprobar un piso →",
+    "find_l1": "<strong>Sprint de 30 días · 149 €.</strong> Los mejores anuncios nuevos cada día en tu email, con aviso por WhatsApp.",
+    "find_l2": "Contactamos a los caseros en español, confirmamos disponibilidad y condiciones, y te pasamos su contacto.",
+    "find_eb": "<strong>Early bird 99 €:</strong> quedan {sprint_left} de {sprint_total} plazas.",
+    "find_more": "Ver cómo funciona el Sprint →",
+    "faq_h2": "Preguntas frecuentes",
+    "check_l3": "<strong>Detector gratuito.</strong> Una primera pista sobre el anuncio en 2 minutos, sin registro."
+  },
+  "checkpage": {
+    "detector_line": "¿Solo quieres una primera pista? Pasa el anuncio por el detector gratuito →",
+    "guarantee_h2": "Nuestra garantía",
+    "cross_find": "¿Todavía no tienes piso? Te lo buscamos con el Sprint →"
   }
 }

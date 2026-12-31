@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="794f1f9">
+<meta name="confirmad-build" content="8308142">
 <title>Guides pour louer à Madrid sans arnaque | ConfirMad</title>
 <meta name="description" content="Guides pratiques et gratuits pour louer à Madrid sans tomber dans une arnaque : comment vérifier une annonce, quoi demander avant de payer et que faire si quelque chose cloche.">
 <link rel="canonical" href="https://confirmad.es/fr/guides/">
@@ -83,7 +83,7 @@
    "@type": "Offer",
    "price": "21",
    "priceCurrency": "EUR",
-   "url": "https://confirmad.es/",
+   "url": "https://confirmad.es/comprobar-piso.html",
    "itemOffered": {
     "@type": "Service",
     "name": "Contrôle en ligne de l'annonce",
@@ -101,7 +101,7 @@
    "@type": "Offer",
    "price": "59.99",
    "priceCurrency": "EUR",
-   "url": "https://confirmad.es/",
+   "url": "https://confirmad.es/comprobar-piso.html",
    "itemOffered": {
     "@type": "Service",
     "name": "Visite sur place",
@@ -112,25 +112,7 @@
     "provider": {
      "@id": "https://confirmad.es/#business"
     },
-    "description": "Une personne visite le logement et vérifie son état réel, l'immeuble et le quartier, avec rapport écrit, photos datées et comparaison de prix. N'inclut pas l'extrait du registre foncier (nota simple), une option à 14,99 €."
-   }
-  },
-  {
-   "@type": "Offer",
-   "price": "169",
-   "priceCurrency": "EUR",
-   "url": "https://confirmad.es/",
-   "itemOffered": {
-    "@type": "Service",
-    "name": "Visite + conseil juridique",
-    "areaServed": {
-     "@type": "City",
-     "name": "Madrid"
-    },
-    "provider": {
-     "@id": "https://confirmad.es/#business"
-    },
-    "description": "Tout ce qui est inclus dans la visite sur place, plus une révision du bail et un conseil juridique de notre partenaire MEDLA."
+    "description": "Une personne visite le logement et vérifie son état réel, l'immeuble et le quartier, avec rapport écrit, photos datées et comparaison de prix. N'inclut pas l'extrait du registre foncier (nota simple), une option à 14,99 €. La relecture du bail par un avocat de MEDLA peut être ajoutée pour 109,01 € (169 € au total)."
    }
   },
   {
@@ -528,7 +510,7 @@
   .guide-card-more{ margin-top:auto; padding-top:6px; color: var(--stamp); font-weight:700; font-size:0.9rem; }
   .hub-tool{ margin-top: 28px; }
 </style>
-<script src="/config.js?v=84a38003"></script>
+<script src="/config.js?v=2db33de6"></script>
 <style id="cm-accent">
 /* Yellow is the spark, not the base: green, white and navy carry the page.
    Yellow appears only on the one main button of a page and on small labels.
@@ -544,22 +526,49 @@
    Without it (config not loaded) the regular price shows. */
 html:not(.sprint-eb) .eb-only{ display:none !important; }
 html.sprint-eb .reg-only{ display:none !important; }
+/* Menu: the two services are the only buttons; the page you are on is filled. */
+.nav-links .nav-svc{ display:inline-flex; align-items:center; padding:9px 16px; border-radius:999px; border:1.5px solid var(--stamp, #2F5D45); color: var(--stamp, #2F5D45); font-weight:700; text-decoration:none; }
+.nav-links .nav-svc::after{ display:none; }
+.nav-links .nav-svc:hover{ background: rgba(47,93,69,0.08); color: var(--stamp, #2F5D45); }
+.nav-links .nav-svc[aria-current="page"]{ background: var(--ink, #16233B); border-color: var(--ink, #16233B); color:#fff; }
+@media (max-width: 959px){
+  .nav-links .nav-svc{ display:flex; justify-content:center; margin: 6px 20px; padding: 14px 18px; font-size:1.02rem; }
+}
+/* Check page: two price cards, the free detector line and the links between services */
+@media (min-width: 900px){ .service-grid.two{ grid-template-columns: repeat(2, 1fr); max-width: 900px; margin-left:auto; margin-right:auto; } }
+.card-extra-medla img{ display:block; height:18px; width:auto; margin:0 0 6px; }
+.detector-line{ text-align:center; margin: 26px auto 0; max-width:none; font-size:0.98rem; }
+.detector-line a{ color: var(--stamp, #2F5D45); font-weight:700; text-underline-offset:3px; }
+.cross-link{ text-align:center; margin: 26px auto 0; max-width:none; }
+.cross-link a{ color:#fff; font-weight:700; text-underline-offset:4px; }
+.guarantee-section{ padding-top:0; padding-bottom:56px; background:#fff; border-top:none; }
+.guarantee-section .refund-banner{ display:flex; align-items:center; gap:22px; background: var(--stamp, #2F5D45); color:#fff; border-radius:22px; padding:26px 28px; margin:0; }
+.guarantee-section .refund-banner h2{ color:#fff; font-size: clamp(1.3rem, 3vw, 1.7rem); line-height:1.2; margin:0 0 8px; }
+.guarantee-section .refund-banner ul{ margin:0; padding-left:18px; display:grid; gap:6px; color: rgba(255,255,255,0.94); font-size:1rem; line-height:1.5; }
+.guarantee-section .refund-badge{ flex:none; width:86px; height:86px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.35rem; }
+@media (max-width: 560px){ .guarantee-section .refund-banner{ flex-direction:column; align-items:flex-start; padding:22px; } .guarantee-section .refund-badge{ width:68px; height:68px; font-size:1.1rem; } }
+/* Sprint: start on WhatsApp, card payment as the quieter second option */
+.cta-card-link{ display:inline-block; margin-top:12px; font-size:0.92rem; font-weight:600; text-underline-offset:3px; }
+.cta-card-p{ margin: 12px 0 0; max-width:none; }
+.find-hero .cta-card-link{ color:#fff; opacity:0.9; margin-top:0; }
+.btn .wa-ico{ width:20px; height:20px; flex:none; margin-right:8px; }
+.sprint-card .cta-card-p{ text-align:center; }
+.closing-section .cross-link a{ font-weight:600; }
 </style>
+<script src="/cm-events.js?v=3c0c613c" defer></script>
 </head>
 <body>
 
 <header class="site">
   <nav class="wrap">
-    <a href="/fr/" class="brand"><img src="/confirmad-logo-horizontal.png" alt="ConfirMad" class="brand-logo"></a>
+    <a href="/fr/" class="brand"><picture><source srcset="/confirmad-logo-320.webp" type="image/webp"><img src="/confirmad-logo-320.png" alt="ConfirMad" class="brand-logo" width="121" height="30"></picture></a>
     <ul class="nav-links" id="navLinks">
-      <li><a href="/fr/">Louez en sécurité</a></li>
-      <li><a href="/fr/encuentra-piso.html">Sprint de 30 jours</a></li>
-      <li><a href="/fr/check.html">Un doute ?</a></li>
-      <li><a href="/fr/guides/" aria-current="page">Guides</a></li>
+      <li><a class="nav-svc" href="/fr/comprobar-piso.html">Vérifier un logement</a></li>
+      <li><a class="nav-svc" href="/fr/encuentra-piso.html">Trouver un logement</a></li>
+      <li><a href="/fr/guides/">Guides</a></li>
     </ul>
     <div class="nav-right">
       <div class="lang-switch"><a href="https://confirmad.es/guides/">EN</a> · <a href="https://confirmad.es/es/guias/">ES</a> · <a href="https://confirmad.es/it/guide/">IT</a> · <a href="https://confirmad.es/fr/guides/" class="lang-current">FR</a></div>
-      <a href="/fr/solicitar.html?plan=visit" class="btn btn-primary nav-cta" data-plan="visit" data-position="nav"><span class="cta-long">Réserver une visite</span><span class="cta-short">Réserver</span></a>
     </div>
     <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Ouvrir le menu">
       <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -599,7 +608,7 @@ html.sprint-eb .reg-only{ display:none !important; }
   <div class="wrap">
     <div>ConfirMad · Madrid, Spain</div>
     <div><a href="mailto:contacto@confirmad.es">contacto@confirmad.es</a> · <a href="https://wa.me/34698994764" data-wa-position="footer">WhatsApp: +34 698 994 764</a> · <a href="https://www.instagram.com/confirmad.es/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@confirmad.es" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.youtube.com/@Confirmad" target="_blank" rel="noopener">YouTube</a></div>
-    <div><a href="/fr/guides/">Guides</a> · <a href="/fr/check.html">Détecteur gratuit</a> · <a href="/fr/verifier-logement-en-ligne.html">Contrôle en ligne de l'annonce</a> · <a href="/fr/encuentra-piso.html">Sprint de 30 jours</a></div>
+    <div><a href="/fr/guides/">Guides</a> · <a href="/fr/check.html">Détecteur gratuit</a> · <a href="/fr/verifier-logement-en-ligne.html">Contrôle en ligne de l'annonce</a> · <a href="/fr/comprobar-piso.html">Vérifier un logement</a> · <a href="/fr/encuentra-piso.html">Trouver un logement</a></div>
     <div><a href="/aviso-legal.html">Mentions légales</a> · <a href="/privacidad.html">Confidentialité</a> · <a href="/cookies.html">Cookies</a> · <a href="/terminos.html">Conditions</a> · <a href="/fr/empresas.html">Pour les agences, universités et entreprises</a></div>
     <div class="lang-switch"><a href="https://confirmad.es/guides/">EN</a> · <a href="https://confirmad.es/es/guias/">ES</a> · <a href="https://confirmad.es/it/guide/">IT</a> · <a href="https://confirmad.es/fr/guides/" class="lang-current">FR</a></div>
   </div>
@@ -636,7 +645,7 @@ html.sprint-eb .reg-only{ display:none !important; }
   }
 
   // GA4 event tracking — only fires if gtag is loaded (i.e. cookies accepted)
-  var PLANS = {"online": {"name": "Contrôle en ligne de l'annonce", "price": "21 €", "turnaround": "Résultat en moins de 8 heures ouvrées", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visite sur place", "price": "59,99 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": ""}, "pack": {"name": "Visite + conseil juridique", "price": "169 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "sprint": {"name": "Sprint de 30 jours", "price": "149 €", "price_eb": "99 €", "turnaround": "30 jours · paiement unique, sans renouvellement", "stripe": ""}};
+  var PLANS = {"online": {"name": "Contrôle en ligne de l'annonce", "price": "21 €", "turnaround": "Résultat en moins de 8 heures ouvrées", "stripe": "https://buy.stripe.com/aFa3cp3xCbMZ3sZ1FgaZi09"}, "visit": {"name": "Visite sur place", "price": "59,99 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": ""}, "pack": {"name": "Visite avec relecture du bail", "price": "169 €", "turnaround": "Visite sous 24 h après confirmation de l'horaire par le propriétaire", "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"}, "sprint": {"name": "Sprint de 30 jours", "price": "149 €", "price_eb": "99 €", "turnaround": "30 jours · paiement unique, sans renouvellement", "stripe": ""}};
   function cmTrack(name, params){
     if (typeof window.gtag === 'function'){
       window.gtag('event', name, params || {});
@@ -661,11 +670,6 @@ html.sprint-eb .reg-only{ display:none !important; }
   document.querySelectorAll('[data-guide-cta]').forEach(function(el){
     el.addEventListener('click', function(){
       cmTrack('guide_cta_click', { target: el.getAttribute('data-guide-cta'), page: location.pathname });
-    });
-  });
-  document.querySelectorAll('a[href*="wa.me"]').forEach(function(el){
-    el.addEventListener('click', function(){
-      cmTrack('whatsapp_click', { position: el.getAttribute('data-wa-position') || 'other' });
     });
   });
 </script>

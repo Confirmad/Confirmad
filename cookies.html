@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="confirmad-build" content="794f1f9">
+<meta name="confirmad-build" content="8308142">
 <title>Cookie policy · ConfirMad</title>
 <meta name="description" content="ConfirMad only sets a Google Analytics cookie if you accept the consent banner. Here's exactly what it collects, what else touches third parties, and how to change your choice.">
 <meta name="robots" content="noindex, follow">
@@ -76,7 +76,7 @@
    "@type": "Offer",
    "price": "21",
    "priceCurrency": "EUR",
-   "url": "https://confirmad.es/",
+   "url": "https://confirmad.es/comprobar-piso.html",
    "itemOffered": {
     "@type": "Service",
     "name": "Online listing check",
@@ -94,7 +94,7 @@
    "@type": "Offer",
    "price": "59.99",
    "priceCurrency": "EUR",
-   "url": "https://confirmad.es/",
+   "url": "https://confirmad.es/comprobar-piso.html",
    "itemOffered": {
     "@type": "Service",
     "name": "In-person visit",
@@ -105,25 +105,7 @@
     "provider": {
      "@id": "https://confirmad.es/#business"
     },
-    "description": "A person visits the flat and checks its real condition, the building and the area, with a written report, dated photos and a price comparison. It does not include the Land Registry extract (nota simple), an optional €14.99 add-on."
-   }
-  },
-  {
-   "@type": "Offer",
-   "price": "169",
-   "priceCurrency": "EUR",
-   "url": "https://confirmad.es/",
-   "itemOffered": {
-    "@type": "Service",
-    "name": "Visit + legal review",
-    "areaServed": {
-     "@type": "City",
-     "name": "Madrid"
-    },
-    "provider": {
-     "@id": "https://confirmad.es/#business"
-    },
-    "description": "Everything in the in-person visit, plus a rental contract review and legal advice from our partner MEDLA."
+    "description": "A person visits the flat and checks its real condition, the building and the area, with a written report, dated photos and a price comparison. It does not include the Land Registry extract (nota simple), an optional €14.99 add-on. A contract review by a MEDLA lawyer can be added for €109.01 (€169 in total)."
    }
   },
   {
@@ -243,7 +225,7 @@ footer a:hover{ text-decoration:underline; }
 @media (prefers-reduced-motion: reduce){ .whatsapp-float{ animation:none; } }
 @media (max-width:480px){ .whatsapp-float{ right:14px; bottom:14px; width:50px; height:50px; } .whatsapp-float svg{ width:24px; height:24px; } }
 </style>
-<script src="/config.js?v=84a38003"></script>
+<script src="/config.js?v=2db33de6"></script>
 <style id="cm-accent">
 /* Yellow is the spark, not the base: green, white and navy carry the page.
    Yellow appears only on the one main button of a page and on small labels.
@@ -259,20 +241,47 @@ footer a:hover{ text-decoration:underline; }
    Without it (config not loaded) the regular price shows. */
 html:not(.sprint-eb) .eb-only{ display:none !important; }
 html.sprint-eb .reg-only{ display:none !important; }
+/* Menu: the two services are the only buttons; the page you are on is filled. */
+.nav-links .nav-svc{ display:inline-flex; align-items:center; padding:9px 16px; border-radius:999px; border:1.5px solid var(--stamp, #2F5D45); color: var(--stamp, #2F5D45); font-weight:700; text-decoration:none; }
+.nav-links .nav-svc::after{ display:none; }
+.nav-links .nav-svc:hover{ background: rgba(47,93,69,0.08); color: var(--stamp, #2F5D45); }
+.nav-links .nav-svc[aria-current="page"]{ background: var(--ink, #16233B); border-color: var(--ink, #16233B); color:#fff; }
+@media (max-width: 959px){
+  .nav-links .nav-svc{ display:flex; justify-content:center; margin: 6px 20px; padding: 14px 18px; font-size:1.02rem; }
+}
+/* Check page: two price cards, the free detector line and the links between services */
+@media (min-width: 900px){ .service-grid.two{ grid-template-columns: repeat(2, 1fr); max-width: 900px; margin-left:auto; margin-right:auto; } }
+.card-extra-medla img{ display:block; height:18px; width:auto; margin:0 0 6px; }
+.detector-line{ text-align:center; margin: 26px auto 0; max-width:none; font-size:0.98rem; }
+.detector-line a{ color: var(--stamp, #2F5D45); font-weight:700; text-underline-offset:3px; }
+.cross-link{ text-align:center; margin: 26px auto 0; max-width:none; }
+.cross-link a{ color:#fff; font-weight:700; text-underline-offset:4px; }
+.guarantee-section{ padding-top:0; padding-bottom:56px; background:#fff; border-top:none; }
+.guarantee-section .refund-banner{ display:flex; align-items:center; gap:22px; background: var(--stamp, #2F5D45); color:#fff; border-radius:22px; padding:26px 28px; margin:0; }
+.guarantee-section .refund-banner h2{ color:#fff; font-size: clamp(1.3rem, 3vw, 1.7rem); line-height:1.2; margin:0 0 8px; }
+.guarantee-section .refund-banner ul{ margin:0; padding-left:18px; display:grid; gap:6px; color: rgba(255,255,255,0.94); font-size:1rem; line-height:1.5; }
+.guarantee-section .refund-badge{ flex:none; width:86px; height:86px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.35rem; }
+@media (max-width: 560px){ .guarantee-section .refund-banner{ flex-direction:column; align-items:flex-start; padding:22px; } .guarantee-section .refund-badge{ width:68px; height:68px; font-size:1.1rem; } }
+/* Sprint: start on WhatsApp, card payment as the quieter second option */
+.cta-card-link{ display:inline-block; margin-top:12px; font-size:0.92rem; font-weight:600; text-underline-offset:3px; }
+.cta-card-p{ margin: 12px 0 0; max-width:none; }
+.find-hero .cta-card-link{ color:#fff; opacity:0.9; margin-top:0; }
+.btn .wa-ico{ width:20px; height:20px; flex:none; margin-right:8px; }
+.sprint-card .cta-card-p{ text-align:center; }
+.closing-section .cross-link a{ font-weight:600; }
 </style>
+<script src="/cm-events.js?v=3c0c613c" defer></script>
 </head>
 <body>
 
 <header class="site">
   <nav class="wrap">
-    <a href="index.html#top" class="brand"><img src="confirmad-logo-horizontal.png" alt="ConfirMad" class="brand-logo"></a>
+    <a href="index.html#top" class="brand"><picture><source srcset="/confirmad-logo-320.webp" type="image/webp"><img src="/confirmad-logo-320.png" alt="ConfirMad" class="brand-logo" width="121" height="30"></picture></a>
     <ul class="nav-links">
-      <li><a href="index.html#how">How it works</a></li>
-      <li><a href="index.html#pricing">Pricing</a></li>
-      <li><a href="check.html">Free check</a></li>
-      <li><a href="index.html#faq">FAQ</a></li>
+      <li><a class="nav-svc" href="/comprobar-piso.html">Check a flat</a></li>
+      <li><a class="nav-svc" href="/encuentra-piso.html">Find a flat</a></li>
+      <li><a href="/guides/">Guides</a></li>
     </ul>
-    <a href="index.html#pricing" class="btn btn-primary nav-cta">Check a listing</a>
   </nav>
 </header>
 
@@ -340,11 +349,6 @@ html.sprint-eb .reg-only{ display:none !important; }
       window.gtag('event', name, params || {});
     }
   }
-  document.querySelectorAll('a[href*="wa.me"]').forEach(function(el){
-    el.addEventListener('click', function(){
-      cmTrack('whatsapp_click', { position: el.getAttribute('data-wa-position') || 'other' });
-    });
-  });
 </script>
 
 <script src="/consent.js" defer></script>

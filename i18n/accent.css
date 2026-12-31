@@ -12,3 +12,31 @@
    Without it (config not loaded) the regular price shows. */
 html:not(.sprint-eb) .eb-only{ display:none !important; }
 html.sprint-eb .reg-only{ display:none !important; }
+/* Menu: the two services are the only buttons; the page you are on is filled. */
+.nav-links .nav-svc{ display:inline-flex; align-items:center; padding:9px 16px; border-radius:999px; border:1.5px solid var(--stamp, #2F5D45); color: var(--stamp, #2F5D45); font-weight:700; text-decoration:none; }
+.nav-links .nav-svc::after{ display:none; }
+.nav-links .nav-svc:hover{ background: rgba(47,93,69,0.08); color: var(--stamp, #2F5D45); }
+.nav-links .nav-svc[aria-current="page"]{ background: var(--ink, #16233B); border-color: var(--ink, #16233B); color:#fff; }
+@media (max-width: 959px){
+  .nav-links .nav-svc{ display:flex; justify-content:center; margin: 6px 20px; padding: 14px 18px; font-size:1.02rem; }
+}
+/* Check page: two price cards, the free detector line and the links between services */
+@media (min-width: 900px){ .service-grid.two{ grid-template-columns: repeat(2, 1fr); max-width: 900px; margin-left:auto; margin-right:auto; } }
+.card-extra-medla img{ display:block; height:18px; width:auto; margin:0 0 6px; }
+.detector-line{ text-align:center; margin: 26px auto 0; max-width:none; font-size:0.98rem; }
+.detector-line a{ color: var(--stamp, #2F5D45); font-weight:700; text-underline-offset:3px; }
+.cross-link{ text-align:center; margin: 26px auto 0; max-width:none; }
+.cross-link a{ color:#fff; font-weight:700; text-underline-offset:4px; }
+.guarantee-section{ padding-top:0; padding-bottom:56px; background:#fff; border-top:none; }
+.guarantee-section .refund-banner{ display:flex; align-items:center; gap:22px; background: var(--stamp, #2F5D45); color:#fff; border-radius:22px; padding:26px 28px; margin:0; }
+.guarantee-section .refund-banner h2{ color:#fff; font-size: clamp(1.3rem, 3vw, 1.7rem); line-height:1.2; margin:0 0 8px; }
+.guarantee-section .refund-banner ul{ margin:0; padding-left:18px; display:grid; gap:6px; color: rgba(255,255,255,0.94); font-size:1rem; line-height:1.5; }
+.guarantee-section .refund-badge{ flex:none; width:86px; height:86px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.35rem; }
+@media (max-width: 560px){ .guarantee-section .refund-banner{ flex-direction:column; align-items:flex-start; padding:22px; } .guarantee-section .refund-badge{ width:68px; height:68px; font-size:1.1rem; } }
+/* Sprint: start on WhatsApp, card payment as the quieter second option */
+.cta-card-link{ display:inline-block; margin-top:12px; font-size:0.92rem; font-weight:600; text-underline-offset:3px; }
+.cta-card-p{ margin: 12px 0 0; max-width:none; }
+.find-hero .cta-card-link{ color:#fff; opacity:0.9; margin-top:0; }
+.btn .wa-ico{ width:20px; height:20px; flex:none; margin-right:8px; }
+.sprint-card .cta-card-p{ text-align:center; }
+.closing-section .cross-link a{ font-weight:600; }

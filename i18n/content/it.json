@@ -1,21 +1,25 @@
 {
   "meta": {
-    "index_title": "Visita a una casa a Madrid prima di pagare | ConfirMad",
-    "index_description": "Affitti a Madrid senza poter vedere la casa? La vediamo noi per te prima che paghi: verifichiamo che esista e ti mandiamo un report con foto datate.",
-    "index_og_description": "Per studenti e per chi arriva a Madrid e non può vedere la casa di persona. Visita di persona a 59,99 €, con report e foto datate prima che paghi.",
-    "index_twitter_description": "Per studenti e per chi arriva a Madrid e non può vedere la casa di persona.",
+    "index_title": "Affittare a Madrid dall'estero, senza truffe | ConfirMad",
+    "index_description": "Affitti a Madrid da un altro paese? Verifichiamo la casa che hai trovato prima che paghi, oppure ti aiutiamo a trovarne una con lo Sprint di 30 giorni.",
+    "index_og_description": "Verifica una casa prima di pagare (controllo online 21 €, visita di persona 59,99 €) o trovane una con lo Sprint di 30 giorni.",
+    "index_twitter_description": "Verifica una casa a Madrid prima di pagare, o trovane una con il nostro aiuto.",
     "check_title": "Questo annuncio d'affitto è una truffa? Verificalo gratis | ConfirMad",
     "check_description": "Rispondi a poche domande sull'annuncio e scopri subito se ha i segnali tipici di truffa: prezzo irreale, caparra senza visita, proprietario all'estero.",
     "check_og_description": "Verifica gratuita e immediata dei segnali d'allarme più comuni negli affitti a Madrid. Nessuna registrazione: funziona interamente nel tuo browser e niente ci viene inviato se non lo decidi tu.",
     "check_twitter_description": "Verifica gratuita e immediata dei segnali d'allarme più comuni negli affitti a Madrid.",
     "jsonld_description": "Visite di persona a Madrid, controllo online dell'annuncio per qualsiasi casa in Spagna e Sprint di 30 giorni per cercare casa a Madrid, prima che tu paghi.",
     "jsonld_offer_online": "Controllo al Registro de la Propiedad rispetto all'inserzionista, ricerca inversa delle foto e confronto del prezzo, con un verdetto chiaro. Valido per qualsiasi appartamento in Spagna.",
-    "jsonld_offer_visit": "Una persona visita la casa e ne verifica lo stato reale, l'edificio e la zona, con report scritto, foto datate e confronto del prezzo. Non include la visura del Registro (nota simple), un extra facoltativo da 14,99 €.",
-    "jsonld_offer_pack": "Tutto quello della visita di persona, più una revisione del contratto d'affitto e consulenza legale dal nostro partner MEDLA.",
+    "jsonld_offer_visit": "Una persona visita la casa e ne verifica lo stato reale, l'edificio e la zona, con report scritto, foto datate e confronto del prezzo. Non include la visura del Registro (nota simple), un extra facoltativo da 14,99 €. Si può aggiungere la revisione del contratto con un avvocato di MEDLA per 109,01 € (169 € in totale).",
     "business_title": "Verifica di appartamenti a Madrid per università e aziende | ConfirMad",
     "business_description": "Controlli online degli annunci e visite di persona a Madrid per gli studenti, i dipendenti o i clienti che arrivano da fuori. Prezzo in base al volume.",
-    "index_og_title": "Una casa a Madrid che non hai visto? La vediamo noi per te prima che paghi",
-    "jsonld_offer_sprint": "Per 30 giorni, i migliori annunci nuovi ogni giorno nella tua email, con un avviso su WhatsApp. Contattiamo i proprietari in spagnolo per confermare disponibilità e condizioni (fino a 30) e ti passiamo il loro contatto. Pagamento unico, senza rinnovo automatico."
+    "index_og_title": "Affitta a Madrid senza truffe, anche se sei in un altro paese",
+    "jsonld_offer_sprint": "Per 30 giorni, i migliori annunci nuovi ogni giorno nella tua email, con un avviso su WhatsApp. Contattiamo i proprietari in spagnolo per confermare disponibilità e condizioni (fino a 30) e ti passiamo il loro contatto. Pagamento unico, senza rinnovo automatico.",
+    "comprobar_title": "Visita a una casa a Madrid prima di pagare | ConfirMad",
+    "comprobar_description": "Affitti a Madrid senza poter vedere la casa? La vediamo noi per te prima che paghi: verifichiamo che esista e ti mandiamo un report con foto datate.",
+    "comprobar_og_title": "Una casa a Madrid che non hai visto? La vediamo noi per te prima che paghi",
+    "comprobar_og_description": "Per studenti e per chi arriva a Madrid e non può vedere la casa di persona. Visita di persona a 59,99 €, con report e foto datate prima che paghi.",
+    "comprobar_twitter_description": "Per studenti e per chi arriva a Madrid e non può vedere la casa di persona."
   },
   "plans": {
     "online": {
@@ -31,7 +35,7 @@
       "stripe": ""
     },
     "pack": {
-      "name": "Visita + consulenza legale",
+      "name": "Visita con revisione del contratto",
       "price": "169 €",
       "turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa",
       "stripe": "https://buy.stripe.com/8x24gtecgaIVaVr83EaZi08"
@@ -55,7 +59,9 @@
     "menu_label": "Apri il menu",
     "request_cta_short": "Prenota",
     "guides": "Guide",
-    "check_short": "Check gratuito"
+    "check_short": "Check gratuito",
+    "svc_check": "Verificare una casa",
+    "svc_find": "Trovare una casa"
   },
   "hero": {
     "audience": "Per chi affitta a Madrid dall'estero",
@@ -147,33 +153,19 @@
     "online_coverage": "Valido per qualsiasi appartamento in Spagna, non solo a Madrid",
     "visit_addon_label": "Extra facoltativo",
     "visit_addon_nota": "Voglio sapere chi è il proprietario: richiedete la visura del Registro (nota simple) · +14,99 € (IVA inclusa)",
-    "pack_tag": "Visita + consulenza legale",
-    "pack_amount": "169 €",
-    "pack_turnaround": "Visita entro 24 h dalla conferma dell'orario da parte del padrone di casa",
-    "pack_li1": "Tutto quello della visita di persona",
-    "pack_li2": "Il tuo contratto d'affitto esaminato da un avvocato di MEDLA, il nostro partner legale",
-    "pack_li3": "Una risposta diretta ai tuoi dubbi prima di firmare",
     "pack_disclosure": "La consulenza legale è fornita da MEDLA, partner esterno di ConfirMad. ConfirMad riceve un compenso per questa collaborazione.",
-    "pack_cta": "Prenota il pacchetto · 169 €",
-    "custom_pack_line": "Più appartamenti?",
-    "custom_pack_cta": "Scrivici su WhatsApp.",
     "visit_alias": "verifica express",
     "visit_report_guarantee": "Ricevi il report entro 24 h dall'orario di visita concordato. Altrimenti ti rimborsiamo al 100%.",
-    "more_h3": "Altre opzioni",
     "online_short": "Controlliamo Registro immobiliare, foto, inserzionista e prezzo. Per qualsiasi casa in Spagna.",
-    "pack_short": "La visita di persona e, in più, un avvocato di MEDLA rivede il tuo contratto prima della firma.",
     "check_title": "Verifica dei segnali d'allarme",
     "check_price": "Gratis",
     "check_short": "Controlla un annuncio contro i segnali di truffa più comuni in 2 minuti.",
     "check_cta": "Prova la verifica",
-    "tailored_eyebrow": "Pacchetto su misura",
-    "tailored_title": "Vuoi visitare più appartamenti? Ti prepariamo un pacchetto su misura",
-    "tailored_body": "Dicci quanti appartamenti vuoi vedere e in quali zone, e ti prepariamo un prezzo a pacchetto, più conveniente che prenotare ogni visita a parte.",
-    "tailored_cta": "Chiedi il pacchetto su WhatsApp",
-    "tailored_short": "Vuoi vedere più case? Ti prepariamo un prezzo a pacchetto.",
     "updated": "Prezzi e condizioni aggiornati il",
-    "updated_date": "22 dicembre 2026",
-    "visit_nota_line": "Vuoi sapere chi è il proprietario? Ti richiediamo la visura del Registro (nota simple) per 14,99 € in più."
+    "updated_date": "31 dicembre 2026",
+    "visit_nota_line": "Vuoi sapere chi è il proprietario? Ti richiediamo la visura del Registro (nota simple) per 14,99 € in più.",
+    "visit_medla_line": "Stai per firmare? Aggiungi la revisione del contratto con un avvocato di MEDLA per 109,01 € in più (169 € in totale).",
+    "visit_addon_medla": "Aggiungi la revisione del contratto con un avvocato (MEDLA) · +109,01 €"
   },
   "about": {
     "h2": "Chi c'è dietro",
@@ -191,17 +183,17 @@
     "q3": "Verificate appartamenti fuori Madrid?",
     "a3": "Le visite di persona sono nel comune di Madrid. Il controllo online dell'annuncio (21 €) vale per qualsiasi appartamento in Spagna: Registro immobiliare, foto e prezzo si controllano a distanza.",
     "q4": "È una consulenza legale?",
-    "a4": "No. Verifichiamo che quanto promesso corrisponda alla realtà. Non siamo avvocati e non revisioniamo i contratti per la loro validità legale — tranne nel pack visita + consulenza legale, dove lo fa il nostro partner MEDLA (vedi sotto).",
+    "a4": "No. Verifichiamo che quanto promesso corrisponda alla realtà. Non siamo avvocati e non revisioniamo i contratti per la loro validità legale — tranne se aggiungi alla visita la revisione del contratto con avvocato: quella la fa il nostro partner MEDLA.",
     "q5": "Quanto sono comuni le truffe sugli affitti?",
     "a5": "Nell'International Student Housing Report di ESN/ESU (2023), circa 7.000 studenti Erasmus in tutta Europa hanno risposto a questa domanda: 1 su 4 ha dichiarato di aver subito una truffa sull'alloggio cercando casa; tra chi è venuto in Spagna, il 21%.",
     "a5_source_label": "Fonte:",
     "a5_source_name": "ESU/ESN, International Student Housing Report, 2023",
     "q6": "Possono pagare i miei genitori?",
-    "a6": "Sì — usa i pulsanti per condividere nella sezione prezzi per mandargli il link, oppure possono prenotare direttamente con i tuoi dati.",
+    "a6": "Sì: mandagli il link di questa pagina, oppure possono prenotare direttamente con i tuoi dati.",
     "q7": "Cos'è lo Sprint di 30 giorni?",
     "a7": "È il nostro servizio per cercare casa: per 30 giorni ti mandiamo ogni giorno via email i migliori annunci nuovi adatti a quello che cerchi e ti avvisiamo su WhatsApp. Quando uno ti piace, contattiamo il proprietario in spagnolo, confermiamo disponibilità e condizioni e ti passiamo il suo contatto perché sia tu a trattare e firmare. Costa 149 € IVA inclusa, in un unico pagamento e senza rinnovo automatico.<span class=\"eb-only\"> Ora i primi 10 clienti lo hanno a 99 €.</span><!--/eb-->",
     "q8": "Chi è MEDLA?",
-    "a8": "MEDLA Asesores è uno studio legale indipendente con cui collaboriamo per il pacchetto visita + consulenza legale. ConfirMad non è uno studio legale e riceve un compenso per questa collaborazione.",
+    "a8": "MEDLA Asesores è uno studio legale indipendente con cui collaboriamo: rivede il tuo contratto se aggiungi questa opzione alla visita (109,01 € in più). ConfirMad non è uno studio legale e riceve un compenso per questa collaborazione.",
     "q9": "Potete visitare l'appartamento al posto mio se non sono a Madrid?",
     "a9": "Sì, è proprio quello che facciamo. Andiamo entro 24 ore da quando l'inserzionista conferma l'orario, verifichiamo che l'appartamento esista e corrisponda all'annuncio e ti mandiamo un report con foto datate per decidere prima di pagare.",
     "a7_link": "Vedi lo Sprint di 30 giorni →",
@@ -209,7 +201,12 @@
     "q10": "Non basta una videochiamata con il proprietario?",
     "a10": "Aiuta, ma è il proprietario a decidere cosa vedi: l'inquadratura, la stanza, l'ora del giorno. Noi andiamo di persona, senza essere guidati, e controlliamo anche l'edificio, la strada e il rumore, e verifichiamo che l'indirizzo corrisponda all'annuncio. Tutte le foto del report sono datate.",
     "q11": "Verificate chi è il proprietario?",
-    "a11": "La visita verifica la casa di persona, non la proprietà. Se vuoi sapere chi è l'intestatario, ti richiediamo la visura del Registro (nota simple) per 14,99 €. Il controllo online da 21 € la include già."
+    "a11": "La visita verifica la casa di persona, non la proprietà. Se vuoi sapere chi è l'intestatario, ti richiediamo la visura del Registro (nota simple) per 14,99 €. Il controllo online da 21 € la include già.",
+    "q12": "Posso far visitare più case?",
+    "a12": "Sì. Scrivici su WhatsApp dicendoci quante case e dove si trovano, e ti prepariamo un prezzo per tutte.",
+    "a12_link": "Scrivici su WhatsApp →",
+    "q13": "Potete aiutarmi con immigrazione, tasse o questioni legali?",
+    "a13": "Ti mettiamo in contatto con MEDLA, lo studio legale con cui collaboriamo. Scrivici e ti spieghiamo."
   },
   "closing": {
     "h2": "Firma sapendo cosa stai firmando.",
@@ -235,10 +232,11 @@
     "share_message": "Sto usando ConfirMad per verificare un appartamento a Madrid prima di pagare — ho pensato potesse interessarti: https://confirmad.es",
     "share_email_subject": "Un annuncio che sto verificando con ConfirMad",
     "business_message": "Ciao, vorrei informazioni su ConfirMad per la nostra organizzazione",
-    "custom_pack_message": "Ciao, vorrei visitare più appartamenti — potete prepararmi un pacchetto su misura?",
+    "custom_pack_message": "Ciao, vorrei far visitare più case — potete prepararmi un prezzo per tutte?",
     "legal_message": "Ciao, mi serve una consulenza sull'immigrazione, fiscale o legale. Vi racconto il mio caso:",
     "sprint_message": "Ciao, voglio iniziare lo Sprint di 30 giorni",
-    "sprint_question": "Ciao, ho una domanda sullo Sprint di 30 giorni"
+    "sprint_question": "Ciao, ho una domanda sullo Sprint di 30 giorni",
+    "sprint_start": "Ciao, voglio iniziare lo Sprint di 30 giorni.\nCerco in (zona): \nBudget massimo al mese: \nData di ingresso: \nStanza o appartamento, e per quante persone: "
   },
   "business": {
     "h2": "Per agenzie di relocation, università e aziende",
@@ -417,7 +415,7 @@
     "reference_label": "Il tuo riferimento",
     "addon_hint": "Lo organizziamo a parte via email o WhatsApp dopo la prenotazione — non viene aggiunto a questo pagamento.",
     "pending_whatsapp_text": "Ciao, ho appena inviato una richiesta (rif. {reference}) per {plan}. Potete inviarmi il link di pagamento?",
-    "consent_medla": "Autorizzo ConfirMad a comunicare a MEDLA Asesores i miei dati di contatto e il mio contratto d’affitto, e MEDLA a contattarmi per fornirmi la consulenza legale inclusa nel pacchetto.",
+    "consent_medla": "Autorizzo ConfirMad a comunicare a MEDLA Asesores i miei dati di contatto e il mio contratto d’affitto, e MEDLA a contattarmi per fornirmi la consulenza legale della revisione del contratto che ho aggiunto.",
     "step1": "Dati dell'annuncio",
     "step2": "Pagamento sicuro",
     "trust_stripe": "Pagamento sicuro con carta tramite Stripe",
@@ -454,7 +452,9 @@
     "promo_placeholder": "Il tuo codice",
     "promo_note": "Lo sconto si applica nella pagina di pagamento, prima di pagare.",
     "sum_promo": "Codice sconto",
-    "sum_promo_note": "applicato al pagamento"
+    "sum_promo_note": "applicato al pagamento",
+    "addon_medla_hint": "Un avvocato del nostro partner MEDLA rivede il tuo contratto d'affitto e ti consiglia prima della firma. ConfirMad riceve un compenso per questa collaborazione.",
+    "sum_medla": "Revisione del contratto con avvocato (MEDLA)"
   },
   "scam_block": {
     "h2": "Qualcosa non ti torna?",
@@ -513,9 +513,9 @@
     "cta_visit_title": "Visita di persona (verifica express) a Madrid · 59,99 €",
     "cta_visit_text": "Andiamo noi a vedere la casa entro 24 ore da quando l’inserzionista conferma l’orario e ti mandiamo un report con foto datate.",
     "cta_visit_btn": "Prenota una visita",
-    "cta_pack_title": "Visita + consulenza legale · 169 €",
+    "cta_pack_title": "Visita con revisione del contratto · 169 €",
     "cta_pack_text": "La visita e, in più, un avvocato di MEDLA rivede il tuo contratto prima che tu firmi.",
-    "cta_pack_btn": "Vedi il pacchetto",
+    "cta_pack_btn": "Prenota con revisione del contratto",
     "cta_pilot_title": "Sprint di 30 giorni",
     "cta_pilot_text": "Per 30 giorni ti mandiamo ogni giorno via email annunci nuovi adatti a te, con un avviso su WhatsApp, e parliamo con i proprietari in spagnolo per confermare disponibilità e condizioni. Pagamento unico di 149 €<span class=\"eb-only\"> (99 € per i primi 10 clienti)</span><!--/eb-->.",
     "cta_pilot_btn": "Vedi lo Sprint di 30 giorni"
@@ -706,6 +706,38 @@
     "start_note": "I 30 giorni iniziano quando ci invii il modulo ed effettui il pagamento.",
     "fq13": "E se non mi piace come lavorate?",
     "fa13": "Chiedi il rimborso fino a 15 giorni dopo l'inizio dello Sprint, via email a contacto@confirmad.es o su WhatsApp, e ti restituiamo il 100% di quello che hai pagato.",
-    "mail_label": "La tua email di oggi"
+    "mail_label": "La tua email di oggi",
+    "cross_check": "Ne hai già trovata una? La vediamo noi per te prima che paghi →",
+    "cta_wa": "Inizia su WhatsApp",
+    "cta_card": "Preferisco pagare ora con carta →"
+  },
+  "home": {
+    "h1": "Affitta a Madrid senza truffe, anche se sei in un altro paese",
+    "sub": "Verifichiamo la casa che hai trovato prima che paghi, oppure ti aiutiamo a trovarne una.",
+    "btn_check_q": "Ho già una casa",
+    "btn_check_a": "Verificala",
+    "btn_find_q": "Non ho ancora una casa",
+    "btn_find_a": "Trovala",
+    "detector": "Solo un dubbio veloce? Prova il rilevatore gratuito di segnali d'allarme →",
+    "trust_medla_t": "Partner legale: MEDLA",
+    "trust_medla_b": "Uno studio legale indipendente che rivede il tuo contratto d'affitto, se lo chiedi. ConfirMad riceve un compenso per questa collaborazione.",
+    "trust_stripe_t": "Pagamento sicuro con Stripe",
+    "trust_stripe_b": "Paghi con carta sulla pagina di Stripe.",
+    "trust_guarantee_t": "Garanzia di accesso nella visita",
+    "cols_h2": "Due modi per aiutarti",
+    "check_l1": "<strong>Controllo online dell'annuncio · 21 €.</strong> Registro, foto e prezzo, per qualsiasi casa in Spagna.",
+    "check_l2": "<strong>Visita di persona · 59,99 €.</strong> Andiamo alla casa a Madrid e ti mandiamo un report con foto datate.",
+    "check_cta": "Verificare una casa →",
+    "find_l1": "<strong>Sprint di 30 giorni · 149 €.</strong> I migliori annunci nuovi ogni giorno nella tua email, con avviso su WhatsApp.",
+    "find_l2": "Contattiamo i proprietari in spagnolo, confermiamo disponibilità e condizioni e ti passiamo il contatto.",
+    "find_eb": "<strong>Early bird 99 €:</strong> restano {sprint_left} posti su {sprint_total}.",
+    "find_more": "Scopri come funziona lo Sprint →",
+    "faq_h2": "Domande frequenti",
+    "check_l3": "<strong>Rilevatore gratuito.</strong> Un primo indizio sull'annuncio in 2 minuti, senza registrazione."
+  },
+  "checkpage": {
+    "detector_line": "Vuoi solo un primo indizio? Passa l'annuncio al rilevatore gratuito →",
+    "guarantee_h2": "La nostra garanzia",
+    "cross_find": "Non hai ancora una casa? La cerchiamo con te con lo Sprint →"
   }
 }

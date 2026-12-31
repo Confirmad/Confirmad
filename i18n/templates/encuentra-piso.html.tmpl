@@ -823,16 +823,12 @@
 
 <header class="site">
   <nav class="wrap">
-    <a href="[[HOME_URL]]" class="brand"><img src="/confirmad-logo-horizontal.png" alt="ConfirMad" class="brand-logo"></a>
+    <a href="[[HOME_URL]]" class="brand"><picture><source srcset="/confirmad-logo-320.webp" type="image/webp"><img src="/confirmad-logo-320.png" alt="ConfirMad" class="brand-logo" width="121" height="30"></picture></a>
     <ul class="nav-links" id="navLinks">
-      <li><a href="#how">[[nav.how]]</a></li>
-      <li><a href="#pricing">[[nav.pricing]]</a></li>
-      <li><a href="#faq">[[nav.faq]]</a></li>
-      <li><a href="[[GUIDES_URL]]">[[nav.guides]]</a></li>
+      [[NAV_ITEMS]]
     </ul>
     <div class="nav-right">
       [[LANG_SELECTOR]]
-      <a href="[[LANG_PREFIX]]/solicitar.html?plan=sprint" class="btn btn-primary nav-cta" data-plan="sprint" data-position="nav"><span class="cta-long">[[sprint.nav_cta]]</span><span class="cta-short">[[sprint.nav_cta_short]]</span></a>
     </div>
     <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="[[nav.menu_label]]">
       <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -842,15 +838,6 @@
 </header>
 
 <main id="top">
-
-  <nav class="svc-switch" aria-label="[[switcher.aria]]">
-    <div class="wrap">
-      <div class="svc-tabs">
-        <a href="[[LANG_PREFIX]]/" class="svc-tab"><span class="svc-title">[[switcher.tab_safe]]</span></a>
-        <a href="[[LANG_PREFIX]]/encuentra-piso.html" class="svc-tab" aria-current="page"><span class="svc-title">[[switcher.tab_find]]</span></a>
-      </div>
-    </div>
-  </nav>
 
   <!-- SPRINT HERO -->
   <section id="sprint" class="find-hero">
@@ -863,8 +850,10 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>[[sprint.chip2]]</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>[[sprint.chip3]]</li>
         </ul>
-        <a href="[[LANG_PREFIX]]/solicitar.html?plan=sprint" class="btn btn-primary find-cta find-cta-xl" data-plan="sprint" data-position="find_hero"><span>[[sprint.cta]] · <span class="eb-only">[[plans.sprint.price_eb]]</span><span class="reg-only">[[plans.sprint.price]]</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="https://wa.me/34698994764?text=[[WA_SPRINT_START_TEXT]]" target="_blank" rel="noopener" class="btn btn-primary find-cta find-cta-xl" data-origen="sprint" data-wa-position="find_hero"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" class="wa-ico"><path d="M16.004 3C9.377 3 4 8.377 4 15.004c0 2.313.638 4.474 1.746 6.323L4 29l7.868-1.706A11.94 11.94 0 0 0 16.004 27C22.63 27 28 21.63 28 15.004 28 8.377 22.63 3 16.004 3zm0 21.6c-1.98 0-3.87-.52-5.52-1.5l-.396-.235-4.67 1.013 1.024-4.55-.258-.416A9.55 9.55 0 0 1 6.4 15.004C6.4 9.69 10.69 5.4 16.004 5.4S25.6 9.69 25.6 15.004 21.318 24.6 16.004 24.6zm5.36-7.19c-.294-.147-1.737-.858-2.006-.956-.27-.098-.466-.147-.663.147-.196.294-.76.956-.932 1.152-.172.196-.343.22-.637.073-.294-.147-1.24-.457-2.362-1.457-.873-.778-1.462-1.74-1.633-2.034-.172-.294-.018-.453.129-.6.132-.132.294-.343.44-.514.147-.172.196-.294.294-.49.098-.196.049-.368-.024-.514-.073-.147-.663-1.6-.909-2.19-.24-.577-.484-.5-.663-.51-.172-.008-.368-.01-.564-.01-.196 0-.514.073-.784.368-.27.294-1.03 1.007-1.03 2.457 0 1.45 1.055 2.85 1.202 3.046.147.196 2.077 3.17 5.032 4.445.703.303 1.252.484 1.68.62.706.225 1.348.193 1.856.117.566-.084 1.737-.71 1.982-1.396.245-.686.245-1.274.172-1.396-.073-.122-.27-.196-.564-.343z"/></svg><span>[[sprint.cta_wa]]</span></a>
+        <p class="cta-card-p"><a class="cta-card-link" href="[[LANG_PREFIX]]/solicitar.html?plan=sprint" data-plan="sprint" data-position="find_hero">[[sprint.cta_card]]</a></p>
         <p class="hero-eb eb-only"><s>[[plans.sprint.price]]</s> <strong>[[plans.sprint.price_eb]]</strong> · [[sprint.slots]]</p>
+        <p class="hero-eb reg-only"><strong>[[plans.sprint.price]]</strong> · [[sprint.once]]</p>
         <p class="hero-guarantee"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span>[[sprint.guarantee_title]]</span></p>
       </div>
 
@@ -881,7 +870,7 @@
           <div class="mail-preview">
             <p class="mail-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>[[sprint.mail_label]]</p>
             <div class="feed-item">
-              <div class="feed-thumb"><picture><source srcset="/image-dormitorio.webp" type="image/webp"><img src="/image-dormitorio.jpg" alt="" width="128" height="128" decoding="async"></picture></div>
+              <div class="feed-thumb"><picture><source srcset="/image-dormitorio-thumb.webp" type="image/webp"><img src="/image-dormitorio-thumb.jpg" alt="" width="128" height="128" loading="lazy" decoding="async"></picture></div>
               <div>
                 <h3>[[sprint.item1_title]]</h3>
                 <p class="feed-meta">[[sprint.item1_meta]]</p>
@@ -889,7 +878,7 @@
               </div>
             </div>
             <div class="feed-item">
-              <div class="feed-thumb"><picture><source srcset="/image-salon.webp" type="image/webp"><img src="/image-salon.jpg" alt="" width="128" height="128" decoding="async"></picture></div>
+              <div class="feed-thumb"><picture><source srcset="/image-salon-thumb.webp" type="image/webp"><img src="/image-salon-thumb.jpg" alt="" width="128" height="128" loading="lazy" decoding="async"></picture></div>
               <div>
                 <h3>[[sprint.item2_title]]</h3>
                 <p class="feed-meta">[[sprint.item2_meta]]</p>
@@ -965,7 +954,8 @@
           <div class="amount"><span class="eb-only"><s class="old-price">[[plans.sprint.price]]</s> [[plans.sprint.price_eb]]</span><span class="reg-only">[[plans.sprint.price]]</span> <span class="vat-note">[[pricing.vat_note]]</span></div>
           <p class="sprint-slots eb-only">[[sprint.slots]]</p>
           <p class="sprint-eb-note eb-only">[[sprint.eb_note]]</p>
-          <a href="[[LANG_PREFIX]]/solicitar.html?plan=sprint" class="btn btn-primary" data-plan="sprint" data-position="find_pricing"><span>[[sprint.cta]] · <span class="eb-only">[[plans.sprint.price_eb]]</span><span class="reg-only">[[plans.sprint.price]]</span></span></a>
+          <a href="https://wa.me/34698994764?text=[[WA_SPRINT_START_TEXT]]" target="_blank" rel="noopener" class="btn btn-primary" data-origen="sprint" data-wa-position="find_pricing"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" class="wa-ico"><path d="M16.004 3C9.377 3 4 8.377 4 15.004c0 2.313.638 4.474 1.746 6.323L4 29l7.868-1.706A11.94 11.94 0 0 0 16.004 27C22.63 27 28 21.63 28 15.004 28 8.377 22.63 3 16.004 3zm0 21.6c-1.98 0-3.87-.52-5.52-1.5l-.396-.235-4.67 1.013 1.024-4.55-.258-.416A9.55 9.55 0 0 1 6.4 15.004C6.4 9.69 10.69 5.4 16.004 5.4S25.6 9.69 25.6 15.004 21.318 24.6 16.004 24.6zm5.36-7.19c-.294-.147-1.737-.858-2.006-.956-.27-.098-.466-.147-.663.147-.196.294-.76.956-.932 1.152-.172.196-.343.22-.637.073-.294-.147-1.24-.457-2.362-1.457-.873-.778-1.462-1.74-1.633-2.034-.172-.294-.018-.453.129-.6.132-.132.294-.343.44-.514.147-.172.196-.294.294-.49.098-.196.049-.368-.024-.514-.073-.147-.663-1.6-.909-2.19-.24-.577-.484-.5-.663-.51-.172-.008-.368-.01-.564-.01-.196 0-.514.073-.784.368-.27.294-1.03 1.007-1.03 2.457 0 1.45 1.055 2.85 1.202 3.046.147.196 2.077 3.17 5.032 4.445.703.303 1.252.484 1.68.62.706.225 1.348.193 1.856.117.566-.084 1.737-.71 1.982-1.396.245-.686.245-1.274.172-1.396-.073-.122-.27-.196-.564-.343z"/></svg><span>[[sprint.cta_wa]]</span></a>
+          <p class="cta-card-p"><a class="cta-card-link" href="[[LANG_PREFIX]]/solicitar.html?plan=sprint" data-plan="sprint" data-position="find_pricing">[[sprint.cta_card]]</a></p>
           <p class="sprint-once">[[sprint.once]]</p>
         </div>
         <div class="sprint-includes">
@@ -989,7 +979,7 @@
       <div class="cross-card">
         <h3>[[sprint.limits_h]]</h3>
         <p>[[sprint.limits_body]]</p>
-        <a href="[[HOME_URL]]#pricing">[[sprint.limits_cta]]</a>
+        <a href="[[CHECK_URL]]#pricing">[[sprint.limits_cta]]</a>
       </div>
     </div>
   </section>
@@ -1064,9 +1054,11 @@
         <h2>[[sprint.closing_h2]]</h2>
       </div>
       <div class="closing-ctas">
-        <a href="[[LANG_PREFIX]]/solicitar.html?plan=sprint" class="btn btn-primary" data-plan="sprint" data-position="find_closing"><span>[[sprint.cta]] · <span class="eb-only">[[plans.sprint.price_eb]]</span><span class="reg-only">[[plans.sprint.price]]</span></span></a>
-        <a href="https://wa.me/34698994764?text=[[WA_SPRINT_Q_TEXT]]" class="btn btn-outline-invert" data-wa-position="find_closing">[[closing.whatsapp_cta]]</a>
+        <a href="https://wa.me/34698994764?text=[[WA_SPRINT_START_TEXT]]" target="_blank" rel="noopener" class="btn btn-primary" data-origen="sprint" data-wa-position="find_closing"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" class="wa-ico"><path d="M16.004 3C9.377 3 4 8.377 4 15.004c0 2.313.638 4.474 1.746 6.323L4 29l7.868-1.706A11.94 11.94 0 0 0 16.004 27C22.63 27 28 21.63 28 15.004 28 8.377 22.63 3 16.004 3zm0 21.6c-1.98 0-3.87-.52-5.52-1.5l-.396-.235-4.67 1.013 1.024-4.55-.258-.416A9.55 9.55 0 0 1 6.4 15.004C6.4 9.69 10.69 5.4 16.004 5.4S25.6 9.69 25.6 15.004 21.318 24.6 16.004 24.6zm5.36-7.19c-.294-.147-1.737-.858-2.006-.956-.27-.098-.466-.147-.663.147-.196.294-.76.956-.932 1.152-.172.196-.343.22-.637.073-.294-.147-1.24-.457-2.362-1.457-.873-.778-1.462-1.74-1.633-2.034-.172-.294-.018-.453.129-.6.132-.132.294-.343.44-.514.147-.172.196-.294.294-.49.098-.196.049-.368-.024-.514-.073-.147-.663-1.6-.909-2.19-.24-.577-.484-.5-.663-.51-.172-.008-.368-.01-.564-.01-.196 0-.514.073-.784.368-.27.294-1.03 1.007-1.03 2.457 0 1.45 1.055 2.85 1.202 3.046.147.196 2.077 3.17 5.032 4.445.703.303 1.252.484 1.68.62.706.225 1.348.193 1.856.117.566-.084 1.737-.71 1.982-1.396.245-.686.245-1.274.172-1.396-.073-.122-.27-.196-.564-.343z"/></svg><span>[[sprint.cta_wa]]</span></a>
+        <a href="https://wa.me/34698994764?text=[[WA_SPRINT_Q_TEXT]]" class="btn btn-outline-invert" data-wa-position="find_closing_question">[[closing.whatsapp_cta]]</a>
       </div>
+      <p class="cross-link"><a class="" href="[[LANG_PREFIX]]/solicitar.html?plan=sprint" data-plan="sprint" data-position="find_closing">[[sprint.cta_card]]</a></p>
+      <p class="cross-link"><a href="[[CHECK_URL]]#pricing">[[sprint.cross_check]]</a></p>
     </div>
   </section>
 
@@ -1076,7 +1068,7 @@
   <div class="wrap">
     <div>ConfirMad · Madrid, Spain</div>
     <div><a href="mailto:contacto@confirmad.es">contacto@confirmad.es</a> · <a href="https://wa.me/34698994764" data-wa-position="footer">WhatsApp: +34 698 994 764</a> · <a href="https://www.instagram.com/confirmad.es/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@confirmad.es" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.youtube.com/@Confirmad" target="_blank" rel="noopener">YouTube</a></div>
-    <div><a href="[[GUIDES_URL]]">[[footer.guides]]</a> · <a href="[[LANG_PREFIX]]/check.html">[[footer.free_check]]</a> · <a href="[[pageurl.verificar]]">[[footer.verify]]</a> · <a href="[[LANG_PREFIX]]/encuentra-piso.html">[[switcher.find_title]]</a></div>
+    <div><a href="[[GUIDES_URL]]">[[footer.guides]]</a> · <a href="[[LANG_PREFIX]]/check.html">[[footer.free_check]]</a> · <a href="[[pageurl.verificar]]">[[footer.verify]]</a> · <a href="[[CHECK_URL]]">[[nav.svc_check]]</a> · <a href="[[FIND_URL]]">[[nav.svc_find]]</a></div>
     <div><a href="/aviso-legal.html">[[footer.legal_notice]]</a> · <a href="/privacidad.html">[[footer.privacy]]</a> · <a href="/cookies.html">[[footer.cookies]]</a> · <a href="/terminos.html">[[footer.terms]]</a> · <a href="[[LANG_PREFIX]]/empresas.html">[[footer.business_pilot]]</a></div>
     [[LANG_SELECTOR]]
   </div>
@@ -1176,11 +1168,6 @@
         currency: 'EUR', value: value,
         items: [{ item_id: planKey, item_name: (PLANS[planKey] && PLANS[planKey].name) || planKey, price: value, quantity: 1 }]
       });
-    });
-  });
-  document.querySelectorAll('a[href*="wa.me"]').forEach(function(el){
-    el.addEventListener('click', function(){
-      cmTrack('whatsapp_click', { position: el.getAttribute('data-wa-position') || 'other' });
     });
   });
 </script>

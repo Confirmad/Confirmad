@@ -1,146 +1,162 @@
 {
  "https://confirmad.es/": {
-  "date": "2026-12-30",
-  "hash": "435993d7fc7a964ce1d2128b257e13ce7f107785"
+  "date": "2026-12-31",
+  "hash": "c2269ee66dbaa92732891bb248cfc8a9101c3327"
  },
  "https://confirmad.es/check.html": {
-  "date": "2026-12-30",
-  "hash": "64091f88449bd9ca9bf8cf39949a767e874f1575"
+  "date": "2026-12-31",
+  "hash": "a1ce1301cb014f19f74f3c8d2f9a11af0c0ffe4b"
+ },
+ "https://confirmad.es/comprobar-piso.html": {
+  "date": "2026-12-31",
+  "hash": "167389d4fa8c6b3fbcb860bee8ba3619245dd833"
  },
  "https://confirmad.es/empresas.html": {
-  "date": "2026-12-30",
-  "hash": "5989a16418bae306a6fc903eab06fae108d45f28"
+  "date": "2026-12-31",
+  "hash": "1b35e157e97465f0ff13e19788267adedf4d153c"
  },
  "https://confirmad.es/encuentra-piso.html": {
-  "date": "2026-12-30",
-  "hash": "989c6171d4d8dce8fa3c6c3d3696fb6431508fef"
+  "date": "2026-12-31",
+  "hash": "833437a1b5db76877b37333f1a595df4dc9a588a"
  },
  "https://confirmad.es/es/": {
-  "date": "2026-12-30",
-  "hash": "4228c59f540b15c0658a63ebc6198660c3dcc689"
+  "date": "2026-12-31",
+  "hash": "78d2eefba3248602b0aaba67a86919c35682c061"
  },
  "https://confirmad.es/es/check.html": {
-  "date": "2026-12-30",
-  "hash": "fc804e543ec130d5aa3b7ed01f1e58a0df495c7c"
+  "date": "2026-12-31",
+  "hash": "503b28322a8a13c79bfb56ee378e1b8df42bf737"
+ },
+ "https://confirmad.es/es/comprobar-piso.html": {
+  "date": "2026-12-31",
+  "hash": "de381027b60958c5911ea8c9140c026955dd524d"
  },
  "https://confirmad.es/es/empresas.html": {
-  "date": "2026-12-30",
-  "hash": "9dd4b37d57e958a2a087c20079561e76546bc90c"
+  "date": "2026-12-31",
+  "hash": "dddfacfccb83feca86271ee36afc0c25803a4ebe"
  },
  "https://confirmad.es/es/encuentra-piso.html": {
-  "date": "2026-12-30",
-  "hash": "2e2f00b66c00bb07a7b1d994a2eb40a83c828563"
+  "date": "2026-12-31",
+  "hash": "bc74d0cf0a5e9e9c18f9b93a9572c3976753e10b"
  },
  "https://confirmad.es/es/guias/": {
-  "date": "2026-12-30",
-  "hash": "41e052fd8dca30ce32c620462b92a19c8d5f6c95"
+  "date": "2026-12-31",
+  "hash": "365f60a9ddf4d5db6326d5e485afa5ceb7bb7bf2"
  },
  "https://confirmad.es/es/guias/como-buscar-piso-en-madrid-desde-el-extranjero.html": {
-  "date": "2026-12-30",
-  "hash": "f9f6567039cbe2820fad5162e279b3f7c1d35ded"
+  "date": "2026-12-31",
+  "hash": "f57315dc739adeea5b3500fef759065872883430"
  },
  "https://confirmad.es/es/guias/como-saber-si-un-piso-es-estafa.html": {
-  "date": "2026-12-30",
-  "hash": "dddffe68de18c2546ce7b7cfa716aa26a7b8ab71"
+  "date": "2026-12-31",
+  "hash": "9f97e3752afcd2cff3b7bfd7a5c22f819d19ce0e"
  },
  "https://confirmad.es/es/sample-report.html": {
-  "date": "2026-12-30",
-  "hash": "91ed759c7f885bf83661b096bcfc88a4a3f0f0f5"
+  "date": "2026-12-31",
+  "hash": "c7c277054defea621568119ab4a3d7d170af6b06"
  },
  "https://confirmad.es/es/verificar-piso-online.html": {
-  "date": "2026-12-30",
-  "hash": "c7029888247a9b92f81cfa7a3c00d003d3d87e00"
+  "date": "2026-12-31",
+  "hash": "137568ce878d9692a2538456b5a2b02521dc1763"
  },
  "https://confirmad.es/fr/": {
-  "date": "2026-12-30",
-  "hash": "f4af81c490dee5c87ad6c24859a277db875203e3"
+  "date": "2026-12-31",
+  "hash": "2cf412f229b66963468878bbb5726045ee72ae86"
  },
  "https://confirmad.es/fr/check.html": {
-  "date": "2026-12-30",
-  "hash": "00dd65fed77eebf33af0a3515a208782b8faf3d4"
+  "date": "2026-12-31",
+  "hash": "4a54768ec8d0de8b6e5da20960eaeef4db3f1f4a"
+ },
+ "https://confirmad.es/fr/comprobar-piso.html": {
+  "date": "2026-12-31",
+  "hash": "2d51f0cdb591fd72bfb2aa5017f4ae77afa02ab0"
  },
  "https://confirmad.es/fr/empresas.html": {
-  "date": "2026-12-30",
-  "hash": "34d6fbac8afc03079971f0121d41bd41834fe49d"
+  "date": "2026-12-31",
+  "hash": "e96f78fcf0f60b46576988cd96703e104277632d"
  },
  "https://confirmad.es/fr/encuentra-piso.html": {
-  "date": "2026-12-30",
-  "hash": "deaa322dbb07d08eb61f75684a706a1bf523ba87"
+  "date": "2026-12-31",
+  "hash": "04e2e37185ed5951e00be53c66dcdf22e5888947"
  },
  "https://confirmad.es/fr/guides/": {
-  "date": "2026-12-30",
-  "hash": "784793cc7f2741988d89226e40035f05978bd57e"
+  "date": "2026-12-31",
+  "hash": "c137e479eca6b493114b8d1e9244dfa2867373ef"
  },
  "https://confirmad.es/fr/guides/comment-savoir-si-une-location-est-une-arnaque.html": {
-  "date": "2026-12-30",
-  "hash": "77c4911ba000e89f2370446eb97860c929d756ff"
+  "date": "2026-12-31",
+  "hash": "1f73238045cc06e60989603e93d29a8014e86a94"
  },
  "https://confirmad.es/fr/guides/comment-trouver-un-logement-a-madrid-depuis-l-etranger.html": {
-  "date": "2026-12-30",
-  "hash": "eea3041d6990f032523e053d546c87aa99b93bb6"
+  "date": "2026-12-31",
+  "hash": "62df17862f5dac0de48f875c2ce2c5d77e51c91b"
  },
  "https://confirmad.es/fr/sample-report.html": {
-  "date": "2026-12-30",
-  "hash": "971949ea78a4e064c0c91edc69254a0d744e562c"
+  "date": "2026-12-31",
+  "hash": "6be82c24c4066f6d998c7ea65eb27c324376971f"
  },
  "https://confirmad.es/fr/verifier-logement-en-ligne.html": {
-  "date": "2026-12-30",
-  "hash": "b965fd9bc8bd3b7eeeb44133ff5258a2b1b1bbc1"
+  "date": "2026-12-31",
+  "hash": "61cfe1d72b70564149097485864df6e99fb87844"
  },
  "https://confirmad.es/guides/": {
-  "date": "2026-12-30",
-  "hash": "392fc1d4147746c347cec2f5e2b5501854b1b669"
+  "date": "2026-12-31",
+  "hash": "88c266623130f29ceda2f63f0c7190868ac295c9"
  },
  "https://confirmad.es/guides/how-to-find-a-flat-in-madrid-from-abroad.html": {
-  "date": "2026-12-30",
-  "hash": "48a314eafc87c798183efa899a23b3551a1d9573"
+  "date": "2026-12-31",
+  "hash": "6803c2407054d2d2c8e516490dca4750c0d12445"
  },
  "https://confirmad.es/guides/how-to-tell-if-a-rental-is-a-scam.html": {
-  "date": "2026-12-30",
-  "hash": "5b72902c233d35122081f1bf4b6898774ff3cc87"
+  "date": "2026-12-31",
+  "hash": "53cf54fb3b24f4cd647bd173385475bbcdc90945"
  },
  "https://confirmad.es/it/": {
-  "date": "2026-12-30",
-  "hash": "be9ad066812867b830a9e18707870d7c7457ed10"
+  "date": "2026-12-31",
+  "hash": "03971133b5f3ced09716fcb515cdbc6f8047e7aa"
  },
  "https://confirmad.es/it/check.html": {
-  "date": "2026-12-30",
-  "hash": "3d081f8952986cc2b74a154182c893a21f10036c"
+  "date": "2026-12-31",
+  "hash": "fc4949e67852eeccefb8b7c9ef33ea275162f9dd"
+ },
+ "https://confirmad.es/it/comprobar-piso.html": {
+  "date": "2026-12-31",
+  "hash": "50abf6c4c61b83e6dba6aeefa062b07ff78153dd"
  },
  "https://confirmad.es/it/empresas.html": {
-  "date": "2026-12-30",
-  "hash": "8e28898b6cd90f4df2637cd05d93d13ecae987b9"
+  "date": "2026-12-31",
+  "hash": "9d01848d863892a041ef32c9f91397a94e8ba4f2"
  },
  "https://confirmad.es/it/encuentra-piso.html": {
-  "date": "2026-12-30",
-  "hash": "843834b93038d81268e515a4d6728f0c10aa96ca"
+  "date": "2026-12-31",
+  "hash": "d49e20bab169ed7f783bc7ab2c4d2eaea8ebba69"
  },
  "https://confirmad.es/it/guide/": {
-  "date": "2026-12-30",
-  "hash": "60b3488c522a6635dbc9a972c7332e6ea2425584"
+  "date": "2026-12-31",
+  "hash": "98a753f7098ae82f19e0d75a7f3d80e7869d5c74"
  },
  "https://confirmad.es/it/guide/come-capire-se-un-affitto-e-una-truffa.html": {
-  "date": "2026-12-30",
-  "hash": "4cc0f2378cdd80e29c062662f367d8f9afefa6da"
+  "date": "2026-12-31",
+  "hash": "9d2d42aeedcac8c09d47a378c447525fc520541f"
  },
  "https://confirmad.es/it/guide/come-cercare-casa-a-madrid-dall-estero.html": {
-  "date": "2026-12-30",
-  "hash": "0fd67502624139368bdf29b5f53638271929c735"
+  "date": "2026-12-31",
+  "hash": "2c17a98a0f9d6dedcfa747aaa5b1405f5479c47a"
  },
  "https://confirmad.es/it/sample-report.html": {
-  "date": "2026-12-30",
-  "hash": "621aaf8871889e50bd25fa9ac0354fb2d35997a7"
+  "date": "2026-12-31",
+  "hash": "bf51db66852c21748f82e604c733c6851c596e83"
  },
  "https://confirmad.es/it/verificare-appartamento-online.html": {
-  "date": "2026-12-30",
-  "hash": "e532d09fdcdc654a614a9cd142c88c25c0474bca"
+  "date": "2026-12-31",
+  "hash": "6c0e375a9d652770cf4ecaee0c05f5084fe41f6f"
  },
  "https://confirmad.es/sample-report.html": {
-  "date": "2026-12-30",
-  "hash": "51ef7d1ab8e3ca1bdfdf194cee8c79d46e8b00f5"
+  "date": "2026-12-31",
+  "hash": "9a2c2e91c92751940096763581a6fd5f72aac90e"
  },
  "https://confirmad.es/verify-a-rental-online.html": {
-  "date": "2026-12-30",
-  "hash": "440824700f8f91957f17e84f103481a72cf5d971"
+  "date": "2026-12-31",
+  "hash": "445ba0bf088a9950ee68e2b6187ef09b28deb337"
  }
 }

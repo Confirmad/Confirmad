@@ -1,28 +1,27 @@
-/* Mobile booking bar, fixed at the bottom of the screen: "Book a visit · €59.99",
-   or "Start the Sprint · €99/€149" on the 30-day Sprint page (price follows
-   /config.js). Shows on phones once the visitor has scrolled past the hero.
-   Not loaded on the booking form or the thank-you page. Sits above the cookie
+/* Mobile bar, fixed at the bottom of the screen: "Book a visit · €59.99", or on
+   the 30-day Sprint page the same "Start on WhatsApp" button the page has (it
+   copies that button's link and text). Shows on phones once the visitor has
+   scrolled past the hero. Not shown on the home (two paths, no single action),
+   the booking form or the thank-you page. Sits above the cookie
    banner while that is open and lifts the WhatsApp button above it. */
 (function () {
   var MQ = window.matchMedia ? window.matchMedia('(max-width: 640px)') : null;
   if (!MQ) return;
   if (/\/(solicitar|busqueda|gracias)\.html$/.test(location.pathname)) return;
+  if (/^\/((es|it|fr)\/)?(index\.html)?$/.test(location.pathname)) return;
 
   var T = {
-    en: { text: 'Book a visit · €59.99', sprint: 'Start the Sprint · ', prefix: '' },
-    es: { text: 'Reservar visita · 59,99 €', sprint: 'Empezar el Sprint · ', prefix: '/es' },
-    it: { text: 'Prenota la visita · 59,99 €', sprint: 'Inizia lo Sprint · ', prefix: '/it' },
-    fr: { text: 'Réserver une visite · 59,99 €', sprint: 'Commencer le Sprint · ', prefix: '/fr' }
+    en: { text: 'Book a visit · €59.99', prefix: '' },
+    es: { text: 'Reservar visita · 59,99 €', prefix: '/es' },
+    it: { text: 'Prenota la visita · 59,99 €', prefix: '/it' },
+    fr: { text: 'Réserver une visite · 59,99 €', prefix: '/fr' }
   };
   var lang = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
   var t = T[lang] || T.en;
   var isSprint = /\/encuentra-piso\.html$/.test(location.pathname);
-  var cfg = window.CONFIRMAD_CONFIG || {};
-  var sprintValue = cfg.sprintEarlyBird ? 99 : 149;
-  var sprintPrice = lang === 'en' ? '€' + sprintValue : sprintValue + ' €';
-  var plan = isSprint ? 'sprint' : 'visit';
-  var label = isSprint ? t.sprint + sprintPrice : t.text;
-  var value = isSprint ? sprintValue : 59.99;
+  var plan = 'visit';
+  var label = t.text;
+  var value = 59.99;
 
   var css = document.createElement('style');
   css.textContent =
@@ -40,15 +39,26 @@
   bar.className = 'cm-sticky';
   bar.setAttribute('aria-hidden', 'true');
   var a = document.createElement('a');
-  a.href = t.prefix + '/solicitar.html?plan=' + plan;
-  a.textContent = label;
-  a.setAttribute('data-position', 'sticky_bar');
   a.tabIndex = -1;
-  a.addEventListener('click', function () {
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', 'begin_checkout', { plan: plan, position: 'sticky_bar', currency: 'EUR', value: value });
-    }
-  });
+  var sprintStart = isSprint ? document.querySelector('a[data-origen="sprint"]') : null;
+  if (sprintStart) {
+    // Sprint page: start on WhatsApp, with the message the page button carries.
+    a.href = sprintStart.href;
+    a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = sprintStart.textContent.replace(/\s+/g, ' ').trim();
+    a.setAttribute('data-origen', 'sprint');
+    a.setAttribute('data-wa-position', 'sticky_bar');
+  } else {
+    a.href = t.prefix + '/solicitar.html?plan=' + plan;
+    a.textContent = label;
+    a.setAttribute('data-plan', plan);
+    a.setAttribute('data-position', 'sticky_bar');
+    a.addEventListener('click', function () {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'begin_checkout', { plan: plan, position: 'sticky_bar', currency: 'EUR', value: value });
+      }
+    });
+  }
   bar.appendChild(a);
   var spacer = document.createElement('div');
   spacer.className = 'cm-sticky-spacer';
