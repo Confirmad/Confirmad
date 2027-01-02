@@ -1,9 +1,9 @@
 {
   "meta": {
     "index_title": "Louer à Madrid depuis l'étranger, sans arnaque | ConfirMad",
-    "index_description": "Vous louez à Madrid depuis un autre pays ? Nous vérifions le logement trouvé avant que vous payiez, ou nous vous aidons à en trouver un avec le Sprint de 30 jours.",
-    "index_og_description": "Vérifiez un logement avant de payer (contrôle en ligne 21 €, visite sur place 59,99 €) ou trouvez-en un avec le Sprint de 30 jours.",
-    "index_twitter_description": "Vérifiez un logement à Madrid avant de payer, ou trouvez-en un avec notre aide.",
+    "index_description": "Vous louez à Madrid depuis un autre pays ? Nous confirmons le logement trouvé avant que vous payiez, ou nous vous aidons à en trouver un avec le Sprint de 30 jours.",
+    "index_og_description": "Confirmez un logement avant de payer (contrôle en ligne 21 €, visite sur place 59,99 €) ou trouvez-en un avec le Sprint de 30 jours.",
+    "index_twitter_description": "Confirmez un logement à Madrid avant de payer, ou trouvez-en un avec notre aide.",
     "check_title": "Cette annonce de location est-elle une arnaque ? Test gratuit | ConfirMad",
     "check_description": "Voyez en 2 minutes si l'annonce a les signes classiques d'arnaque : prix irréel, caution sans visite, propriétaire à l'étranger. Gratuit, sans inscription.",
     "check_og_description": "Vérification gratuite et instantanée des signaux d'alerte les plus courants dans les locations à Madrid. Pas d'inscription : tout fonctionne dans votre navigateur et rien ne nous est envoyé sauf si vous le décidez.",
@@ -60,7 +60,7 @@
     "request_cta_short": "Réserver",
     "guides": "Guides",
     "check_short": "Check gratuit",
-    "svc_check": "Vérifier un logement",
+    "svc_check": "Confirmer un logement",
     "svc_find": "Trouver un logement"
   },
   "hero": {
@@ -713,9 +713,9 @@
   },
   "home": {
     "h1": "Louez à Madrid sans arnaque, même depuis un autre pays",
-    "sub": "Nous vérifions le logement que vous avez trouvé avant que vous payiez, ou nous vous aidons à en trouver un.",
-    "btn_check_q": "J'ai déjà un logement",
-    "btn_check_a": "Le vérifier",
+    "sub": "Nous confirmons le logement que vous avez trouvé avant que vous payiez, ou nous vous aidons à en trouver un.",
+    "btn_check_q": "J'ai trouvé un logement",
+    "btn_check_a": "Le confirmer",
     "btn_find_q": "Je n'ai pas encore de logement",
     "btn_find_a": "En trouver un",
     "detector": "Juste un doute ? Essayez le détecteur gratuit de signaux d'alerte →",
@@ -727,7 +727,7 @@
     "cols_h2": "Deux façons de vous aider",
     "check_l1": "<strong>Contrôle en ligne de l'annonce · 21 €.</strong> Registre foncier, photos et prix, pour tout logement en Espagne.",
     "check_l2": "<strong>Visite sur place · 59,99 €.</strong> Nous allons au logement à Madrid et vous envoyons un rapport avec photos datées.",
-    "check_cta": "Vérifier un logement →",
+    "check_cta": "Confirmer un logement →",
     "find_l1": "<strong>Sprint de 30 jours · 149 €.</strong> Les meilleures nouvelles annonces chaque jour par email, avec alerte WhatsApp.",
     "find_l2": "Nous contactons les propriétaires en espagnol, confirmons disponibilité et conditions, et vous transmettons leur contact.",
     "find_eb": "<strong>Early bird 99 € :</strong> il reste {sprint_left} places sur {sprint_total}.",

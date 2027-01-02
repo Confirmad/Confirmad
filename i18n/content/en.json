@@ -1,9 +1,9 @@
 {
   "meta": {
     "index_title": "Rent in Madrid from abroad, without scams | ConfirMad",
-    "index_description": "Renting in Madrid from another country? We check the flat you've found before you pay, or help you find one with the 30-day Sprint.",
-    "index_og_description": "Check a flat before you pay (online check €21, in-person visit €59.99) or find one with the 30-day Sprint.",
-    "index_twitter_description": "Check a Madrid flat before you pay, or find one with our help.",
+    "index_description": "Renting in Madrid from another country? We confirm the flat you've found before you pay, or help you find one with the 30-day Sprint.",
+    "index_og_description": "Confirm a flat before you pay (online check €21, in-person visit €59.99) or find one with the 30-day Sprint.",
+    "index_twitter_description": "Confirm a Madrid flat before you pay, or find one with our help.",
     "check_title": "Is this rental listing a scam? Check it for free | ConfirMad",
     "check_description": "Answer a few questions about the listing and see straight away if it shows the classic scam signs: unrealistic price, deposit before viewing, landlord abroad.",
     "check_og_description": "Free, instant check for common Madrid rental scam warning signs. No sign-up: it runs entirely in your browser and nothing is sent to us unless you choose to.",
@@ -60,7 +60,7 @@
     "request_cta_short": "Book",
     "guides": "Guides",
     "check_short": "Free check",
-    "svc_check": "Check a flat",
+    "svc_check": "Confirm a flat",
     "svc_find": "Find a flat"
   },
   "hero": {
@@ -713,9 +713,9 @@
   },
   "home": {
     "h1": "Rent in Madrid without scams, even from another country",
-    "sub": "We check the flat you've found before you pay, or help you find one.",
-    "btn_check_q": "I already have a flat",
-    "btn_check_a": "Check it",
+    "sub": "We confirm the flat you've found before you pay, or help you find one.",
+    "btn_check_q": "I've found a flat",
+    "btn_check_a": "Confirm it",
     "btn_find_q": "I don't have a flat yet",
     "btn_find_a": "Find one",
     "detector": "Just a quick doubt? Try the free red-flag check →",
@@ -727,7 +727,7 @@
     "cols_h2": "Two ways we can help",
     "check_l1": "<strong>Online listing check · €21.</strong> Land Registry, photos and price, for any flat in Spain.",
     "check_l2": "<strong>In-person visit · €59.99.</strong> We go to the flat in Madrid and send you a report with dated photos.",
-    "check_cta": "Check a flat →",
+    "check_cta": "Confirm a flat →",
     "find_l1": "<strong>30-day Sprint · €149.</strong> The best new listings every day in your email, with a WhatsApp alert.",
     "find_l2": "We contact landlords in Spanish, confirm availability and conditions, and pass you their contact.",
     "find_eb": "<strong>Early bird €99:</strong> {sprint_left} of {sprint_total} places left.",

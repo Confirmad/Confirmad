@@ -1,9 +1,9 @@
 {
   "meta": {
     "index_title": "Alquilar en Madrid desde fuera, sin estafas | ConfirMad",
-    "index_description": "¿Alquilas en Madrid desde otro país? Comprobamos el piso que has encontrado antes de que pagues, o te ayudamos a encontrar uno con el Sprint de 30 días.",
-    "index_og_description": "Comprueba un piso antes de pagar (revisión online 21 €, visita presencial 59,99 €) o encuentra uno con el Sprint de 30 días.",
-    "index_twitter_description": "Comprueba un piso en Madrid antes de pagar, o encuentra uno con nuestra ayuda.",
+    "index_description": "¿Alquilas en Madrid desde otro país? Confirmamos el piso que has encontrado antes de que pagues, o te ayudamos a encontrar uno con el Sprint de 30 días.",
+    "index_og_description": "Confirma un piso antes de pagar (revisión online 21 €, visita presencial 59,99 €) o encuentra uno con el Sprint de 30 días.",
+    "index_twitter_description": "Confirma un piso en Madrid antes de pagar, o encuentra uno con nuestra ayuda.",
     "check_title": "¿Es estafa este anuncio de alquiler? Compruébalo gratis | ConfirMad",
     "check_description": "Responde unas preguntas sobre el anuncio y mira al momento si tiene las señales típicas de estafa: precio irreal, fianza sin visita, casero en el extranjero.",
     "check_og_description": "Comprobación gratuita e instantánea de las señales de alarma más comunes en alquileres en Madrid. Sin registro: funciona entero en tu navegador y nada se nos envía salvo que tú lo decidas.",
@@ -60,7 +60,7 @@
     "request_cta_short": "Reservar",
     "guides": "Guías",
     "check_short": "Check gratis",
-    "svc_check": "Comprobar un piso",
+    "svc_check": "Confirmar un piso",
     "svc_find": "Encontrar un piso"
   },
   "hero": {
@@ -713,9 +713,9 @@
   },
   "home": {
     "h1": "Alquila en Madrid sin estafas, aunque estés en otro país",
-    "sub": "Comprobamos el piso que has encontrado antes de que pagues, o te ayudamos a encontrar uno.",
-    "btn_check_q": "Ya tengo un piso",
-    "btn_check_a": "Comprobarlo",
+    "sub": "Confirmamos el piso que has encontrado antes de que pagues, o te ayudamos a encontrar uno.",
+    "btn_check_q": "Ya encontré un piso",
+    "btn_check_a": "Confirmarlo",
     "btn_find_q": "Aún no tengo piso",
     "btn_find_a": "Encontrarlo",
     "detector": "¿Solo una duda rápida? Prueba el detector gratuito de señales de alarma →",
@@ -727,7 +727,7 @@
     "cols_h2": "Dos formas de ayudarte",
     "check_l1": "<strong>Revisión online del anuncio · 21 €.</strong> Registro, fotos y precio, para cualquier piso en España.",
     "check_l2": "<strong>Visita presencial · 59,99 €.</strong> Vamos al piso en Madrid y te mandamos un informe con fotos fechadas.",
-    "check_cta": "Comprobar un piso →",
+    "check_cta": "Confirmar un piso →",
     "find_l1": "<strong>Sprint de 30 días · 149 €.</strong> Los mejores anuncios nuevos cada día en tu email, con aviso por WhatsApp.",
     "find_l2": "Contactamos a los caseros en español, confirmamos disponibilidad y condiciones, y te pasamos su contacto.",
     "find_eb": "<strong>Early bird 99 €:</strong> quedan {sprint_left} de {sprint_total} plazas.",

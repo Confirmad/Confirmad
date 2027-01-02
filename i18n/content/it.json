@@ -1,9 +1,9 @@
 {
   "meta": {
     "index_title": "Affittare a Madrid dall'estero, senza truffe | ConfirMad",
-    "index_description": "Affitti a Madrid da un altro paese? Verifichiamo la casa che hai trovato prima che paghi, oppure ti aiutiamo a trovarne una con lo Sprint di 30 giorni.",
-    "index_og_description": "Verifica una casa prima di pagare (controllo online 21 €, visita di persona 59,99 €) o trovane una con lo Sprint di 30 giorni.",
-    "index_twitter_description": "Verifica una casa a Madrid prima di pagare, o trovane una con il nostro aiuto.",
+    "index_description": "Affitti a Madrid da un altro paese? Confermiamo la casa che hai trovato prima che paghi, oppure ti aiutiamo a trovarne una con lo Sprint di 30 giorni.",
+    "index_og_description": "Conferma una casa prima di pagare (controllo online 21 €, visita di persona 59,99 €) o trovane una con lo Sprint di 30 giorni.",
+    "index_twitter_description": "Conferma una casa a Madrid prima di pagare, o trovane una con il nostro aiuto.",
     "check_title": "Questo annuncio d'affitto è una truffa? Verificalo gratis | ConfirMad",
     "check_description": "Rispondi a poche domande sull'annuncio e scopri subito se ha i segnali tipici di truffa: prezzo irreale, caparra senza visita, proprietario all'estero.",
     "check_og_description": "Verifica gratuita e immediata dei segnali d'allarme più comuni negli affitti a Madrid. Nessuna registrazione: funziona interamente nel tuo browser e niente ci viene inviato se non lo decidi tu.",
@@ -60,7 +60,7 @@
     "request_cta_short": "Prenota",
     "guides": "Guide",
     "check_short": "Check gratuito",
-    "svc_check": "Verificare una casa",
+    "svc_check": "Confermare una casa",
     "svc_find": "Trovare una casa"
   },
   "hero": {
@@ -713,9 +713,9 @@
   },
   "home": {
     "h1": "Affitta a Madrid senza truffe, anche se sei in un altro paese",
-    "sub": "Verifichiamo la casa che hai trovato prima che paghi, oppure ti aiutiamo a trovarne una.",
-    "btn_check_q": "Ho già una casa",
-    "btn_check_a": "Verificala",
+    "sub": "Confermiamo la casa che hai trovato prima che paghi, oppure ti aiutiamo a trovarne una.",
+    "btn_check_q": "Ho già trovato casa",
+    "btn_check_a": "Confermala",
     "btn_find_q": "Non ho ancora una casa",
     "btn_find_a": "Trovala",
     "detector": "Solo un dubbio veloce? Prova il rilevatore gratuito di segnali d'allarme →",
@@ -727,7 +727,7 @@
     "cols_h2": "Due modi per aiutarti",
     "check_l1": "<strong>Controllo online dell'annuncio · 21 €.</strong> Registro, foto e prezzo, per qualsiasi casa in Spagna.",
     "check_l2": "<strong>Visita di persona · 59,99 €.</strong> Andiamo alla casa a Madrid e ti mandiamo un report con foto datate.",
-    "check_cta": "Verificare una casa →",
+    "check_cta": "Confermare una casa →",
     "find_l1": "<strong>Sprint di 30 giorni · 149 €.</strong> I migliori annunci nuovi ogni giorno nella tua email, con avviso su WhatsApp.",
     "find_l2": "Contattiamo i proprietari in spagnolo, confermiamo disponibilità e condizioni e ti passiamo il contatto.",
     "find_eb": "<strong>Early bird 99 €:</strong> restano {sprint_left} posti su {sprint_total}.",
